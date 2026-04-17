@@ -31,6 +31,7 @@ from scripts.calibration import (
 )
 from scripts.log_paths import pending_postmortems_path
 import position_registry
+import bankroll
 
 API_BASE = "https://api.manifold.markets/v0"
 POSTMORTEM_DELTA_THRESHOLD = 0.20
@@ -107,9 +108,21 @@ def run_resolve() -> Dict:
             still_open += 1
             continue
 
+        # Capture position size before removal so we can decrement exposure
+        positions = position_registry.load_active_positions()
+        held = positions.get(market_id)
+
         record_resolution(market_id, outcome)
         position_registry.remove_position(market_id, reason=f"resolved_{outcome}")
         newly_resolved += 1
+
+        # Decrement exposure if we held this market
+        if held is not None:
+            state = bankroll.load_state()
+            state["current_exposure"] = max(
+                0.0, state["current_exposure"] - held.get("size", 0.0)
+            )
+            bankroll.save_state(state)
 
         # Queue post-mortem only when the trade direction was WRONG
         # AND the magnitude of error exceeds the threshold. A correct

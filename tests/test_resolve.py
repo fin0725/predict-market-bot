@@ -65,6 +65,39 @@ def test_post_mortem_queued_when_prediction_far_off(tmp_logs, monkeypatch):
     assert rows[0]["actual"] == 0
 
 
+def test_resolve_decrements_current_exposure(tmp_logs, monkeypatch):
+    import bankroll
+    import position_registry
+    from scripts.calibration import log_prediction
+
+    # Set initial exposure
+    state = bankroll.load_state()
+    state["current_exposure"] = 500.0
+    bankroll.save_state(state)
+
+    # Track a position with size 200
+    position_registry.add_position(
+        market_id="m1", question="Q?", side="YES",
+        entry_price=0.5, size=200, p_model_at_entry=0.7,
+        expires_at="2026-12-31T00:00:00Z",
+    )
+    log_prediction({
+        "market_id": "m1", "question": "Q?", "p_model": 0.7, "p_market": 0.5,
+        "edge": 0.2, "side": "YES", "confidence": "HIGH", "sources_used": 12,
+        "skip_trade": False,
+    })
+
+    monkeypatch.setattr(
+        resolve, "fetch_market",
+        lambda mid: {"isResolved": True, "resolution": "YES"},
+    )
+    resolve.run_resolve()
+
+    # current_exposure should now be 500 - 200 = 300
+    state_after = bankroll.load_state()
+    assert state_after["current_exposure"] == 300.0
+
+
 def test_post_mortem_not_queued_when_prediction_close(tmp_logs, monkeypatch):
     log_prediction({
         "market_id": "m_ok", "question": "Q?", "p_model": 0.55, "p_market": 0.5,
