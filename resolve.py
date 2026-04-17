@@ -1,163 +1,143 @@
 """
 =============================================================
-  PolyBot — Auto Resolver
+  PolyBot v2 — Auto Resolver
 =============================================================
-  Automatically checks Manifold Markets API for any open
-  predictions in calibration.json that have now resolved.
-
-  For each resolved market it finds:
-    - Maps resolution (YES/NO) to outcome (1/0)
-    - Calls resolve_prediction() to update calibration log
-    - Calculates Brier Score for that prediction
-    - Prints an updated calibration report
-
-  Run standalone:  python resolve.py
-  Schedule daily:  add to cron or use schedule.py
-
-  No API key needed — Manifold public API is free.
+  Daily job that:
+    1. Reads open predictions across all month folders
+    2. For each, fetches live status from Manifold API
+    3. If resolved: writes outcome via record_resolution()
+    4. Removes from active_positions registry (with cooldown)
+    5. If predicted-vs-actual delta > 0.20, enqueues a post-mortem stub
+       to logs/pending_postmortems.jsonl (consumed by next skill run)
 =============================================================
 """
-
-import sys
-import os
+import argparse
 import json
-import requests
+import os
+import sys
 from datetime import datetime, timezone
-from typing import List, Dict, Optional
+from typing import Dict, List, Optional
+
+import requests
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "scripts"))
 
-from calibration import resolve_prediction, print_stats, _load_log
+from scripts.calibration import (
+    record_resolution,
+    compute_metrics,
+    write_performance_md,
+    _iter_all_prediction_files,
+    _read_jsonl,
+)
+from scripts.log_paths import pending_postmortems_path
+import position_registry
 
-API_BASE    = "https://api.manifold.markets/v0"
-CALIBRATION = "logs/calibration.json"
+API_BASE = "https://api.manifold.markets/v0"
+POSTMORTEM_DELTA_THRESHOLD = 0.20
 
 
-# ─────────────────────────────────────────────
-#  API
-# ─────────────────────────────────────────────
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
 
 def fetch_market(market_id: str) -> Optional[Dict]:
-    """
-    Fetch a single market from Manifold by ID.
-    Returns None if the request fails.
-    """
-    url = f"{API_BASE}/market/{market_id}"
     try:
-        resp = requests.get(url, timeout=10)
+        resp = requests.get(f"{API_BASE}/market/{market_id}", timeout=10)
         resp.raise_for_status()
         return resp.json()
-    except requests.exceptions.RequestException as e:
-        print(f"  [ERROR] Could not fetch market {market_id}: {e}")
+    except Exception as e:
+        print(f"[ERROR] Could not fetch market {market_id}: {e}")
         return None
 
 
 def parse_outcome(market: Dict) -> Optional[int]:
-    """
-    Convert Manifold resolution to a binary outcome.
-
-      YES      → 1
-      NO       → 0
-      MKT      → round resolutionProbability (e.g. 0.82 → 1, 0.3 → 0)
-      CANCEL   → None (skip — voided market, don't score)
-      N/A      → None (not resolved yet)
-
-    Returns 1, 0, or None.
-    """
     if not market.get("isResolved"):
         return None
-
     resolution = market.get("resolution", "").upper()
-
     if resolution == "YES":
         return 1
-    elif resolution == "NO":
+    if resolution == "NO":
         return 0
-    elif resolution == "MKT":
-        # Probabilistic resolution — round to nearest binary outcome
+    if resolution == "MKT":
         prob = market.get("resolutionProbability", 0.5)
         return 1 if prob >= 0.5 else 0
-    elif resolution == "CANCEL":
-        # Market was cancelled — no meaningful outcome to score
-        return None
-    else:
-        return None
+    return None   # CANCEL / unknown
 
 
-# ─────────────────────────────────────────────
-#  MAIN RESOLUTION LOOP
-# ─────────────────────────────────────────────
+def _iter_open_predictions() -> List[Dict]:
+    out = []
+    for path in _iter_all_prediction_files():
+        for r in _read_jsonl(path):
+            if r.get("outcome") is None and not r.get("skip_trade"):
+                out.append(r)
+    return out
 
-def run_resolve():
-    print(f"\n{'='*60}")
-    print(f"  POLYBOT — Auto Resolver")
-    print(f"  Time : {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
-    print(f"{'='*60}\n")
 
-    # ── 1. Load open predictions ──────────────────────────────
-    records = _load_log()
-    open_preds = [r for r in records if r.get("outcome") is None]
+def _enqueue_postmortem(prediction: Dict, outcome: int) -> None:
+    os.makedirs(os.path.dirname(pending_postmortems_path()), exist_ok=True)
+    stub = {
+        "market_id": prediction["market_id"],
+        "question": prediction["question"],
+        "predicted": prediction["p_model"],
+        "actual": outcome,
+        "delta": abs(prediction["p_model"] - outcome),
+        "side": prediction["side"],
+        "confidence": prediction.get("confidence"),
+        "reasoning": prediction.get("reasoning"),
+        "queued_at": _utc_now(),
+    }
+    with open(pending_postmortems_path(), "a", encoding="utf-8") as f:
+        f.write(json.dumps(stub, default=str) + "\n")
 
-    if not open_preds:
-        print("[RESOLVE] No open predictions to check.")
-        print_stats()
-        return
 
-    print(f"[RESOLVE] Checking {len(open_preds)} open predictions...\n")
-
-    # ── 2. Check each market via API ──────────────────────────
-    newly_resolved = []
-    skipped        = []
-    still_open     = []
+def run_resolve() -> Dict:
+    open_preds = _iter_open_predictions()
+    newly_resolved = 0
+    still_open = 0
+    skipped = 0
 
     for pred in open_preds:
         market_id = pred["market_id"]
-        question  = pred["question"][:55]
-
-        print(f"  Checking: {question}")
         market = fetch_market(market_id)
-
         if market is None:
-            skipped.append(pred)
+            skipped += 1
             continue
-
         outcome = parse_outcome(market)
-
         if outcome is None:
-            resolution = market.get("resolution", "")
-            if market.get("isResolved") and resolution == "CANCEL":
-                print(f"  [CANCEL] Market was cancelled — skipping scoring")
-                skipped.append(pred)
-            else:
-                print(f"  [OPEN]   Not resolved yet")
-                still_open.append(pred)
+            still_open += 1
             continue
 
-        # ── 3. Resolve and score ──────────────────────────────
-        result = resolve_prediction(market_id, outcome)
-        if result:
-            newly_resolved.append(result)
+        record_resolution(market_id, outcome)
+        position_registry.remove_position(market_id, reason=f"resolved_{outcome}")
+        newly_resolved += 1
 
-    # ── 4. Report ─────────────────────────────────────────────
-    print(f"\n{'='*60}")
-    print(f"  RESOLUTION SUMMARY")
-    print(f"{'='*60}")
-    print(f"  Newly resolved : {len(newly_resolved)}")
-    print(f"  Still open     : {len(still_open)}")
-    print(f"  Skipped/errors : {len(skipped)}")
+        # Queue post-mortem only when the trade direction was WRONG
+        # AND the magnitude of error exceeds the threshold. A correct
+        # but lukewarm call (e.g. p_model=0.55 -> YES) does not need a
+        # post-mortem — calibration metrics already capture the noise.
+        side = (pred.get("side") or "").upper()
+        side_correct = (side == "YES" and outcome == 1) or (side == "NO" and outcome == 0)
+        if not side_correct and abs(pred["p_model"] - outcome) > POSTMORTEM_DELTA_THRESHOLD:
+            _enqueue_postmortem(pred, outcome)
 
-    if newly_resolved:
-        print(f"\n  Results:")
-        for r in newly_resolved:
-            outcome_str = "YES" if r["outcome"] == 1 else "NO"
-            correct_str = "✅" if r.get("correct") else "❌"
-            print(f"    {correct_str} [{outcome_str}] Brier: {r['brier_score']}  "
-                  f"— {r['question'][:50]}")
+    metrics = compute_metrics()
+    write_performance_md(metrics)
 
-    # ── 5. Updated calibration stats ──────────────────────────
-    print()
-    print_stats()
+    summary = {
+        "newly_resolved": newly_resolved,
+        "still_open": still_open,
+        "skipped": skipped,
+        "metrics": metrics,
+    }
+    print(json.dumps(summary, indent=2, default=str))
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Resolve open predictions and update calibration.")
+    parser.parse_args()
+    run_resolve()
 
 
 if __name__ == "__main__":
-    run_resolve()
+    main()
