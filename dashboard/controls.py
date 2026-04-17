@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 STOP_PATH = "STOP"
 TRIGGER_NOW_PATH = "TRIGGER_NOW"
-PENDING_ACTIONS_PATH = "logs/pending_actions.jsonl"
+PENDING_ACTIONS_PATH = "state/pending_actions.jsonl"
 SCAN_RATELIMIT_SECONDS = 600   # 10 minutes
 
 

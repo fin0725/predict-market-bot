@@ -9,7 +9,7 @@ import os
 from datetime import datetime, timezone
 from typing import Dict
 
-BANKROLL_PATH = "logs/bankroll.json"
+BANKROLL_PATH = "state/bankroll.json"
 
 DEFAULT_STATE = {
     "bankroll": 10_000.0,

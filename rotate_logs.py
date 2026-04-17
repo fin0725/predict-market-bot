@@ -1,5 +1,5 @@
 """
-Monthly log rotation: gzip previous months' jsonl files and move to logs/archive/.
+Monthly log rotation: gzip previous months' jsonl files and move to state/archive/.
 Current month is left untouched. Idempotent — safe to run multiple times.
 
 Run via cron on the 1st of each month, or manually:
@@ -14,13 +14,14 @@ from scripts.log_paths import archive_dir, current_month_dir
 
 
 def rotate_previous_months() -> None:
-    if not os.path.isdir("logs"):
+    state_root = current_month_dir().split("/")[0]   # "state"
+    if not os.path.isdir(state_root):
         return
     os.makedirs(archive_dir(), exist_ok=True)
     current = current_month_dir().split("/")[-1]   # e.g. "2026-04"
 
-    for entry in sorted(os.listdir("logs")):
-        path = os.path.join("logs", entry)
+    for entry in sorted(os.listdir(state_root)):
+        path = os.path.join(state_root, entry)
         if not os.path.isdir(path):
             continue
         if entry == current or entry == "archive":

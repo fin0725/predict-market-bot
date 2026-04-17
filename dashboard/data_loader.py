@@ -21,11 +21,12 @@ import bankroll
 
 
 def _iter_trade_files() -> List[str]:
-    if not os.path.isdir("logs"):
+    state_root = current_month_dir().split("/")[0]
+    if not os.path.isdir(state_root):
         return []
     out = []
-    for entry in sorted(os.listdir("logs")):
-        path = os.path.join("logs", entry, "trades.jsonl")
+    for entry in sorted(os.listdir(state_root)):
+        path = os.path.join(state_root, entry, "trades.jsonl")
         if os.path.exists(path):
             out.append(path)
     return out

@@ -1,10 +1,14 @@
-"""Centralized log file path resolution. All other modules import from here."""
+"""Centralized log & state path resolution. All other modules import from here.
+
+Persisted artifacts (committed for cloud-routine state continuity) live under
+`state/`. Transient / derived / noise files live under `logs/` (gitignored).
+"""
 import os
 from datetime import datetime, timezone
 
 
 def current_month_dir() -> str:
-    return f"logs/{datetime.now(timezone.utc).strftime('%Y-%m')}"
+    return f"state/{datetime.now(timezone.utc).strftime('%Y-%m')}"
 
 
 def predictions_path() -> str:
@@ -20,11 +24,11 @@ def summary_csv_path() -> str:
 
 
 def pending_postmortems_path() -> str:
-    return "logs/pending_postmortems.jsonl"
+    return "state/pending_postmortems.jsonl"
 
 
 def performance_md_path() -> str:
-    return "logs/performance.md"
+    return "state/performance.md"
 
 
 def failure_log_path() -> str:
@@ -32,7 +36,7 @@ def failure_log_path() -> str:
 
 
 def archive_dir() -> str:
-    return "logs/archive"
+    return "state/archive"
 
 
 def ensure_current_month_dir() -> str:

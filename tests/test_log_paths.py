@@ -17,17 +17,17 @@ from scripts.log_paths import (
 
 @freeze_time("2026-04-17")
 def test_current_month_dir():
-    assert current_month_dir() == "logs/2026-04"
+    assert current_month_dir() == "state/2026-04"
 
 
 @freeze_time("2026-04-17")
 def test_predictions_path():
-    assert predictions_path() == "logs/2026-04/predictions.jsonl"
+    assert predictions_path() == "state/2026-04/predictions.jsonl"
 
 
 @freeze_time("2026-04-17")
 def test_trades_path():
-    assert trades_path() == "logs/2026-04/trades.jsonl"
+    assert trades_path() == "state/2026-04/trades.jsonl"
 
 
 def test_summary_csv_path():
@@ -35,11 +35,11 @@ def test_summary_csv_path():
 
 
 def test_pending_postmortems_path():
-    assert pending_postmortems_path() == "logs/pending_postmortems.jsonl"
+    assert pending_postmortems_path() == "state/pending_postmortems.jsonl"
 
 
 def test_performance_md_path():
-    assert performance_md_path() == "logs/performance.md"
+    assert performance_md_path() == "state/performance.md"
 
 
 def test_failure_log_path():
@@ -47,4 +47,4 @@ def test_failure_log_path():
 
 
 def test_archive_dir():
-    assert archive_dir() == "logs/archive"
+    assert archive_dir() == "state/archive"

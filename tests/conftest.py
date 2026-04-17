@@ -15,10 +15,16 @@ sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 @pytest.fixture
 def tmp_logs(tmp_path, monkeypatch):
-    """Provide a temporary logs directory and chdir into project root copy."""
+    """Provide temporary logs/ + state/ directories and chdir into the project root copy.
+
+    `logs/` still exists for transient artifacts (scan CSVs, etc.).
+    `state/` holds persisted artifacts (bankroll, positions, monthly JSONL, archive).
+    """
     logs_dir = tmp_path / "logs"
     logs_dir.mkdir()
-    (logs_dir / "archive").mkdir()
+    state_dir = tmp_path / "state"
+    state_dir.mkdir()
+    (state_dir / "archive").mkdir()
     (tmp_path / "references").mkdir()
     monkeypatch.chdir(tmp_path)
     return logs_dir

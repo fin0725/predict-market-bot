@@ -17,6 +17,9 @@ cookies/
 *.key
 
 # Bot runtime data
+# logs/ = transient/derived noise (scan CSVs, summary CSVs, debug dumps) — gitignored
+# state/ = persisted state (bankroll, positions, monthly JSONL, archive) — tracked
+#          so cloud Routines can commit it back between runs
 logs/
 STOP
 TRIGGER_NOW

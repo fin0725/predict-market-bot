@@ -12,8 +12,8 @@ import os
 from datetime import datetime, timezone, timedelta
 from typing import Dict, Optional
 
-REGISTRY_PATH = "logs/active_positions.json"
-COOLDOWN_LOG_PATH = "logs/position_cooldowns.json"
+REGISTRY_PATH = "state/active_positions.json"
+COOLDOWN_LOG_PATH = "state/position_cooldowns.json"
 COOLDOWN_HOURS = 24
 
 

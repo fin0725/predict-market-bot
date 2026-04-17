@@ -84,4 +84,4 @@ def test_close_position_endpoint_enqueues(client, tmp_logs):
     r = client.post("/api/control/close-position",
                     json={"market_id": "m1", "reason": "manual review"})
     assert r.status_code == 200
-    assert os.path.exists("logs/pending_actions.jsonl")
+    assert os.path.exists("state/pending_actions.jsonl")

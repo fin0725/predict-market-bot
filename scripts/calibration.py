@@ -26,10 +26,11 @@ def _utc_now() -> str:
 
 def _iter_all_prediction_files() -> Iterable[str]:
     """Yield every predictions.jsonl path across all month folders."""
-    if not os.path.isdir("logs"):
+    state_root = current_month_dir().split("/")[0]
+    if not os.path.isdir(state_root):
         return
-    for entry in sorted(os.listdir("logs")):
-        path = os.path.join("logs", entry, "predictions.jsonl")
+    for entry in sorted(os.listdir(state_root)):
+        path = os.path.join(state_root, entry, "predictions.jsonl")
         if os.path.exists(path):
             yield path
 

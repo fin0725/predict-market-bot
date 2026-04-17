@@ -18,16 +18,16 @@ All commands assume CWD is the project root:
 
 1. Run `bash .claude/skills/polybot-run/check_kill_switch.sh`. If it exits non-zero, STOP the run immediately and report the kill-switch state.
 2. Read `references/failure_log.md`. Apply lessons from past failures to your reasoning later.
-3. Read `logs/performance.md` if it exists. Note current calibration trends (overconfidence, weak categories).
-4. Read `logs/active_positions.json`. These markets are blocked from re-entry.
+3. Read `state/performance.md` if it exists. Note current calibration trends (overconfidence, weak categories).
+4. Read `state/active_positions.json`. These markets are blocked from re-entry.
 5. Process pending post-mortems:
-   - Run a Python snippet to read `logs/pending_postmortems.jsonl` via `scripts/postmortem_writer.load_pending()`.
+   - Run a Python snippet to read `state/pending_postmortems.jsonl` via `scripts/postmortem_writer.load_pending()`.
    - For each entry, write a one-paragraph lesson explaining what went wrong and a one-line takeaway.
    - Use `classify_category(stub)` to suggest a category, but override based on your reading.
    - Call `append_failure_row(date=..., question=..., predicted=..., outcome=..., loss=stub.get("size") or 0, category=..., lesson=...)` for each entry.
    - Call `clear_pending()` when done.
 6. Process pending manual actions:
-   - Read `logs/pending_actions.jsonl` if it exists.
+   - Read `state/pending_actions.jsonl` if it exists.
    - For each row of `action: close_position`:
      a. Look up the position in `position_registry.load_active_positions()`.
      b. If found, place a closing order via the active client:
@@ -40,7 +40,7 @@ All commands assume CWD is the project root:
         ```
      c. Call `position_registry.remove_position(market_id, reason="manual_close")`.
      d. Append a row to the current month's `trades.jsonl` with status `"MANUAL_CLOSE"`.
-   - When all rows processed, delete `logs/pending_actions.jsonl`.
+   - When all rows processed, delete `state/pending_actions.jsonl`.
 
 ## Step 1: Scan
 
