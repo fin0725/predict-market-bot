@@ -1,1 +1,22 @@
-{}
+{
+  "R96CQ5gEcn": {
+    "market_id": "R96CQ5gEcn",
+    "question": "Will the Virginia Redistricting Referendum Pass?",
+    "side": "NO",
+    "entry_price": 0.8900000000000002,
+    "size": 54.99,
+    "p_model_at_entry": 0.63,
+    "entered_at": "2026-04-17T14:23:31.834908+00:00",
+    "expires_at": ""
+  },
+  "sLtAudcPqO": {
+    "market_id": "sLtAudcPqO",
+    "question": "Will the WTI Crude Oil Spot Price be above $98 on April 20, 2026?",
+    "side": "NO",
+    "entry_price": 0.15999999999999998,
+    "size": 54.99,
+    "p_model_at_entry": 0.07,
+    "entered_at": "2026-04-17T14:23:32.027724+00:00",
+    "expires_at": ""
+  }
+}

@@ -91,7 +91,9 @@ def position_size(p_model: float, p_market: float, bankroll: float) -> Tuple[flo
     f_frac    = f_full * BANKROLL["kelly_fraction"]   # Quarter-Kelly
     max_size  = bankroll * BANKROLL["max_position_pct"]
     rec_size  = min(f_frac * bankroll, max_size)
-    return round(f_full * bankroll, 2), round(rec_size, 2)
+    # Floor to 2 dp so rounded rec_size never exceeds max_size.
+    rec_size  = min(round(rec_size, 2), round(max_size, 2))
+    return round(f_full * bankroll, 2), rec_size
 
 
 # ─────────────────────────────────────────────
@@ -131,11 +133,14 @@ def check_trade(proposal: TradeProposal) -> RiskResult:
         failures.append("DIRECTION_FAIL: Buying NO but model agrees with or is above market")
 
     # ── 3. POSITION SIZE ─────────────────────────────────────
-    kelly_full, rec_size = position_size(p, pm, br)
+    # For NO bets use NO-side probabilities for Kelly sizing.
+    p_size  = p  if proposal.side == "YES" else (1 - p)
+    pm_size = pm if proposal.side == "YES" else (1 - pm)
+    kelly_full, rec_size = position_size(p_size, pm_size, br)
     result.kelly_size    = kelly_full
     result.position_size = rec_size
 
-    max_allowed = br * BANKROLL["max_position_pct"]
+    max_allowed = round(br * BANKROLL["max_position_pct"], 2)
     if rec_size > max_allowed:
         failures.append(
             f"SIZE_FAIL: Recommended size {rec_size} > max allowed {max_allowed}"
@@ -178,8 +183,11 @@ def check_trade(proposal: TradeProposal) -> RiskResult:
         warnings.append(f"DRAWDOWN_WARN: Drawdown at {round(drawdown*100,1)}% — approaching limit")
 
     # ── 8. EXPECTED VALUE ────────────────────────────────────
-    b  = (1 / pm) - 1
-    ev = p * b - (1 - p)
+    # For NO bets flip to NO-side probabilities so EV reflects the actual wager.
+    p_ev  = p  if proposal.side == "YES" else (1 - p)
+    pm_ev = pm if proposal.side == "YES" else (1 - pm)
+    b  = (1 / pm_ev) - 1
+    ev = p_ev * b - (1 - p_ev)
     result.expected_value = round(ev, 4)
     if ev <= 0:
         failures.append(f"EV_FAIL: Expected value is negative ({round(ev,4)})")
