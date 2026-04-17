@@ -337,44 +337,60 @@ def save_summary_json(markets: List[Dict], top_n: int = 20):
 
 
 # ─────────────────────────────────────────────
-#  MAIN
+#  V2: parametric run_scan + CLI
 # ─────────────────────────────────────────────
 
-def run_scan():
-    print(f"\n{'='*70}")
-    print(f"  POLYBOT — Market Scanner (Step 1)")
-    print(f"  Platform : Manifold Markets")
-    print(f"  Mode     : Paper Trading")
-    print(f"  Time     : {now_utc().strftime('%Y-%m-%d %H:%M UTC')}")
-    print(f"{'='*70}\n")
+import argparse
+import json as _json
 
-    # ── 1. Fetch ─────────────────────────────────────────────
+from position_registry import is_held
+
+
+def run_scan(top: int = 10) -> list:
+    """Fetch, filter, rank, and return the top N markets (excluding held positions)."""
     raw = fetch_markets(limit=CONFIG["fetch_limit"])
     if not raw:
-        print("[ERROR] No data returned. Check your internet connection.")
-        return
-
-    # ── 2. Filter ────────────────────────────────────────────
+        return []
     filtered = filter_markets(raw)
     if not filtered:
-        print("[INFO] No markets passed the filters. Try relaxing thresholds.")
-        return
-
-    # ── 3. Detect anomalies ──────────────────────────────────
+        return []
     analysed = detect_anomalies(filtered)
-
-    # ── 4. Rank ──────────────────────────────────────────────
     ranked = rank_markets(analysed)
 
-    # ── 5. Report ────────────────────────────────────────────
-    print_report(ranked, top_n=10)
+    # Filter out positions we already hold
+    ranked = [m for m in ranked if not is_held(m["id"])]
 
-    # ── 6. Log ──────────────────────────────────────────────
+    # Side effects: still log to CSV and write summary JSON for backwards compat
     save_to_csv(ranked, CONFIG["log_file"])
-    save_summary_json(ranked, top_n=20)
+    save_summary_json(ranked, top_n=top)
 
-    print(f"\n[DONE] Scan complete. {len(ranked)} opportunities logged.\n")
+    return ranked[:top]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="PolyBot market scanner")
+    parser.add_argument("--top", type=int, default=8)
+    parser.add_argument("--json", action="store_true",
+                        help="Print machine-readable JSON instead of human report.")
+    args = parser.parse_args()
+
+    if args.json:
+        # Silence side-effect prints from run_scan so stdout is pure JSON
+        import contextlib
+        import io
+        import sys as _sys
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            markets = run_scan(top=args.top)
+        keys = ["id", "question", "probability", "totalLiquidity", "volume",
+                "days_to_close", "close_date", "opportunity_score",
+                "anomaly_flagged", "anomaly_reasons", "url"]
+        slim = [{k: m.get(k) for k in keys} for m in markets]
+        _sys.stdout.write(_json.dumps(slim, indent=2) + "\n")
+    else:
+        markets = run_scan(top=args.top)
+        print_report(markets, top_n=args.top)
 
 
 if __name__ == "__main__":
-    run_scan()
+    main()
