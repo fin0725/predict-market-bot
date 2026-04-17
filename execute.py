@@ -68,6 +68,10 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
     if position_registry.is_held(market_id):
         return _blocked(market_id, question, "ALREADY_HELD")
 
+    # 2b. Cooldown gate (24h after a position closes)
+    if position_registry.cooldown_active(market_id):
+        return _blocked(market_id, question, "COOLDOWN_ACTIVE")
+
     # 3. Slippage check
     client = get_client()
     try:

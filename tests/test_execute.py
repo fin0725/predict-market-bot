@@ -69,6 +69,24 @@ def test_places_trade_and_records_position(fake_client, tmp_logs, sample_predict
     assert rows[0]["status"] == "PLACED"
 
 
+def test_blocks_when_cooldown_active(fake_client, tmp_logs, sample_prediction):
+    import position_registry
+    from freezegun import freeze_time
+
+    with freeze_time("2026-04-17 10:00:00"):
+        position_registry.add_position(
+            market_id=sample_prediction["market_id"], question="Q?",
+            side="YES", entry_price=0.5, size=100, p_model_at_entry=0.6,
+            expires_at="2026-12-31T00:00:00Z",
+        )
+        position_registry.remove_position(sample_prediction["market_id"], reason="resolved_1")
+
+        result = execute.execute_prediction(sample_prediction)
+        assert result["status"] == "BLOCKED"
+        assert "COOLDOWN" in result["reason"]
+        fake_client.place_order.assert_not_called()
+
+
 def test_blocks_when_risk_check_fails(fake_client, tmp_logs, sample_prediction):
     sample_prediction["p_model"] = 0.50   # edge becomes 0.01, below min_edge 0.04
     sample_prediction["edge"] = 0.01
