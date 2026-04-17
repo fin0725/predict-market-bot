@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Failure Analysis</h1>
+  <p>Total: {{ summary.total }}</p>
+  <h2>By category</h2>
+  <ul>
+    {% for cat, n in summary.by_category.items() %}
+      <li>{{ cat }} - {{ n }}</li>
+    {% endfor %}
+  </ul>
+  <h2>Recent</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Market</th><th>Predicted</th><th>Outcome</th><th>Loss</th><th>Category</th><th>Lesson</th></tr></thead>
+    <tbody>
+      {% for r in summary.recent %}
+      <tr>
+        <td>{{ r.date }}</td>
+        <td>{{ r.question }}</td>
+        <td>{{ r.predicted }}</td>
+        <td>{{ r.outcome }}</td>
+        <td>{{ r.loss }}</td>
+        <td>{{ r.category }}</td>
+        <td>{{ r.lesson }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

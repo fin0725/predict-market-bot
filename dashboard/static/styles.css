@@ -1,0 +1,19 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #0e1116; color: #e6edf3; }
+.topstrip { display: flex; gap: 1.5rem; padding: 0.75rem 1rem; background: #161b22; border-bottom: 1px solid #30363d; align-items: center; }
+.brand { font-weight: bold; font-size: 1.1rem; color: #58a6ff; }
+.kpi { display: flex; flex-direction: column; font-size: 0.9rem; }
+.kpi label { color: #8b949e; font-size: 0.75rem; text-transform: uppercase; }
+.status { padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: bold; font-size: 0.85rem; }
+.status-running { background: #238636; color: white; }
+.status-stopped { background: #da3633; color: white; }
+.tabs { display: flex; gap: 1rem; padding: 0.5rem 1rem; background: #0d1117; border-bottom: 1px solid #21262d; }
+.tabs a { color: #58a6ff; text-decoration: none; padding: 0.25rem 0.5rem; }
+.tabs a:hover { background: #21262d; border-radius: 4px; }
+main { padding: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.5rem; border-bottom: 1px solid #21262d; text-align: left; }
+th { background: #161b22; }
+.activity li { padding: 0.5rem 0; border-bottom: 1px solid #21262d; }
+.type { display: inline-block; padding: 0 0.4rem; border-radius: 3px; font-size: 0.75rem; margin: 0 0.5rem; }
+.type-pred { background: #1f6feb; color: white; }
+.type-trade { background: #238636; color: white; }

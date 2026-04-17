@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PolyBot Dashboard</title>
+  <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topstrip" hx-get="/api/kpis" hx-trigger="every 30s" hx-swap="none">
+    <span class="brand">PolyBot</span>
+    <span class="kpi"><label>Bankroll</label> {{ kpis.bankroll }}</span>
+    <span class="kpi"><label>Today</label> {{ kpis.today_pnl }}</span>
+    <span class="kpi"><label>Win %</label>
+      {% if kpis.win_rate is not none %}{{ '%.1f'|format(kpis.win_rate * 100) }}{% else %}-{% endif %}
+    </span>
+    <span class="kpi"><label>Brier</label>
+      {% if kpis.brier_score is not none %}{{ '%.3f'|format(kpis.brier_score) }}{% else %}-{% endif %}
+    </span>
+    <span class="kpi"><label>Open</label> {{ kpis.open_count }} / {{ kpis.max_open }}</span>
+    <span class="status status-{{ kpis.status|lower }}">{{ kpis.status }}</span>
+  </header>
+  <nav class="tabs">
+    <a href="/">Overview</a>
+    <a href="/positions">Open Positions</a>
+    <a href="/history">History</a>
+    <a href="/predictions">Predictions</a>
+    <a href="/failures">Failures</a>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>All Predictions</h1>
+  <table>
+    <thead><tr><th>When</th><th>Market</th><th>p_model</th><th>p_market</th><th>Edge</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for r in predictions %}
+      <tr>
+        <td>{{ r.logged_at }}</td>
+        <td>{{ r.question }}</td>
+        <td>{{ r.p_model }}</td>
+        <td>{{ r.p_market }}</td>
+        <td>{{ r.edge }}</td>
+        <td>{% if r.skip_trade %}SKIPPED ({{ r.skip_reason }}){% else %}{{ r.side }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

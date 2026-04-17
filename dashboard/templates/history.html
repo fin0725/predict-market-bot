@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Closed Trades</h1>
+  <table>
+    <thead><tr><th>Date</th><th>Market</th><th>Side</th><th>p_model</th><th>Outcome</th></tr></thead>
+    <tbody>
+      {% for t in trades %}
+      <tr>
+        <td>{{ t.resolved_at }}</td>
+        <td>{{ t.question }}</td>
+        <td>{{ t.side }}</td>
+        <td>{{ t.p_model }}</td>
+        <td>{{ t.outcome }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

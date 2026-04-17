@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Overview</h1>
+  <h2>Recent Activity</h2>
+  <ul class="activity">
+    {% for a in activity %}
+      <li>
+        <span class="ts">{{ a.ts }}</span>
+        <span class="type type-{{ a.type|lower }}">{{ a.type }}</span>
+        <span class="summary">{{ a.summary }}</span>
+        - {{ a.question }}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

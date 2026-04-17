@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Open Positions</h1>
+  <table>
+    <thead><tr><th>Market</th><th>Side</th><th>Entry</th><th>Size</th><th>p_model</th><th>Days</th></tr></thead>
+    <tbody>
+      {% for p in positions %}
+      <tr>
+        <td>{{ p.question }}</td>
+        <td>{{ p.side }}</td>
+        <td>{{ p.entry_price }}</td>
+        <td>{{ p.size }}</td>
+        <td>{{ p.p_model_at_entry }}</td>
+        <td>{{ p.entered_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
