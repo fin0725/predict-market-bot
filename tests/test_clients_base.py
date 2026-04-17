@@ -1,0 +1,30 @@
+"""Tests for PredictionMarketClient abstract base class."""
+import pytest
+
+from clients.base import PredictionMarketClient
+
+
+def test_cannot_instantiate_base_class_directly():
+    with pytest.raises(TypeError):
+        PredictionMarketClient()
+
+
+def test_subclass_must_implement_all_methods():
+    class Incomplete(PredictionMarketClient):
+        def get_balance(self) -> float:
+            return 0.0
+
+    with pytest.raises(TypeError):
+        Incomplete()
+
+
+def test_complete_subclass_can_instantiate():
+    class Complete(PredictionMarketClient):
+        def get_balance(self) -> float: return 0.0
+        def get_open_positions(self) -> list: return []
+        def place_order(self, market_id, side, amount): return {}
+        def cancel_order(self, order_id): return {}
+        def get_market_price(self, market_id): return 0.5
+
+    client = Complete()
+    assert client.get_balance() == 0.0
