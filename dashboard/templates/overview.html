@@ -59,10 +59,13 @@
     {% if activity %}
     <ul class="activity">
       {% for a in activity %}
-      <li>
+      <li {% if a.why %}title="{{ a.why }}"{% endif %}>
         <span class="ts">{{ a.ts[5:16].replace('T', ' ') if a.ts else '—' }}</span>
         <span class="type type-{{ a.type|lower }}">{{ a.type }}</span>
-        <span class="q">{{ a.question or '—' }}</span>
+        <span class="q">
+          {{ a.question or '—' }}
+          {% if a.why %}<span class="why why-inline">{{ a.why }}</span>{% endif %}
+        </span>
         <span class="sum">{{ a.summary }}</span>
       </li>
       {% endfor %}

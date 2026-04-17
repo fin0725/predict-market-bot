@@ -4,38 +4,84 @@
 
 <header class="section-head">
   <h1>All Predictions</h1>
-  <span class="aside">{{ predictions|length }} total</span>
+  <span class="aside">{{ predictions|length }} total — click a row for full reasoning</span>
 </header>
 
 {% if predictions %}
 <div class="table-wrap">
-<table>
+<table class="pred-table">
   <thead>
     <tr>
       <th>Logged</th>
-      <th>Market</th>
+      <th>Market &amp; Reasoning</th>
       <th class="right">p_model</th>
       <th class="right">p_market</th>
       <th class="right">Edge</th>
       <th>Action</th>
+      <th aria-hidden="true"></th>
     </tr>
   </thead>
   <tbody>
     {% for r in predictions %}
-    <tr>
-      <td class="num">{{ r.logged_at[:16].replace('T', ' ') if r.logged_at else '—' }}</td>
-      <td class="q">{{ r.question }}</td>
+    {% set why = (r.reasoning.final_reasoning if r.reasoning else '') or r.skip_reason or '' %}
+    <tr class="pred-row" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
+      <td class="num dim">{{ r.logged_at[:16].replace('T', ' ') if r.logged_at else '—' }}</td>
+      <td class="q">
+        {{ r.question }}
+        {% if why %}<div class="why">{{ why }}</div>{% endif %}
+      </td>
       <td class="num right">{{ '%.3f'|format(r.p_model) }}</td>
       <td class="num right mut">{{ '%.3f'|format(r.p_market) }}</td>
-      <td class="num right {% if r.edge > 0 %}pos{% elif r.edge < 0 %}neg{% endif %}">
-        {{ '{:+.3f}'.format(r.edge) }}
-      </td>
+      <td class="num right {% if r.edge > 0 %}pos{% elif r.edge < 0 %}neg{% endif %}">{{ '{:+.3f}'.format(r.edge) }}</td>
       <td>
         {% if r.skip_trade %}
           <span class="tag tag-skip" title="{{ r.skip_reason or 'skipped' }}">Skip</span>
         {% else %}
           <span class="tag tag-{{ r.side|lower }}">{{ r.side }}</span>
         {% endif %}
+      </td>
+      <td class="chev-cell"><span class="chev" aria-hidden="true">▾</span></td>
+    </tr>
+    <tr class="pred-detail">
+      <td colspan="7">
+        <div class="detail-grid">
+          <dl>
+            <dt>Base rate</dt>
+            <dd>{{ r.reasoning.base_rate if r.reasoning and r.reasoning.base_rate else '—' }}</dd>
+
+            <dt>Evidence for</dt>
+            <dd>
+              {% if r.reasoning and r.reasoning.key_evidence_for %}
+                <ul>{% for e in r.reasoning.key_evidence_for %}<li>{{ e }}</li>{% endfor %}</ul>
+              {% else %}<span class="dim">—</span>{% endif %}
+            </dd>
+
+            <dt>Evidence against</dt>
+            <dd>
+              {% if r.reasoning and r.reasoning.key_evidence_against %}
+                <ul>{% for e in r.reasoning.key_evidence_against %}<li>{{ e }}</li>{% endfor %}</ul>
+              {% else %}<span class="dim">—</span>{% endif %}
+            </dd>
+
+            <dt>Crowd signal</dt>
+            <dd>{{ r.reasoning.crowd_signal if r.reasoning and r.reasoning.crowd_signal else '—' }}</dd>
+
+            <dt>Bias check</dt>
+            <dd>{{ r.reasoning.bias_check if r.reasoning and r.reasoning.bias_check else '—' }}</dd>
+
+            <dt>Confidence</dt>
+            <dd class="mono">{{ r.confidence or '—' }} · {{ r.sources_used or 0 }} sources{% if r.skip_reason %} · skip: {{ r.skip_reason }}{% endif %}</dd>
+
+            {% if r.outcome is not none %}
+            <dt>Outcome</dt>
+            <dd class="mono">
+              {% if r.outcome == 1 %}<span class="pos">YES</span>{% else %}<span class="neg">NO</span>{% endif %}
+              {% if r.brier_component is not none %} · Brier {{ '%.3f'|format(r.brier_component) }}{% endif %}
+              {% if r.resolved_at %} · resolved {{ r.resolved_at[:10] }}{% endif %}
+            </dd>
+            {% endif %}
+          </dl>
+        </div>
       </td>
     </tr>
     {% endfor %}

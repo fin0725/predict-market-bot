@@ -567,3 +567,102 @@ tbody tr:hover td.q { color: var(--accent); }
 
 /* ─── Selection ──────────────────────────────────────────── */
 ::selection { background: var(--accent); color: var(--bg); }
+
+/* ─── Reasoning line & expandable detail ─────────────────── */
+.why {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--fg-muted);
+  line-height: 1.5;
+  font-style: italic;
+  max-width: 56ch;
+}
+.why::before {
+  content: '— ';
+  color: var(--accent-deep);
+  font-style: normal;
+}
+.why-inline {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  white-space: normal;
+}
+
+.pred-table .pred-row { cursor: pointer; }
+.pred-table .pred-row td { transition: color 140ms ease; }
+.pred-table .chev-cell {
+  width: 1.5rem;
+  text-align: right;
+  padding-right: 1rem;
+  color: var(--fg-dim);
+}
+.pred-table .chev {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  font-size: 0.75rem;
+}
+.pred-table .pred-row.open .chev { transform: rotate(-180deg); color: var(--accent); }
+.pred-table .pred-row.open td.q { color: var(--accent); }
+
+.pred-table .pred-detail { display: none; }
+.pred-table .pred-detail.open { display: table-row; }
+.pred-table .pred-detail > td {
+  padding: 0;
+  border-bottom: var(--px) solid var(--line);
+  background: var(--bg-raised);
+  animation: reveal 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.detail-grid {
+  padding: 1.5rem 2rem;
+  border-left: 2px solid var(--accent-deep);
+}
+.detail-grid dl {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.4rem 1.5rem;
+  align-items: baseline;
+}
+.detail-grid dt {
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracked);
+  color: var(--fg-muted);
+  padding-top: 0.35rem;
+}
+.detail-grid dd {
+  font-size: 0.8125rem;
+  color: var(--fg);
+  line-height: 1.6;
+  padding-bottom: 0.35rem;
+  border-bottom: var(--px) solid var(--line);
+}
+.detail-grid dd:last-of-type { border-bottom: none; }
+.detail-grid dd ul { list-style: none; padding: 0; margin: 0; }
+.detail-grid dd li {
+  position: relative;
+  padding: 0.15rem 0 0.15rem 1rem;
+}
+.detail-grid dd li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 0.4rem;
+  height: var(--px);
+  background: var(--accent-deep);
+}
+.detail-grid dd.mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}

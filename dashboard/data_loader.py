@@ -75,6 +75,7 @@ def get_recent_activity(limit: int = 10) -> List[Dict]:
     events = []
     for path in _iter_all_prediction_files():
         for r in _read_jsonl(path):
+            reasoning = r.get("reasoning") or {}
             events.append({
                 "type": "PRED",
                 "ts": r.get("logged_at", ""),
@@ -84,6 +85,7 @@ def get_recent_activity(limit: int = 10) -> List[Dict]:
                     f"p={int(r['p_model']*100)}% (edge {r.get('edge', 0)*100:+.1f}%) -> "
                     f"{'SKIP' if r.get('skip_trade') else r.get('side')}"
                 ),
+                "why": reasoning.get("final_reasoning") or r.get("skip_reason") or "",
             })
     for path in _iter_trade_files():
         for r in _read_jsonl(path):
