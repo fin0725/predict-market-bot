@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <title>PolyBot Dashboard</title>
   <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.2/dist/ext/json-enc.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
-<body>
-  <header class="topstrip" hx-get="/api/kpis" hx-trigger="every 30s" hx-swap="none">
+<body hx-ext="json-enc">
+  <header class="topstrip">
     <span class="brand">PolyBot</span>
     <span class="kpi"><label>Bankroll</label> {{ kpis.bankroll }}</span>
     <span class="kpi"><label>Today</label> {{ kpis.today_pnl }}</span>
@@ -20,6 +21,14 @@
     </span>
     <span class="kpi"><label>Open</label> {{ kpis.open_count }} / {{ kpis.max_open }}</span>
     <span class="status status-{{ kpis.status|lower }}">{{ kpis.status }}</span>
+    <span class="controls">
+      {% if kpis.status == "Running" %}
+        <button hx-post="/api/control/stop" hx-confirm="Stop the bot? It will halt on next scheduled run." hx-swap="none">Stop Bot</button>
+      {% else %}
+        <button hx-post="/api/control/resume" hx-confirm="Resume the bot?" hx-swap="none">Resume Bot</button>
+      {% endif %}
+      <button hx-post="/api/control/force-scan" hx-confirm="Force a manual scan? (rate limited to once per 10 min)" hx-swap="none">Force Scan</button>
+    </span>
   </header>
   <nav class="tabs">
     <a href="/">Overview</a>

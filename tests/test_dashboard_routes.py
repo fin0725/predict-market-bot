@@ -53,3 +53,35 @@ def test_etag_returns_304_on_match(client):
     assert etag
     r2 = client.get("/api/kpis", headers={"If-None-Match": etag})
     assert r2.status_code == 304
+
+
+def test_stop_endpoint_creates_file(client, tmp_logs):
+    r = client.post("/api/control/stop")
+    assert r.status_code == 200
+    assert os.path.exists("STOP")
+
+
+def test_resume_endpoint_removes_file(client, tmp_logs):
+    open("STOP", "w").close()
+    r = client.post("/api/control/resume")
+    assert r.status_code == 200
+    assert not os.path.exists("STOP")
+
+
+def test_force_scan_endpoint_creates_trigger(client, tmp_logs):
+    r = client.post("/api/control/force-scan")
+    assert r.status_code == 200
+    assert os.path.exists("TRIGGER_NOW")
+
+
+def test_force_scan_rate_limited_returns_429(client, tmp_logs):
+    client.post("/api/control/force-scan")
+    r2 = client.post("/api/control/force-scan")
+    assert r2.status_code == 429
+
+
+def test_close_position_endpoint_enqueues(client, tmp_logs):
+    r = client.post("/api/control/close-position",
+                    json={"market_id": "m1", "reason": "manual review"})
+    assert r.status_code == 200
+    assert os.path.exists("logs/pending_actions.jsonl")

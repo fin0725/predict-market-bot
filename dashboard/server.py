@@ -106,3 +106,40 @@ def api_positions(request: Request):
 @app.get("/api/activity")
 def api_activity(request: Request):
     return _maybe_304(request, get_recent_activity(20))
+
+
+from fastapi import HTTPException
+from pydantic import BaseModel
+
+from dashboard import controls
+
+
+class ClosePositionBody(BaseModel):
+    market_id: str
+    reason: str = ""
+
+
+@app.post("/api/control/stop")
+def control_stop():
+    controls.stop_bot()
+    return {"ok": True}
+
+
+@app.post("/api/control/resume")
+def control_resume():
+    controls.resume_bot()
+    return {"ok": True}
+
+
+@app.post("/api/control/force-scan")
+def control_force_scan():
+    if controls.is_scan_rate_limited():
+        raise HTTPException(status_code=429, detail="Force scan rate-limited (10 min cooldown)")
+    controls.request_force_scan()
+    return {"ok": True}
+
+
+@app.post("/api/control/close-position")
+def control_close_position(body: ClosePositionBody):
+    controls.enqueue_close_position(market_id=body.market_id, reason=body.reason)
+    return {"ok": True}
