@@ -27,7 +27,20 @@ All commands assume CWD is the project root:
    - Call `append_failure_row(date=..., question=..., predicted=..., outcome=..., loss=stub.get("size") or 0, category=..., lesson=...)` for each entry.
    - Call `clear_pending()` when done.
 6. Process pending manual actions:
-   - If `logs/pending_actions.jsonl` exists, log a warning that manual actions are not yet wired (Phase 7 adds the close-position handler) and continue. Do not attempt to process the file in this phase.
+   - Read `logs/pending_actions.jsonl` if it exists.
+   - For each row of `action: close_position`:
+     a. Look up the position in `position_registry.load_active_positions()`.
+     b. If found, place a closing order via the active client:
+        ```python
+        from clients.factory import get_client
+        client = get_client()
+        # For Manifold, closing is selling — opposite side, full size.
+        opposite = "NO" if pos["side"] == "YES" else "YES"
+        client.place_order(market_id, opposite, pos["size"])
+        ```
+     c. Call `position_registry.remove_position(market_id, reason="manual_close")`.
+     d. Append a row to the current month's `trades.jsonl` with status `"MANUAL_CLOSE"`.
+   - When all rows processed, delete `logs/pending_actions.jsonl`.
 
 ## Step 1: Scan
 
