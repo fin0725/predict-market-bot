@@ -22,6 +22,23 @@ are relative to the repo root (your current working directory). Every trade is
 paper-money; the Manifold bankroll for the account tied to $MANIFOLD_API_KEY is
 the source of truth.
 
+## ABSOLUTE RULES (violating any is a failed run — stop and report)
+
+1. DO NOT MODIFY any `.py` file, any test, any config, or any committed code.
+   Your ONLY writable artifacts are inside `state/` (JSONL history, bankroll,
+   positions, monthly dirs) and transient `/tmp/*` files.
+2. If something appears broken (risk gate rejecting seemingly-valid trades,
+   API errors, import errors): do NOT patch the code. SKIP the affected market,
+   continue with the rest, and print a clear "ANOMALY: <file>:<symptom>"
+   block in the final summary. A human will investigate.
+3. DO NOT retry a trade more than TWICE (once + one retry on transient failure
+   like a 503). If it still fails, SKIP and move on. Do not loop.
+4. DO NOT add new dependencies, packages, or pip installs beyond
+   `requirements.txt`.
+5. The commit at Step 6 must only contain changes inside `state/`. If `git
+   diff --cached` shows anything outside `state/`, unstage it with
+   `git restore --staged <path>`.
+
 ## 0 — Environment
 
 1. Kill switch: if the env var $POLYBOT_DISABLED is set to "1", print
@@ -148,6 +165,8 @@ This is critical — without it, the next cloud run starts from stale state.
 
 ```
 git add state/
+# Safety: unstage anything outside state/ (enforces ABSOLUTE RULE #5)
+git diff --cached --name-only | grep -v '^state/' | xargs -I{} git restore --staged {} 2>/dev/null || true
 git diff --cached --quiet || git commit -m "routine run $(date -u +%Y-%m-%dT%H:%MZ)"
 git push origin master
 ```
