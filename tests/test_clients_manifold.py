@@ -29,50 +29,47 @@ def test_get_market_price_returns_float(client):
 
 def test_get_balance_calls_me_endpoint(client):
     with patch("clients.manifold.requests.get") as mock_get:
-        mock_get.return_value = _mock_response({"balance": 9500.5})
+        mock_get.return_value = _mock_response({"id": "user_me", "balance": 9500.5})
         bal = client.get_balance()
         assert bal == 9500.5
         url = mock_get.call_args[0][0]
         assert "/me" in url
 
 
-def test_place_order_yes_sends_correct_payload(client):
+def test_place_order_yes_sends_market_order_payload(client):
+    """Market order: no limitProb in the body."""
     with patch("clients.manifold.requests.post") as mock_post:
-        mock_post.return_value = _mock_response({"betId": "bet_123"})
-        result = client.place_order("market_abc", "YES", 100.0, limit_prob=0.49)
-        assert result == {"betId": "bet_123"}
+        mock_post.return_value = _mock_response({"betId": "bet_123", "isFilled": True, "amount": 100.0})
+        result = client.place_order("market_abc", "YES", 100.0)
+        assert result["betId"] == "bet_123"
         body = mock_post.call_args.kwargs["json"]
         assert body["contractId"] == "market_abc"
         assert body["outcome"] == "YES"
         assert body["amount"] == 100.0
-        assert body["limitProb"] == 0.49
+        assert "limitProb" not in body, "market orders must not send limitProb"
 
 
 def test_place_order_invalid_side_raises(client):
     with pytest.raises(ValueError):
-        client.place_order("market_abc", "MAYBE", 100.0, limit_prob=0.5)
+        client.place_order("market_abc", "MAYBE", 100.0)
 
 
-def test_get_open_positions_returns_list(client):
+def test_get_open_positions_filters_to_this_user(client):
+    """Must scope by userId so we don't pull every open limit on the platform."""
     with patch("clients.manifold.requests.get") as mock_get:
-        mock_get.return_value = _mock_response([
-            {"id": "p1", "contractId": "m1", "outcome": "YES", "shares": 100,
-             "isFilled": False},
-        ])
+        # First call fetches /me for userId, second call fetches /bets.
+        mock_get.side_effect = [
+            _mock_response({"id": "user_me", "balance": 100}),
+            _mock_response([
+                {"id": "p1", "contractId": "m1", "isFilled": False, "isCancelled": False},
+                {"id": "p2", "contractId": "m2", "isFilled": True,  "isCancelled": False},
+                {"id": "p3", "contractId": "m3", "isFilled": False, "isCancelled": True},
+            ]),
+        ]
         positions = client.get_open_positions()
-        assert len(positions) == 1
-        assert positions[0]["contractId"] == "m1"
-
-
-def test_get_open_positions_filters_filled(client):
-    with patch("clients.manifold.requests.get") as mock_get:
-        mock_get.return_value = _mock_response([
-            {"id": "p1", "contractId": "m1", "isFilled": False},
-            {"id": "p2", "contractId": "m2", "isFilled": True},
-            {"id": "p3", "contractId": "m3"},  # no isFilled key
-        ])
-        positions = client.get_open_positions()
-        # Only p1 (isFilled=False) should be considered an open order
+        # /bets call must pass userId=user_me
+        bets_call = mock_get.call_args_list[1]
+        assert bets_call.kwargs["params"]["userId"] == "user_me"
+        # Only the truly-pending order survives
         ids = [p["id"] for p in positions]
-        assert "p1" in ids
-        assert "p2" not in ids
+        assert ids == ["p1"]

@@ -103,27 +103,39 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
         return _blocked(market_id, question, "RISK_CHECK_FAILED",
                         failures=risk.failures, warnings=risk.warnings)
 
-    # 5. Place order
+    # 5. Place market order
     try:
-        order = client.place_order(market_id, side, risk.position_size, limit_prob=live_price)
+        order = client.place_order(market_id, side, risk.position_size)
     except Exception as e:
         return _blocked(market_id, question, f"PLACE_ORDER_FAILED: {e}")
 
-    # 6. Record success
-    state["current_exposure"] += risk.position_size
+    # 6. Verify the order actually filled before counting it as a position.
+    # Manifold market orders normally fill immediately; if the response is
+    # non-filled we treat it as a blocked trade (no exposure recorded, no
+    # ghost position in the registry).
+    filled_amount = float(order.get("amount") or 0.0)
+    if not order.get("isFilled", True) or filled_amount <= 0:
+        return _blocked(
+            market_id, question, "ORDER_NOT_FILLED",
+            order=order,
+        )
+
+    # 7. Record success — use actual filled amount, not requested size.
+    state["current_exposure"] += filled_amount
     bankroll.save_state(state)
     position_registry.add_position(
         market_id=market_id, question=question, side=side,
-        entry_price=live_price, size=risk.position_size,
+        entry_price=live_price, size=filled_amount,
         p_model_at_entry=p_model, expires_at=expires_at,
     )
     row = {
         "status": "PLACED",
         "market_id": market_id, "question": question,
-        "side": side, "size": risk.position_size,
+        "side": side, "size": filled_amount, "requested_size": risk.position_size,
         "entry_price": live_price, "p_model_at_entry": p_model,
         "edge_at_entry": risk.edge, "ev_at_entry": risk.expected_value,
-        "order": order, "logged_at": _utc_now(),
+        "order_id": order.get("id") or order.get("betId"),
+        "logged_at": _utc_now(),
     }
     _record_trade(row)
     return row

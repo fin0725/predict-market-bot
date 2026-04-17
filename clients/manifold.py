@@ -13,6 +13,7 @@ class ManifoldClient(PredictionMarketClient):
     def __init__(self, api_key: str = None, timeout: int = 10):
         self.api_key = api_key or os.environ.get("MANIFOLD_API_KEY", "")
         self.timeout = timeout
+        self._user_id: str = ""
 
     def _headers(self) -> Dict[str, str]:
         h = {"Content-Type": "application/json"}
@@ -20,25 +21,47 @@ class ManifoldClient(PredictionMarketClient):
             h["Authorization"] = f"Key {self.api_key}"
         return h
 
-    def get_balance(self) -> float:
+    def _me(self) -> Dict:
         resp = requests.get(f"{self.BASE}/me", headers=self._headers(), timeout=self.timeout)
         resp.raise_for_status()
-        return float(resp.json().get("balance", 0.0))
+        return resp.json()
+
+    def _my_user_id(self) -> str:
+        if not self._user_id:
+            self._user_id = self._me().get("id", "")
+        return self._user_id
+
+    def get_balance(self) -> float:
+        return float(self._me().get("balance", 0.0))
 
     def get_open_positions(self) -> List[Dict]:
-        resp = requests.get(f"{self.BASE}/bets", headers=self._headers(), timeout=self.timeout)
+        """Return this account's unfilled, non-cancelled bets (pending limits)."""
+        user_id = self._my_user_id()
+        resp = requests.get(
+            f"{self.BASE}/bets",
+            headers=self._headers(),
+            params={"userId": user_id, "limit": 1000},
+            timeout=self.timeout,
+        )
         resp.raise_for_status()
-        data = resp.json()
-        return [b for b in data if b.get("isFilled") is False]
+        return [
+            b for b in resp.json()
+            if b.get("isFilled") is False and not b.get("isCancelled")
+        ]
 
-    def place_order(self, market_id: str, side: str, amount: float, limit_prob: float) -> Dict:
+    def place_order(self, market_id: str, side: str, amount: float) -> Dict:
+        """Place a market order (no limitProb) — fills immediately against the AMM.
+
+        Callers must check the response's `isFilled` / `amount` / `shares` to
+        confirm execution; Manifold can still reject (insufficient balance,
+        closed market, etc.) and return a non-filled shape.
+        """
         if side not in ("YES", "NO"):
             raise ValueError(f"side must be 'YES' or 'NO', got {side!r}")
         body = {
             "contractId": market_id,
             "outcome": side,
             "amount": amount,
-            "limitProb": limit_prob,
         }
         resp = requests.post(
             f"{self.BASE}/bet",

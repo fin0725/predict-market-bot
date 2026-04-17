@@ -21,7 +21,7 @@ def test_get_open_positions_raises(client):
 
 def test_place_order_raises(client):
     with pytest.raises(NotImplementedError):
-        client.place_order("m", "YES", 1.0, limit_prob=0.5)
+        client.place_order("m", "YES", 1.0)
 
 
 def test_cancel_order_raises(client):

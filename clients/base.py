@@ -21,11 +21,13 @@ class PredictionMarketClient(ABC):
         """Return list of open positions on the platform."""
 
     @abstractmethod
-    def place_order(self, market_id: str, side: str, amount: float, limit_prob: float) -> Dict:
+    def place_order(self, market_id: str, side: str, amount: float) -> Dict:
         """
-        Place a limit order. side is 'YES' or 'NO', amount in native units,
-        limit_prob is the maximum price (probability) you're willing to accept.
-        Returns the platform's order response dict.
+        Place a market order that fills immediately against the AMM.
+        side is 'YES' or 'NO', amount is in native units (M$ for Manifold).
+        Slippage is bounded by the caller's pre-check in execute.py (2pp gate).
+        Returns the platform's order response dict, which the caller should
+        inspect for `isFilled` / `amount` / `shares` to confirm execution.
         """
 
     @abstractmethod

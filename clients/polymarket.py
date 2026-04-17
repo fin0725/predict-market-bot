@@ -15,7 +15,7 @@ class PolymarketClient(PredictionMarketClient):
     def get_open_positions(self) -> List[Dict]:
         raise NotImplementedError(self._MSG)
 
-    def place_order(self, market_id: str, side: str, amount: float, limit_prob: float) -> Dict:
+    def place_order(self, market_id: str, side: str, amount: float) -> Dict:
         raise NotImplementedError(self._MSG)
 
     def cancel_order(self, order_id: str) -> Dict:

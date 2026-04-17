@@ -14,7 +14,11 @@ from scripts.log_paths import trades_path
 def fake_client(monkeypatch):
     client = MagicMock()
     client.get_market_price.return_value = 0.49
-    client.place_order.return_value = {"betId": "bet_xyz"}
+    # Manifold's market-order response shape: isFilled=True + filled amount
+    client.place_order.return_value = {
+        "id": "bet_xyz", "betId": "bet_xyz",
+        "isFilled": True, "amount": 50.0, "shares": 100.0,
+    }
     monkeypatch.setattr("execute.get_client", lambda: client)
     return client
 
@@ -93,3 +97,21 @@ def test_blocks_when_risk_check_fails(fake_client, tmp_logs, sample_prediction):
     result = execute.execute_prediction(sample_prediction)
     assert result["status"] == "BLOCKED"
     assert any("EDGE" in f for f in result.get("failures", []))
+
+
+def test_blocks_when_order_not_filled(fake_client, tmp_logs, sample_prediction):
+    """A Manifold response with isFilled=False must not create a position.
+
+    Regression for the 2026-04-17 ghost-position incident: the bot placed
+    limit orders at market price that never filled, but active_positions.json
+    still counted them as held. Now we require an actual fill before the
+    registry write.
+    """
+    fake_client.place_order.return_value = {
+        "id": "bet_pending", "betId": "bet_pending",
+        "isFilled": False, "amount": 0, "shares": 0,
+    }
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "BLOCKED"
+    assert "NOT_FILLED" in result["reason"]
+    assert not position_registry.is_held(sample_prediction["market_id"])
