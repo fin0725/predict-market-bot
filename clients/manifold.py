@@ -29,7 +29,7 @@ class ManifoldClient(PredictionMarketClient):
         resp = requests.get(f"{self.BASE}/bets", headers=self._headers(), timeout=self.timeout)
         resp.raise_for_status()
         data = resp.json()
-        return [b for b in data if not b.get("isFilled") is False]
+        return [b for b in data if b.get("isFilled") is False]
 
     def place_order(self, market_id: str, side: str, amount: float, limit_prob: float) -> Dict:
         if side not in ("YES", "NO"):

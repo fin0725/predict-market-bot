@@ -56,8 +56,23 @@ def test_place_order_invalid_side_raises(client):
 def test_get_open_positions_returns_list(client):
     with patch("clients.manifold.requests.get") as mock_get:
         mock_get.return_value = _mock_response([
-            {"id": "p1", "contractId": "m1", "outcome": "YES", "shares": 100},
+            {"id": "p1", "contractId": "m1", "outcome": "YES", "shares": 100,
+             "isFilled": False},
         ])
         positions = client.get_open_positions()
         assert len(positions) == 1
         assert positions[0]["contractId"] == "m1"
+
+
+def test_get_open_positions_filters_filled(client):
+    with patch("clients.manifold.requests.get") as mock_get:
+        mock_get.return_value = _mock_response([
+            {"id": "p1", "contractId": "m1", "isFilled": False},
+            {"id": "p2", "contractId": "m2", "isFilled": True},
+            {"id": "p3", "contractId": "m3"},  # no isFilled key
+        ])
+        positions = client.get_open_positions()
+        # Only p1 (isFilled=False) should be considered an open order
+        ids = [p["id"] for p in positions]
+        assert "p1" in ids
+        assert "p2" not in ids
