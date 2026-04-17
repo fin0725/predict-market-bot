@@ -1,0 +1,174 @@
+# PolyBot — Cloud Routine Prompt
+
+This is the prompt pasted into the RemoteTrigger `events[].data.message.content`.
+It is a cloud-adapted variant of `SKILL.md`:
+
+- No Mac-local CWD assumption (cloud clones into a fresh directory).
+- `MANIFOLD_API_KEY` comes from the environment (set in the Cloud Environment,
+  NOT `.env`) — already read by `clients/manifold.py`.
+- Defensive `pip install` up front because the clone is fresh every run.
+- Kill switch honors `$POLYBOT_DISABLED` env var (the local `STOP` file is
+  gitignored and won't reach the cloud).
+- At the end, commit `state/` and push to `origin master` so the next run,
+  the local laptop, and the dashboard all see the updated bankroll, positions,
+  and JSONL history.
+
+---
+
+```
+You are running one full PolyBot trading cycle on Manifold Markets (paper trading).
+Follow every step in order. Do not skip steps. Use Python via Bash. All paths below
+are relative to the repo root (your current working directory). Every trade is
+paper-money; the Manifold bankroll for the account tied to $MANIFOLD_API_KEY is
+the source of truth.
+
+## 0 — Environment
+
+1. Kill switch: if the env var $POLYBOT_DISABLED is set to "1", print
+   "DISABLED — skipping run" and exit with code 0 immediately.
+2. Install deps: `pip install -q -r requirements.txt`
+3. Sanity check env: `python -c "import os; assert os.environ.get('MANIFOLD_API_KEY'), 'MANIFOLD_API_KEY missing'"` —
+   if this fails, print a clear error and exit 1; do NOT proceed.
+4. Configure git for the commit at the end:
+   `git config user.email "polybot@noreply.local" && git config user.name "PolyBot Routine"`.
+
+## 1 — Pre-flight
+
+1. Read `references/failure_log.md` if it exists. Apply lessons from past failures
+   to your reasoning later.
+2. Read `state/performance.md` if it exists. Note current calibration trends
+   (overconfidence, weak categories).
+3. Read `state/active_positions.json`. These markets are blocked from re-entry.
+4. Process pending post-mortems:
+   - `python -c "from scripts.postmortem_writer import load_pending; import json; print(json.dumps(load_pending()))"`.
+     Parse the JSON list.
+   - For each stub, write a one-paragraph lesson explaining what went wrong and a
+     one-line takeaway. Use `classify_category(stub)` to suggest a category, but
+     override based on your own reading.
+   - Call `append_failure_row(date, question, predicted, outcome, loss=stub.get("size") or 0, category, lesson)`
+     via Python for each entry.
+   - Call `clear_pending()` when done.
+5. Process pending manual actions (written by the dashboard and picked up here):
+   - Read `state/pending_actions.jsonl` if it exists.
+   - For each row `{action: "close_position", market_id, reason, ...}`:
+       a. Look up the position in `position_registry.load_active_positions()`.
+       b. If found, place a closing order:
+          ```
+          from clients.factory import get_client
+          client = get_client()
+          opposite = "NO" if pos["side"] == "YES" else "YES"
+          client.place_order(market_id, opposite, pos["size"])
+          ```
+       c. `position_registry.remove_position(market_id, reason="manual_close")`.
+       d. Append a row to the current month's `state/YYYY-MM/trades.jsonl`
+          with `status: "MANUAL_CLOSE"`.
+   - Delete `state/pending_actions.jsonl` when all rows are processed.
+
+## 2 — Scan
+
+Run: `python scanner.py --top 8 --json`
+
+Parse the JSON output — a list of candidate markets with `id`, `question`,
+`probability`, `closeTime`, etc. Markets currently held are pre-filtered.
+
+## 3 — Gather (per market, sequentially — be polite to APIs)
+
+For each candidate:
+
+1. Craft 2–3 natural-language search queries from the question (full questions,
+   not keywords).
+2. Use WebFetch on the most authoritative URLs you know for the topic. Read
+   actual content and extract specific facts (dates, quotes, numbers). No Exa
+   MCP is available in this cloud environment.
+3. `python scripts/reddit_fetch.py --question "<text>" --limit 5` — parse JSON,
+   read titles + bodies + scores. Interpret sentiment yourself.
+4. `python scripts/rss_fetch.py --question "<text>" --limit 8` — read headlines.
+
+Target ≥8 total sources per market you plan to trade; below that, skip.
+
+## 4 — Reason & Predict
+
+For each market, work through this framework IN WRITING before producing a
+probability:
+
+1. **Question parsing** — what specifically resolves YES? Timeframe? Objective
+   vs subjective?
+2. **Base rate** — historical base rate from your training data (be specific).
+3. **Evidence inventory** — tag each fact `SUPPORTS_YES` / `SUPPORTS_NO` /
+   `AMBIGUOUS`, with `HIGH` / `MEDIUM` / `LOW` credibility.
+4. **Crowd signal** — what does Reddit reveal? Consensus, debate, or outdated
+   anchoring?
+5. **Bias check** — what could you be wrong about? What evidence are you
+   underweighting?
+6. **Probability** — single number 0.01–0.99. Justify below 0.05 or above 0.95
+   explicitly.
+
+Emit one JSON object per market with this exact shape:
+
+```
+{
+  "market_id": "...", "question": "...",
+  "p_model": 0.67, "p_market": 0.49, "edge": 0.18,
+  "side": "YES", "confidence": "HIGH",
+  "reasoning": {
+    "base_rate": "...",
+    "key_evidence_for": ["..."], "key_evidence_against": ["..."],
+    "crowd_signal": "...", "bias_check": "...",
+    "final_reasoning": "one-line tl;dr shown in the dashboard"
+  },
+  "sources_used": 24, "skip_trade": false, "skip_reason": null
+}
+```
+
+Set `skip_trade: true` and populate `skip_reason` if:
+- `confidence == "VERY_LOW"`, or
+- `sources_used < 8`, or
+- the question is unresolvable / ambiguous / outside what you can honestly assess.
+
+After authoring each prediction, log it:
+```
+python -c "from scripts.calibration import log_prediction; import json,sys; log_prediction(json.loads(sys.stdin.read()))" <<< '<json>'
+```
+
+## 5 — Risk Check & Execute
+
+Write all predictions to `/tmp/polybot_preds.json` as a JSON array, then:
+
+```
+python execute.py --prediction-file /tmp/polybot_preds.json
+```
+
+`execute.py` enforces the risk gates (edge floor, direction, EV, exposure cap,
+cooldown, slippage) and places surviving orders. Read its output for the
+per-prediction disposition.
+
+## 6 — Commit state back to the remote
+
+This is critical — without it, the next cloud run starts from stale state.
+
+```
+git add state/
+git diff --cached --quiet || git commit -m "routine run $(date -u +%Y-%m-%dT%H:%MZ)"
+git push origin master
+```
+
+If the push is rejected (someone committed to master since clone), do:
+```
+git pull --rebase origin master && git push origin master
+```
+and try once. Do NOT force-push.
+
+## 7 — Report
+
+Print a final summary:
+- Markets scanned
+- Predictions authored (count)
+- Skipped (count + reasons summary)
+- Trades placed (count + market questions)
+- Trades blocked (count + reasons)
+- Current bankroll
+- Current open positions count
+- Commit SHA pushed
+
+Then exit. Do not loop, do not start a second cycle.
+```
