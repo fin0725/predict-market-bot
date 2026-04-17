@@ -1,0 +1,77 @@
+"""Tests for execute.py against the v2 prediction schema and platform interface."""
+import json
+import os
+from unittest.mock import MagicMock
+
+import pytest
+
+import execute
+import position_registry
+from scripts.log_paths import trades_path
+
+
+@pytest.fixture
+def fake_client(monkeypatch):
+    client = MagicMock()
+    client.get_market_price.return_value = 0.49
+    client.place_order.return_value = {"betId": "bet_xyz"}
+    monkeypatch.setattr("execute.get_client", lambda: client)
+    return client
+
+
+def test_skips_when_skip_trade_true(fake_client, tmp_logs, sample_prediction):
+    sample_prediction["skip_trade"] = True
+    sample_prediction["skip_reason"] = "LOW_CONFIDENCE"
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "SKIPPED"
+    fake_client.place_order.assert_not_called()
+
+
+def test_skips_when_already_held(fake_client, tmp_logs, sample_prediction):
+    position_registry.add_position(
+        market_id=sample_prediction["market_id"], question="Q?",
+        side="YES", entry_price=0.5, size=100, p_model_at_entry=0.6,
+        expires_at="2026-12-31T00:00:00Z",
+    )
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "BLOCKED"
+    assert "ALREADY_HELD" in result["reason"]
+    fake_client.place_order.assert_not_called()
+
+
+def test_aborts_on_slippage(fake_client, tmp_logs, sample_prediction):
+    fake_client.get_market_price.return_value = 0.55  # moved 6 pp from 0.49 in prediction
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "BLOCKED"
+    assert "SLIPPAGE" in result["reason"]
+
+
+def test_blocks_when_stop_file_exists(fake_client, tmp_logs, sample_prediction, monkeypatch):
+    monkeypatch.chdir(tmp_logs.parent)
+    open("STOP", "w").close()
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "BLOCKED"
+    assert "STOP" in result["reason"]
+    fake_client.place_order.assert_not_called()
+
+
+def test_places_trade_and_records_position(fake_client, tmp_logs, sample_prediction):
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "PLACED"
+    fake_client.place_order.assert_called_once()
+    assert position_registry.is_held(sample_prediction["market_id"])
+
+    # trade row written
+    with open(trades_path()) as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    assert len(rows) == 1
+    assert rows[0]["market_id"] == sample_prediction["market_id"]
+    assert rows[0]["status"] == "PLACED"
+
+
+def test_blocks_when_risk_check_fails(fake_client, tmp_logs, sample_prediction):
+    sample_prediction["p_model"] = 0.50   # edge becomes 0.01, below min_edge 0.04
+    sample_prediction["edge"] = 0.01
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "BLOCKED"
+    assert any("EDGE" in f for f in result.get("failures", []))

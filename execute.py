@@ -1,268 +1,152 @@
 """
 =============================================================
-  PolyBot — Step 4: Risk Validation & Paper Trade Execution
+  PolyBot v2 — Execution
 =============================================================
-  Takes predictions from Step 3 (predict.py) and:
-    1. Loads the current portfolio state (bankroll, positions, etc.)
-    2. Runs every signal through the risk validator
-    3. If approved — logs the paper trade and updates portfolio
-    4. If blocked  — logs the reason and skips
-    5. Prints a clean execution report
-
-  Run standalone:  python execute.py
-  Or import:       from execute import run_execution
+  Takes a single prediction (Claude's output) and:
+    1. Checks STOP kill switch
+    2. Checks if market already held -> BLOCK
+    3. Checks slippage between predicted p_market and live price -> BLOCK if > 2pp
+    4. Builds a TradeProposal and runs validate_risk.check_trade
+    5. If approved, places limit order via the active client
+    6. On success: records trade row + adds to position_registry + updates exposure
 =============================================================
 """
-
-import sys
-import os
+import argparse
 import json
+import os
+import sys
 from datetime import datetime, timezone
-from typing import List, Dict
+from typing import Dict
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "scripts"))
 
+from clients.factory import get_client
 from validate_risk import TradeProposal, check_trade, print_risk_report
+import position_registry
+import bankroll
+from scripts.log_paths import trades_path, ensure_current_month_dir
 
-# ─────────────────────────────────────────────
-#  PATHS
-# ─────────────────────────────────────────────
-PREDICTIONS_PATH  = "logs/predictions.json"
-PORTFOLIO_PATH    = "logs/portfolio.json"
-TRADE_LOG_PATH    = "logs/paper_trades.json"
-
-# ─────────────────────────────────────────────
-#  DEFAULT PORTFOLIO STATE
-# ─────────────────────────────────────────────
-DEFAULT_PORTFOLIO = {
-    "bankroll"        : 10_000.0,   # Starting paper bankroll
-    "peak_bankroll"   : 10_000.0,   # Highest bankroll ever reached
-    "daily_loss"      : 0.0,        # Losses today (resets each day)
-    "last_reset_date" : "",         # Date of last daily loss reset
-    "current_exposure": 0.0,        # Total open position value
-    "open_positions"  : [],         # List of currently open trades
-    "closed_positions": [],         # Completed trades (for P&L tracking)
-}
+SLIPPAGE_LIMIT = 0.02   # 2 percentage points
 
 
-# ─────────────────────────────────────────────
-#  PORTFOLIO HELPERS
-# ─────────────────────────────────────────────
-
-def load_portfolio() -> Dict:
-    """Load portfolio state from disk, or create a fresh one."""
-    if os.path.exists(PORTFOLIO_PATH):
-        with open(PORTFOLIO_PATH, "r") as f:
-            return json.load(f)
-    print("[PORTFOLIO] No portfolio found — starting fresh with default settings.")
-    return DEFAULT_PORTFOLIO.copy()
-
-
-def save_portfolio(portfolio: Dict):
-    """Persist portfolio state to disk."""
-    os.makedirs("logs", exist_ok=True)
-    with open(PORTFOLIO_PATH, "w") as f:
-        json.dump(portfolio, f, indent=2, default=str)
-
-
-def reset_daily_loss_if_new_day(portfolio: Dict) -> Dict:
-    """Reset the daily loss counter if it's a new day."""
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    if portfolio.get("last_reset_date") != today:
-        portfolio["daily_loss"]       = 0.0
-        portfolio["last_reset_date"]  = today
-        print(f"[PORTFOLIO] New day ({today}) — daily loss counter reset.")
-    return portfolio
-
-
-def now_utc() -> str:
+def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-# ─────────────────────────────────────────────
-#  TRADE LOGGING
-# ─────────────────────────────────────────────
-
-def load_trade_log() -> List[Dict]:
-    """Load existing paper trade log."""
-    if os.path.exists(TRADE_LOG_PATH):
-        with open(TRADE_LOG_PATH, "r") as f:
-            return json.load(f)
-    return []
+def _record_trade(row: Dict) -> None:
+    ensure_current_month_dir()
+    with open(trades_path(), "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, default=str) + "\n")
 
 
-def save_trade_log(trades: List[Dict]):
-    os.makedirs("logs", exist_ok=True)
-    with open(TRADE_LOG_PATH, "w") as f:
-        json.dump(trades, f, indent=2, default=str)
-
-
-# ─────────────────────────────────────────────
-#  EXECUTION ENGINE
-# ─────────────────────────────────────────────
-
-def execute_prediction(prediction: Dict, portfolio: Dict, trade_log: List[Dict]) -> Dict:
+def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
     """
-    Run a single prediction through risk validation.
-    If approved, log the paper trade and update portfolio.
-
-    Returns the updated portfolio.
+    Execute a single prediction. Returns a status dict:
+      {"status": "PLACED" | "BLOCKED" | "SKIPPED", ...}
     """
-    question  = prediction.get("question", "Unknown")
-    market_id = prediction.get("market_id", "unknown")
-    p_model   = prediction.get("p_model", 0.5)
-    p_market  = prediction.get("p_market", 0.5)
-    edge      = prediction.get("edge", 0.0)
-    should_trade = prediction.get("should_trade", False)
+    market_id = prediction["market_id"]
+    question = prediction["question"]
+    p_model = prediction["p_model"]
+    p_market_at_pred = prediction["p_market"]
+    side = prediction["side"]
 
-    print(f"\n{'─'*60}")
-    print(f"  EXECUTING: {question[:55]}")
-    print(f"  Signal   : {prediction.get('signal', 'N/A')}")
+    # 0. Kill switch
+    if os.path.exists("STOP"):
+        return _blocked(market_id, question, "STOP_FILE_EXISTS")
 
-    # ── Skip if predict.py already said no signal ─────────────
-    if not should_trade:
-        print(f"  [SKIP] No trade signal from predict.py — skipping risk check.")
-        return portfolio
+    # 1. Skip flag
+    if prediction.get("skip_trade"):
+        row = {
+            "market_id": market_id, "question": question, "status": "SKIPPED",
+            "reason": prediction.get("skip_reason", "skip_trade=true"),
+            "logged_at": _utc_now(),
+        }
+        _record_trade(row)
+        return row
 
-    # ── Skip if already have an open position on this market ──
-    already_open = any(p["market_id"] == market_id for p in portfolio["open_positions"])
-    if already_open:
-        print(f"  [SKIP] Already have an open position on market {market_id} — skipping duplicate.")
-        return portfolio
+    # 2. Already held
+    if position_registry.is_held(market_id):
+        return _blocked(market_id, question, "ALREADY_HELD")
 
-    # ── Determine side ────────────────────────────────────────
-    side = "YES" if edge > 0 else "NO"
+    # 3. Slippage check
+    client = get_client()
+    try:
+        live_price = client.get_market_price(market_id)
+    except Exception as e:
+        return _blocked(market_id, question, f"PRICE_FETCH_FAILED: {e}")
+    if abs(live_price - p_market_at_pred) > SLIPPAGE_LIMIT:
+        return _blocked(market_id, question,
+                        f"SLIPPAGE: live {live_price:.3f} vs prediction {p_market_at_pred:.3f}")
 
-    # ── Build proposal ────────────────────────────────────────
+    # 4. Risk check
+    state = bankroll.reset_daily_loss_if_new_day(bankroll.load_state())
+    open_count = len(position_registry.load_active_positions())
     proposal = TradeProposal(
-        market_id         = market_id,
-        question          = question,
-        p_model           = p_model,
-        p_market          = p_market,
-        side              = side,
-        bankroll          = portfolio["bankroll"],
-        open_positions    = len(portfolio["open_positions"]),
-        daily_loss        = portfolio["daily_loss"],
-        current_exposure  = portfolio["current_exposure"],
-        peak_bankroll     = portfolio["peak_bankroll"],
+        market_id=market_id,
+        question=question,
+        p_model=p_model,
+        p_market=live_price,
+        side=side,
+        bankroll=state["bankroll"],
+        open_positions=open_count,
+        daily_loss=state["daily_loss"],
+        current_exposure=state["current_exposure"],
+        peak_bankroll=state["peak_bankroll"],
     )
+    risk = check_trade(proposal)
+    print_risk_report(proposal, risk)
+    if not risk.passed:
+        return _blocked(market_id, question, "RISK_CHECK_FAILED",
+                        failures=risk.failures, warnings=risk.warnings)
 
-    # ── Run risk checks ───────────────────────────────────────
-    result = check_trade(proposal)
-    print_risk_report(proposal, result)
+    # 5. Place order
+    try:
+        order = client.place_order(market_id, side, risk.position_size)
+    except Exception as e:
+        return _blocked(market_id, question, f"PLACE_ORDER_FAILED: {e}")
 
-    # ── Log the outcome ───────────────────────────────────────
-    trade_record = {
-        "timestamp"     : now_utc(),
-        "market_id"     : market_id,
-        "question"      : question,
-        "side"          : side,
-        "p_model"       : p_model,
-        "p_market"      : p_market,
-        "edge"          : round(edge, 4),
-        "approved"      : result.passed,
-        "position_size" : result.position_size,
-        "kelly_size"    : result.kelly_size,
-        "expected_value": result.expected_value,
-        "failures"      : result.failures,
-        "warnings"      : result.warnings,
-        "status"        : "OPEN" if result.passed else "BLOCKED",
-        "outcome"       : None,   # Filled in when market resolves
-        "pnl"           : None,
+    # 6. Record success
+    state["current_exposure"] += risk.position_size
+    bankroll.save_state(state)
+    position_registry.add_position(
+        market_id=market_id, question=question, side=side,
+        entry_price=live_price, size=risk.position_size,
+        p_model_at_entry=p_model, expires_at=expires_at,
+    )
+    row = {
+        "status": "PLACED",
+        "market_id": market_id, "question": question,
+        "side": side, "size": risk.position_size,
+        "entry_price": live_price, "p_model_at_entry": p_model,
+        "edge_at_entry": risk.edge, "ev_at_entry": risk.expected_value,
+        "order": order, "logged_at": _utc_now(),
     }
-    trade_log.append(trade_record)
-
-    # ── Update portfolio if approved ──────────────────────────
-    if result.passed:
-        portfolio["current_exposure"] += result.position_size
-        portfolio["open_positions"].append({
-            "market_id"     : market_id,
-            "question"      : question,
-            "side"          : side,
-            "size"          : result.position_size,
-            "p_model"       : p_model,
-            "p_market"      : p_market,
-            "entered_at"    : now_utc(),
-        })
-        print(f"  [PLACED] Paper trade: {side} | Size: {result.position_size} | "
-              f"Exposure now: {round(portfolio['current_exposure'], 2)}")
-
-    return portfolio
+    _record_trade(row)
+    return row
 
 
-# ─────────────────────────────────────────────
-#  REPORT
-# ─────────────────────────────────────────────
-
-def print_execution_report(trade_log: List[Dict], portfolio: Dict):
-    """Print a summary of this execution run."""
-    run_trades  = [t for t in trade_log if t.get("status") in ("OPEN", "BLOCKED")]
-    approved    = [t for t in run_trades if t["approved"]]
-    blocked     = [t for t in run_trades if not t["approved"]]
-
-    print(f"\n{'='*60}")
-    print(f"  POLYBOT EXECUTION REPORT — {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
-    print(f"{'='*60}")
-    print(f"  Trades approved : {len(approved)}")
-    print(f"  Trades blocked  : {len(blocked)}")
-    print(f"  Bankroll        : {portfolio['bankroll']}")
-    print(f"  Open positions  : {len(portfolio['open_positions'])}")
-    print(f"  Total exposure  : {round(portfolio['current_exposure'], 2)}")
-    print(f"  Daily loss      : {portfolio['daily_loss']}")
-    print(f"{'='*60}")
-
-    if approved:
-        print("\n  ✅ APPROVED TRADES:")
-        for t in approved:
-            print(f"    #{t['market_id']} | {t['side']} | Size: {t['position_size']} | "
-                  f"Edge: {round(t['edge']*100,1)}% | EV: {t['expected_value']}")
-
-    if blocked:
-        print("\n  ❌ BLOCKED TRADES:")
-        for t in blocked:
-            reasons = " | ".join(t["failures"])
-            print(f"    #{t['market_id']} → {reasons}")
-
-    print()
+def _blocked(market_id: str, question: str, reason: str, **extra) -> Dict:
+    row = {
+        "status": "BLOCKED",
+        "market_id": market_id, "question": question,
+        "reason": reason, "logged_at": _utc_now(),
+    }
+    row.update(extra)
+    _record_trade(row)
+    return row
 
 
-# ─────────────────────────────────────────────
-#  MAIN
-# ─────────────────────────────────────────────
-
-def run_execution():
-    print(f"\n{'='*60}")
-    print(f"  POLYBOT — Step 4: Execution")
-    print(f"  Mode : Paper Trading (no real money)")
-    print(f"  Time : {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
-    print(f"{'='*60}\n")
-
-    # ── 1. Load predictions ───────────────────────────────────
-    if not os.path.exists(PREDICTIONS_PATH):
-        print("[ERROR] No predictions found. Run predict.py first.")
-        return
-
-    with open(PREDICTIONS_PATH, "r") as f:
-        predictions = json.load(f)
-    print(f"[EXECUTE] Loaded {len(predictions)} predictions from predict.py output")
-
-    # ── 2. Load portfolio and trade log ───────────────────────
-    portfolio  = load_portfolio()
-    portfolio  = reset_daily_loss_if_new_day(portfolio)
-    trade_log  = load_trade_log()
-
-    # ── 3. Process each prediction ────────────────────────────
-    for prediction in predictions:
-        portfolio = execute_prediction(prediction, portfolio, trade_log)
-
-    # ── 4. Save state ─────────────────────────────────────────
-    save_portfolio(portfolio)
-    save_trade_log(trade_log)
-    print(f"\n[LOG] Portfolio and trade log saved.")
-
-    # ── 5. Report ─────────────────────────────────────────────
-    print_execution_report(trade_log, portfolio)
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Execute one or more predictions.")
+    parser.add_argument("--prediction-file", required=True,
+                        help="Path to a JSON file containing a list of prediction dicts.")
+    args = parser.parse_args()
+    with open(args.prediction_file, "r", encoding="utf-8") as f:
+        preds = json.load(f)
+    for p in preds:
+        result = execute_prediction(p)
+        print(json.dumps(result, indent=2, default=str))
 
 
 if __name__ == "__main__":
-    run_execution()
+    main()
