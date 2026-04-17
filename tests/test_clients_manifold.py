@@ -39,17 +39,18 @@ def test_get_balance_calls_me_endpoint(client):
 def test_place_order_yes_sends_correct_payload(client):
     with patch("clients.manifold.requests.post") as mock_post:
         mock_post.return_value = _mock_response({"betId": "bet_123"})
-        result = client.place_order("market_abc", "YES", 100.0)
+        result = client.place_order("market_abc", "YES", 100.0, limit_prob=0.49)
         assert result == {"betId": "bet_123"}
         body = mock_post.call_args.kwargs["json"]
         assert body["contractId"] == "market_abc"
         assert body["outcome"] == "YES"
         assert body["amount"] == 100.0
+        assert body["limitProb"] == 0.49
 
 
 def test_place_order_invalid_side_raises(client):
     with pytest.raises(ValueError):
-        client.place_order("market_abc", "MAYBE", 100.0)
+        client.place_order("market_abc", "MAYBE", 100.0, limit_prob=0.5)
 
 
 def test_get_open_positions_returns_list(client):

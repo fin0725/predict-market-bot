@@ -105,7 +105,7 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
 
     # 5. Place order
     try:
-        order = client.place_order(market_id, side, risk.position_size)
+        order = client.place_order(market_id, side, risk.position_size, limit_prob=live_price)
     except Exception as e:
         return _blocked(market_id, question, f"PLACE_ORDER_FAILED: {e}")
 

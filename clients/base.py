@@ -21,9 +21,10 @@ class PredictionMarketClient(ABC):
         """Return list of open positions on the platform."""
 
     @abstractmethod
-    def place_order(self, market_id: str, side: str, amount: float) -> Dict:
+    def place_order(self, market_id: str, side: str, amount: float, limit_prob: float) -> Dict:
         """
-        Place a limit order. side is 'YES' or 'NO', amount in native units.
+        Place a limit order. side is 'YES' or 'NO', amount in native units,
+        limit_prob is the maximum price (probability) you're willing to accept.
         Returns the platform's order response dict.
         """
 

@@ -31,13 +31,14 @@ class ManifoldClient(PredictionMarketClient):
         data = resp.json()
         return [b for b in data if not b.get("isFilled") is False]
 
-    def place_order(self, market_id: str, side: str, amount: float) -> Dict:
+    def place_order(self, market_id: str, side: str, amount: float, limit_prob: float) -> Dict:
         if side not in ("YES", "NO"):
             raise ValueError(f"side must be 'YES' or 'NO', got {side!r}")
         body = {
             "contractId": market_id,
             "outcome": side,
             "amount": amount,
+            "limitProb": limit_prob,
         }
         resp = requests.post(
             f"{self.BASE}/bet",
