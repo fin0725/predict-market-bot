@@ -17,3 +17,11 @@ th { background: #161b22; }
 .type { display: inline-block; padding: 0 0.4rem; border-radius: 3px; font-size: 0.75rem; margin: 0 0.5rem; }
 .type-pred { background: #1f6feb; color: white; }
 .type-trade { background: #238636; color: white; }
+.controls button { margin-left: 0.25rem; padding: 0.25rem 0.5rem; background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+.controls button:hover { background: #30363d; }
+.sync-badge { margin-left: auto; display: flex; flex-direction: column; font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 4px; background: #21262d; }
+.sync-badge label { color: #8b949e; font-size: 0.65rem; text-transform: uppercase; }
+.sync-ok    { border-left: 3px solid #238636; }
+.sync-error { border-left: 3px solid #da3633; }
+.sync-no_remote,
+.sync-never { border-left: 3px solid #8b949e; }

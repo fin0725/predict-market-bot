@@ -28,6 +28,12 @@
         <button hx-post="/api/control/resume" hx-confirm="Resume the bot?" hx-swap="none">Resume Bot</button>
       {% endif %}
       <button hx-post="/api/control/force-scan" hx-confirm="Force a manual scan? (rate limited to once per 10 min)" hx-swap="none">Force Scan</button>
+      <button hx-post="/api/control/sync" hx-swap="none" title="Pull latest state from the cloud Routine's remote">Sync Now</button>
+    </span>
+    <span class="sync-badge sync-{{ kpis.sync.status if kpis.sync else 'never' }}"
+          title="{{ kpis.sync.message if kpis.sync else '' }}">
+      <label>Synced</label>
+      {% if kpis.sync and kpis.sync.at %}{{ kpis.sync.at[:19] }}Z ({{ kpis.sync.status }}){% else %}never{% endif %}
     </span>
   </header>
   <nav class="tabs">

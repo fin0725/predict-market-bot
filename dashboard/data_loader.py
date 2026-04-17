@@ -18,6 +18,7 @@ from scripts.calibration import (
 )
 import position_registry
 import bankroll
+from dashboard import sync
 
 
 def _iter_trade_files() -> List[str]:
@@ -50,11 +51,16 @@ def get_kpis() -> Dict:
         "bankroll": state["bankroll"],
         "peak_bankroll": state["peak_bankroll"],
         "today_pnl": -state["daily_loss"],   # daily_loss is positive when losing
+        "current_exposure": state.get("current_exposure", 0.0),
+        "resolved_count": metrics["resolved_count"],
+        "open_predictions": metrics["open_count"],
+        "skipped_count": metrics["skipped_count"],
         "win_rate": metrics["win_rate"],
         "brier_score": metrics["brier_score"],
         "open_count": len(open_positions),
         "max_open": 15,
         "status": _bot_status(),
+        "sync": sync.get_last_sync(),
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
 

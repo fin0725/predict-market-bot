@@ -1,7 +1,9 @@
 """FastAPI server for the PolyBot dashboard. Read-only in Phase 1."""
+import asyncio
 import hashlib
 import json
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request, Response, status
@@ -17,11 +19,32 @@ from dashboard.data_loader import (
     get_all_predictions,
     get_failure_summary,
 )
+from dashboard import sync
 
 BASE_DIR = Path(__file__).parent
 TEMPLATES = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
-app = FastAPI(title="PolyBot Dashboard")
+# Seconds between background git-pull attempts. Set to 0 to disable.
+SYNC_INTERVAL = int(os.environ.get("POLYBOT_DASHBOARD_SYNC_INTERVAL", "60"))
+
+
+@asynccontextmanager
+async def _lifespan(app: FastAPI):
+    task = None
+    if SYNC_INTERVAL > 0:
+        task = asyncio.create_task(sync.background_loop(SYNC_INTERVAL))
+    try:
+        yield
+    finally:
+        if task is not None:
+            task.cancel()
+            try:
+                await task
+            except (asyncio.CancelledError, Exception):
+                pass
+
+
+app = FastAPI(title="PolyBot Dashboard", lifespan=_lifespan)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 
 
@@ -143,3 +166,14 @@ def control_force_scan():
 def control_close_position(body: ClosePositionBody):
     controls.enqueue_close_position(market_id=body.market_id, reason=body.reason)
     return {"ok": True}
+
+
+@app.post("/api/control/sync")
+def control_sync():
+    """Manual trigger for `git pull --ff-only`. Returns last-sync state."""
+    return sync.pull_once()
+
+
+@app.get("/api/sync")
+def api_sync():
+    return sync.get_last_sync()
