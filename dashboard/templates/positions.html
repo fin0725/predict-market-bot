@@ -1,28 +1,49 @@
 {% extends "base.html" %}
+{% block page_title %}Positions{% endblock %}
 {% block content %}
-<section>
+
+<header class="section-head">
   <h1>Open Positions</h1>
-  <table>
-    <thead><tr><th>Market</th><th>Side</th><th>Entry</th><th>Size</th><th>p_model</th><th>Days</th><th>Action</th></tr></thead>
-    <tbody>
-      {% for p in positions %}
-      <tr>
-        <td>{{ p.question }}</td>
-        <td>{{ p.side }}</td>
-        <td>{{ p.entry_price }}</td>
-        <td>{{ p.size }}</td>
-        <td>{{ p.p_model_at_entry }}</td>
-        <td>{{ p.entered_at }}</td>
-        <td>
-          <button
-            hx-post="/api/control/close-position"
-            hx-vals='{"market_id": "{{ p.market_id }}", "reason": "manual"}'
-            hx-confirm="Queue manual close for {{ p.question }}?"
-            hx-swap="none">Close</button>
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</section>
+  <span class="aside">{{ positions|length }} of {{ kpis.max_open }} slots filled</span>
+</header>
+
+{% if positions %}
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Market</th>
+      <th>Side</th>
+      <th class="right">Entry</th>
+      <th class="right">Size</th>
+      <th class="right">p_model</th>
+      <th>Opened</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in positions %}
+    <tr>
+      <td class="q">{{ p.question }}</td>
+      <td><span class="tag tag-{{ p.side|lower }}">{{ p.side }}</span></td>
+      <td class="num right">{{ '%.3f'|format(p.entry_price) }}</td>
+      <td class="num right">{{ '%.2f'|format(p.size) }}</td>
+      <td class="num right">{{ '%.3f'|format(p.p_model_at_entry) }}</td>
+      <td class="num">{{ p.entered_at[:10] if p.entered_at else '—' }}</td>
+      <td>
+        <button class="btn-inline"
+                hx-post="/api/control/close-position"
+                hx-vals='{"market_id": "{{ p.market_id }}", "reason": "manual"}'
+                hx-confirm="Queue manual close for {{ p.question }}?"
+                hx-swap="none">Close</button>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">No open positions. The bot is waiting for high-edge opportunities.</div>
+{% endif %}
+
 {% endblock %}

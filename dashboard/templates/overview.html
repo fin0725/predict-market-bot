@@ -1,17 +1,89 @@
 {% extends "base.html" %}
+{% block page_title %}Overview{% endblock %}
 {% block content %}
-<section>
-  <h1>Overview</h1>
-  <h2>Recent Activity</h2>
-  <ul class="activity">
-    {% for a in activity %}
-      <li>
-        <span class="ts">{{ a.ts }}</span>
-        <span class="type type-{{ a.type|lower }}">{{ a.type }}</span>
-        <span class="summary">{{ a.summary }}</span>
-        - {{ a.question }}
-      </li>
-    {% endfor %}
-  </ul>
+
+<section class="hero">
+  <p class="hero-eyebrow">Bankroll</p>
+  <h1 class="hero-value">
+    <span class="currency">M$</span><span class="num">{{ '{:,.2f}'.format(kpis.bankroll) }}</span>
+  </h1>
+  <p class="hero-meta">
+    <span><label>Peak</label> M${{ '{:,.2f}'.format(kpis.peak_bankroll) }}</span>
+    <span><label>Today</label>
+      <span class="{% if kpis.today_pnl > 0 %}pos{% elif kpis.today_pnl < 0 %}neg{% endif %}">
+        {{ '{:+,.2f}'.format(kpis.today_pnl) }}
+      </span>
+    </span>
+    <span><label>Exposure</label> {{ '{:,.2f}'.format(kpis.current_exposure or 0) }}</span>
+    <span><label>Generated</label> {{ kpis.generated_at[11:19] }}Z</span>
+  </p>
 </section>
+
+<section class="kpi-grid">
+  <article class="kpi">
+    <label>Open Positions</label>
+    <span class="value">{{ kpis.open_count }} <span class="dim">/ {{ kpis.max_open }}</span></span>
+  </article>
+  <article class="kpi">
+    <label>Win Rate</label>
+    <span class="value">
+      {% if kpis.resolved_count > 0 %}{{ '%.1f'|format(kpis.win_rate * 100) }}%{% else %}—{% endif %}
+    </span>
+    <span class="sub">{{ kpis.resolved_count }} resolved</span>
+  </article>
+  <article class="kpi">
+    <label>Brier Score</label>
+    <span class="value">
+      {% if kpis.brier_score is not none %}{{ '%.3f'|format(kpis.brier_score) }}{% else %}—{% endif %}
+    </span>
+    <span class="sub">lower is better</span>
+  </article>
+  <article class="kpi">
+    <label>Open Predictions</label>
+    <span class="value">{{ kpis.open_predictions }}</span>
+    <span class="sub">awaiting outcome</span>
+  </article>
+  <article class="kpi">
+    <label>Skipped</label>
+    <span class="value">{{ kpis.skipped_count }}</span>
+    <span class="sub">low-confidence</span>
+  </article>
+</section>
+
+<div class="two-col">
+  <section>
+    <header class="section-head">
+      <h2>Recent Activity</h2>
+      <span class="aside">latest {{ activity|length }} events</span>
+    </header>
+    {% if activity %}
+    <ul class="activity">
+      {% for a in activity %}
+      <li>
+        <span class="ts">{{ a.ts[5:16].replace('T', ' ') if a.ts else '—' }}</span>
+        <span class="type type-{{ a.type|lower }}">{{ a.type }}</span>
+        <span class="q">{{ a.question or '—' }}</span>
+        <span class="sum">{{ a.summary }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty">No activity yet. The next scheduled run will populate this feed.</div>
+    {% endif %}
+  </section>
+
+  <aside class="side-panel">
+    <h3>At a Glance</h3>
+    <ul class="side-list">
+      <li><span>Bankroll</span><span>M${{ '{:,.2f}'.format(kpis.bankroll) }}</span></li>
+      <li><span>Peak</span><span>M${{ '{:,.2f}'.format(kpis.peak_bankroll) }}</span></li>
+      <li><span>Exposure</span><span>{{ '{:,.2f}'.format(kpis.current_exposure or 0) }}</span></li>
+      <li><span>Open</span><span>{{ kpis.open_count }} / {{ kpis.max_open }}</span></li>
+      <li><span>Resolved</span><span>{{ kpis.resolved_count }}</span></li>
+      <li><span>Pending</span><span>{{ kpis.open_predictions }}</span></li>
+      <li><span>Skipped</span><span>{{ kpis.skipped_count }}</span></li>
+    </ul>
+  </aside>
+</div>
+
 {% endblock %}

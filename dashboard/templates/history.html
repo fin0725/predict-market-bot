@@ -1,20 +1,45 @@
 {% extends "base.html" %}
+{% block page_title %}History{% endblock %}
 {% block content %}
-<section>
+
+<header class="section-head">
   <h1>Closed Trades</h1>
-  <table>
-    <thead><tr><th>Date</th><th>Market</th><th>Side</th><th>p_model</th><th>Outcome</th></tr></thead>
-    <tbody>
-      {% for t in trades %}
-      <tr>
-        <td>{{ t.resolved_at }}</td>
-        <td>{{ t.question }}</td>
-        <td>{{ t.side }}</td>
-        <td>{{ t.p_model }}</td>
-        <td>{{ t.outcome }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</section>
+  <span class="aside">{{ trades|length }} resolved</span>
+</header>
+
+{% if trades %}
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Resolved</th>
+      <th>Market</th>
+      <th>Side</th>
+      <th class="right">p_model</th>
+      <th class="right">Outcome</th>
+      <th class="right">Brier</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in trades %}
+    <tr>
+      <td class="num">{{ t.resolved_at[:10] if t.resolved_at else '—' }}</td>
+      <td class="q">{{ t.question }}</td>
+      <td><span class="tag tag-{{ t.side|lower }}">{{ t.side }}</span></td>
+      <td class="num right">{{ '%.3f'|format(t.p_model) }}</td>
+      <td class="num right {% if t.outcome == 1 %}pos{% else %}neg{% endif %}">
+        {% if t.outcome == 1 %}YES{% else %}NO{% endif %}
+      </td>
+      <td class="num right mut">
+        {% if t.brier_component is not none %}{{ '%.3f'|format(t.brier_component) }}{% else %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">No resolved trades yet. They'll appear here once markets close.</div>
+{% endif %}
+
 {% endblock %}

@@ -1,21 +1,49 @@
 {% extends "base.html" %}
+{% block page_title %}Predictions{% endblock %}
 {% block content %}
-<section>
+
+<header class="section-head">
   <h1>All Predictions</h1>
-  <table>
-    <thead><tr><th>When</th><th>Market</th><th>p_model</th><th>p_market</th><th>Edge</th><th>Action</th></tr></thead>
-    <tbody>
-      {% for r in predictions %}
-      <tr>
-        <td>{{ r.logged_at }}</td>
-        <td>{{ r.question }}</td>
-        <td>{{ r.p_model }}</td>
-        <td>{{ r.p_market }}</td>
-        <td>{{ r.edge }}</td>
-        <td>{% if r.skip_trade %}SKIPPED ({{ r.skip_reason }}){% else %}{{ r.side }}{% endif %}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</section>
+  <span class="aside">{{ predictions|length }} total</span>
+</header>
+
+{% if predictions %}
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Logged</th>
+      <th>Market</th>
+      <th class="right">p_model</th>
+      <th class="right">p_market</th>
+      <th class="right">Edge</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in predictions %}
+    <tr>
+      <td class="num">{{ r.logged_at[:16].replace('T', ' ') if r.logged_at else '—' }}</td>
+      <td class="q">{{ r.question }}</td>
+      <td class="num right">{{ '%.3f'|format(r.p_model) }}</td>
+      <td class="num right mut">{{ '%.3f'|format(r.p_market) }}</td>
+      <td class="num right {% if r.edge > 0 %}pos{% elif r.edge < 0 %}neg{% endif %}">
+        {{ '{:+.3f}'.format(r.edge) }}
+      </td>
+      <td>
+        {% if r.skip_trade %}
+          <span class="tag tag-skip" title="{{ r.skip_reason or 'skipped' }}">Skip</span>
+        {% else %}
+          <span class="tag tag-{{ r.side|lower }}">{{ r.side }}</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">No predictions logged yet.</div>
+{% endif %}
+
 {% endblock %}
