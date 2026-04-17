@@ -63,6 +63,7 @@ def test_post_mortem_queued_when_prediction_far_off(tmp_logs, monkeypatch):
     assert rows[0]["market_id"] == "m_bad"
     assert rows[0]["predicted"] == 0.85
     assert rows[0]["actual"] == 0
+    assert rows[0]["p_market_at_pred"] == 0.5
 
 
 def test_resolve_decrements_current_exposure(tmp_logs, monkeypatch):

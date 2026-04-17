@@ -80,6 +80,7 @@ def _enqueue_postmortem(prediction: Dict, outcome: int) -> None:
         "market_id": prediction["market_id"],
         "question": prediction["question"],
         "predicted": prediction["p_model"],
+        "p_market_at_pred": prediction.get("p_market"),
         "actual": outcome,
         "delta": abs(prediction["p_model"] - outcome),
         "side": prediction["side"],
