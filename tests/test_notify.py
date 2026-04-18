@@ -96,6 +96,74 @@ def test_title_sanitized_to_ascii(monkeypatch, fake_urlopen):
     req.headers["Title"].encode("latin-1")  # must not raise
 
 
+def test_daily_digest_skipped_when_already_sent(monkeypatch, tmp_logs, fake_urlopen):
+    """Marker file ensures the rich digest fires at most once per UTC day."""
+    import os
+    from datetime import datetime, timezone
+
+    monkeypatch.setenv("NTFY_TOPIC", "t")
+    today = datetime.now(timezone.utc).date().isoformat()
+    os.makedirs("state", exist_ok=True)
+    with open("state/last_daily_digest.txt", "w") as f:
+        f.write(today)
+
+    assert notify_mod.send_daily_digest_if_due() is False
+    fake_urlopen.assert_not_called()
+
+
+def test_daily_digest_sends_when_new_day(monkeypatch, tmp_logs, fake_urlopen):
+    import json
+    import os
+    from unittest.mock import MagicMock
+
+    monkeypatch.setenv("NTFY_TOPIC", "t")
+    os.makedirs("state", exist_ok=True)
+    with open("state/last_daily_digest.txt", "w") as f:
+        f.write("2020-01-01")  # stale
+    with open("state/bankroll.json", "w") as f:
+        json.dump({
+            "bankroll": 1099.75, "peak_bankroll": 1200.0,
+            "current_exposure": 164.97, "daily_loss": 5.0,
+        }, f)
+
+    # No open positions → no API calls, MTM is zero.
+    monkeypatch.setattr("position_registry.load_active_positions", lambda: {})
+
+    sent = notify_mod.send_daily_digest_if_due()
+    assert sent is True
+    fake_urlopen.assert_called_once()
+    req = fake_urlopen.call_args[0][0]
+    body = req.data.decode()
+    assert "Bankroll M$1099.75" in body
+    assert "peak M$1200.00" in body
+    assert "-100.25" in body  # drawdown vs peak
+    assert "Open 0" in body
+    # Marker file must have advanced to today so we don't re-fire.
+    from datetime import datetime, timezone
+    today = datetime.now(timezone.utc).date().isoformat()
+    with open("state/last_daily_digest.txt") as f:
+        assert f.read().strip() == today
+
+
+def test_compute_position_mtm_no_side(monkeypatch, tmp_logs):
+    """NO-side position should profit when live probability drops below entry."""
+    from unittest.mock import MagicMock
+    fake_client = MagicMock()
+    fake_client.get_market_price.return_value = 0.20  # entered at 0.50, now 0.20
+    monkeypatch.setattr("clients.factory.get_client", lambda: fake_client)
+    monkeypatch.setattr("position_registry.load_active_positions", lambda: {
+        "m1": {
+            "market_id": "m1", "question": "Will X?",
+            "side": "NO", "entry_price": 0.50, "size": 100.0,
+        }
+    })
+    total, details = notify_mod._compute_position_mtm()
+    # value = 100 * (1 - 0.20) / (1 - 0.50) = 160; pnl = 60
+    assert len(details) == 1
+    assert details[0]["pnl"] == pytest.approx(60.0)
+    assert total == pytest.approx(60.0)
+
+
 def test_send_summary_from_state_reads_today_only(monkeypatch, tmp_logs, fake_urlopen):
     """Only today's trade rows should be counted in the digest."""
     import json

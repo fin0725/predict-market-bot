@@ -92,6 +92,136 @@ def notify_run_summary(
     )
 
 
+def _compute_position_mtm():
+    """Mark every open position to current market. Returns (total_pnl, details).
+
+    Uses the AMM payout approximation — for a NO-side position bought at pe
+    that paid `size` Mana, the current recoverable value is roughly
+    size * (1 - live) / (1 - pe). Symmetric for YES.
+    """
+    import position_registry
+    from clients.factory import get_client
+
+    positions = position_registry.load_active_positions()
+    if not positions:
+        return 0.0, []
+
+    client = get_client()
+    total_pnl = 0.0
+    details = []
+    for mid, p in positions.items():
+        try:
+            live = float(client.get_market_price(mid))
+        except Exception:
+            continue
+        entry = float(p.get("entry_price", 0.5))
+        size = float(p.get("size", 0.0))
+        side = p.get("side", "YES")
+        if side == "NO" and entry < 1:
+            value = size * (1 - live) / (1 - entry)
+        elif side == "YES" and entry > 0:
+            value = size * live / entry
+        else:
+            value = size
+        pnl = value - size
+        total_pnl += pnl
+        details.append({
+            "question": p.get("question", mid),
+            "side": side, "size": size,
+            "entry": entry, "live": live,
+            "pnl": pnl,
+        })
+    return total_pnl, details
+
+
+def notify_daily_digest() -> bool:
+    """Rich daily status: bankroll Δ, unrealized P&L, exposure, pending, cooldowns."""
+    import json
+    import position_registry
+
+    try:
+        with open("state/bankroll.json", "r", encoding="utf-8") as f:
+            st = json.load(f)
+    except FileNotFoundError:
+        st = dict(bankroll=0.0, peak_bankroll=0.0, current_exposure=0.0, daily_loss=0.0)
+
+    bankroll = float(st.get("bankroll", 0.0))
+    peak = float(st.get("peak_bankroll", bankroll))
+    exposure = float(st.get("current_exposure", 0.0))
+    daily_loss = float(st.get("daily_loss", 0.0))
+    exposure_pct = (exposure / bankroll * 100) if bankroll else 0.0
+    drawdown = bankroll - peak  # negative if we're off peak
+
+    unrealized, details = _compute_position_mtm()
+    winners = sum(1 for d in details if d["pnl"] > 0)
+    losers = sum(1 for d in details if d["pnl"] < 0)
+
+    open_n = len(position_registry.load_active_positions())
+
+    pending_n = 0
+    try:
+        with open("state/pending_actions.jsonl", "r", encoding="utf-8") as f:
+            pending_n = sum(1 for line in f if line.strip())
+    except FileNotFoundError:
+        pass
+
+    cooldown_n = 0
+    try:
+        with open("state/position_cooldowns.json", "r", encoding="utf-8") as f:
+            cds = json.load(f)
+        active = [mid for mid in cds if position_registry.cooldown_active(mid)]
+        cooldown_n = len(active)
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+
+    # Top 3 movers by absolute P&L so the message stays scannable on a phone.
+    details_sorted = sorted(details, key=lambda d: abs(d["pnl"]), reverse=True)[:3]
+    movers_lines = [
+        f"  {'+' if d['pnl'] >= 0 else ''}{d['pnl']:.2f}  {d['question'][:42]}"
+        for d in details_sorted
+    ]
+
+    body_lines = [
+        f"Bankroll M${bankroll:.2f}  peak M${peak:.2f} ({drawdown:+.2f})",
+        f"Unrealized {unrealized:+.2f}  |  Realized today {-daily_loss:+.2f}",
+        f"Open {open_n} ({winners}W/{losers}L)  exposure {exposure_pct:.0f}%",
+        f"Pending {pending_n}  cooldowns {cooldown_n}",
+    ]
+    if movers_lines:
+        body_lines.append("Top movers:")
+        body_lines.extend(movers_lines)
+
+    title_pnl = unrealized + (-daily_loss)
+    return notify(
+        title=f"PolyBot daily - P&L {title_pnl:+.2f}  bankroll M${bankroll:.0f}",
+        body="\n".join(body_lines),
+        priority="default",
+        tags=["bar_chart"],
+    )
+
+
+def send_daily_digest_if_due() -> bool:
+    """Send notify_daily_digest() at most once per UTC day, tracked by a marker file."""
+    from datetime import datetime, timezone
+
+    today = datetime.now(timezone.utc).date().isoformat()
+    marker = "state/last_daily_digest.txt"
+    try:
+        with open(marker, "r", encoding="utf-8") as f:
+            last = f.read().strip()
+    except FileNotFoundError:
+        last = ""
+    if last == today:
+        return False
+
+    sent = notify_daily_digest()
+    if sent:
+        os.makedirs("state", exist_ok=True)
+        with open(marker, "w", encoding="utf-8") as f:
+            f.write(today)
+    return sent
+
+
 def send_summary_from_state() -> bool:
     """Aggregate today's trades + current state, then push a digest."""
     from datetime import datetime, timezone
@@ -150,6 +280,12 @@ if __name__ == "__main__":
 
     if len(sys.argv) > 1 and sys.argv[1] == "--summary":
         sent = send_summary_from_state()
+        print("sent" if sent else "skipped_or_failed")
+    elif len(sys.argv) > 1 and sys.argv[1] == "--daily":
+        sent = send_daily_digest_if_due()
+        print("sent" if sent else "already_sent_today_or_failed")
+    elif len(sys.argv) > 1 and sys.argv[1] == "--daily-force":
+        sent = notify_daily_digest()
         print("sent" if sent else "skipped_or_failed")
     elif len(sys.argv) > 1 and sys.argv[1] == "--test":
         sent = notify(

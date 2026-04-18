@@ -204,9 +204,13 @@ Then send an end-of-run push digest to the operator:
 
 ```
 python -m scripts.notify --summary
+python -m scripts.notify --daily
 ```
 
-This is a silent no-op if `NTFY_TOPIC` isn't set, so it's safe to always run.
+`--summary` fires every run (placed/blocked/skipped counts).
+`--daily` is gated by a once-per-UTC-day marker file, so whichever of
+the four daily runs fires first gets the rich P&L/exposure digest.
+Both are silent no-ops if `NTFY_TOPIC` isn't set.
 
 Then exit. Do not loop, do not start a second cycle.
 ```
