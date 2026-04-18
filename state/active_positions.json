@@ -58,5 +58,35 @@
     "p_model_at_entry": 0.13,
     "entered_at": "2026-04-18T08:07:07.150837+00:00",
     "expires_at": ""
+  },
+  "QsQUZ22Z28": {
+    "market_id": "QsQUZ22Z28",
+    "question": "Will Trump attempt to fire Jerome Powell before May 2026?",
+    "side": "YES",
+    "entry_price": 0.14353071539531378,
+    "size": 24.66,
+    "p_model_at_entry": 0.22,
+    "entered_at": "2026-04-18T12:32:37.466178+00:00",
+    "expires_at": ""
+  },
+  "8R52Cn0nAq": {
+    "market_id": "8R52Cn0nAq",
+    "question": "Will Floyd Mayweather beat Mike Tyson?",
+    "side": "NO",
+    "entry_price": 0.7750613544079069,
+    "size": 55.25,
+    "p_model_at_entry": 0.05,
+    "entered_at": "2026-04-18T12:32:38.047335+00:00",
+    "expires_at": ""
+  },
+  "NLPzcQ2Cy9": {
+    "market_id": "NLPzcQ2Cy9",
+    "question": "Will the US strike Yemen by April 30, 2026?",
+    "side": "YES",
+    "entry_price": 0.25908512962411495,
+    "size": 55.25,
+    "p_model_at_entry": 0.88,
+    "entered_at": "2026-04-18T12:32:38.534417+00:00",
+    "expires_at": ""
   }
 }
