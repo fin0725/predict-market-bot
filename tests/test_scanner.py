@@ -52,6 +52,23 @@ def test_run_scan_excludes_held_positions(monkeypatch, tmp_logs):
     assert "b" in ids
 
 
+def test_diacritic_coinflip_is_blocked(monkeypatch, tmp_logs):
+    """Regression: unicode-dodged novelty markets must still hit the blocklist.
+
+    A market titled 'Däilÿ Cöin Flip - Day 888' slipped past the substring
+    check on 2026-04-18 because ö/ÿ don't equal o/y under a plain .lower().
+    """
+    obfuscated = _market("a")
+    obfuscated["question"] = "Däilÿ Cöin Flip - Day 888"
+    clean = _market("b")
+    clean["question"] = "Will BTC close above $80k by April 30?"
+    monkeypatch.setattr(scanner, "fetch_markets", lambda limit: [obfuscated, clean])
+    result = scanner.run_scan(top=5)
+    ids = [m["id"] for m in result]
+    assert "a" not in ids, "Unicode-dodged coin-flip market leaked past the blocklist"
+    assert "b" in ids
+
+
 def test_cli_top_flag(monkeypatch, tmp_logs, capsys):
     monkeypatch.setattr(scanner, "fetch_markets", lambda limit: [_market("a"), _market("b")])
     monkeypatch.setattr(sys, "argv", ["scanner.py", "--top", "1", "--json"])

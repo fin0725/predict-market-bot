@@ -17,6 +17,7 @@ import requests
 import json
 import csv
 import os
+import unicodedata
 from datetime import datetime, timezone, timedelta
 from typing import List, Dict
 
@@ -77,6 +78,17 @@ def ms_to_dt(ms: int) -> datetime:
 def days_until(dt: datetime) -> float:
     delta = dt - now_utc()
     return delta.total_seconds() / 86400
+
+
+def normalize_question(text: str) -> str:
+    """Lowercase + strip diacritics so unicode-dodged blocklist terms still match.
+
+    'Däilÿ Cöin Flip' → 'daily coin flip' — catches the 2026-04-18 bypass
+    where a novelty market slipped past the substring match by using
+    combining characters on every vowel.
+    """
+    nfkd = unicodedata.normalize("NFKD", text or "")
+    return "".join(c for c in nfkd if not unicodedata.combining(c)).lower()
 
 
 def hours_until(dt: datetime) -> float:
@@ -150,7 +162,9 @@ def filter_markets(markets: List[Dict]) -> List[Dict]:
     for m in markets:
 
         # ── 0. Keyword blocklist ─────────────────────────────
-        question_lower = m.get("question", "").lower()
+        #   Normalize the question so diacritics can't dodge the filter
+        #   (e.g. "Däilÿ Cöin Flip" → "daily coin flip").
+        question_lower = normalize_question(m.get("question", ""))
         if any(kw in question_lower for kw in CONFIG["blocked_keywords"]):
             rejected["blocked_keyword"] += 1
             continue
