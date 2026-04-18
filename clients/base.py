@@ -42,3 +42,24 @@ class PredictionMarketClient(ABC):
     @abstractmethod
     def get_market_close_time(self, market_id: str) -> Optional[datetime]:
         """Return the market's scheduled close time as a UTC datetime, or None."""
+
+    @abstractmethod
+    def sell_shares(
+        self, market_id: str, side: str, shares: Optional[float] = None,
+    ) -> Dict:
+        """
+        Sell shares of `side` ('YES' or 'NO') back to the market.
+
+        If shares is None, sell the full holding of that side. This is the
+        correct way to close a position — unlike buying the opposite side,
+        it guarantees no residual share holdings.
+        Returns the platform's response dict.
+        """
+
+    @abstractmethod
+    def get_filled_bets(self, market_id: Optional[str] = None) -> List[Dict]:
+        """
+        Return the caller's *filled, non-cancelled* bets (the raw share-level
+        history). Used by cleanup tooling to reconstruct net share holdings
+        per market when local state has drifted from the platform.
+        """

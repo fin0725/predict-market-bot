@@ -37,3 +37,13 @@ def test_get_market_price_raises(client):
 def test_get_market_close_time_raises(client):
     with pytest.raises(NotImplementedError):
         client.get_market_close_time("m")
+
+
+def test_sell_shares_raises(client):
+    with pytest.raises(NotImplementedError):
+        client.sell_shares("m", "YES")
+
+
+def test_get_filled_bets_raises(client):
+    with pytest.raises(NotImplementedError):
+        client.get_filled_bets()

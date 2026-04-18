@@ -27,3 +27,11 @@ class PolymarketClient(PredictionMarketClient):
 
     def get_market_close_time(self, market_id: str) -> Optional[datetime]:
         raise NotImplementedError(self._MSG)
+
+    def sell_shares(
+        self, market_id: str, side: str, shares: Optional[float] = None,
+    ) -> Dict:
+        raise NotImplementedError(self._MSG)
+
+    def get_filled_bets(self, market_id: Optional[str] = None) -> List[Dict]:
+        raise NotImplementedError(self._MSG)

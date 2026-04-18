@@ -48,6 +48,28 @@ the source of truth.
    if this fails, print a clear error and exit 1; do NOT proceed.
 4. Configure git for the commit at the end:
    `git config user.email "polybot@noreply.local" && git config user.name "PolyBot Routine"`.
+5. **Concurrency lock** — guarantee only one cloud routine runs at a time.
+   Cloud environments get fresh clones, so we serialize via a git-committed
+   marker file. This prevents the 2026-04-18 incident where a "killed" UI
+   run and a manually-triggered retry both executed `pending_actions.jsonl`,
+   double-closing every position.
+   ```
+   git pull --rebase origin master  # get any stale marker another run left
+   if [ -f state/run_in_progress.marker ]; then
+     AGE=$(( $(date -u +%s) - $(stat -f %m state/run_in_progress.marker 2>/dev/null || stat -c %Y state/run_in_progress.marker) ))
+     if [ $AGE -lt 7200 ]; then
+       echo "ANOTHER RUN ACTIVE (marker $AGE s old, < 2h) — aborting"
+       exit 0
+     fi
+     echo "Stale marker ($AGE s old) — taking over"
+   fi
+   date -u +%Y-%m-%dT%H:%MZ > state/run_in_progress.marker
+   git add state/run_in_progress.marker
+   git commit -m "lock: run starting $(date -u +%Y-%m-%dT%H:%MZ)" || true
+   git push origin master || { echo "LOCK PUSH FAILED — another run got there first"; exit 0; }
+   ```
+   If the push fails (another run pushed its marker first), we lost the
+   race; exit 0 cleanly. The winner's marker will be cleared at step 6.
 
 ## 1 — Pre-flight
 
@@ -69,13 +91,16 @@ the source of truth.
    - Read `state/pending_actions.jsonl` if it exists.
    - For each row `{action: "close_position", market_id, reason, ...}`:
        a. Look up the position in `position_registry.load_active_positions()`.
-       b. If found, place a closing order:
+       b. If found, SELL the shares via the dedicated sell endpoint:
           ```
           from clients.factory import get_client
           client = get_client()
-          opposite = "NO" if pos["side"] == "YES" else "YES"
-          client.place_order(market_id, opposite, pos["size"])
+          client.sell_shares(market_id, pos["side"])  # shares=None -> sell all
           ```
+          DO NOT close by buying the opposite side — that path leaks residual
+          shares because entry and close AMM prices differ, and concurrent
+          runs compound the leak. `sell_shares` calls `/v0/market/{id}/sell`
+          which closes the holding exactly.
        c. `position_registry.remove_position(market_id, reason="manual_close")`.
        d. Append a row to the current month's `state/YYYY-MM/trades.jsonl`
           with `status: "MANUAL_CLOSE"`.
@@ -170,11 +195,13 @@ python execute.py --prediction-file /tmp/polybot_preds.json
 cooldown, slippage) and places surviving orders. Read its output for the
 per-prediction disposition.
 
-## 6 — Commit state back to the remote
+## 6 — Commit state back to the remote + release lock
 
 This is critical — without it, the next cloud run starts from stale state.
+This step also releases the concurrency marker created in Step 0.5.
 
 ```
+rm -f state/run_in_progress.marker
 git add state/
 # Safety: unstage anything outside state/ (enforces ABSOLUTE RULE #5)
 git diff --cached --name-only | grep -v '^state/' | xargs -I{} git restore --staged {} 2>/dev/null || true

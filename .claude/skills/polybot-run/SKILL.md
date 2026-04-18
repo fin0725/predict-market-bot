@@ -30,13 +30,13 @@ All commands assume CWD is the project root:
    - Read `state/pending_actions.jsonl` if it exists.
    - For each row of `action: close_position`:
      a. Look up the position in `position_registry.load_active_positions()`.
-     b. If found, place a closing order via the active client:
+     b. If found, close the position by SELLING the shares — do not buy the
+        opposite side (that leaves residuals because entry and close prices
+        differ).
         ```python
         from clients.factory import get_client
         client = get_client()
-        # For Manifold, closing is selling — opposite side, full size.
-        opposite = "NO" if pos["side"] == "YES" else "YES"
-        client.place_order(market_id, opposite, pos["size"])
+        client.sell_shares(market_id, pos["side"])  # shares=None -> sell all
         ```
      c. Call `position_registry.remove_position(market_id, reason="manual_close")`.
      d. Append a row to the current month's `trades.jsonl` with status `"MANUAL_CLOSE"`.

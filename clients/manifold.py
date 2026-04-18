@@ -94,3 +94,44 @@ class ManifoldClient(PredictionMarketClient):
         if not ct:
             return None
         return datetime.fromtimestamp(ct / 1000, tz=timezone.utc)
+
+    def sell_shares(
+        self, market_id: str, side: str, shares: Optional[float] = None,
+    ) -> Dict:
+        """POST /v0/market/{id}/sell — closes share holdings exactly.
+
+        Manifold's sell endpoint redeems shares for Mana at the current AMM
+        price with no residual. Omit `shares` to sell the entire holding of
+        that outcome.
+        """
+        if side not in ("YES", "NO"):
+            raise ValueError(f"side must be 'YES' or 'NO', got {side!r}")
+        body: Dict = {"outcome": side}
+        if shares is not None:
+            body["shares"] = shares
+        resp = requests.post(
+            f"{self.BASE}/market/{market_id}/sell",
+            headers=self._headers(),
+            json=body,
+            timeout=self.timeout,
+        )
+        resp.raise_for_status()
+        return resp.json()
+
+    def get_filled_bets(self, market_id: Optional[str] = None) -> List[Dict]:
+        """Return this user's filled, non-cancelled bets, optionally scoped to one market."""
+        user_id = self._my_user_id()
+        params: Dict = {"userId": user_id, "limit": 1000}
+        if market_id:
+            params["contractId"] = market_id
+        resp = requests.get(
+            f"{self.BASE}/bets",
+            headers=self._headers(),
+            params=params,
+            timeout=self.timeout,
+        )
+        resp.raise_for_status()
+        return [
+            b for b in resp.json()
+            if b.get("isFilled") is True and not b.get("isCancelled")
+        ]
