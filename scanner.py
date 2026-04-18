@@ -33,7 +33,7 @@ CONFIG = {
     "min_volume": 200,
 
     # Markets closing more than this many days away are ignored
-    "max_days_to_close": 30,
+    "max_days_to_close": 15,
 
     # Markets closing in less than this many hours are too close — skip
     "min_hours_to_close": 6,

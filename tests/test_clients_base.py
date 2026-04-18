@@ -25,6 +25,7 @@ def test_complete_subclass_can_instantiate():
         def place_order(self, market_id, side, amount): return {}
         def cancel_order(self, order_id): return {}
         def get_market_price(self, market_id): return 0.5
+        def get_market_close_time(self, market_id): return None
 
     client = Complete()
     assert client.get_balance() == 0.0

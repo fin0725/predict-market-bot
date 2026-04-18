@@ -54,6 +54,21 @@ def test_place_order_invalid_side_raises(client):
         client.place_order("market_abc", "MAYBE", 100.0)
 
 
+def test_get_market_close_time_parses_ms_timestamp(client):
+    from datetime import datetime, timezone
+    with patch("clients.manifold.requests.get") as mock_get:
+        close_ms = int(datetime(2026, 5, 1, 12, 0, tzinfo=timezone.utc).timestamp() * 1000)
+        mock_get.return_value = _mock_response({"closeTime": close_ms})
+        dt = client.get_market_close_time("abc")
+        assert dt == datetime(2026, 5, 1, 12, 0, tzinfo=timezone.utc)
+
+
+def test_get_market_close_time_returns_none_when_missing(client):
+    with patch("clients.manifold.requests.get") as mock_get:
+        mock_get.return_value = _mock_response({"probability": 0.5})
+        assert client.get_market_close_time("abc") is None
+
+
 def test_get_open_positions_filters_to_this_user(client):
     """Must scope by userId so we don't pull every open limit on the platform."""
     with patch("clients.manifold.requests.get") as mock_get:

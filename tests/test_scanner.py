@@ -9,7 +9,7 @@ import scanner
 from position_registry import add_position
 
 
-def _market(id, prob=0.5, liq=1000, vol=500, days_to_close=20):
+def _market(id, prob=0.5, liq=1000, vol=500, days_to_close=10):
     from datetime import datetime, timezone, timedelta
     return {
         "id": id,

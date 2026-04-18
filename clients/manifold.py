@@ -1,6 +1,7 @@
 """Manifold Markets implementation of PredictionMarketClient."""
 import os
-from typing import List, Dict
+from datetime import datetime, timezone
+from typing import List, Dict, Optional
 
 import requests
 
@@ -85,3 +86,11 @@ class ManifoldClient(PredictionMarketClient):
         resp = requests.get(f"{self.BASE}/market/{market_id}", timeout=self.timeout)
         resp.raise_for_status()
         return float(resp.json().get("probability", 0.5))
+
+    def get_market_close_time(self, market_id: str) -> Optional[datetime]:
+        resp = requests.get(f"{self.BASE}/market/{market_id}", timeout=self.timeout)
+        resp.raise_for_status()
+        ct = resp.json().get("closeTime")
+        if not ct:
+            return None
+        return datetime.fromtimestamp(ct / 1000, tz=timezone.utc)

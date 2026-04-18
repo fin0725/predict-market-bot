@@ -32,3 +32,8 @@ def test_cancel_order_raises(client):
 def test_get_market_price_raises(client):
     with pytest.raises(NotImplementedError):
         client.get_market_price("m")
+
+
+def test_get_market_close_time_raises(client):
+    with pytest.raises(NotImplementedError):
+        client.get_market_close_time("m")

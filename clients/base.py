@@ -1,6 +1,7 @@
 """Abstract base class for prediction market clients."""
 from abc import ABC, abstractmethod
-from typing import List, Dict
+from typing import List, Dict, Optional
+from datetime import datetime
 
 
 class PredictionMarketClient(ABC):
@@ -37,3 +38,7 @@ class PredictionMarketClient(ABC):
     @abstractmethod
     def get_market_price(self, market_id: str) -> float:
         """Return current market price (probability) as float in [0, 1]."""
+
+    @abstractmethod
+    def get_market_close_time(self, market_id: str) -> Optional[datetime]:
+        """Return the market's scheduled close time as a UTC datetime, or None."""

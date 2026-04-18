@@ -88,6 +88,11 @@ Run: `python scanner.py --top 8 --json`
 Parse the JSON output — a list of candidate markets with `id`, `question`,
 `probability`, `closeTime`, etc. Markets currently held are pre-filtered.
 
+**HARD RULE: only research/trade markets already in this scanner output.**
+Do NOT discover markets on your own via WebFetch, Manifold browsing, or memory.
+`execute.py` enforces a 15-day close-time cap and will BLOCK anything longer,
+but the scanner is the single source of truth for the candidate list.
+
 ## 3 — Gather (per market, sequentially — be polite to APIs)
 
 For each candidate:

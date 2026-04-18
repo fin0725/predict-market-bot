@@ -15,7 +15,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Dict
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "scripts"))
@@ -27,6 +27,7 @@ import bankroll
 from scripts.log_paths import trades_path, ensure_current_month_dir
 
 SLIPPAGE_LIMIT = 0.02   # 2 percentage points
+MAX_DAYS_TO_RESOLUTION = 15   # don't lock capital in markets resolving further out
 
 
 def _utc_now() -> str:
@@ -81,6 +82,21 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
     if abs(live_price - p_market_at_pred) > SLIPPAGE_LIMIT:
         return _blocked(market_id, question,
                         f"SLIPPAGE: live {live_price:.3f} vs prediction {p_market_at_pred:.3f}")
+
+    # 3b. Time-to-resolution gate — refuse to lock capital in long-dated markets.
+    try:
+        close_dt = client.get_market_close_time(market_id)
+    except Exception as e:
+        return _blocked(market_id, question, f"CLOSE_TIME_FETCH_FAILED: {e}")
+    if close_dt is None:
+        return _blocked(market_id, question, "NO_CLOSE_TIME")
+    days_to_close = (close_dt - datetime.now(timezone.utc)).total_seconds() / 86400
+    if days_to_close > MAX_DAYS_TO_RESOLUTION:
+        return _blocked(
+            market_id, question,
+            f"CLOSE_TOO_FAR: {days_to_close:.1f}d > {MAX_DAYS_TO_RESOLUTION}d cap",
+            days_to_close=round(days_to_close, 1),
+        )
 
     # 4. Risk check
     state = bankroll.reset_daily_loss_if_new_day(bankroll.load_state())

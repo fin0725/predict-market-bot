@@ -1,6 +1,7 @@
 """Tests for execute.py against the v2 prediction schema and platform interface."""
 import json
 import os
+from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock
 
 import pytest
@@ -14,6 +15,10 @@ from scripts.log_paths import trades_path
 def fake_client(monkeypatch):
     client = MagicMock()
     client.get_market_price.return_value = 0.49
+    # Default: market closes in 10 days (under the 15-day cap).
+    client.get_market_close_time.return_value = (
+        datetime.now(timezone.utc) + timedelta(days=10)
+    )
     # Manifold's market-order response shape: isFilled=True + filled amount
     client.place_order.return_value = {
         "id": "bet_xyz", "betId": "bet_xyz",
@@ -97,6 +102,29 @@ def test_blocks_when_risk_check_fails(fake_client, tmp_logs, sample_prediction):
     result = execute.execute_prediction(sample_prediction)
     assert result["status"] == "BLOCKED"
     assert any("EDGE" in f for f in result.get("failures", []))
+
+
+def test_blocks_when_market_closes_too_far_out(fake_client, tmp_logs, sample_prediction):
+    """Execute must refuse markets whose closeTime is further out than MAX_DAYS_TO_RESOLUTION.
+
+    Regression for the 2026-04-18 long-horizon incident: two cloud runs locked
+    ~M$275 into markets resolving in 73d-1,718d, tying up capital for months.
+    """
+    fake_client.get_market_close_time.return_value = (
+        datetime.now(timezone.utc) + timedelta(days=execute.MAX_DAYS_TO_RESOLUTION + 1)
+    )
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "BLOCKED"
+    assert "CLOSE_TOO_FAR" in result["reason"]
+    fake_client.place_order.assert_not_called()
+
+
+def test_blocks_when_close_time_missing(fake_client, tmp_logs, sample_prediction):
+    fake_client.get_market_close_time.return_value = None
+    result = execute.execute_prediction(sample_prediction)
+    assert result["status"] == "BLOCKED"
+    assert "NO_CLOSE_TIME" in result["reason"]
+    fake_client.place_order.assert_not_called()
 
 
 def test_blocks_when_order_not_filled(fake_client, tmp_logs, sample_prediction):

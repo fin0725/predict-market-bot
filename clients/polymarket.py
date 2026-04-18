@@ -1,5 +1,6 @@
 """Polymarket stub — to be implemented when geo-blocking and EIP-712 signing is solved."""
-from typing import List, Dict
+from datetime import datetime
+from typing import List, Dict, Optional
 
 from clients.base import PredictionMarketClient
 
@@ -22,4 +23,7 @@ class PolymarketClient(PredictionMarketClient):
         raise NotImplementedError(self._MSG)
 
     def get_market_price(self, market_id: str) -> float:
+        raise NotImplementedError(self._MSG)
+
+    def get_market_close_time(self, market_id: str) -> Optional[datetime]:
         raise NotImplementedError(self._MSG)
