@@ -25,6 +25,7 @@ from validate_risk import TradeProposal, check_trade, print_risk_report
 import position_registry
 import bankroll
 from scripts.log_paths import trades_path, ensure_current_month_dir
+from scripts.notify import notify_placed
 
 SLIPPAGE_LIMIT = 0.02   # 2 percentage points
 MAX_DAYS_TO_RESOLUTION = 15   # don't lock capital in markets resolving further out
@@ -154,6 +155,11 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
         "logged_at": _utc_now(),
     }
     _record_trade(row)
+    notify_placed(
+        question=question, side=side, entry_price=live_price,
+        size=filled_amount, edge=risk.edge,
+        order_id=row["order_id"] or "",
+    )
     return row
 
 

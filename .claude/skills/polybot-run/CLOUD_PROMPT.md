@@ -79,6 +79,12 @@ the source of truth.
        c. `position_registry.remove_position(market_id, reason="manual_close")`.
        d. Append a row to the current month's `state/YYYY-MM/trades.jsonl`
           with `status: "MANUAL_CLOSE"`.
+       e. Push a notification so the operator sees it on their phone:
+          ```
+          from scripts.notify import notify_closed
+          notify_closed(question=pos["question"], side=pos["side"],
+                        size=pos["size"], reason=row.get("reason",""))
+          ```
    - Delete `state/pending_actions.jsonl` when all rows are processed.
 
 ## 2 — Scan
@@ -193,6 +199,14 @@ Print a final summary:
 - Current bankroll
 - Current open positions count
 - Commit SHA pushed
+
+Then send an end-of-run push digest to the operator:
+
+```
+python -m scripts.notify --summary
+```
+
+This is a silent no-op if `NTFY_TOPIC` isn't set, so it's safe to always run.
 
 Then exit. Do not loop, do not start a second cycle.
 ```
