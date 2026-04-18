@@ -48,5 +48,15 @@
     "p_model_at_entry": 0.27,
     "entered_at": "2026-04-18T08:07:05.691868+00:00",
     "expires_at": ""
+  },
+  "Iq0OnOp0At": {
+    "market_id": "Iq0OnOp0At",
+    "question": "Iran agrees to surrender enriched uranium stockpile by April 30? [Polymarket]",
+    "side": "NO",
+    "entry_price": 0.37429695340586433,
+    "size": 54.99,
+    "p_model_at_entry": 0.13,
+    "entered_at": "2026-04-18T08:07:07.150837+00:00",
+    "expires_at": ""
   }
 }
