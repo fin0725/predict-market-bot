@@ -1,0 +1,1 @@
+{"action": "close_position", "market_id": "8R52Cn0nAq", "reason": "Structural skip missed by concurrent-run bug; fight postponed past market close, market will resolve N/A. Close now to free M$55.25 exposure rather than hold through N/A resolution."}

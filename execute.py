@@ -24,6 +24,7 @@ from clients.factory import get_client
 from validate_risk import TradeProposal, check_trade, print_risk_report
 import position_registry
 import bankroll
+import do_not_trade
 from scripts.log_paths import trades_path, ensure_current_month_dir
 from scripts.notify import notify_placed
 
@@ -58,12 +59,34 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
 
     # 1. Skip flag
     if prediction.get("skip_trade"):
+        skip_reason = prediction.get("skip_reason", "skip_trade=true")
         row = {
             "market_id": market_id, "question": question, "status": "SKIPPED",
-            "reason": prediction.get("skip_reason", "skip_trade=true"),
-            "logged_at": _utc_now(),
+            "reason": skip_reason, "logged_at": _utc_now(),
         }
         _record_trade(row)
+
+        # Backstop: if the skip reason sounds structural (postponed, cancelled,
+        # N/A, ambiguous, resolves MKT), add to do_not_trade so the next run
+        # doesn't re-research and place a bet. Uses market close_time as the
+        # expiry; falls back to 30 days if close_time isn't fetchable. Claude
+        # is also instructed to call this explicitly, this is belt-and-suspenders.
+        if do_not_trade.is_structural_reason(skip_reason):
+            until_iso = ""
+            try:
+                close_dt = get_client().get_market_close_time(market_id)
+                if close_dt:
+                    until_iso = close_dt.isoformat()
+            except Exception:
+                pass
+            if not until_iso:
+                until_iso = (
+                    datetime.now(timezone.utc) + timedelta(days=30)
+                ).isoformat()
+            do_not_trade.add(
+                market_id, reason=skip_reason, until=until_iso,
+                added_by="execute_py_backstop",
+            )
         return row
 
     # 2. Already held

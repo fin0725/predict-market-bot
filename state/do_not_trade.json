@@ -1,0 +1,9 @@
+{
+  "8R52Cn0nAq": {
+    "reason": "Fight postponed past April 24 market close; market resolves N/A — identified in 2026-04-18T00:13 run but ignored by 12:32 run due to no persistence",
+    "skip_type": "structural",
+    "until": "2026-05-15T00:00:00+00:00",
+    "added_by": "manual_seed_2026-04-19",
+    "added_at": "2026-04-19T00:00:00+00:00"
+  }
+}

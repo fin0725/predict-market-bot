@@ -358,10 +358,12 @@ import argparse
 import json as _json
 
 from position_registry import is_held
+import do_not_trade
 
 
 def run_scan(top: int = 10) -> list:
-    """Fetch, filter, rank, and return the top N markets (excluding held positions)."""
+    """Fetch, filter, rank, and return the top N markets (excluding held positions
+    and anything currently on the structural do-not-trade list)."""
     raw = fetch_markets(limit=CONFIG["fetch_limit"])
     if not raw:
         return []
@@ -371,8 +373,18 @@ def run_scan(top: int = 10) -> list:
     analysed = detect_anomalies(filtered)
     ranked = rank_markets(analysed)
 
-    # Filter out positions we already hold
-    ranked = [m for m in ranked if not is_held(m["id"])]
+    # Filter out positions we already hold + markets flagged as structurally
+    # non-tradeable by a prior run (e.g. postponed fight, ambiguous question).
+    # Claude sees these downstream only if the operator manually removes the
+    # entry or the `until` date passes.
+    blocked_before = len(ranked)
+    ranked = [
+        m for m in ranked
+        if not is_held(m["id"]) and not do_not_trade.is_blocked(m["id"])
+    ]
+    blocked_count = blocked_before - len(ranked)
+    if blocked_count:
+        print(f"[SCAN] Filtered {blocked_count} markets via do_not_trade list")
 
     # Side effects: still log to CSV and write summary JSON for backwards compat
     save_to_csv(ranked, CONFIG["log_file"])

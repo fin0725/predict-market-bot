@@ -178,6 +178,32 @@ Set `skip_trade: true` and populate `skip_reason` if:
 - `sources_used < 8`, or
 - the question is unresolvable / ambiguous / outside what you can honestly assess.
 
+**IMPORTANT — structural skips must persist.** If `skip_reason` describes a
+problem with the market itself (postponed past close, cancelled, resolves
+N/A / MKT / CANCEL, fundamentally ambiguous question, etc.) rather than
+a knowledge gap, ALSO add an entry to `state/do_not_trade.json` so the
+next run's scanner filters this market out before it ever reaches you:
+
+```
+python -c "
+import do_not_trade
+do_not_trade.add(
+    market_id='<id>',
+    reason='<your skip_reason>',
+    until='<market.closeTime or 30 days from now, ISO 8601 UTC>',
+    added_by='cloud_run_$(date -u +%Y-%m-%dT%H:%MZ)',
+)
+"
+```
+
+Do NOT add epistemic skips ('only 5 sources', 'low confidence', 'edge too
+small') to do_not_trade — those can legitimately flip next cycle when news
+breaks or the market price moves. Epistemic skips stay in trades.jsonl only.
+
+execute.py has a regex backstop that auto-adds entries whose skip_reason
+matches structural keywords (postpone/cancel/n/a/ambiguous/resolves mkt),
+so if you forget, the system catches it — but explicit is better.
+
 After authoring each prediction, log it:
 ```
 python -c "from scripts.calibration import log_prediction; import json,sys; log_prediction(json.loads(sys.stdin.read()))" <<< '<json>'

@@ -36,6 +36,32 @@ def test_skips_when_skip_trade_true(fake_client, tmp_logs, sample_prediction):
     fake_client.place_order.assert_not_called()
 
 
+def test_structural_skip_auto_adds_to_do_not_trade(fake_client, tmp_logs, sample_prediction):
+    """Epistemic skips stay in trades.jsonl only; structural skips also land
+    in state/do_not_trade.json so the next run won't re-research."""
+    import do_not_trade
+
+    sample_prediction["skip_trade"] = True
+    sample_prediction["skip_reason"] = "Fight postponed past market close; resolves N/A"
+    result = execute.execute_prediction(sample_prediction)
+
+    assert result["status"] == "SKIPPED"
+    assert do_not_trade.is_blocked(sample_prediction["market_id"]) is True
+    entry = do_not_trade.load()[sample_prediction["market_id"]]
+    assert "postponed" in entry["reason"].lower()
+    assert entry["added_by"] == "execute_py_backstop"
+
+
+def test_epistemic_skip_does_not_add_to_do_not_trade(fake_client, tmp_logs, sample_prediction):
+    import do_not_trade
+
+    sample_prediction["skip_trade"] = True
+    sample_prediction["skip_reason"] = "Fewer than 8 sources gathered; edge too small (2.6%)"
+    execute.execute_prediction(sample_prediction)
+
+    assert do_not_trade.is_blocked(sample_prediction["market_id"]) is False
+
+
 def test_skips_when_already_held(fake_client, tmp_logs, sample_prediction):
     position_registry.add_position(
         market_id=sample_prediction["market_id"], question="Q?",

@@ -52,6 +52,27 @@ def test_run_scan_excludes_held_positions(monkeypatch, tmp_logs):
     assert "b" in ids
 
 
+def test_run_scan_excludes_do_not_trade_markets(monkeypatch, tmp_logs):
+    """Markets on the structural do-not-trade list must not surface to Claude,
+    even if they pass every other filter."""
+    import do_not_trade
+    from datetime import datetime, timezone, timedelta
+
+    monkeypatch.setattr(scanner, "fetch_markets", lambda limit: [
+        _market("mayweather"), _market("tradeable"),
+    ])
+    do_not_trade.add(
+        "mayweather",
+        reason="fight postponed past close; resolves N/A",
+        until=(datetime.now(timezone.utc) + timedelta(days=30)).isoformat(),
+        added_by="test",
+    )
+    result = scanner.run_scan(top=5)
+    ids = [m["id"] for m in result]
+    assert "mayweather" not in ids
+    assert "tradeable" in ids
+
+
 def test_diacritic_coinflip_is_blocked(monkeypatch, tmp_logs):
     """Regression: unicode-dodged novelty markets must still hit the blocklist.
 
