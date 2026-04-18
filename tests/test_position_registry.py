@@ -94,6 +94,56 @@ def test_cooldown_expires_after_window(tmp_logs):
         assert cooldown_active("m1") is False
 
 
+def test_remove_decrements_bankroll_exposure(tmp_logs):
+    """Regression for 2026-04-18 anomaly: manual close left exposure stale
+    at M$494.91 which blocked the WTI oil trade."""
+    import bankroll
+
+    state = bankroll.load_state()
+    state["current_exposure"] = 300.0
+    bankroll.save_state(state)
+
+    add_position(
+        market_id="m1", question="Q?", side="NO",
+        entry_price=0.5, size=120.0, p_model_at_entry=0.3,
+        expires_at="",
+    )
+    remove_position("m1", reason="manual_close")
+
+    state_after = bankroll.load_state()
+    assert state_after["current_exposure"] == pytest.approx(180.0)
+
+
+def test_remove_exposure_never_negative(tmp_logs):
+    """Belt-and-suspenders: decrement must clamp at zero if state drifted."""
+    import bankroll
+
+    state = bankroll.load_state()
+    state["current_exposure"] = 10.0
+    bankroll.save_state(state)
+
+    add_position(
+        market_id="m1", question="Q?", side="NO",
+        entry_price=0.5, size=100.0, p_model_at_entry=0.3,
+        expires_at="",
+    )
+    remove_position("m1", reason="manual_close")
+
+    assert bankroll.load_state()["current_exposure"] == 0.0
+
+
+def test_remove_missing_position_is_noop_for_exposure(tmp_logs):
+    """Removing a non-existent market_id must NOT touch exposure."""
+    import bankroll
+
+    state = bankroll.load_state()
+    state["current_exposure"] = 200.0
+    bankroll.save_state(state)
+
+    assert remove_position("missing_id", reason="manual_close") is None
+    assert bankroll.load_state()["current_exposure"] == 200.0
+
+
 def test_atomic_write_uses_temp_file(tmp_logs, monkeypatch):
     """Verify the registry uses temp+rename for safe writes."""
     seen_paths = []

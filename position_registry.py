@@ -68,11 +68,35 @@ def add_position(
 
 
 def remove_position(market_id: str, reason: str) -> Optional[Dict]:
+    """Remove an active position, start its cooldown, and decrement bankroll
+    exposure by the position's entry size.
+
+    Callers (resolve.py, manual-close flow) must NOT decrement exposure
+    separately — this function is the single source of truth. Before
+    2026-04-18 the manual-close path skipped the decrement, leaving
+    exposure stuck at stale values that blocked legitimate trades.
+    """
     positions = load_active_positions()
     removed = positions.pop(market_id, None)
     if removed is None:
         return None
     _atomic_write_json(REGISTRY_PATH, positions)
+
+    # Decrement bankroll exposure by the position's size. Imported lazily
+    # to avoid a circular import (bankroll doesn't depend on registry, but
+    # keeping the import here makes the dependency direction explicit).
+    try:
+        import bankroll
+        size = float(removed.get("size", 0.0) or 0.0)
+        if size > 0:
+            state = bankroll.load_state()
+            state["current_exposure"] = max(
+                0.0, float(state.get("current_exposure", 0.0)) - size,
+            )
+            bankroll.save_state(state)
+    except Exception as e:
+        # Never let a bankroll write failure block the position removal.
+        print(f"[WARN] remove_position: failed to decrement exposure: {e}")
 
     # Record cooldown
     cooldowns = _load_cooldowns()
