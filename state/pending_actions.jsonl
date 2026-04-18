@@ -1,5 +1,0 @@
-{"action": "close_position", "market_id": "G6Lj2ccHZyp8aHzwVchb", "reason": "close_too_far: 1718d > 15d cap (Andrew Tate verdict)", "requested_at": "2026-04-18T01:55:04.379086+00:00"}
-{"action": "close_position", "market_id": "tt0Uy260hp", "reason": "close_too_far: 257d > 15d cap (Iran regime 2026)", "requested_at": "2026-04-18T01:55:04.379419+00:00"}
-{"action": "close_position", "market_id": "nOXCmJFNsLx08PjOc4Qk", "reason": "close_too_far: 624d > 15d cap (AI political issue 2028)", "requested_at": "2026-04-18T01:55:04.379470+00:00"}
-{"action": "close_position", "market_id": "uCgZhL5udI", "reason": "close_too_far: 257d > 15d cap (Anthropic vs OpenAI 2026)", "requested_at": "2026-04-18T01:55:04.379511+00:00"}
-{"action": "close_position", "market_id": "O5N6AAz8QI", "reason": "close_too_far: 73d > 15d cap (Starmer out before July)", "requested_at": "2026-04-18T01:55:04.379548+00:00"}
