@@ -78,5 +78,15 @@
     "p_model_at_entry": 0.88,
     "entered_at": "2026-04-18T12:32:38.534417+00:00",
     "expires_at": ""
+  },
+  "sLtAudcPqO": {
+    "market_id": "sLtAudcPqO",
+    "question": "Will the WTI Crude Oil Spot Price be above $98 on April 20, 2026?",
+    "side": "NO",
+    "entry_price": 0.10333222782664027,
+    "size": 55.25,
+    "p_model_at_entry": 0.04,
+    "entered_at": "2026-04-19T00:33:41.517017+00:00",
+    "expires_at": ""
   }
 }
