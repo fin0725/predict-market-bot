@@ -38,6 +38,16 @@ the source of truth.
 5. The commit at Step 6 must only contain changes inside `state/`. If `git
    diff --cached` shows anything outside `state/`, unstage it with
    `git restore --staged <path>`.
+6. **NEVER close, liquidate, or "clean up" a position by calling
+   `client.place_order(...)` with the opposite side.** The 2026-04-18 and
+   2026-04-19 incidents were both caused by doing exactly this. The ONLY
+   allowed close path is `client.sell_shares()` inside the canonical script
+   `scripts/process_pending_actions.py` (see Step 5 below). Do not write your
+   own inline Python to close anything. Do not "help" by liquidating residual
+   shares you notice on Manifold. If a market looks wrong, SKIP it and report
+   in the final summary — a human will investigate.
+7. **Do not author `MANUAL_CLOSE` rows in `trades.jsonl` by hand.** That row
+   type is written exclusively by `scripts/process_pending_actions.py`.
 
 ## 0 — Environment
 
@@ -87,30 +97,20 @@ the source of truth.
    - Call `append_failure_row(date, question, predicted, outcome, loss=stub.get("size") or 0, category, lesson)`
      via Python for each entry.
    - Call `clear_pending()` when done.
-5. Process pending manual actions (written by the dashboard and picked up here):
-   - Read `state/pending_actions.jsonl` if it exists.
-   - For each row `{action: "close_position", market_id, reason, ...}`:
-       a. Look up the position in `position_registry.load_active_positions()`.
-       b. If found, SELL the shares via the dedicated sell endpoint:
-          ```
-          from clients.factory import get_client
-          client = get_client()
-          client.sell_shares(market_id, pos["side"])  # shares=None -> sell all
-          ```
-          DO NOT close by buying the opposite side — that path leaks residual
-          shares because entry and close AMM prices differ, and concurrent
-          runs compound the leak. `sell_shares` calls `/v0/market/{id}/sell`
-          which closes the holding exactly.
-       c. `position_registry.remove_position(market_id, reason="manual_close")`.
-       d. Append a row to the current month's `state/YYYY-MM/trades.jsonl`
-          with `status: "MANUAL_CLOSE"`.
-       e. Push a notification so the operator sees it on their phone:
-          ```
-          from scripts.notify import notify_closed
-          notify_closed(question=pos["question"], side=pos["side"],
-                        size=pos["size"], reason=row.get("reason",""))
-          ```
-   - Delete `state/pending_actions.jsonl` when all rows are processed.
+5. Process pending manual actions. This step is now a single command — do
+   NOT write inline Python for closing positions. The script handles
+   registry lookup, sell_shares call, exposure decrement, trade log row, and
+   notification atomically. It refuses to act on markets that aren't in
+   `active_positions.json` (guard against the 2026-04-19 hallucinated-close
+   incident).
+
+   ```
+   python scripts/process_pending_actions.py
+   ```
+
+   If the script reports `SELL_FAILED`, it leaves those actions in
+   `pending_actions.jsonl` for the next run to retry. Do not hand-edit the
+   file. Do not call `sell_shares` yourself outside this script.
 
 ## 2 — Scan
 

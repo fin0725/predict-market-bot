@@ -26,21 +26,15 @@ All commands assume CWD is the project root:
    - Use `classify_category(stub)` to suggest a category, but override based on your reading.
    - Call `append_failure_row(date=..., question=..., predicted=..., outcome=..., loss=stub.get("size") or 0, category=..., lesson=...)` for each entry.
    - Call `clear_pending()` when done.
-6. Process pending manual actions:
-   - Read `state/pending_actions.jsonl` if it exists.
-   - For each row of `action: close_position`:
-     a. Look up the position in `position_registry.load_active_positions()`.
-     b. If found, close the position by SELLING the shares — do not buy the
-        opposite side (that leaves residuals because entry and close prices
-        differ).
-        ```python
-        from clients.factory import get_client
-        client = get_client()
-        client.sell_shares(market_id, pos["side"])  # shares=None -> sell all
-        ```
-     c. Call `position_registry.remove_position(market_id, reason="manual_close")`.
-     d. Append a row to the current month's `trades.jsonl` with status `"MANUAL_CLOSE"`.
-   - When all rows processed, delete `state/pending_actions.jsonl`.
+6. Process pending manual actions. Single command — do NOT write inline
+   Python for closes:
+   ```bash
+   python scripts/process_pending_actions.py
+   ```
+   Hard rule: never call `place_order` with the opposite side as a "close"
+   (that was the 2026-04-18 and 2026-04-19 bug — it leaks residuals and
+   re-opens positions). The script is the ONLY allowed close path; it
+   refuses to act on markets not in `active_positions.json`.
 
 ## Step 1: Scan
 
