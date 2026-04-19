@@ -14,20 +14,23 @@ AI-powered prediction market trading bot. Claude is the "brain" for both web res
 
 ## Key files
 
-- [scanner.py](scanner.py) — fetches Manifold markets, filters held positions, supports `--top N --json`
-- [execute.py](execute.py) — gates: STOP file → already-held → cooldown (24h) → slippage (2pp) → risk check → limit order → exposure update
-- [resolve.py](resolve.py) — fetches outcomes, decrements `current_exposure`, queues post-mortems only when side wrong AND |delta| > 0.20
+- [scanner.py](scanner.py) — fetches Manifold markets, filters held positions **and `do_not_trade` blocked IDs**, supports `--top N --json`
+- [execute.py](execute.py) — gates: STOP file → already-held → cooldown (24h) → slippage (2pp) → risk check → limit order → exposure update. Also backstop-adds structural skip reasons to `do_not_trade.json`.
+- [resolve.py](resolve.py) — fetches outcomes, queues post-mortems only when side wrong AND |delta| > 0.20. (Exposure decrement lives in `remove_position` now.)
 - [validate_risk.py](validate_risk.py) — Kelly criterion + risk gates. Locked down by `tests/test_validate_risk.py`; only a human-reviewed commit with updated tests may change it. (On 2026-04-17 the first cloud routine discovered a real NO-side EV/Kelly bug and patched it live; correctness confirmed, regression tests added, cloud prompt now forbids any `.py` edits.)
 - [bankroll.py](bankroll.py) — replaces v1 portfolio.json
-- [position_registry.py](position_registry.py) — atomic writes (temp+rename), 24h cooldown after close
+- [position_registry.py](position_registry.py) — atomic writes (temp+rename), 24h cooldown after close. `remove_position` decrements `current_exposure`.
+- [do_not_trade.py](do_not_trade.py) — persistent structural-skip list (`state/do_not_trade.json`) with auto-expiry + regex classifier for `is_structural_reason()`.
 - [rotate_logs.py](rotate_logs.py) — monthly gzip archiving
-- [clients/](clients/) — `base.py` (ABC), `manifold.py` (live), `polymarket.py` (stub), `factory.py` (env-based)
+- [clients/](clients/) — `base.py` (ABC), `manifold.py` (live, includes `sell_shares` + `get_filled_bets`), `polymarket.py` (stub), `factory.py` (env-based)
 - [scripts/calibration.py](scripts/calibration.py) — JSONL v2 schema, Brier scoring, cross-month aggregation
 - [scripts/log_paths.py](scripts/log_paths.py) — centralized path resolution
-- [scripts/reddit_fetch.py](scripts/reddit_fetch.py), [scripts/rss_fetch.py](scripts/rss_fetch.py) — raw data CLIs (Claude consumes)
+- [scripts/reddit_fetch.py](scripts/reddit_fetch.py), [scripts/rss_fetch.py](scripts/rss_fetch.py) — raw data CLIs (Claude consumes). RSS uses stdlib only (no feedparser).
+- [scripts/cleanup_phantom_residuals.py](scripts/cleanup_phantom_residuals.py) — reconciles Manifold holdings vs local `active_positions.json`; dry-run by default, `--execute` sells orphans
 - [dashboard/](dashboard/) — FastAPI + HTMX at 127.0.0.1:8080, Stop/Resume/ForceScan/Close, ETag caching
 - [run_dashboard.py](run_dashboard.py) — dashboard launcher
-- `.claude/skills/polybot-run/SKILL.md` — full orchestration prompt
+- `.claude/skills/polybot-run/SKILL.md` — local orchestration prompt
+- `.claude/skills/polybot-run/CLOUD_PROMPT.md` — cloud-adapted variant pasted into the Routine (concurrency lock + sell_shares + do_not_trade instructions)
 
 ## Spec & plan
 
@@ -36,14 +39,73 @@ AI-powered prediction market trading bot. Claude is the "brain" for both web res
 
 ## Status
 
-**Complete:** All 7 implementation phases shipped. 105 tests passing across ~33 commits on `master`. Code review fixes all applied:
-- `current_exposure` decremented on resolve
-- `cooldown_active` enforced in execute
-- `place_order` uses `limit_prob` (Manifold `limitProb`)
-- `get_open_positions` filter inverted bug fixed
-- `_enqueue_postmortem` includes `p_market_at_pred`
+**Complete:** All 7 implementation phases shipped. Cloud routine live — currently 192 tests on `master`, running every 6h.
+
+**⚠ PAPER_TESTING PIN — revert before real-money migration:**
+- `BANKROLL["max_exposure_pct"] = 0.75` in `scripts/validate_risk.py` (was 0.50). Raised 2026-04-19 so the bot can fill its 15-position slot on paper. Per-position cap (0.05) and drawdown cap (0.08) stay at real-money values. Test `test_exposure_cap_is_pinned_at_paper_testing_value` will fail loudly if this changes silently.
 
 **Deferred (low priority):** STOP file CWD-relative path; MKT resolution Brier scoring (cascading edge case).
+
+## 2026-04-18/19 incident — post-mortem fixes shipped
+
+**What went wrong (2026-04-18):** Two cloud routines (a "killed" UI run + a manually-triggered retry) both executed `pending_actions.jsonl` concurrently, double-closing ~5 positions by buying the opposite side. AMM price drift between entry and close left ~M$322 of phantom/residual shares on Manifold that local state no longer tracked.
+
+**Root causes found + fixed (commits `50568c2` → `e0e54ba`):**
+
+1. **Wrong close mechanism.** Positions were being closed by buying the opposite outcome. At a different AMM price than entry, this leaks residual shares.
+   **Fix:** Added `sell_shares(market_id, side)` to [clients/base.py](clients/base.py) + [clients/manifold.py](clients/manifold.py) (calls `POST /v0/market/{id}/sell`). [.claude/skills/polybot-run/CLOUD_PROMPT.md](.claude/skills/polybot-run/CLOUD_PROMPT.md) + `SKILL.md` both updated to use it for manual closes.
+
+2. **No concurrency lock between cloud runs.** Fresh clone per run, so no filesystem-based lock works.
+   **Fix:** Git-committed marker file `state/run_in_progress.marker` with 2h TTL. Step 0.5 of [CLOUD_PROMPT.md](.claude/skills/polybot-run/CLOUD_PROMPT.md) pulls → checks marker age → commits + pushes marker → exits cleanly if the push races and loses. Step 6 deletes the marker at the end.
+
+3. **`remove_position` didn't decrement `current_exposure`.** Manual closes leaked exposure, slowly starving the 50%-of-bankroll cap.
+   **Fix:** [position_registry.py](position_registry.py) `remove_position` now calls `bankroll.save_state` to decrement. [resolve.py](resolve.py) had its now-duplicate decrement removed.
+
+4. **RSS broken on cloud.** `feedparser` depends on `sgmllib3k` which isn't on PyPI in the cloud env.
+   **Fix:** [scripts/rss_fetch.py](scripts/rss_fetch.py) rewritten stdlib-only (`xml.etree.ElementTree` + `email.utils.parsedate_to_datetime`), handles RSS 2.0 + Atom. `feedparser==6.0.11` removed from `requirements.txt`.
+
+5. **Structural skips didn't persist across runs.** Mayweather-vs-Tyson was skipped on 2026-04-18T00:13 ("fight postponed, resolves N/A") but re-traded at 12:32 because the next run had no memory of the decision.
+   **Fix:** New module [do_not_trade.py](do_not_trade.py) with `state/do_not_trade.json` backing file. Persists only **structural** skips (postponed/cancelled/N/A/ambiguous/resolves MKT) via regex classifier; epistemic skips ("low confidence", "edge too small") still re-research next cycle. Auto-expires entries past their `until` date. Two-layer defense:
+     - [scanner.py](scanner.py) filters blocked IDs before ranking (never reaches Claude)
+     - [execute.py](execute.py) backstop auto-adds structural skip reasons even if Claude forgets to call `do_not_trade.add()`
+   - [CLOUD_PROMPT.md](.claude/skills/polybot-run/CLOUD_PROMPT.md) step 4 instructs Claude to call `do_not_trade.add()` explicitly when authoring structural skips.
+
+6. **Phantom position cleanup.** Built [scripts/cleanup_phantom_residuals.py](scripts/cleanup_phantom_residuals.py) to reconcile Manifold-held shares vs local `active_positions.json` via `get_filled_bets`. Dry-run / `--execute` modes. Recovered ~M$320 from 5 markets; matched-pair residuals left to auto-redeem at close (they're free money at resolution).
+
+7. **Bankroll resync.** `state/bankroll.json` manually set to M$1105 to match real Manifold net worth after cleanup. No auto-reconciliation with Manifold balance — explicitly decided against (YAGNI; manual trading is not the user's pattern, emergency hatches already exist).
+
+**Seeded for cleanup:**
+- `state/do_not_trade.json` has Mayweather (`8R52Cn0nAq`) blocked until 2026-05-15
+- `state/pending_actions.jsonl` has the Mayweather close queued for the next cloud run
+
+**New test coverage added in this window:**
+- `test_clients_manifold.py` (+6 for sell_shares + get_filled_bets)
+- `test_clients_polymarket.py` (+2 NotImplementedError)
+- `test_cleanup_phantom_residuals.py` (5 new)
+- `test_position_registry.py` (+3 for exposure decrement)
+- `test_rss_fetch_cli.py` (rewritten, 7 tests)
+- `test_do_not_trade.py` (24 new)
+- `test_scanner.py` (+1 for do_not_trade filter)
+- `test_execute.py` (+2 for structural vs epistemic backstop)
+
+**Decisions explicitly declined (user said "do nothing"):**
+- Tiered edge floor for tail markets (95%+ probability). Current flat 4% edge floor stays.
+- Auto-reconciliation of manual Manifold activity. `cleanup_phantom_residuals.py` is the escape hatch.
+
+## 2026-04-19 — resolve wiring + exposure cap + dashboard filter
+
+**Diagnosed while investigating pinned-near-50% exposure.** Three bugs, one commit bundle (`d6257dc`) + a calibration follow-up (`894414c`).
+
+1. **Resolve step was never invoked.** CLOUD_PROMPT.md had scan→predict→execute→commit but no resolve call anywhere. Positions that settled on Manifold stayed as phantom entries in `active_positions.json` forever, eating exposure budget. Hawks vs Knicks (`s5ELgZt8cA`) won at 01:01Z on 2026-04-19 but still occupied M$52 of exposure at the 06:16Z run. **Fix:** Added Step 5.5 to both `CLOUD_PROMPT.md` and `SKILL.md` running `python resolve.py` before the state commit. Catch-up run cleared the Hawks position and populated `performance.md` with first Brier data.
+
+2. **Exposure cap raised 0.50 → 0.75 for paper testing.** 15 positions × 5% per-position cap = 75% worst-case, so the old 50% cap meant the bot could never fill its 15 slots. Added `BANKROLL["max_exposure_pct"]` config key with `PAPER_TESTING: revert to 0.50 before real-money migration` comment. `test_exposure_cap_is_pinned_at_paper_testing_value` locks in the value. Per-position (0.05) and drawdown (0.08) unchanged — those stay at real-money values.
+
+3. **Dashboard "Closed Trades" overcounted.** `get_closed_trades()` in `dashboard/data_loader.py` returned every resolved prediction, including SKIPPED and BLOCKED ones + duplicates from same-market re-predictions. Bitcoin $78K appeared as a closed trade despite never reaching execute.py. **Fix:** filter now requires `outcome set AND not skip_trade AND market_id has a PLACED row in trades.jsonl`.
+
+4. **Calibration expanded (follow-up `894414c`).** `compute_metrics()` previously excluded every `skip_trade=true` prediction from Brier, throwing away valid signal. Now includes them iff `confidence != VERY_LOW` — Claude's own flag for "this p_model is a guess". Live metrics jumped from 2 samples to 4 (resolved_count: 2→4, win_rate: 50%→75%).
+
+**Decisions declined (user said "hold off"):**
+- Restoring 50% cap after April-30 markets resolve. Revisit once calibration ≥30 samples.
 
 ## Cloud deployment — Claude Code Routines (decided path)
 
