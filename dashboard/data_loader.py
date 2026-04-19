@@ -101,10 +101,32 @@ def get_recent_activity(limit: int = 10) -> List[Dict]:
 
 
 def get_closed_trades() -> List[Dict]:
+    """Return resolved predictions that were backed by an actual PLACED trade.
+
+    Previously this returned every resolved prediction record, which made the
+    dashboard overcount: SKIPPED and BLOCKED predictions showed up as "Closed
+    Trades" even though no position was ever opened, and the same market could
+    appear multiple times (once per run Claude predicted on it) because
+    record_resolution() back-fills outcome on every past prediction matching
+    the market_id.
+
+    Filter: outcome is set AND skip_trade is false AND the market_id appears
+    in trades.jsonl with status=PLACED somewhere in history.
+    """
+    placed_mids = set()
+    for path in _iter_trade_files():
+        for r in _read_jsonl(path):
+            if r.get("status") == "PLACED":
+                placed_mids.add(r["market_id"])
+
     out = []
     for path in _iter_all_prediction_files():
         for r in _read_jsonl(path):
-            if r.get("outcome") is not None:
+            if (
+                r.get("outcome") is not None
+                and not r.get("skip_trade")
+                and r.get("market_id") in placed_mids
+            ):
                 out.append(r)
     out.sort(key=lambda r: r.get("resolved_at", ""), reverse=True)
     return out

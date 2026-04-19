@@ -25,6 +25,12 @@ BANKROLL = {
     "max_drawdown_pct"  : 0.08,     # Block all trades if drawdown > 8%
     "kelly_fraction"    : 0.25,     # Use quarter-Kelly (conservative)
     "min_edge"          : 0.04,     # Minimum edge to consider trading (4%)
+    # PAPER_TESTING: revert to 0.50 before real-money migration.
+    # Raised from 0.50 → 0.75 on 2026-04-19 so the bot can actually fill
+    # its 15-position slot on paper (15 * 5% = 75% worst-case). Per-position
+    # cap (max_position_pct=0.05) and drawdown cap (0.08) unchanged — those
+    # are the real-money-safety rules.
+    "max_exposure_pct"  : 0.75,
 }
 
 
@@ -147,13 +153,14 @@ def check_trade(proposal: TradeProposal) -> RiskResult:
         )
 
     # ── 4. EXPOSURE CHECK ────────────────────────────────────
-    #    New position must not push total exposure over 50% of bankroll
-    max_total_exposure = br * 0.50
+    #    New position must not push total exposure over the cap.
+    max_exposure_pct = BANKROLL["max_exposure_pct"]
+    max_total_exposure = br * max_exposure_pct
     new_exposure = proposal.current_exposure + rec_size
     if new_exposure > max_total_exposure:
         failures.append(
             f"EXPOSURE_FAIL: Total exposure {round(new_exposure,2)} would exceed "
-            f"50% bankroll cap ({round(max_total_exposure,2)})"
+            f"{int(max_exposure_pct*100)}% bankroll cap ({round(max_total_exposure,2)})"
         )
     elif new_exposure > max_total_exposure * 0.85:
         warnings.append(f"EXPOSURE_WARN: Approaching max exposure ({round(new_exposure/max_total_exposure*100,1)}%)")

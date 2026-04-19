@@ -119,6 +119,19 @@ python execute.py --prediction-file /tmp/polybot_preds_YYYYMMDD_HHMM.json
 
 `execute.py` runs the risk check and places trades. Read the output for the per-prediction status.
 
+## Step 5.5: Resolve settled markets
+
+Must run every cycle. Removes resolved positions from `active_positions.json`,
+starts the 24h cooldown, decrements `current_exposure`, and regenerates
+`state/performance.md` with Brier score + win rate.
+
+```bash
+python resolve.py
+```
+
+Skipping this step leaves resolved positions as phantom entries that eat
+position slots and exposure budget forever.
+
 ## Step 6: Report
 
 Print a final summary including:

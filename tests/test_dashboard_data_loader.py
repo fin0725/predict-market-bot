@@ -68,10 +68,74 @@ def test_get_closed_trades_filters_resolved(tmp_logs):
         "edge": 0.2, "side": "YES", "confidence": "HIGH", "sources_used": 10,
         "skip_trade": False,
     })
+    _write_trade({"market_id": "m1", "status": "PLACED", "side": "YES",
+                  "size": 100, "logged_at": "2026-04-17T10:00:00Z"})
     record_resolution("m1", outcome=1)
     closed = get_closed_trades()
     assert len(closed) == 1
     assert closed[0]["outcome"] == 1
+
+
+def test_get_closed_trades_excludes_skipped_predictions(tmp_logs):
+    """A SKIPPED prediction that later resolves must not appear as a closed
+    trade — nothing was actually traded. Regression for the 2026-04-19
+    dashboard-overcount bug where Bitcoin $78K appeared as a closed trade
+    despite never reaching execute.py."""
+    log_prediction({
+        "market_id": "m_skip", "question": "Skipped market",
+        "p_model": 0.8, "p_market": 0.5, "edge": 0.3, "side": "YES",
+        "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": True, "skip_reason": "edge too small",
+    })
+    record_resolution("m_skip", outcome=1)
+    closed = get_closed_trades()
+    assert all(c["market_id"] != "m_skip" for c in closed), (
+        f"skipped prediction leaked into closed trades: {closed}"
+    )
+
+
+def test_get_closed_trades_excludes_blocked_predictions(tmp_logs):
+    """A prediction that was logged but BLOCKED by execute.py (risk gate,
+    slippage, etc.) must not appear — no PLACED row ever existed."""
+    log_prediction({
+        "market_id": "m_blocked", "question": "Blocked market",
+        "p_model": 0.8, "p_market": 0.5, "edge": 0.3, "side": "YES",
+        "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": False,
+    })
+    _write_trade({"market_id": "m_blocked", "status": "BLOCKED",
+                  "reason": "EXPOSURE_FAIL",
+                  "logged_at": "2026-04-17T10:00:00Z"})
+    record_resolution("m_blocked", outcome=1)
+    closed = get_closed_trades()
+    assert all(c["market_id"] != "m_blocked" for c in closed)
+
+
+def test_get_closed_trades_dedupes_market_with_placed_plus_skipped(tmp_logs):
+    """When Claude predicts the same market in two runs — once PLACED,
+    once SKIPPED — only the placed prediction should surface. Regression
+    for Hawks vs Knicks appearing twice on 2026-04-19."""
+    # Run 1: Claude predicts and execute PLACES the trade.
+    log_prediction({
+        "market_id": "m_dup", "question": "Dup market",
+        "p_model": 0.27, "p_market": 0.89, "edge": -0.62, "side": "NO",
+        "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": False,
+    })
+    _write_trade({"market_id": "m_dup", "status": "PLACED", "side": "NO",
+                  "size": 52, "logged_at": "2026-04-18T08:07:00Z"})
+    # Run 2: Claude predicts again but skip_trade=true (position already held).
+    log_prediction({
+        "market_id": "m_dup", "question": "Dup market",
+        "p_model": 0.32, "p_market": 0.89, "edge": -0.57, "side": "NO",
+        "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": True, "skip_reason": "already held",
+    })
+    record_resolution("m_dup", outcome=0)
+    closed = get_closed_trades()
+    matching = [c for c in closed if c["market_id"] == "m_dup"]
+    assert len(matching) == 1, f"Expected 1 row, got {len(matching)}: {matching}"
+    assert matching[0]["p_model"] == 0.27  # the non-skipped one
 
 
 def test_get_all_predictions_returns_traded_and_skipped(tmp_logs):

@@ -221,6 +221,23 @@ python execute.py --prediction-file /tmp/polybot_preds.json
 cooldown, slippage) and places surviving orders. Read its output for the
 per-prediction disposition.
 
+## 5.5 — Resolve settled markets
+
+Must run every cycle. This step:
+ - fetches live status for every open prediction across month folders
+ - removes resolved positions from `state/active_positions.json`
+ - starts the 24h cooldown + decrements `current_exposure`
+ - queues post-mortems for wrong-direction calls with |delta| > 0.20
+ - regenerates `state/performance.md` with Brier score + win rate
+
+```
+python resolve.py
+```
+
+If this step is skipped, resolved positions become phantom entries that eat
+position slots and exposure budget forever — which is exactly what happened
+between 2026-04-18 and 2026-04-19 before this step was added. Never omit.
+
 ## 6 — Commit state back to the remote + release lock
 
 This is critical — without it, the next cloud run starts from stale state.
