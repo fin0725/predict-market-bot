@@ -92,8 +92,32 @@ def record_resolution(market_id: str, outcome: int) -> Optional[Dict]:
     return None
 
 
+def _is_valid_calibration_sample(r: Dict) -> bool:
+    """A prediction counts toward calibration metrics if Claude made a real
+    probability commit — regardless of whether the bot actually traded.
+
+    This includes skip_trade=true predictions where the skip was a trade-rule
+    decision (edge too small, already held, cooldown) rather than a data
+    problem ("hyper-personal, 0 sources, I'm guessing").
+
+    Rule: accept if confidence is not VERY_LOW. Claude's own `confidence`
+    field is the canonical signal for whether p_model is a real commit; when
+    Claude writes VERY_LOW it's explicitly flagging the probability as a
+    guess (typically paired with sources_used=0 and a "can't research" skip
+    reason). Any other confidence level (LOW / MEDIUM / HIGH) means Claude
+    stands behind the number, which is exactly the signal calibration needs.
+    """
+    return r.get("confidence", "").upper() != "VERY_LOW"
+
+
 def compute_metrics() -> Dict:
-    """Aggregate metrics across all months."""
+    """Aggregate metrics across all months.
+
+    Includes skip_trade=true predictions in the calibration sample when they
+    represent a real probability commit (see _is_valid_calibration_sample).
+    Before 2026-04-19 this excluded all skipped predictions — throwing out
+    valid calibration signal from "edge too small" and "already held" skips.
+    """
     resolved = []
     open_count = 0
     skipped_count = 0
@@ -101,6 +125,13 @@ def compute_metrics() -> Dict:
         for r in _read_jsonl(path):
             if r.get("skip_trade"):
                 skipped_count += 1
+                # Skipped predictions may still be valid calibration samples
+                # if the skip was about the trade rule, not the probability.
+                if not _is_valid_calibration_sample(r):
+                    continue
+                if r.get("outcome") is None:
+                    continue
+                resolved.append(r)
                 continue
             if r.get("outcome") is None:
                 open_count += 1

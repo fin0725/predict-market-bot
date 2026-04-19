@@ -85,6 +85,96 @@ def test_compute_metrics_with_resolutions(tmp_logs):
     assert m["brier_score"] == pytest.approx(expected_brier)
 
 
+def test_skipped_prediction_with_high_confidence_counts_in_brier(tmp_logs):
+    """A skip_trade=true prediction where Claude committed to a real p_model
+    (HIGH confidence, sources >= 8) should still count in calibration metrics.
+    This is valuable signal about Claude's probability calibration regardless
+    of whether the bot placed a trade."""
+    log_prediction({
+        "market_id": "m_skip", "question": "Edge too small but confident",
+        "p_model": 0.96, "p_market": 0.95, "edge": 0.01, "side": "YES",
+        "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": True, "skip_reason": "edge too small",
+    })
+    record_resolution("m_skip", outcome=1)
+    m = compute_metrics()
+    assert m["resolved_count"] == 1
+    assert m["brier_score"] == pytest.approx((0.96 - 1) ** 2)
+
+
+def test_very_low_confidence_skip_excluded_from_brier(tmp_logs):
+    """VERY_LOW confidence means Claude explicitly flagged p_model as a guess.
+    Including it would pollute Brier with noise. Must be excluded regardless
+    of skip_reason or source count."""
+    log_prediction({
+        "market_id": "m_noisy", "question": "Hyper-personal event",
+        "p_model": 0.4, "p_market": 0.4, "edge": 0.0, "side": "NO",
+        "confidence": "VERY_LOW", "sources_used": 0,
+        "skip_trade": True, "skip_reason": "0 external sources",
+    })
+    record_resolution("m_noisy", outcome=1)
+    m = compute_metrics()
+    assert m["resolved_count"] == 0, "VERY_LOW confidence must not pollute Brier"
+
+
+def test_medium_confidence_thin_sources_still_counts(tmp_logs):
+    """Claude's own confidence field is the gate; source count is not a
+    secondary filter. MEDIUM confidence with few sources still represents
+    a real probability commit."""
+    log_prediction({
+        "market_id": "m_thin", "question": "Thin research",
+        "p_model": 0.7, "p_market": 0.5, "edge": 0.2, "side": "YES",
+        "confidence": "MEDIUM", "sources_used": 3,
+        "skip_trade": True, "skip_reason": "insufficient research depth",
+    })
+    record_resolution("m_thin", outcome=1)
+    m = compute_metrics()
+    assert m["resolved_count"] == 1
+    assert m["brier_score"] == pytest.approx((0.7 - 1) ** 2)
+
+
+def test_mixed_placed_and_skipped_combined_in_brier(tmp_logs):
+    """Two non-skipped trades + one valid skipped prediction = 3 in sample."""
+    # Placed trade that won.
+    log_prediction({
+        "market_id": "m_placed_win", "question": "Q1",
+        "p_model": 0.8, "p_market": 0.5, "edge": 0.3, "side": "YES",
+        "confidence": "HIGH", "sources_used": 10, "skip_trade": False,
+    })
+    record_resolution("m_placed_win", outcome=1)
+    # Placed trade that lost.
+    log_prediction({
+        "market_id": "m_placed_lose", "question": "Q2",
+        "p_model": 0.7, "p_market": 0.5, "edge": 0.2, "side": "YES",
+        "confidence": "HIGH", "sources_used": 10, "skip_trade": False,
+    })
+    record_resolution("m_placed_lose", outcome=0)
+    # Valid skipped prediction (edge too small, but high confidence).
+    log_prediction({
+        "market_id": "m_skip_valid", "question": "Q3",
+        "p_model": 0.9, "p_market": 0.88, "edge": 0.02, "side": "YES",
+        "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": True, "skip_reason": "edge < 4%",
+    })
+    record_resolution("m_skip_valid", outcome=1)
+    # Noisy skipped (must be excluded).
+    log_prediction({
+        "market_id": "m_skip_noisy", "question": "Q4",
+        "p_model": 0.5, "p_market": 0.5, "edge": 0.0, "side": "NO",
+        "confidence": "VERY_LOW", "sources_used": 0,
+        "skip_trade": True, "skip_reason": "0 sources",
+    })
+    record_resolution("m_skip_noisy", outcome=1)
+
+    m = compute_metrics()
+    assert m["resolved_count"] == 3
+    # Win rate counts side-correct calls: m_placed_win (YES→1 ✓),
+    # m_placed_lose (YES→0 ✗), m_skip_valid (YES→1 ✓) → 2/3.
+    assert m["win_rate"] == pytest.approx(2 / 3)
+    expected_brier = ((0.8-1)**2 + (0.7-0)**2 + (0.9-1)**2) / 3
+    assert m["brier_score"] == pytest.approx(expected_brier)
+
+
 def test_write_performance_md_creates_file(tmp_logs):
     write_performance_md({
         "resolved_count": 0,
