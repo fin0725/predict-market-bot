@@ -340,7 +340,7 @@ main {
 }
 .activity li {
   display: grid;
-  grid-template-columns: 7.5rem 4.5rem 1fr auto;
+  grid-template-columns: 7.5rem 4.5rem minmax(0, 2fr) minmax(0, 1.5fr);
   gap: 1.5rem;
   padding: 1rem 0.5rem;
   border-bottom: var(--px) solid var(--line);
@@ -397,7 +397,9 @@ main {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--fg-muted);
-  white-space: nowrap;
+  text-align: right;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 /* ─── Tables ──────────────────────────────────────────────── */
