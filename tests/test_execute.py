@@ -169,3 +169,52 @@ def test_blocks_when_order_not_filled(fake_client, tmp_logs, sample_prediction):
     assert result["status"] == "BLOCKED"
     assert "NOT_FILLED" in result["reason"]
     assert not position_registry.is_held(sample_prediction["market_id"])
+
+
+# ---- prediction logging guardrail ----
+# Regression for the 2026-04-20 incident: cloud Claude was told to call
+# log_prediction() itself and skipped 4 of 6 calls in one run (including the
+# PLACED l5ttgczEut), leaving calibration blind. execute.py now logs
+# deterministically for every code path.
+
+def _read_preds_rows():
+    from scripts.log_paths import predictions_path
+    with open(predictions_path()) as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def test_placed_prediction_writes_predictions_row(fake_client, tmp_logs, sample_prediction):
+    execute.execute_prediction(sample_prediction)
+    rows = _read_preds_rows()
+    assert len(rows) == 1
+    assert rows[0]["market_id"] == sample_prediction["market_id"]
+    assert rows[0]["p_model"] == sample_prediction["p_model"]
+
+
+def test_skipped_prediction_writes_predictions_row(fake_client, tmp_logs, sample_prediction):
+    sample_prediction["skip_trade"] = True
+    sample_prediction["skip_reason"] = "Edge too small"
+    execute.execute_prediction(sample_prediction)
+    rows = _read_preds_rows()
+    assert len(rows) == 1
+    assert rows[0]["market_id"] == sample_prediction["market_id"]
+    assert rows[0]["skip_trade"] is True
+
+
+def test_blocked_prediction_writes_predictions_row(fake_client, tmp_logs, sample_prediction):
+    fake_client.get_market_price.return_value = 0.55  # slippage blocks it
+    execute.execute_prediction(sample_prediction)
+    rows = _read_preds_rows()
+    assert len(rows) == 1
+    assert rows[0]["market_id"] == sample_prediction["market_id"]
+
+
+def test_prediction_logging_is_idempotent(fake_client, tmp_logs, sample_prediction):
+    """If Claude upstream or a retry already logged the same open prediction,
+    execute.py must not duplicate it. log_prediction dedups on open market_id."""
+    from scripts.calibration import log_prediction
+
+    log_prediction(sample_prediction)  # simulate Claude pre-logging
+    execute.execute_prediction(sample_prediction)
+    rows = _read_preds_rows()
+    assert len(rows) == 1

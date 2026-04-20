@@ -204,10 +204,11 @@ execute.py has a regex backstop that auto-adds entries whose skip_reason
 matches structural keywords (postpone/cancel/n/a/ambiguous/resolves mkt),
 so if you forget, the system catches it — but explicit is better.
 
-After authoring each prediction, log it:
-```
-python -c "from scripts.calibration import log_prediction; import json,sys; log_prediction(json.loads(sys.stdin.read()))" <<< '<json>'
-```
+**Do not call `log_prediction()` yourself.** `execute.py` logs every
+prediction it receives to `state/YYYY-MM/predictions.jsonl` automatically
+(idempotent — dedups on open market_id). This is a 2026-04-20 lockdown:
+Claude was previously told to log each prediction manually and skipped 4 of
+6 calls in one cloud run, leaving calibration blind to a real M$55 trade.
 
 ## 5 — Risk Check & Execute
 

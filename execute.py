@@ -25,6 +25,7 @@ from validate_risk import TradeProposal, check_trade, print_risk_report
 import position_registry
 import bankroll
 import do_not_trade
+from scripts.calibration import log_prediction
 from scripts.log_paths import trades_path, ensure_current_month_dir
 from scripts.notify import notify_placed
 
@@ -52,6 +53,16 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
     p_model = prediction["p_model"]
     p_market_at_pred = prediction["p_market"]
     side = prediction["side"]
+
+    # Deterministic prediction log. Previously Claude called log_prediction()
+    # itself per CLOUD_PROMPT.md, but the 2026-04-20 00:26Z run placed M$55 on
+    # l5ttgczEut without writing a prediction row, leaving calibration blind.
+    # log_prediction is idempotent (dedups on open market_id) so this is safe
+    # even if older code paths or prompts still call it upstream.
+    try:
+        log_prediction(prediction)
+    except Exception:
+        pass
 
     # 0. Kill switch
     if os.path.exists("STOP"):

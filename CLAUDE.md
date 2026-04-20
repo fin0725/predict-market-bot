@@ -46,6 +46,32 @@ AI-powered prediction market trading bot. Claude is the "brain" for both web res
 
 **Deferred (low priority):** STOP file CWD-relative path; MKT resolution Brier scoring (cascading edge case).
 
+## 2026-04-20 — prediction logging moved out of Claude's hands
+
+**Trigger:** 00:26Z cloud run placed M$55.25 on `l5ttgczEut` (gas NO) but never wrote a `predictions.jsonl` row for it. 4 of 6 predictions from that run were missing — calibration would have been silently blind when gas resolves. Same deviation pattern as the close-bug: CLOUD_PROMPT.md instructed Claude to call `log_prediction()` itself after each prediction, and Claude in the cloud stopped after the first one.
+
+**Fix:**
+- [execute.py](execute.py) now calls `log_prediction(prediction)` at the top of `execute_prediction()` — runs deterministically in every code path (SKIPPED / BLOCKED / PLACED). `log_prediction` is idempotent (dedups on open market_id), so upstream calls are safe.
+- 4 backfilled rows in `state/2026-04/predictions.jsonl`: `l5ttgczEut` reconstructed with accurate p_model=0.025 from trade row (will count for Brier); 3 Bitcoin SKIPPED stubs marked `confidence=VERY_LOW` so calibration excludes them (p_model unrecoverable).
+- 4 new regression tests in [tests/test_execute.py](tests/test_execute.py) — one per code path plus an idempotency test guarding against double-log.
+- [CLOUD_PROMPT.md](.claude/skills/polybot-run/CLOUD_PROMPT.md) + [SKILL.md](.claude/skills/polybot-run/SKILL.md) now say explicitly: **do not call `log_prediction()` yourself**, execute.py handles it.
+- Tests: 203 passing (was 199).
+
+## 2026-04-19/20 — close-bug termination (commit `cfcfa86`)
+
+**Trigger:** 2026-04-19 12:34Z cloud run re-opened 5 long-dated YES positions (~M$275 total: Andrew Tate verdict, Iran regime 2026, AI 2028, Anthropic, Starmer) by interpreting stale `close_position` rows in `pending_actions.jsonl` as `place_order(YES, ...)` buys. Exact same mechanism as 2026-04-18. Root cause: CLOUD_PROMPT.md contained *inline Python* showing Claude how to close a position — prompts are suggestions, not guarantees, and Claude in the cloud deviated both times.
+
+**Fix (shipped `cfcfa86`):**
+- New deterministic script [scripts/process_pending_actions.py](scripts/process_pending_actions.py) — the ONLY allowed close path. Calls `sell_shares()` exclusively; refuses markets not in `active_positions.json` (`SKIP_NOT_HELD`); leaves `SELL_FAILED` actions in the queue for retry; writes `MANUAL_CLOSE` trade rows + decrements exposure + fires `notify_closed` atomically.
+- New regression test [tests/test_process_pending_actions.py](tests/test_process_pending_actions.py) — 7 tests, SpyClient pattern that raises `AssertionError` if `place_order` is ever called during a close flow. Test `test_close_for_unheld_market_skips_never_trades` is the specific guardrail for the 2026-04-19 incident surface.
+- Both [CLOUD_PROMPT.md](.claude/skills/polybot-run/CLOUD_PROMPT.md) and [SKILL.md](.claude/skills/polybot-run/SKILL.md) now have their inline-Python close blocks replaced with a single `python scripts/process_pending_actions.py` invocation.
+- Two new ABSOLUTE RULES in CLOUD_PROMPT.md: (#6) never close via `place_order(opposite_side)`; (#7) never author `MANUAL_CLOSE` rows in `trades.jsonl` by hand.
+- Tests: 199 passing. Live smoke test clean ("No pending actions"). Pushed to master; next cloud run (~18:24Z 2026-04-19) used the locked-down script.
+
+**Memory seeded:** `~/.claude/projects/.../memory/project_close_logic_in_scripts.md` — rule: any irreversible trade action (close, liquidate, emergency exit) must be a Python script. Claude's role is to invoke, never to author the trade call. Used by future sessions reviewing CLOUD_PROMPT.md/SKILL.md changes.
+
+**Residuals (user's choice, not acted on):** 5 hallucinated YES positions (~M$275) from the 12:34Z run remain on Manifold. Options: leave as lottery tickets, close via UI, or `python scripts/cleanup_phantom_residuals.py --execute`. Bankroll healthy (M$1327.45 net worth) so no forced action. `state/bankroll.json` not resynced — decided against it since manual trading isn't the pattern.
+
 ## 2026-04-18/19 incident — post-mortem fixes shipped
 
 **What went wrong (2026-04-18):** Two cloud routines (a "killed" UI run + a manually-triggered retry) both executed `pending_actions.jsonl` concurrently, double-closing ~5 positions by buying the opposite side. AMM price drift between entry and close left ~M$322 of phantom/residual shares on Manifold that local state no longer tracked.

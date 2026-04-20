@@ -97,11 +97,11 @@ Set `skip_trade: true` and `skip_reason` if:
 - `sources_used < 8`
 - The question is unresolvable, ambiguous, or about a topic you cannot honestly assess.
 
-After authoring each prediction, log it via Python:
-```python
-from scripts.calibration import log_prediction
-log_prediction(prediction_dict)
-```
+**Do not call `log_prediction()` yourself.** `execute.py` logs every
+prediction to `state/YYYY-MM/predictions.jsonl` automatically (idempotent).
+Previously Claude was asked to log manually and silently skipped 4 of 6
+calls in a cloud run (2026-04-20), blinding calibration to a real M$55
+trade — so this write now lives in Python.
 
 ## Step 4 + 5: Risk Check & Execute
 
