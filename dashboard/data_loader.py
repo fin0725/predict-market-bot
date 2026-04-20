@@ -93,12 +93,27 @@ def get_recent_activity(limit: int = 10) -> List[Dict]:
             })
     for path in _iter_trade_files():
         for r in _read_jsonl(path):
+            # Tag the row with the actual execute.py outcome (PLACED / SKIPPED
+            # / BLOCKED) instead of a generic "TRADE" — the tag was previously
+            # duplicated by the summary column, which made SKIPPED/BLOCKED
+            # rows look like bets.
+            status = (r.get("status") or "EXEC").upper()
+            side = r.get("side") or ""
+            size = r.get("size", 0) or 0
+            if status == "PLACED":
+                summary = f"{side} size {size}"
+            elif status == "SKIPPED":
+                summary = r.get("reason") or "skipped"
+            elif status == "BLOCKED":
+                summary = r.get("reason") or "blocked"
+            else:
+                summary = f"{status} {side} size {size}"
             events.append({
-                "type": "TRADE",
+                "type": status,
                 "ts": r.get("logged_at", ""),
                 "market_id": r.get("market_id"),
                 "question": r.get("question"),
-                "summary": f"{r.get('status')} {r.get('side', '')} size {r.get('size', 0)}",
+                "summary": summary,
             })
     events.sort(key=lambda e: e["ts"], reverse=True)
     return events[:limit]

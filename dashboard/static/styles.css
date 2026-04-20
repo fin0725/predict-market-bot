@@ -367,6 +367,22 @@ main {
   color: var(--fg-muted);
   border: var(--px) solid var(--line-strong);
 }
+.activity .type-placed {
+  color: var(--accent);
+  border: var(--px) solid var(--accent-deep);
+  background: var(--accent-soft);
+}
+.activity .type-skipped {
+  color: var(--fg-muted);
+  border: var(--px) solid var(--line);
+  opacity: 0.75;
+}
+.activity .type-blocked {
+  color: #d98585;
+  border: var(--px) solid #6a3030;
+  background: rgba(217, 133, 133, 0.08);
+}
+/* Fallback for legacy TRADE rows (pre-2026-04-20 data) */
 .activity .type-trade {
   color: var(--accent);
   border: var(--px) solid var(--accent-deep);

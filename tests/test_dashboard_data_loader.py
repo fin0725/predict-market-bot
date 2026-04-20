@@ -59,7 +59,9 @@ def test_get_recent_activity_blends_predictions_and_trades(tmp_logs):
     assert len(activity) >= 2
     types = [a["type"] for a in activity]
     assert "PRED" in types
-    assert "TRADE" in types
+    # Activity tags now use the concrete execute.py outcome
+    # (PLACED / SKIPPED / BLOCKED) rather than a generic "TRADE" label.
+    assert "PLACED" in types
 
 
 def test_get_closed_trades_filters_resolved(tmp_logs):
