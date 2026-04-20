@@ -108,5 +108,25 @@
     "p_model_at_entry": 0.5,
     "entered_at": "2026-04-19T12:33:18.744158+00:00",
     "expires_at": ""
+  },
+  "l5ttgczEut": {
+    "market_id": "l5ttgczEut",
+    "question": "Will US average gas price reach $4.300 in April, 2026?",
+    "side": "NO",
+    "entry_price": 0.08159745471076382,
+    "size": 55.25,
+    "p_model_at_entry": 0.025,
+    "entered_at": "2026-04-20T00:26:12.624274+00:00",
+    "expires_at": ""
+  },
+  "5ztuCIqnuL": {
+    "market_id": "5ztuCIqnuL",
+    "question": "Bitcoin 60000\u20ac at the end of april?",
+    "side": "YES",
+    "entry_price": 0.6706517888433688,
+    "size": 49.78,
+    "p_model_at_entry": 0.73,
+    "entered_at": "2026-04-20T00:26:13.161964+00:00",
+    "expires_at": ""
   }
 }
