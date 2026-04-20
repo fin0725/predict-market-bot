@@ -30,14 +30,16 @@
         {{ r.question }}
         {% if why %}<div class="why">{{ why }}</div>{% endif %}
       </td>
-      <td class="num right">{{ '%.3f'|format(r.p_model) }}</td>
-      <td class="num right mut">{{ '%.3f'|format(r.p_market) }}</td>
-      <td class="num right {% if r.edge > 0 %}pos{% elif r.edge < 0 %}neg{% endif %}">{{ '{:+.3f}'.format(r.edge) }}</td>
+      <td class="num right">{{ '%.3f'|format(r.p_model) if r.p_model is not none else '—' }}</td>
+      <td class="num right mut">{{ '%.3f'|format(r.p_market) if r.p_market is not none else '—' }}</td>
+      <td class="num right {% if r.edge and r.edge > 0 %}pos{% elif r.edge and r.edge < 0 %}neg{% endif %}">{{ '{:+.3f}'.format(r.edge) if r.edge is not none else '—' }}</td>
       <td>
         {% if r.skip_trade %}
           <span class="tag tag-skip" title="{{ r.skip_reason or 'skipped' }}">Skip</span>
-        {% else %}
+        {% elif r.side %}
           <span class="tag tag-{{ r.side|lower }}">{{ r.side }}</span>
+        {% else %}
+          <span class="tag">—</span>
         {% endif %}
       </td>
       <td class="chev-cell"><span class="chev" aria-hidden="true">▾</span></td>
