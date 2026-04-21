@@ -3,138 +3,68 @@ name: polybot-run
 description: Execute one full PolyBot trading cycle — pre-flight, scan, gather, predict, validate, execute, log. Invoked on a 6-hour cron schedule via Claude Code's /schedule.
 ---
 
-# PolyBot Trading Cycle
+# PolyBot Trading Cycle (local + cloud)
 
-You are running a scheduled prediction-market trading session for PolyBot v2.
-Follow these steps strictly and in order. Do not skip steps. Do not invent fields
-that are not in the documented schema. All trades are paper-money on Manifold Markets.
+You are running one PolyBot trading cycle. All lifecycle is deterministic
+Python; your job is research + prediction + post-mortem lesson prose.
 
-## Working Directory
+## Working directory
 
-All commands assume CWD is the project root:
-`/Users/fin/Documents/Claude/Projects/PolyBot/predict-market-bot/`
+Local Mac: `/Users/fin/Documents/Claude/Projects/PolyBot/predict-market-bot/`
+Cloud: the routine's fresh clone (CWD is already the repo root).
 
-## Pre-flight
+## Absolute rules
 
-1. Run `bash .claude/skills/polybot-run/check_kill_switch.sh`. If it exits non-zero, STOP the run immediately and report the kill-switch state.
-2. Read `references/failure_log.md`. Apply lessons from past failures to your reasoning later.
-3. Read `state/performance.md` if it exists. Note current calibration trends (overconfidence, weak categories).
-4. Read `state/active_positions.json`. These markets are blocked from re-entry.
-5. Process pending post-mortems:
-   - Run a Python snippet to read `state/pending_postmortems.jsonl` via `scripts/postmortem_writer.load_pending()`.
-   - For each entry, write a one-paragraph lesson explaining what went wrong and a one-line takeaway.
-   - Use `classify_category(stub)` to suggest a category, but override based on your reading.
-   - Call `append_failure_row(date=..., question=..., predicted=..., outcome=..., loss=stub.get("size") or 0, category=..., lesson=...)` for each entry.
-   - Call `clear_pending()` when done.
-6. Process pending manual actions. Single command — do NOT write inline
-   Python for closes:
-   ```bash
-   python scripts/process_pending_actions.py
-   ```
-   Hard rule: never call `place_order` with the opposite side as a "close"
-   (that was the 2026-04-18 and 2026-04-19 bug — it leaks residuals and
-   re-opens positions). The script is the ONLY allowed close path; it
-   refuses to act on markets not in `active_positions.json`.
+1. Your only writable artifacts are `state/run/preds.json` and
+   `state/run/lessons.json`. Do not modify any `.py`, test, config, or
+   committed file.
+2. If any step exits non-zero, stop immediately and report. Do not patch,
+   do not retry.
 
-## Step 1: Scan
-
-Run: `python scanner.py --top 8 --json`
-
-Parse the JSON output. This is a list of candidate markets, each with `id`, `question`, `probability`, `closeTime`, etc. Markets already held are pre-filtered.
-
-## Step 2: Gather (per market)
-
-For each candidate market (process sequentially, not in parallel — be polite to APIs):
-
-1. Craft 2-3 natural-language search queries based on the question. NOT keywords — full questions like "What is the latest probability of an EU AI Act vote before September 2026?".
-
-2. Use the Exa MCP tool (if available) for each query. Pick the top 3-5 most relevant URLs.
-
-3. Use WebFetch on the best URLs. Read the actual content. Extract specific facts (dates, quotes, numbers).
-
-4. Run: `python scripts/reddit_fetch.py --question "<question text>" --limit 5`. Parse the JSON output. Read titles + bodies + scores. NO sentiment is provided — you interpret.
-
-5. Run: `python scripts/rss_fetch.py --question "<question text>" --limit 8`. Read the headlines.
-
-## Step 3: Reason & Predict
-
-For each market, work through this framework IN WRITING before producing a probability:
-
-1. **Question parsing** — what specifically resolves YES? Timeframe? Objective vs subjective?
-2. **Base rate** — historical base rate from your training data (be specific: "Fed cut rates in 8 of 12 cycles within X months").
-3. **Evidence inventory** — list each relevant fact found, tagged `SUPPORTS_YES` / `SUPPORTS_NO` / `AMBIGUOUS` and `HIGH` / `MEDIUM` / `LOW` credibility.
-4. **Crowd signal** — what does Reddit reveal? Consensus or debate? Anchored on outdated info?
-5. **Bias check** — what could you be wrong about? What evidence are you underweighting?
-6. **Probability** — single number 0.01-0.99. Justify probabilities below 0.05 or above 0.95 explicitly.
-
-Output a JSON object per market:
-
-```json
-{
-  "market_id": "...",
-  "question": "...",
-  "p_model": 0.67,
-  "p_market": 0.49,
-  "edge": 0.18,
-  "side": "YES",
-  "confidence": "HIGH",
-  "reasoning": {
-    "base_rate": "...",
-    "key_evidence_for": ["..."],
-    "key_evidence_against": ["..."],
-    "crowd_signal": "...",
-    "bias_check": "...",
-    "final_reasoning": "..."
-  },
-  "sources_used": 24,
-  "skip_trade": false,
-  "skip_reason": null
-}
-```
-
-Set `skip_trade: true` and `skip_reason` if:
-- `confidence == "VERY_LOW"`
-- `sources_used < 8`
-- The question is unresolvable, ambiguous, or about a topic you cannot honestly assess.
-
-**Do not call `log_prediction()` yourself.** `execute.py` logs every
-prediction to `state/YYYY-MM/predictions.jsonl` automatically (idempotent).
-Previously Claude was asked to log manually and silently skipped 4 of 6
-calls in a cloud run (2026-04-20), blinding calibration to a real M$55
-trade — so this write now lives in Python.
-
-## Step 4 + 5: Risk Check & Execute
-
-Write all predictions to a temporary file `/tmp/polybot_preds_YYYYMMDD_HHMM.json` then run:
+## Step 0 — Install deps (Bash, before any Python)
 
 ```bash
-python execute.py --prediction-file /tmp/polybot_preds_YYYYMMDD_HHMM.json
+pip install -q -r requirements.txt
 ```
 
-`execute.py` runs the risk check and places trades. Read the output for the per-prediction status.
-
-## Step 5.5: Resolve settled markets
-
-Must run every cycle. Removes resolved positions from `active_positions.json`,
-starts the 24h cooldown, decrements `current_exposure`, and regenerates
-`state/performance.md` with Brier score + win rate.
+## Step 1 — Setup
 
 ```bash
-python resolve.py
+python scripts/routine_start.py
 ```
 
-Skipping this step leaves resolved positions as phantom entries that eat
-position slots and exposure budget forever.
+After step 1 returns, read `state/run/status.json`:
+  - `"state": "READY"` → proceed.
+  - `"state": "DISABLED"` or `"FAILED"` → print reason and stop.
+  - Non-zero exit → stop immediately.
 
-## Step 6: Report
+## Step 2 — Reason and produce JSON
 
-Print a final summary including:
-- Markets scanned
-- Predictions authored (count)
-- Skipped (count + reasons)
-- Trades placed (count + market questions)
-- Trades blocked (count + reasons)
-- Current bankroll
-- Current open positions count
+Read historical context: `references/failure_log.md`, `state/performance.md`.
 
-Then exit. Do not loop, do not start a second cycle.
+Read the run's working data: `state/run/markets.json`,
+`state/run/pending_postmortems.json`.
+
+For each post-mortem stub, write a lesson to the array in
+`state/run/lessons.json` (schema: `market_id`, `date`, `question`,
+`predicted`, `outcome` 0/1, `loss`, `category`, `lesson`).
+
+For each market, research (WebFetch + `scripts/reddit_fetch.py` +
+`scripts/rss_fetch.py`), reason through the framework, emit one prediction
+to the array in `state/run/preds.json` (schema: `market_id`, `question`,
+`p_model`, `p_market`, `edge`, `side` YES/NO, `confidence`, `reasoning`
+dict, `sources_used`, `skip_trade`, `skip_reason`).
+
+Set `skip_trade: true` with a non-empty `skip_reason` when confidence is
+VERY_LOW, sources < 8, or the question is unresolvable.
+
+## Step 3 — Finish
+
+```bash
+python scripts/routine_finish.py
+```
+
+Then read `state/run/report.json` and print the summary (outcomes,
+bankroll, open positions, post-mortem stats). Exit.
+
+Do not loop. Do not start a second cycle.

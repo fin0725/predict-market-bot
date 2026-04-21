@@ -1,0 +1,230 @@
+"""
+=============================================================
+  PolyBot — Routine start wrapper (cloud + local)
+=============================================================
+  Deterministic setup for a trading cycle. Writes `state/run/*`
+  files that Claude reads in the next prompt step.
+
+  Invariant: all state mutations happen here, never from Claude's
+  tool use. Claude only writes state/run/preds.json and lessons.json.
+=============================================================
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict
+
+RUN_DIR = "state/run"
+STATUS_PATH = "state/run/status.json"
+MARKER_PATH = "state/run_in_progress.marker"
+MARKER_TTL_SECONDS = 2 * 3600
+
+
+def _utc_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _run_git(*args: str, check: bool = True, cwd: str | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git", *args], check=check, capture_output=True, text=True, cwd=cwd
+    )
+
+
+def _marker_age_seconds(path: str) -> float | None:
+    try:
+        return datetime.now(timezone.utc).timestamp() - os.path.getmtime(path)
+    except OSError:
+        return None
+
+
+def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
+    """Attempt to acquire the git-committed run marker.
+
+    Returns {"acquired": True} on success.
+    On race loss or fresh-marker block returns
+    {"acquired": False, "reason": "..."} and leaves local branch = origin/master
+    (via HEAD~1 reset if we pushed a marker commit that got rejected).
+
+    When dry_run=True: skips the push entirely after creating the marker
+    commit locally, then resets HEAD~1 to clean up."""
+    # 1. Pull-rebase so we see the latest marker + any concurrent commits.
+    # --autostash tucks away any local modifications so pull --rebase never
+    # aborts on a dirty working tree (safe for both cloud and local runs).
+    _run_git("pull", "--rebase", "--autostash", "origin", "master", check=False)
+
+    age = _marker_age_seconds(MARKER_PATH)
+    if age is not None and age < MARKER_TTL_SECONDS:
+        return {
+            "acquired": False,
+            "reason": f"another run active (marker {int(age)}s old, < {MARKER_TTL_SECONDS}s TTL)",
+        }
+
+    # 2. Write fresh marker and commit it.
+    # Use pathspec-scoped commit so only MARKER_PATH is included, regardless
+    # of what else the developer may have staged in the index.
+    os.makedirs("state", exist_ok=True)
+    with open(MARKER_PATH, "w", encoding="utf-8") as f:
+        f.write(_utc_iso() + "\n")
+    _run_git("add", MARKER_PATH)
+    _run_git("commit", "-m", f"lock: run starting {_utc_iso()}", "--", MARKER_PATH)
+
+    if dry_run:
+        # Clean up the local-only marker commit so the branch matches origin.
+        _run_git("reset", "--hard", "HEAD~1")
+        return {"acquired": True, "dry_run": True}
+
+    # 3. Push — success takes the lock; rejection = race lost
+    push = _run_git("push", "origin", "master", check=False)
+    if push.returncode != 0:
+        # Surgical undo: drop exactly the marker commit we just made.
+        # DO NOT use "reset --hard origin/master" — on laptop invocations the
+        # developer may have unpushed legitimate commits before ours.
+        _run_git("reset", "--hard", "HEAD~1")
+        return {"acquired": False, "reason": "lock race lost (push rejected)"}
+
+    return {"acquired": True}
+
+
+def _atomic_write_json(path: str, obj: Any) -> None:
+    """Temp-file + rename so partial writes never leak to a reader."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, default=str)
+    os.replace(tmp, path)
+
+
+def write_status(state: str, **extra) -> None:
+    payload: Dict[str, Any] = {"state": state, **extra}
+    if "run_start" not in payload:
+        payload["run_start"] = _utc_iso()
+    _atomic_write_json(STATUS_PATH, payload)
+
+
+def wipe_and_init_run_dir() -> None:
+    """First action of every run: delete state/run/ and recreate it with
+    INITIALIZING status. Prevents stale READY files from being mistaken
+    for fresh output of the current run."""
+    if os.path.isdir(RUN_DIR):
+        shutil.rmtree(RUN_DIR)
+    os.makedirs(RUN_DIR, exist_ok=True)
+    write_status("INITIALIZING")
+
+
+def _check_kill_switch() -> str | None:
+    """Return a DISABLED reason string if the kill switch is tripped, else None."""
+    if os.path.exists("STOP"):
+        return "STOP file present"
+    if os.environ.get("POLYBOT_DISABLED") == "1":
+        return "POLYBOT_DISABLED=1"
+    return None
+
+
+def _configure_git_identity() -> None:
+    _run_git("config", "user.email", "polybot@noreply.local", check=False)
+    _run_git("config", "user.name", "PolyBot Routine", check=False)
+
+
+def _run_resolve() -> Dict[str, Any]:
+    from resolve import run_resolve
+    return run_resolve()
+
+
+def _run_pending_actions() -> Dict[str, Any]:
+    from scripts.process_pending_actions import run
+    return run()
+
+
+def _run_scan() -> list:
+    from scanner import run_scan
+    return run_scan(top=8)
+
+
+def _load_postmortems() -> list:
+    from scripts.postmortem_writer import load_pending
+    return load_pending()
+
+
+def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description="PolyBot routine start wrapper")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Validate + setup without network calls or pushing")
+    args, _ = parser.parse_known_args()
+    dry_run: bool = args.dry_run
+
+    try:
+        wipe_and_init_run_dir()
+
+        reason = _check_kill_switch()
+        if reason:
+            write_status("DISABLED", reason=reason)
+            print(f"[ROUTINE-START] DISABLED: {reason}")
+            return 0
+
+        if not os.environ.get("MANIFOLD_API_KEY"):
+            write_status("FAILED", reason="MANIFOLD_API_KEY missing")
+            print("[ROUTINE-START] FAILED: MANIFOLD_API_KEY missing")
+            return 1
+
+        _configure_git_identity()
+
+        lock = acquire_lock(dry_run=dry_run)
+        if not lock["acquired"]:
+            write_status("DISABLED", reason=lock["reason"])
+            print(f"[ROUTINE-START] DISABLED: {lock['reason']}")
+            return 0
+
+        if dry_run:
+            # Skip all network/IO steps; write empty stubs so finish --dry-run
+            # has consumable input files.
+            _atomic_write_json("state/run/markets.json", [])
+            _atomic_write_json("state/run/pending_postmortems.json", [])
+            write_status(
+                "READY",
+                markets_count=0,
+                postmortems_count=0,
+                resolve_summary={},
+                pending_actions_summary={},
+                dry_run=True,
+            )
+            print("[ROUTINE-START] READY (dry-run) — 0 markets, 0 postmortems")
+            return 0
+
+        resolve_summary = _run_resolve()
+        pending_summary = _run_pending_actions()
+        markets = _run_scan()
+        postmortems = _load_postmortems()
+
+        _atomic_write_json("state/run/markets.json", markets)
+        _atomic_write_json("state/run/pending_postmortems.json", postmortems)
+
+        write_status(
+            "READY",
+            markets_count=len(markets),
+            postmortems_count=len(postmortems),
+            resolve_summary=resolve_summary,
+            pending_actions_summary=pending_summary,
+        )
+        print(f"[ROUTINE-START] READY — {len(markets)} markets, {len(postmortems)} postmortems")
+        return 0
+
+    except Exception:
+        tb = traceback.format_exc()
+        traceback.print_exc()
+        try:
+            write_status("FAILED", reason=tb)
+        except Exception:
+            pass
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
