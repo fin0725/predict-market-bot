@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "pyOPUy9NEg",
+    "creatorId": "p3Z5xPfdZKNbZ0zJgxEADoRk6dz1",
+    "creatorUsername": "ShaneBo",
+    "creatorName": "Shane Bo",
+    "createdTime": 1775409652882,
+    "creatorAvatarUrl": "https://lh3.googleusercontent.com/a/ALm5wu2rc_WtEROJI-WxGtk8M53nrOcgmNnDNWuTaoFQ=s96-c",
+    "closeTime": 1777075140000,
+    "question": "Will COMEX Gold (June 2026) touch $5000.00 at any point before April 25, 2026?",
+    "slug": "will-comex-gold-june-2026-touch-500",
+    "url": "https://manifold.markets/ShaneBo/will-comex-gold-june-2026-touch-500",
+    "pool": {
+      "NO": 652.1312917159836,
+      "YES": 1533.4335473592334
+    },
+    "probability": 0.29838112329438926,
+    "p": 0.5000000000000004,
+    "totalLiquidity": 1000,
+    "outcomeType": "BINARY",
+    "mechanism": "cpmm-1",
+    "volume": 1282.4410584631855,
+    "volume24Hours": 280.6972043547015,
+    "isResolved": false,
+    "uniqueBettorCount": 18,
+    "lastUpdatedTime": 1776792507600,
+    "lastBetTime": 1776792507600,
+    "lastCommentTime": 1776788984227,
+    "days_to_close": 3.24,
+    "hours_to_close": 77.71,
+    "close_date": "2026-04-24 23:59 UTC",
+    "anomaly_flagged": false,
+    "anomaly_reasons": "",
+    "opportunity_score": 242.2013,
+    "scan_time": "2026-04-21 18:16 UTC"
+  }
+]

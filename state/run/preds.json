@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "market_id": "pyOPUy9NEg",
+    "question": "Will COMEX Gold (June 2026) touch $5000.00 at any point before April 25, 2026?",
+    "p_model": 0.14,
+    "p_market": 0.298,
+    "edge": -0.158,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "A 5% intraday spike from current levels ($4,763) to $5,000 within 3 days is historically rare for gold even in volatile regimes — gold's typical daily range is 0.5–1.5%, making a 5% burst a multi-sigma event without a fresh major shock.",
+      "key_evidence_for": [
+        "US-Iran ceasefire expires April 22-23 with Trump calling extension 'highly unlikely' — a sudden resumption of hostilities could trigger a safe-haven spike",
+        "Gold proved it can move $300+ in a single session (Jan 28, 2026 ATH of $5,589) when the conflict first escalated",
+        "Ongoing Strait of Hormuz disruption and oil above $89/barrel keep macro uncertainty elevated",
+        "Fed dot-plot release and Powell press conference this week add volatility risk"
+      ],
+      "key_evidence_against": [
+        "Current price ~$4,763 is $237 (5%) below $5,000 — a large absolute gap to close in fewer than 3 trading days",
+        "Gold has been in a downtrend since its $5,589 ATH (Jan 28), falling ~15%; the Iran war has been NET bearish for gold because energy-driven inflation raises rate-hike expectations",
+        "Analyst consensus forecast for this week is $4,760–$4,882 — ceiling $118 below $5,000",
+        "Recent intraday peak (April 17) was only ~$4,868–$4,907, still $93–132 short of the target",
+        "J.P. Morgan and Goldman project $5,000 as a Q4 2026 milestone, not April",
+        "Ceasefire expiry risk is already partially priced in; it has been headline news for several days with gold unable to recover above $4,900"
+      ],
+      "crowd_signal": "Market at ~30% — elevated but not irrational given the tail risk of a ceasefire collapse triggering a panic spike. However, it overstates the probability given that gold's recent reaction to ongoing conflict has been bearish, analyst range tops out well below $5,000, and momentum is downward.",
+      "bias_check": "Recency availability bias: gold was at $5,589 just 3 months ago so $5,000 'feels' close. But the price has trended down ~15% since then with no catalyst reversal on the horizon this week. Also guarding against anchoring on the recent $4,900 intraday peak — even that was $100 below target.",
+      "final_reasoning": "Gold needs a 5% surge from $4,763 to touch $5,000 by April 25, but analyst consensus caps the week at $4,882, momentum is bearish post-ATH, and the ongoing Iran war has paradoxically weighed on gold; crowd at 30% is ~16pp above fair value — NO."
+    },
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": null
+  }
+]
