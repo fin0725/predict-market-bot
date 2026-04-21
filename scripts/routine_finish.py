@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
+from scripts.routine_schemas import validate_predictions, validate_lessons
+
 PREDS_PATH = "state/run/preds.json"
 LESSONS_PATH = "state/run/lessons.json"
 STATUS_PATH = "state/run/status.json"
@@ -184,3 +186,114 @@ def commit_and_push() -> Dict[str, Any]:
         "retries": retries,
         "scrub": scrub_summary,
     }
+
+
+def _atomic_write_json(path: str, obj: Any) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, default=str)
+    os.replace(tmp, path)
+
+
+def _read_json_or_none(path: str) -> Any:
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, OSError):
+        return "__UNPARSEABLE__"
+
+
+def _release_marker() -> None:
+    if os.path.exists(MARKER_PATH):
+        os.remove(MARKER_PATH)
+
+
+def _notify_anomaly(message: str) -> None:
+    try:
+        from scripts.notify import notify
+        notify(
+            title="PolyBot - Anomaly",
+            body=message[:500],
+            priority="default",
+            tags=["warning"],
+        )
+    except Exception:
+        pass
+
+
+def _handle_schema_fail(errors: List[str], run_start: str) -> int:
+    """SCHEMA_FAIL: release marker, write report, commit+push, notify, exit 1."""
+    _release_marker()
+    report = {
+        "state": "SCHEMA_FAIL",
+        "run_start": run_start,
+        "run_finish": _utc_iso(),
+        "errors": errors,
+        "execute_ran": False,
+        "marker_released": True,
+    }
+    _atomic_write_json(REPORT_PATH, report)
+    _notify_anomaly(f"SCHEMA_FAIL: {len(errors)} errors; first: {errors[0] if errors else 'none'}")
+    commit_and_push()
+    print(f"[ROUTINE-FINISH] SCHEMA_FAIL: {len(errors)} errors")
+    for e in errors[:10]:
+        print(f"  - {e}")
+    return 1
+
+
+def _load_and_validate() -> Tuple[List[Dict] | None, List[Dict] | None, List[str]]:
+    """Read preds.json (required) + lessons.json (optional). Return
+    (preds, lessons, errors). On any error, preds/lessons may be None."""
+    errors: List[str] = []
+
+    preds_obj = _read_json_or_none(PREDS_PATH)
+    if preds_obj is None:
+        errors.append(f"{PREDS_PATH}: file missing")
+    elif preds_obj == "__UNPARSEABLE__":
+        errors.append(f"{PREDS_PATH}: unparseable JSON")
+    else:
+        errors.extend(validate_predictions(preds_obj))
+
+    lessons_obj = _read_json_or_none(LESSONS_PATH)
+    if lessons_obj == "__UNPARSEABLE__":
+        errors.append(f"{LESSONS_PATH}: unparseable JSON")
+        lessons_obj = None
+    elif lessons_obj is not None:
+        errors.extend(validate_lessons(lessons_obj))
+
+    if errors:
+        return None, None, errors
+    return preds_obj or [], lessons_obj, []
+
+
+def main() -> int:
+    run_start = _utc_iso()
+    try:
+        preds, lessons, errors = _load_and_validate()
+        if errors:
+            return _handle_schema_fail(errors, run_start)
+        # Happy path is filled in by later tasks.
+        return 0
+    except Exception:
+        tb = traceback.format_exc()
+        traceback.print_exc()
+        _notify_anomaly(f"routine_finish crashed: {tb[-500:]}")
+        try:
+            _release_marker()
+            _atomic_write_json(REPORT_PATH, {
+                "state": "CRASHED",
+                "run_start": run_start,
+                "run_finish": _utc_iso(),
+                "error": tb,
+            })
+            commit_and_push()
+        except Exception:
+            pass
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

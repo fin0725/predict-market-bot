@@ -226,3 +226,109 @@ def test_commit_and_push_retries_once_on_rejection(tmp_path, monkeypatch):
     assert result["committed"] is True
     assert result["pushed"] is True
     assert result["retries"] == 1
+
+
+# ---------------------------------------------------------------------------
+# Schema validation → SCHEMA_FAIL path
+# ---------------------------------------------------------------------------
+
+MARKER = "state/run_in_progress.marker"
+
+
+def _valid_pred_row():
+    return {
+        "market_id": "m1",
+        "question": "Q?",
+        "p_model": 0.6,
+        "p_market": 0.4,
+        "edge": 0.2,
+        "side": "YES",
+        "confidence": "HIGH",
+        "reasoning": {
+            "base_rate": "b", "key_evidence_for": ["x"],
+            "key_evidence_against": [], "crowd_signal": "c",
+            "bias_check": "ok", "final_reasoning": "tl",
+        },
+        "sources_used": 10,
+        "skip_trade": False,
+        "skip_reason": None,
+    }
+
+
+def _setup_run_workspace(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    os.makedirs("state/run", exist_ok=True)
+    # Write the marker locally AND commit+push it to origin so the test
+    # can verify that finish.py's commit_and_push actually removes it from origin.
+    Path(MARKER).write_text("run_ts")
+    subprocess.run(["git", "add", MARKER], cwd=work, check=True)
+    subprocess.run(
+        ["git", "-c", "user.email=t@t", "-c", "user.name=t",
+         "commit", "-m", "add marker"],
+        cwd=work, check=True, capture_output=True,
+    )
+    subprocess.run(["git", "push", "origin", "master"], cwd=work, check=True, capture_output=True)
+    return work, remote
+
+
+def test_missing_preds_file_triggers_schema_fail_and_releases_marker_on_origin(tmp_path, monkeypatch):
+    work, remote = _setup_run_workspace(tmp_path, monkeypatch)
+
+    # No preds.json written
+
+    # Silence notifications
+    import scripts.notify as notify_mod
+    monkeypatch.setattr(notify_mod, "notify", lambda *a, **kw: True)
+
+    rc = rf.main()
+    assert rc == 1
+
+    with open("state/run/report.json") as f:
+        report = json.load(f)
+    assert report["state"] == "SCHEMA_FAIL"
+    assert any("preds.json" in e for e in report["errors"])
+    assert report["execute_ran"] is False
+    assert report["marker_released"] is True
+
+    # Marker gone locally
+    assert not os.path.exists(MARKER)
+
+    # And gone on origin (the critical guarantee)
+    remote_ls = subprocess.run(
+        ["git", "--git-dir", str(remote), "ls-tree", "master",
+         MARKER],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    assert remote_ls == ""
+
+
+def test_schema_violation_triggers_schema_fail_no_execute(tmp_path, monkeypatch):
+    work, _remote = _setup_run_workspace(tmp_path, monkeypatch)
+
+    bad = _valid_pred_row()
+    del bad["p_model"]
+    with open("state/run/preds.json", "w") as f:
+        json.dump([bad], f)
+
+    import scripts.notify as notify_mod
+    monkeypatch.setattr(notify_mod, "notify", lambda *a, **kw: True)
+
+    call_log = []
+    import execute as exec_mod
+    monkeypatch.setattr(exec_mod, "execute_prediction",
+                        lambda *a, **kw: call_log.append(a) or {"status": "PLACED"})
+
+    rc = rf.main()
+    assert rc == 1
+    assert call_log == [], "execute_prediction must not be called on SCHEMA_FAIL"
+
+    with open("state/run/report.json") as f:
+        report = json.load(f)
+    assert report["state"] == "SCHEMA_FAIL"
+    assert report["execute_ran"] is False
+    assert not os.path.exists(MARKER)
