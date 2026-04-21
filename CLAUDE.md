@@ -133,6 +133,34 @@ AI-powered prediction market trading bot. Claude is the "brain" for both web res
 **Decisions declined (user said "hold off"):**
 - Restoring 50% cap after April-30 markets resolve. Revisit once calibration ≥30 samples.
 
+## 2026-04-21 — routine lockdown
+
+**Trigger:** Every cloud routine from 2026-04-17 → 2026-04-20 traced its incident to Claude-in-cloud deviating from a multi-step prompt while handling lifecycle/plumbing work. After 4 rounds of incremental prompt hardening and regex backstops, the meta-fix: move every non-reasoning step into deterministic Python. Claude's only job in the cloud is now research + prediction.
+
+**Architecture:**
+- [scripts/routine_start.py](scripts/routine_start.py) — wipes `state/run/`, kill-switch check, env check, git identity, concurrency lock (with `HEAD~1` surgical reset on race loss), resolve + process_pending + scan + load post-mortems. Writes `state/run/status.json` (INITIALIZING → READY / DISABLED / FAILED) plus `state/run/markets.json` and `state/run/pending_postmortems.json`.
+- Claude reads those three files + `references/failure_log.md` + `state/performance.md`, produces `state/run/preds.json` (predictions) and optionally `state/run/lessons.json` (post-mortem lessons).
+- [scripts/routine_finish.py](scripts/routine_finish.py) — schema-validates Claude's output, runs correlation-based post-mortem processing (preserves unmatched stubs), calls `execute.execute_prediction()` per prediction, sends notifications (ordered: summary → daily → marker delete), scrubs working tree (status-porcelain-driven; handles modified tracked / newly-added / deleted / untracked / rename cleanly, iterates up to 4 passes), commits allowlist (`state/**` + `references/failure_log.md`), pushes with one rebase-retry.
+- [scripts/routine_schemas.py](scripts/routine_schemas.py) — JSON-schema validators for the contract.
+
+**Absolute rules enforced structurally (no longer prompt-only):**
+- Claude can only write to `state/run/preds.json` + `state/run/lessons.json` — everything else is scrubbed before commit.
+- SCHEMA_FAIL path (malformed prediction JSON) still pushes the marker deletion to origin (prevents 2h lock deadlock from a hallucinated JSON key).
+- Lock-race loser runs `git reset --hard HEAD~1` (surgical) so developer's unpushed commits survive on laptop invocations.
+- Commit allowlist enforced by scrub + explicit stage, never by prompt text.
+
+**Cloud prompt (`.claude/skills/polybot-run/CLOUD_PROMPT.md`) and local `SKILL.md`** both dropped to a three-step form:
+1. `pip install` (bash, before any Python) + `python scripts/routine_start.py`
+2. Claude reads working data + writes `preds.json` / `lessons.json`
+3. `python scripts/routine_finish.py` + print summary from `report.json`
+
+**Spec:** [docs/superpowers/specs/2026-04-21-routine-lockdown.md](docs/superpowers/specs/2026-04-21-routine-lockdown.md)
+**Plan:** [docs/superpowers/plans/2026-04-21-routine-lockdown-implementation.md](docs/superpowers/plans/2026-04-21-routine-lockdown-implementation.md)
+
+**Files NOT touched:** `execute.py`, `resolve.py`, `scanner.py`, `validate_risk.py`, `position_registry.py`, `bankroll.py`, `do_not_trade.py`, `clients/*`, `dashboard/*`, `scripts/calibration.py`, `scripts/notify.py`, `scripts/process_pending_actions.py`, `scripts/postmortem_writer.py`, and every existing test. All 203 prior tests still pass. 61 new tests added (tests/test_routine_schemas.py: 19, tests/test_routine_start.py: 11, tests/test_routine_finish.py: 18 — totals reflect multiple tasks combined).
+
+**Legacy note:** `scripts/postmortem_writer.clear_pending()` is retained but no longer called by the routine — its blanket-delete behavior was the pre-2026-04-21 source of the "dropped unprocessed post-mortem" bug. `routine_finish.process_lessons()` now rewrites `pending_postmortems.jsonl` with only the unmatched subset.
+
 ## Cloud deployment — Claude Code Routines (decided path)
 
 **Goal:** laptop can be off for 1-2 days while the bot still runs the 6h loop.
