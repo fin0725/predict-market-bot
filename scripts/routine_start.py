@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import subprocess
 import sys
 import traceback
 from datetime import datetime, timezone
@@ -22,10 +23,61 @@ from typing import Any, Dict
 
 RUN_DIR = "state/run"
 STATUS_PATH = "state/run/status.json"
+MARKER_PATH = "state/run_in_progress.marker"
+MARKER_TTL_SECONDS = 2 * 3600
 
 
 def _utc_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _run_git(*args: str, check: bool = True, cwd: str | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git", *args], check=check, capture_output=True, text=True, cwd=cwd
+    )
+
+
+def _marker_age_seconds(path: str) -> float | None:
+    try:
+        return datetime.now(timezone.utc).timestamp() - os.path.getmtime(path)
+    except OSError:
+        return None
+
+
+def acquire_lock() -> Dict[str, Any]:
+    """Attempt to acquire the git-committed run marker.
+
+    Returns {"acquired": True} on success.
+    On race loss or fresh-marker block returns
+    {"acquired": False, "reason": "..."} and leaves local branch = origin/master
+    (via HEAD~1 reset if we pushed a marker commit that got rejected)."""
+    # 1. Pull-rebase so we see the latest marker + any concurrent commits
+    _run_git("pull", "--rebase", "origin", "master", check=False)
+
+    age = _marker_age_seconds(MARKER_PATH)
+    if age is not None and age < MARKER_TTL_SECONDS:
+        return {
+            "acquired": False,
+            "reason": f"another run active (marker {int(age)}s old, < {MARKER_TTL_SECONDS}s TTL)",
+        }
+
+    # 2. Write fresh marker and commit it
+    os.makedirs("state", exist_ok=True)
+    with open(MARKER_PATH, "w", encoding="utf-8") as f:
+        f.write(_utc_iso() + "\n")
+    _run_git("add", MARKER_PATH)
+    _run_git("commit", "-m", f"lock: run starting {_utc_iso()}")
+
+    # 3. Push — success takes the lock; rejection = race lost
+    push = _run_git("push", "origin", "master", check=False)
+    if push.returncode != 0:
+        # Surgical undo: drop exactly the marker commit we just made.
+        # DO NOT use "reset --hard origin/master" — on laptop invocations the
+        # developer may have unpushed legitimate commits before ours.
+        _run_git("reset", "--hard", "HEAD~1")
+        return {"acquired": False, "reason": "lock race lost (push rejected)"}
+
+    return {"acquired": True}
 
 
 def _atomic_write_json(path: str, obj: Any) -> None:

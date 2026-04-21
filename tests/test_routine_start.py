@@ -6,6 +6,7 @@ run can be mistaken as the current one.
 """
 import json
 import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -71,3 +72,130 @@ def test_missing_manifold_api_key_triggers_failed(tmp_logs, monkeypatch):
     status = _read_status()
     assert status["state"] == "FAILED"
     assert "MANIFOLD_API_KEY" in status["reason"]
+
+
+# ---------------------------------------------------------------------------
+# Concurrency lock tests
+# ---------------------------------------------------------------------------
+
+def _init_git_repo(path, remote_path=None):
+    """Initialize a repo with one initial commit, optional bare remote."""
+    subprocess.run(["git", "init", "-b", "master"], cwd=path, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "t@t"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.name", "t"], cwd=path, check=True)
+    (path / "README.md").write_text("x")
+    subprocess.run(["git", "add", "."], cwd=path, check=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=path, check=True, capture_output=True)
+    if remote_path:
+        remote_path.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "init", "--bare", "-b", "master"], cwd=remote_path, check=True, capture_output=True)
+        subprocess.run(["git", "remote", "add", "origin", str(remote_path)], cwd=path, check=True)
+        subprocess.run(["git", "push", "-u", "origin", "master"], cwd=path, check=True, capture_output=True)
+
+
+def test_lock_race_loss_discards_only_marker_commit(tmp_path, monkeypatch):
+    """On push rejection, reset exactly one commit (the marker). Developer's
+    unpushed commits must survive.
+
+    Race is injected by a monkeypatched _run_git that pushes a rival commit
+    to origin just before our marker push, causing our push to be rejected.
+    This simulates the real race: two cloud runners that both pulled the same
+    state and are now competing to commit the marker.
+    """
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.delenv("POLYBOT_DISABLED", raising=False)
+
+    # Seed two unpushed developer commits
+    (work / "dev1.txt").write_text("a")
+    subprocess.run(["git", "add", "dev1.txt"], cwd=work, check=True)
+    subprocess.run(["git", "commit", "-m", "dev1"], cwd=work, check=True, capture_output=True)
+    (work / "dev2.txt").write_text("b")
+    subprocess.run(["git", "add", "dev2.txt"], cwd=work, check=True)
+    subprocess.run(["git", "commit", "-m", "dev2"], cwd=work, check=True, capture_output=True)
+
+    sha_before = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=work, capture_output=True, text=True
+    ).stdout.strip()
+
+    # Set up a rival repo that will push when we intercept the push call
+    rival = tmp_path / "rival"
+    rival.mkdir()
+    subprocess.run(["git", "clone", str(remote), str(rival)], check=True, capture_output=True)
+    (rival / "rival.txt").write_text("r")
+    subprocess.run(["git", "add", "rival.txt"], cwd=rival, check=True)
+    subprocess.run(["git", "-c", "user.email=r@r", "-c", "user.name=r",
+                    "commit", "-m", "rival"], cwd=rival, check=True, capture_output=True)
+
+    # Wrap _run_git so the rival pushes to origin RIGHT BEFORE our push attempt.
+    # This correctly simulates the race: we pulled clean, made our marker commit,
+    # then a concurrent runner won origin first, making our push non-fast-forward.
+    original_run_git = rs._run_git
+    push_call_count = [0]
+
+    def _inject_rival_on_push(*args, **kwargs):
+        if args and args[0] == "push":
+            push_call_count[0] += 1
+            if push_call_count[0] == 1:
+                # Race: rival wins origin just before us
+                subprocess.run(
+                    ["git", "push", "origin", "master"],
+                    cwd=rival, check=True, capture_output=True,
+                )
+        return original_run_git(*args, **kwargs)
+
+    monkeypatch.setattr(rs, "_run_git", _inject_rival_on_push)
+
+    # Now call acquire_lock — push will be rejected, script must reset HEAD~1
+    result = rs.acquire_lock()
+    assert result["acquired"] is False
+    assert result["reason"].startswith("lock race lost")
+
+    sha_after = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=work, capture_output=True, text=True
+    ).stdout.strip()
+    assert sha_after == sha_before, "dev commits were dropped by reset"
+
+    # Neither dev file was lost
+    assert (work / "dev1.txt").exists()
+    assert (work / "dev2.txt").exists()
+
+
+def test_stale_marker_over_2h_is_taken_over(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    # Seed a marker 3h old
+    os.makedirs("state", exist_ok=True)
+    marker = Path("state/run_in_progress.marker")
+    marker.write_text("stale")
+    import time
+    old = time.time() - (3 * 3600)
+    os.utime(marker, (old, old))
+
+    result = rs.acquire_lock()
+    assert result["acquired"] is True
+
+
+def test_fresh_marker_under_2h_blocks(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    os.makedirs("state", exist_ok=True)
+    Path("state/run_in_progress.marker").write_text("fresh")
+
+    result = rs.acquire_lock()
+    assert result["acquired"] is False
+    assert "another run active" in result["reason"].lower()
