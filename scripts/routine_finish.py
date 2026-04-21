@@ -334,14 +334,85 @@ def _load_and_validate() -> Tuple[List[Dict] | None, List[Dict] | None, List[str
     return preds_obj or [], lessons_obj, []
 
 
+def _execute_predictions(preds: List[Dict]) -> Tuple[List[Dict], Dict[str, int]]:
+    from execute import execute_prediction
+
+    outcomes = {"PLACED": 0, "BLOCKED": 0, "SKIPPED": 0}
+    results: List[Dict] = []
+    for p in preds:
+        try:
+            res = execute_prediction(p)
+        except Exception as e:
+            res = {"status": "EXCEPTION", "market_id": p.get("market_id"), "error": str(e)}
+        results.append(res)
+        status = (res or {}).get("status", "")
+        if status in outcomes:
+            outcomes[status] += 1
+    return results, outcomes
+
+
+def _send_notifications() -> Dict[str, str]:
+    from scripts.notify import send_summary_from_state, send_daily_digest_if_due
+    summary = "sent" if send_summary_from_state() else "skipped_or_failed"
+    daily = "sent" if send_daily_digest_if_due() else "already_sent_today_or_failed"
+    return {"summary": summary, "daily": daily}
+
+
+def _bankroll_snapshot() -> Dict[str, float]:
+    try:
+        import bankroll
+        st = bankroll.load_state()
+        br = float(st.get("bankroll", 0.0))
+        exp = float(st.get("current_exposure", 0.0))
+        return {"bankroll": br, "exposure_pct": (exp / br * 100) if br else 0.0}
+    except Exception:
+        return {"bankroll": 0.0, "exposure_pct": 0.0}
+
+
+def _open_positions_count() -> int:
+    try:
+        import position_registry
+        return len(position_registry.load_active_positions())
+    except Exception:
+        return 0
+
+
 def main() -> int:
     run_start = _utc_iso()
     try:
         preds, lessons, errors = _load_and_validate()
         if errors:
             return _handle_schema_fail(errors, run_start)
-        # Happy path is filled in by later tasks.
+
+        postmortem_summary = process_lessons(lessons)
+        exec_results, outcomes = _execute_predictions(preds)
+        notif_summary = _send_notifications()
+        _release_marker()
+
+        bank = _bankroll_snapshot()
+        report = {
+            "state": "COMPLETED",
+            "run_start": run_start,
+            "run_finish": _utc_iso(),
+            "schema_valid": True,
+            "predictions_processed": len(preds),
+            "postmortems": postmortem_summary,
+            "outcomes": outcomes,
+            "bankroll": bank["bankroll"],
+            "open_positions": _open_positions_count(),
+            "exposure_pct": bank["exposure_pct"],
+            "notifications": notif_summary,
+            "commit_allowlist_enforced": True,
+        }
+        _atomic_write_json(REPORT_PATH, report)
+
+        cp = commit_and_push()
+        report["scrub"] = cp["scrub"]
+        _atomic_write_json(REPORT_PATH, report)
+        print(f"[ROUTINE-FINISH] COMPLETED predictions={len(preds)} outcomes={outcomes} "
+              f"pushed={cp['pushed']} retries={cp.get('retries', 0)}")
         return 0
+
     except Exception:
         tb = traceback.format_exc()
         traceback.print_exc()

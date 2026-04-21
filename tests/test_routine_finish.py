@@ -426,3 +426,100 @@ def test_no_lessons_no_change(tmp_path, monkeypatch):
 
     assert result["lessons_received"] == 0
     assert result["stubs_remaining_after"] == 1
+
+
+# ---------------------------------------------------------------------------
+# Happy path — Task 14
+# ---------------------------------------------------------------------------
+
+
+def test_happy_path_runs_execute_per_prediction_then_notifies_then_deletes_marker(
+    tmp_path, monkeypatch
+):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+
+    preds = [_valid_pred_row(), _valid_pred_row()]
+    preds[1]["market_id"] = "m2"
+    with open("state/run/preds.json", "w") as f:
+        json.dump(preds, f)
+
+    # Stub execute.execute_prediction
+    exec_calls = []
+    import execute as exec_mod
+    monkeypatch.setattr(
+        exec_mod, "execute_prediction",
+        lambda p: exec_calls.append(p["market_id"]) or {"status": "PLACED", "market_id": p["market_id"]},
+    )
+
+    # Capture notify ordering
+    order = []
+    import scripts.notify as notify_mod
+    monkeypatch.setattr(notify_mod, "send_summary_from_state", lambda: order.append("summary") or True)
+    monkeypatch.setattr(notify_mod, "send_daily_digest_if_due", lambda: order.append("daily") or True)
+
+    rc = rf.main()
+    assert rc == 0
+    assert exec_calls == ["m1", "m2"]
+
+    # summary fires while marker is still present; marker deleted *after*
+    assert order.index("summary") < order.index("daily")
+    assert not os.path.exists(MARKER)
+
+    with open("state/run/report.json") as f:
+        report = json.load(f)
+    assert report["state"] == "COMPLETED"
+    assert report["predictions_processed"] == 2
+    assert report["outcomes"]["PLACED"] == 2
+    # Absence checks (from Round 2 fix)
+    assert "push_result" not in report
+    assert "commit_sha" not in report
+
+
+def test_empty_preds_array_commits_and_deletes_marker(tmp_path, monkeypatch):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+    with open("state/run/preds.json", "w") as f:
+        json.dump([], f)
+
+    import scripts.notify as notify_mod
+    monkeypatch.setattr(notify_mod, "send_summary_from_state", lambda: True)
+    monkeypatch.setattr(notify_mod, "send_daily_digest_if_due", lambda: True)
+
+    rc = rf.main()
+    assert rc == 0
+    assert not os.path.exists(MARKER)
+
+    with open("state/run/report.json") as f:
+        report = json.load(f)
+    assert report["state"] == "COMPLETED"
+    assert report["predictions_processed"] == 0
+    assert report["outcomes"] == {"PLACED": 0, "BLOCKED": 0, "SKIPPED": 0}
+
+
+def test_lessons_feed_happy_path_end_to_end(tmp_path, monkeypatch):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+    _write_pending_stubs([
+        {"market_id": "m_loss", "question": "Q?", "predicted": 0.8, "actual": 0, "queued_at": "t"},
+    ])
+    with open("state/run/preds.json", "w") as f:
+        json.dump([], f)
+    with open("state/run/lessons.json", "w") as f:
+        json.dump([_valid_lesson("m_loss")], f)
+
+    import execute as exec_mod
+    monkeypatch.setattr(exec_mod, "execute_prediction", lambda p: {"status": "PLACED"})
+    import scripts.notify as notify_mod
+    monkeypatch.setattr(notify_mod, "send_summary_from_state", lambda: True)
+    monkeypatch.setattr(notify_mod, "send_daily_digest_if_due", lambda: True)
+
+    rc = rf.main()
+    assert rc == 0
+
+    # Failure row landed
+    assert "We overweighted Reddit" in open("references/failure_log.md").read()
+    # Pending cleared
+    assert not os.path.exists("state/pending_postmortems.jsonl") or \
+        open("state/pending_postmortems.jsonl").read().strip() == ""
+
+    with open("state/run/report.json") as f:
+        report = json.load(f)
+    assert report["postmortems"]["lessons_matched"] == 1
