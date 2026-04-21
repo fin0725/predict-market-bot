@@ -618,3 +618,69 @@ def test_commit_and_push_autostash_on_dirty_tree(tmp_path, monkeypatch):
     assert result["pushed"] is True
     # scrub_working_tree restores non-allowlisted dirty files to HEAD — that's correct
     # behaviour. The important thing is the function didn't crash or return pushed=False.
+
+
+
+def test_module_invocation_routine_finish_imports_cleanly(tmp_path):
+    """CLOUD_PROMPT.md and SKILL.md mandate `python -m scripts.routine_finish`.
+    Guards against anyone reverting prompts to `python scripts/routine_finish.py`
+    direct-script form — only the -m form resolves `from scripts.postmortem_writer`
+    imports cleanly."""
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parent.parent
+    env = os.environ.copy()
+    env["MANIFOLD_API_KEY"] = "fake"
+    env.pop("POLYBOT_DISABLED", None)
+
+    result = subprocess.run(
+        [_sys.executable, "-m", "scripts.routine_finish", "--dry-run"],
+        cwd=repo_root, env=env, capture_output=True, text=True, timeout=30,
+    )
+    assert "ModuleNotFoundError" not in result.stderr, f"-m crashed: {result.stderr}"
+    assert "No module named" not in result.stderr, f"import broken: {result.stderr}"
+
+
+def test_module_invocation_routine_start_imports_cleanly(tmp_path):
+    """Same guard for routine_start."""
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parent.parent
+    env = os.environ.copy()
+    env["MANIFOLD_API_KEY"] = "fake"
+    env.pop("POLYBOT_DISABLED", None)
+
+    result = subprocess.run(
+        [_sys.executable, "-m", "scripts.routine_start", "--dry-run"],
+        cwd=repo_root, env=env, capture_output=True, text=True, timeout=30,
+    )
+    assert "ModuleNotFoundError" not in result.stderr, f"-m crashed: {result.stderr}"
+    assert "No module named" not in result.stderr, f"import broken: {result.stderr}"
+
+
+def test_dry_run_does_not_fire_real_notifications(tmp_path, monkeypatch):
+    """Dry-run must not call real notify endpoints. NTFY_TOPIC may be set,
+    and send_daily_digest_if_due consumes the daily marker."""
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+
+    with open("state/run/preds.json", "w") as f:
+        json.dump([], f)
+
+    call_log = []
+    import scripts.notify as notify_mod
+    monkeypatch.setattr(notify_mod, "send_summary_from_state",
+                        lambda: call_log.append("summary") or True)
+    monkeypatch.setattr(notify_mod, "send_daily_digest_if_due",
+                        lambda: call_log.append("daily") or True)
+
+    monkeypatch.setattr("sys.argv", ["routine_finish.py", "--dry-run"])
+    rc = rf.main()
+    assert rc == 0
+    assert call_log == [], f"dry-run fired real notifications: {call_log}"
+
+    with open("state/run/report.json") as f:
+        report = json.load(f)
+    assert report["notifications"]["summary"] == "skipped_dry_run"
+    assert report["notifications"]["daily"] == "skipped_dry_run"

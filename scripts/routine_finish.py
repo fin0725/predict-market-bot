@@ -374,7 +374,13 @@ def _execute_predictions(preds: List[Dict], dry_run: bool = False) -> Tuple[List
     return results, outcomes
 
 
-def _send_notifications() -> Dict[str, str]:
+def _send_notifications(dry_run: bool = False) -> Dict[str, str]:
+    # Never fire real push notifications in dry-run. NTFY_TOPIC may be set
+    # in dev, so even a successful smoke test would spam the user's phone,
+    # and send_daily_digest_if_due() consumes the once-per-UTC-day marker,
+    # suppressing tomorrow's real digest.
+    if dry_run:
+        return {"summary": "skipped_dry_run", "daily": "skipped_dry_run"}
     from scripts.notify import send_summary_from_state, send_daily_digest_if_due
     summary = "sent" if send_summary_from_state() else "skipped_or_failed"
     daily = "sent" if send_daily_digest_if_due() else "already_sent_today_or_failed"
@@ -416,7 +422,7 @@ def main() -> int:
 
         postmortem_summary = process_lessons(lessons)
         exec_results, outcomes = _execute_predictions(preds, dry_run=dry_run)
-        notif_summary = _send_notifications()
+        notif_summary = _send_notifications(dry_run=dry_run)
 
         if not dry_run:
             _release_marker()

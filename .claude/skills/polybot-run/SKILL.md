@@ -30,8 +30,10 @@ pip install -q -r requirements.txt
 ## Step 1 — Setup
 
 ```bash
-python scripts/routine_start.py
+python -m scripts.routine_start
 ```
+
+Use the `-m` form, not `python scripts/routine_start.py` — direct-script invocation would crash with `ModuleNotFoundError`.
 
 After step 1 returns, read `state/run/status.json`:
   - `"state": "READY"` → proceed.
@@ -61,8 +63,10 @@ VERY_LOW, sources < 8, or the question is unresolvable.
 ## Step 3 — Finish
 
 ```bash
-python scripts/routine_finish.py
+python -m scripts.routine_finish
 ```
+
+Same `-m` requirement as step 1.
 
 Then read `state/run/report.json` and print the summary (outcomes,
 bankroll, open positions, post-mortem stats). Exit.

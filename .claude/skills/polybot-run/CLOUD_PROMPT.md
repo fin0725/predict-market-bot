@@ -25,8 +25,10 @@ pip install -q -r requirements.txt
 ## Step 1 — Setup (Python)
 
 ```
-python scripts/routine_start.py
+python -m scripts.routine_start
 ```
+
+Use the `-m` module-invocation form, NOT `python scripts/routine_start.py`. The `-m` form adds the project root to `sys.path` so the wrapper can resolve `from scripts.postmortem_writer` and similar imports; direct-script invocation crashes with `ModuleNotFoundError`.
 
 After step 1 returns, read `state/run/status.json`.
   - If `"state": "READY"` → proceed to step 2.
@@ -104,8 +106,10 @@ Set `skip_trade: true` with a non-empty `skip_reason` if confidence is
 ## Step 3 — Finish (Python)
 
 ```
-python scripts/routine_finish.py
+python -m scripts.routine_finish
 ```
+
+Module-invocation form, same as step 1.
 
 Then read `state/run/report.json` and print:
   - State (COMPLETED / SCHEMA_FAIL / CRASHED)
