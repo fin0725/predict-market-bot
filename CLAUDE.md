@@ -1,21 +1,31 @@
 # PolyBot v2 — Project Context
 
-AI-powered prediction market trading bot. Claude is the "brain" for both web research and probability prediction; Python handles deterministic work (API calls, risk gates, logging, position tracking).
+AI-powered prediction market trading bot. Claude produces research + probability predictions as JSON; deterministic Python handles everything else (scanning, risk gates, execution, logging, state commits, notifications, lock management).
 
-## Architecture
+## Architecture (as of 2026-04-21 routine lockdown)
 
-**Split of responsibilities:**
-- **Python** — platform clients, risk validation, position registry, calibration, log rotation, dashboard.
-- **Claude (via Code skill)** — orchestrates the loop, does web research, produces calibrated probability predictions.
+**Strict split of responsibilities:**
+- **Claude (in the cloud routine or local SKILL.md)** — reads `state/run/markets.json` + `state/run/pending_postmortems.json` + historical context (`references/failure_log.md`, `state/performance.md`), researches the web (WebFetch / Reddit / RSS), outputs `state/run/preds.json` (predictions) and optionally `state/run/lessons.json` (post-mortem lesson prose). **Never touches state files. Never calls state-mutating functions.**
+- **Python wrappers (`scripts/routine_start.py` → Claude → `scripts/routine_finish.py`)** — lock acquisition, resolve settled markets, process pending actions, scan, schema-validate Claude's output, execute predictions, send notifications, commit state, push, release lock.
 
-**Loop (every 6h):** scanner → Claude research+predict → execute → (later) resolve.
+**Loop (every 6h, cloud routine):**
+1. `pip install -q -r requirements.txt` (bash)
+2. `python scripts/routine_start.py` — setup + writes `state/run/status.json` (INITIALIZING → READY / DISABLED / FAILED)
+3. Claude reads working data, produces prediction/lesson JSON
+4. `python scripts/routine_finish.py` — validate, execute, notify, commit, push, unlock
 
 **Platforms:** Manifold Markets live (paper trading, Thailand-friendly). Polymarket stubbed for future migration via `PredictionMarketClient` ABC.
 
 ## Key files
 
+### Routine wrappers (2026-04-21 lockdown — the new entry points)
+- [scripts/routine_start.py](scripts/routine_start.py) — setup wrapper. Wipes `state/run/`, checks kill switch + `MANIFOLD_API_KEY`, configures git identity, acquires concurrency lock (git marker + push, with **`HEAD~1` surgical reset** on race loss preserving developer commits), runs resolve + process_pending + scan + load-postmortems, writes `state/run/status.json` (READY/DISABLED/FAILED), `state/run/markets.json`, `state/run/pending_postmortems.json`. Supports `--dry-run`.
+- [scripts/routine_finish.py](scripts/routine_finish.py) — consumer wrapper. Reads Claude's `state/run/preds.json` (required) + `state/run/lessons.json` (optional), schema-validates, runs correlation-based post-mortem processor (preserves unmatched stubs), calls `execute.execute_prediction()` per prediction, sends notifications (summary → daily → marker delete, order enforced), scrubs working tree (status-porcelain-driven, handles modified/new/deleted/untracked/rename cleanly, iterates up to 4 passes), commits allowlist (`state/**` + `references/failure_log.md`), pushes with one rebase-retry (`--autostash`). SCHEMA_FAIL path still commits+pushes marker deletion so remote never deadlocks. Supports `--dry-run` — skips scrub, execute, push.
+- [scripts/routine_schemas.py](scripts/routine_schemas.py) — `validate_predictions()` + `validate_lessons()`. Rejects missing/wrong-typed required fields; permissive on unknown keys.
+
+### Pipeline modules (untouched by the lockdown)
 - [scanner.py](scanner.py) — fetches Manifold markets, filters held positions **and `do_not_trade` blocked IDs**, supports `--top N --json`
-- [execute.py](execute.py) — gates: STOP file → already-held → cooldown (24h) → slippage (2pp) → risk check → limit order → exposure update. Also backstop-adds structural skip reasons to `do_not_trade.json`.
+- [execute.py](execute.py) — gates: STOP file → already-held → cooldown (24h) → slippage (2pp) → risk check → limit order → exposure update. Backstop-adds structural skip reasons to `do_not_trade.json`. As of `8827475` enriches prediction with `close_time` before logging.
 - [resolve.py](resolve.py) — fetches outcomes, queues post-mortems only when side wrong AND |delta| > 0.20. (Exposure decrement lives in `remove_position` now.)
 - [validate_risk.py](validate_risk.py) — Kelly criterion + risk gates. Locked down by `tests/test_validate_risk.py`; only a human-reviewed commit with updated tests may change it. (On 2026-04-17 the first cloud routine discovered a real NO-side EV/Kelly bug and patched it live; correctness confirmed, regression tests added, cloud prompt now forbids any `.py` edits.)
 - [bankroll.py](bankroll.py) — replaces v1 portfolio.json
@@ -25,26 +35,47 @@ AI-powered prediction market trading bot. Claude is the "brain" for both web res
 - [clients/](clients/) — `base.py` (ABC), `manifold.py` (live, includes `sell_shares` + `get_filled_bets`), `polymarket.py` (stub), `factory.py` (env-based)
 - [scripts/calibration.py](scripts/calibration.py) — JSONL v2 schema, Brier scoring, cross-month aggregation
 - [scripts/log_paths.py](scripts/log_paths.py) — centralized path resolution
+- [scripts/notify.py](scripts/notify.py) — ntfy.sh push. As of `8827475` `send_summary_from_state()` scopes to THIS run (reads `state/run_in_progress.marker` timestamp) instead of per-UTC-day.
 - [scripts/reddit_fetch.py](scripts/reddit_fetch.py), [scripts/rss_fetch.py](scripts/rss_fetch.py) — raw data CLIs (Claude consumes). RSS uses stdlib only (no feedparser).
 - [scripts/cleanup_phantom_residuals.py](scripts/cleanup_phantom_residuals.py) — reconciles Manifold holdings vs local `active_positions.json`; dry-run by default, `--execute` sells orphans
-- [dashboard/](dashboard/) — FastAPI + HTMX at 127.0.0.1:8080, Stop/Resume/ForceScan/Close, ETag caching
-- [run_dashboard.py](run_dashboard.py) — dashboard launcher
-- `.claude/skills/polybot-run/SKILL.md` — local orchestration prompt
-- `.claude/skills/polybot-run/CLOUD_PROMPT.md` — cloud-adapted variant pasted into the Routine (concurrency lock + sell_shares + do_not_trade instructions)
+- [scripts/process_pending_actions.py](scripts/process_pending_actions.py) — the ONLY allowed close path. Uses `sell_shares()` exclusively, refuses markets not in `active_positions.json`. Called by `routine_start.py`.
+- [scripts/postmortem_writer.py](scripts/postmortem_writer.py) — `load_pending()` + `append_failure_row()`. NOTE: `clear_pending()` still exists but is no longer called by the routine — `routine_finish.process_lessons()` does correlation-based rewrite instead.
+- [dashboard/](dashboard/) — FastAPI + HTMX at 127.0.0.1:8080, Stop/Resume/ForceScan/Close, ETag caching. As of `8827475` `get_all_predictions()` joins each prediction to its execute.py trade attempts and surfaces `exec_status` (PLACED/BLOCKED/SKIPPED) + `exec_reason`.
+- [run_dashboard.py](run_dashboard.py) — dashboard launcher (with uvicorn `reload=True` for dev ergonomics).
+- `.claude/skills/polybot-run/SKILL.md` — local 3-step orchestration prompt (mirror of cloud)
+- `.claude/skills/polybot-run/CLOUD_PROMPT.md` — cloud routine prompt. **Shrank from 289 → 95 lines on 2026-04-21** because all lifecycle is now in the two wrapper scripts.
 
-## Spec & plan
+### Per-run IO directory (new in 2026-04-21)
+- `state/run/status.json` — written by start.py: `INITIALIZING → READY / DISABLED / FAILED`. Claude reads this first.
+- `state/run/markets.json` — scanner output, consumed by Claude.
+- `state/run/pending_postmortems.json` — post-mortem stubs for Claude to process.
+- `state/run/preds.json` — Claude's prediction array. Consumed by finish.py.
+- `state/run/lessons.json` — Claude's post-mortem lesson prose. Optional.
+- `state/run/report.json` — finish.py's final summary. Contains outcomes, bankroll, notifications, scrub details. **Deliberately does NOT contain `push_result` or `commit_sha`** (written pre-push, would lie).
 
-- [docs/superpowers/specs/2026-04-17-polybot-v2-design.md](docs/superpowers/specs/2026-04-17-polybot-v2-design.md) — 16-section design (792 lines)
-- [docs/superpowers/plans/2026-04-17-polybot-v2-implementation.md](docs/superpowers/plans/2026-04-17-polybot-v2-implementation.md) — 4,706-line plan, 8 phases TDD
+## Specs & plans
+
+- [docs/superpowers/specs/2026-04-17-polybot-v2-design.md](docs/superpowers/specs/2026-04-17-polybot-v2-design.md) — original 16-section design (792 lines)
+- [docs/superpowers/plans/2026-04-17-polybot-v2-implementation.md](docs/superpowers/plans/2026-04-17-polybot-v2-implementation.md) — original 4,706-line plan, 8 phases TDD
+- [docs/superpowers/specs/2026-04-21-routine-lockdown.md](docs/superpowers/specs/2026-04-21-routine-lockdown.md) — routine lockdown spec (594 lines, 3 review rounds)
+- [docs/superpowers/plans/2026-04-21-routine-lockdown-implementation.md](docs/superpowers/plans/2026-04-21-routine-lockdown-implementation.md) — routine lockdown TDD plan (2710 lines, 20 tasks)
 
 ## Status
 
-**Complete:** All 7 implementation phases shipped. Cloud routine live — currently 192 tests on `master`, running every 6h.
+**master HEAD:** `8827475` (2026-04-21). Routine lockdown merged (commit `5b007f8`) + dashboard/notify follow-ups (commit `8827475`).
+
+**Tests:** 270 passing. Breakdown:
+- 203 pre-existing (bot pipeline, dashboard, clients, calibration, etc.)
+- 19 in `tests/test_routine_schemas.py`
+- 14 in `tests/test_routine_start.py`
+- 34 in `tests/test_routine_finish.py`
+
+**Cloud routine:** runs every 6h. First post-lockdown run is the next scheduled fire after `5b007f8` landed.
 
 **⚠ PAPER_TESTING PIN — revert before real-money migration:**
 - `BANKROLL["max_exposure_pct"] = 0.75` in `scripts/validate_risk.py` (was 0.50). Raised 2026-04-19 so the bot can fill its 15-position slot on paper. Per-position cap (0.05) and drawdown cap (0.08) stay at real-money values. Test `test_exposure_cap_is_pinned_at_paper_testing_value` will fail loudly if this changes silently.
 
-**Deferred (low priority):** STOP file CWD-relative path; MKT resolution Brier scoring (cascading edge case).
+**Deferred (low priority):** STOP file CWD-relative path; MKT resolution Brier scoring (cascading edge case); `scripts/postmortem_writer.clear_pending()` is dead code from the routine perspective but kept for now.
 
 ## 2026-04-20 — prediction logging moved out of Claude's hands
 
@@ -133,33 +164,45 @@ AI-powered prediction market trading bot. Claude is the "brain" for both web res
 **Decisions declined (user said "hold off"):**
 - Restoring 50% cap after April-30 markets resolve. Revisit once calibration ≥30 samples.
 
-## 2026-04-21 — routine lockdown
+## 2026-04-21 — routine lockdown (merge `5b007f8`) + dashboard/notify follow-ups (`8827475`)
 
-**Trigger:** Every cloud routine from 2026-04-17 → 2026-04-20 traced its incident to Claude-in-cloud deviating from a multi-step prompt while handling lifecycle/plumbing work. After 4 rounds of incremental prompt hardening and regex backstops, the meta-fix: move every non-reasoning step into deterministic Python. Claude's only job in the cloud is now research + prediction.
+### Why
+Every cloud routine 2026-04-17 → 2026-04-20 traced its incident to Claude-in-cloud deviating from a multi-step prompt while handling lifecycle/plumbing work. After four rounds of incremental prompt hardening and regex backstops, the meta-fix: **move every non-reasoning step into deterministic Python. Claude produces JSON; Python does everything else.**
 
-**Architecture:**
-- [scripts/routine_start.py](scripts/routine_start.py) — wipes `state/run/`, kill-switch check, env check, git identity, concurrency lock (with `HEAD~1` surgical reset on race loss), resolve + process_pending + scan + load post-mortems. Writes `state/run/status.json` (INITIALIZING → READY / DISABLED / FAILED) plus `state/run/markets.json` and `state/run/pending_postmortems.json`.
-- Claude reads those three files + `references/failure_log.md` + `state/performance.md`, produces `state/run/preds.json` (predictions) and optionally `state/run/lessons.json` (post-mortem lessons).
-- [scripts/routine_finish.py](scripts/routine_finish.py) — schema-validates Claude's output, runs correlation-based post-mortem processing (preserves unmatched stubs), calls `execute.execute_prediction()` per prediction, sends notifications (ordered: summary → daily → marker delete), scrubs working tree (status-porcelain-driven; handles modified tracked / newly-added / deleted / untracked / rename cleanly, iterates up to 4 passes), commits allowlist (`state/**` + `references/failure_log.md`), pushes with one rebase-retry.
-- [scripts/routine_schemas.py](scripts/routine_schemas.py) — JSON-schema validators for the contract.
+### What shipped
+Two wrapper scripts + one validator. The 289-line `CLOUD_PROMPT.md` shrank to 95 lines with just three steps. All existing modules untouched.
 
-**Absolute rules enforced structurally (no longer prompt-only):**
-- Claude can only write to `state/run/preds.json` + `state/run/lessons.json` — everything else is scrubbed before commit.
-- SCHEMA_FAIL path (malformed prediction JSON) still pushes the marker deletion to origin (prevents 2h lock deadlock from a hallucinated JSON key).
-- Lock-race loser runs `git reset --hard HEAD~1` (surgical) so developer's unpushed commits survive on laptop invocations.
-- Commit allowlist enforced by scrub + explicit stage, never by prompt text.
+**The contract Claude must follow:**
+- Input: `state/run/status.json`, `state/run/markets.json`, `state/run/pending_postmortems.json`, `references/failure_log.md`, `state/performance.md`
+- Output: `state/run/preds.json` (required), `state/run/lessons.json` (optional)
+- Claude never calls state-mutating Python functions. Never edits `.py` / tests / config. Scrub in finish.py restores any disallowed change before commit.
 
-**Cloud prompt (`.claude/skills/polybot-run/CLOUD_PROMPT.md`) and local `SKILL.md`** both dropped to a three-step form:
-1. `pip install` (bash, before any Python) + `python scripts/routine_start.py`
-2. Claude reads working data + writes `preds.json` / `lessons.json`
-3. `python scripts/routine_finish.py` + print summary from `report.json`
+### Critical safety invariants (encoded in tests, not just prose)
+1. **SCHEMA_FAIL still pushes** — a malformed prediction JSON doesn't deadlock the lock for 2h. `routine_finish._handle_schema_fail` calls the same `commit_and_push` helper the happy path uses, so marker deletion reaches origin either way. Test: `test_missing_preds_file_triggers_schema_fail_and_releases_marker_on_origin`.
+2. **Lock-race preserves dev commits** — if the concurrency-lock push loses the race, we run `git reset --hard HEAD~1` (surgical) rather than `origin/master` (bulk). Developer's unpushed commits on the laptop survive. Test: `test_lock_race_loss_discards_only_marker_commit` seeds two dev commits and verifies both exist after race loss.
+3. **Lock commit uses pathspec** — `git commit -- state/run_in_progress.marker` so unrelated staged files don't get swept into the lock commit (which would then be deleted by the HEAD~1 reset). Test: `test_lock_commit_does_not_sweep_staged_files`.
+4. **Scrub never crashes** — status-porcelain-driven, handles modified/newly-added/deleted/untracked/rename with 4-pass iteration. Newly-added files get unstaged only (never `git checkout HEAD --`, which would fatal). Test: `test_scrub_pathological_combination_never_crashes`.
+5. **Unprocessed post-mortems survive** — `process_lessons` correlates lessons to stubs by `market_id` and rewrites `pending_postmortems.jsonl` keeping only unprocessed stubs. Orphan lessons (hallucinated market_ids) are logged, not appended to failure_log. Test: `test_partial_match_preserves_unprocessed`.
+6. **Report never lies** — `state/run/report.json` is written and committed before the push, so it deliberately omits `push_result` and `commit_sha`. Canonical truth: `git log origin/master`. Test: assertion in `test_happy_path_runs_execute_per_prediction_then_notifies_then_deletes_marker`.
+7. **`--dry-run` exists and actually works** — skips scrub, execute, push. Tests on both wrappers.
+8. **Dirty local trees don't brick pull-rebase** — `--autostash` on both `acquire_lock` pull and `commit_and_push` retry pull.
 
-**Spec:** [docs/superpowers/specs/2026-04-21-routine-lockdown.md](docs/superpowers/specs/2026-04-21-routine-lockdown.md)
-**Plan:** [docs/superpowers/plans/2026-04-21-routine-lockdown-implementation.md](docs/superpowers/plans/2026-04-21-routine-lockdown-implementation.md)
+### Dashboard + notify follow-ups (`8827475`)
+Four independent improvements shipped alongside the lockdown:
+- Dashboard's `get_all_predictions()` joins to `trades.jsonl` by market_id, surfacing `exec_status` (PLACED/BLOCKED/SKIPPED) + `exec_reason` per prediction. PLACED wins over later statuses; 12h window bounds retries.
+- `execute.py` attaches `close_time` to each prediction before logging (best-effort; dashboard/calibration can show resolution dates without re-hitting Manifold).
+- `run_dashboard.py` uses uvicorn `reload=True` for dev ergonomics (laptop-only, no production impact).
+- `scripts/notify.py` `send_summary_from_state()` scopes the digest to THIS run (reads marker timestamp) instead of per-UTC-day, falling back to UTC day when marker is absent (manual CLI invocation).
 
-**Files NOT touched:** `execute.py`, `resolve.py`, `scanner.py`, `validate_risk.py`, `position_registry.py`, `bankroll.py`, `do_not_trade.py`, `clients/*`, `dashboard/*`, `scripts/calibration.py`, `scripts/notify.py`, `scripts/process_pending_actions.py`, `scripts/postmortem_writer.py`, and every existing test. All 203 prior tests still pass. 61 new tests added (tests/test_routine_schemas.py: 19, tests/test_routine_start.py: 11, tests/test_routine_finish.py: 18 — totals reflect multiple tasks combined).
+### Files NOT touched by the lockdown
+`execute.py` got the `close_time` enrichment; `scripts/notify.py` got per-run scoping; both via follow-up commit `8827475`. Otherwise unchanged: `resolve.py`, `scanner.py`, `validate_risk.py`, `position_registry.py`, `bankroll.py`, `do_not_trade.py`, `clients/*`, `scripts/calibration.py`, `scripts/process_pending_actions.py`, `scripts/postmortem_writer.py`, and every pre-existing test. All 203 prior tests still pass.
 
-**Legacy note:** `scripts/postmortem_writer.clear_pending()` is retained but no longer called by the routine — its blanket-delete behavior was the pre-2026-04-21 source of the "dropped unprocessed post-mortem" bug. `routine_finish.process_lessons()` now rewrites `pending_postmortems.jsonl` with only the unmatched subset.
+### How to roll back if the next cloud run goes sideways
+```bash
+git revert 5b007f8   # undo the lockdown merge
+git push origin master
+```
+The old 289-line prompt comes back. Rollback is zero-downtime because the new `state/run/` directory is ignored by the old code path.
 
 ## Cloud deployment — Claude Code Routines (decided path)
 
