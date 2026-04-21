@@ -44,15 +44,20 @@ def _marker_age_seconds(path: str) -> float | None:
         return None
 
 
-def acquire_lock() -> Dict[str, Any]:
+def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
     """Attempt to acquire the git-committed run marker.
 
     Returns {"acquired": True} on success.
     On race loss or fresh-marker block returns
     {"acquired": False, "reason": "..."} and leaves local branch = origin/master
-    (via HEAD~1 reset if we pushed a marker commit that got rejected)."""
-    # 1. Pull-rebase so we see the latest marker + any concurrent commits
-    _run_git("pull", "--rebase", "origin", "master", check=False)
+    (via HEAD~1 reset if we pushed a marker commit that got rejected).
+
+    When dry_run=True: skips the push entirely after creating the marker
+    commit locally, then resets HEAD~1 to clean up."""
+    # 1. Pull-rebase so we see the latest marker + any concurrent commits.
+    # --autostash tucks away any local modifications so pull --rebase never
+    # aborts on a dirty working tree (safe for both cloud and local runs).
+    _run_git("pull", "--rebase", "--autostash", "origin", "master", check=False)
 
     age = _marker_age_seconds(MARKER_PATH)
     if age is not None and age < MARKER_TTL_SECONDS:
@@ -61,12 +66,19 @@ def acquire_lock() -> Dict[str, Any]:
             "reason": f"another run active (marker {int(age)}s old, < {MARKER_TTL_SECONDS}s TTL)",
         }
 
-    # 2. Write fresh marker and commit it
+    # 2. Write fresh marker and commit it.
+    # Use pathspec-scoped commit so only MARKER_PATH is included, regardless
+    # of what else the developer may have staged in the index.
     os.makedirs("state", exist_ok=True)
     with open(MARKER_PATH, "w", encoding="utf-8") as f:
         f.write(_utc_iso() + "\n")
     _run_git("add", MARKER_PATH)
-    _run_git("commit", "-m", f"lock: run starting {_utc_iso()}")
+    _run_git("commit", "-m", f"lock: run starting {_utc_iso()}", "--", MARKER_PATH)
+
+    if dry_run:
+        # Clean up the local-only marker commit so the branch matches origin.
+        _run_git("reset", "--hard", "HEAD~1")
+        return {"acquired": True, "dry_run": True}
 
     # 3. Push — success takes the lock; rejection = race lost
     push = _run_git("push", "origin", "master", check=False)
@@ -141,6 +153,13 @@ def _load_postmortems() -> list:
 
 
 def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description="PolyBot routine start wrapper")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Validate + setup without network calls or pushing")
+    args, _ = parser.parse_known_args()
+    dry_run: bool = args.dry_run
+
     try:
         wipe_and_init_run_dir()
 
@@ -157,10 +176,26 @@ def main() -> int:
 
         _configure_git_identity()
 
-        lock = acquire_lock()
+        lock = acquire_lock(dry_run=dry_run)
         if not lock["acquired"]:
             write_status("DISABLED", reason=lock["reason"])
             print(f"[ROUTINE-START] DISABLED: {lock['reason']}")
+            return 0
+
+        if dry_run:
+            # Skip all network/IO steps; write empty stubs so finish --dry-run
+            # has consumable input files.
+            _atomic_write_json("state/run/markets.json", [])
+            _atomic_write_json("state/run/pending_postmortems.json", [])
+            write_status(
+                "READY",
+                markets_count=0,
+                postmortems_count=0,
+                resolve_summary={},
+                pending_actions_summary={},
+                dry_run=True,
+            )
+            print("[ROUTINE-START] READY (dry-run) — 0 markets, 0 postmortems")
             return 0
 
         resolve_summary = _run_resolve()

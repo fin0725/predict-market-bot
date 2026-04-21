@@ -523,3 +523,98 @@ def test_lessons_feed_happy_path_end_to_end(tmp_path, monkeypatch):
     with open("state/run/report.json") as f:
         report = json.load(f)
     assert report["postmortems"]["lessons_matched"] == 1
+
+
+# ---------------------------------------------------------------------------
+# Local-safety patches: dry-run, autostash, scrub isolation
+# ---------------------------------------------------------------------------
+
+def test_dry_run_does_not_execute_predictions_or_push(tmp_path, monkeypatch):
+    work, remote = _setup_run_workspace(tmp_path, monkeypatch)
+
+    preds = [_valid_pred_row()]
+    with open("state/run/preds.json", "w") as f:
+        json.dump(preds, f)
+
+    import execute as exec_mod
+    def boom(*a, **kw):
+        raise AssertionError("execute_prediction called in dry-run")
+    monkeypatch.setattr(exec_mod, "execute_prediction", boom)
+
+    import scripts.notify as notify_mod
+    monkeypatch.setattr(notify_mod, "send_summary_from_state", lambda: True)
+    monkeypatch.setattr(notify_mod, "send_daily_digest_if_due", lambda: True)
+
+    monkeypatch.setattr("sys.argv", ["routine_finish.py", "--dry-run"])
+    rc = rf.main()
+    assert rc == 0
+
+    with open("state/run/report.json") as f:
+        report = json.load(f)
+    assert report.get("dry_run") is True
+    assert report["state"] == "COMPLETED"
+
+    # Marker NOT deleted in dry-run
+    assert os.path.exists(MARKER)
+
+    # Nothing pushed — origin master count unchanged from _setup_run_workspace's push
+    # (_setup_run_workspace pushes the marker, so origin has init + marker = 2)
+    remote_count = subprocess.run(
+        ["git", "--git-dir", str(remote), "rev-list", "--count", "master"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    assert int(remote_count) == 2  # init commit + marker commit, no finish commit
+
+
+def test_dry_run_scrub_does_not_touch_working_tree(tmp_path, monkeypatch):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+
+    # Simulate developer's local work
+    (work / "dashboard").mkdir()
+    (work / "dashboard" / "data_loader.py").write_text("# dev work\n")
+    (work / "execute.py").write_text("# also modified\n")
+    subprocess.run(["git", "add", "dashboard/data_loader.py"], cwd=work, check=True)
+
+    # Direct call — must not destroy files even if someone invokes wrong path
+    summary = rf.scrub_working_tree(["state/", "references/failure_log.md"], dry_run=True)
+
+    assert summary.get("dry_run") is True
+    assert (work / "dashboard" / "data_loader.py").read_text() == "# dev work\n"
+    assert (work / "execute.py").read_text() == "# also modified\n"
+
+
+def test_commit_and_push_autostash_on_dirty_tree(tmp_path, monkeypatch):
+    """pull --rebase --autostash in the retry path must not abort when
+    there are worktree modifications outside the allowlist.
+
+    NOTE: scrub_working_tree runs *before* the push and will restore
+    README.md to its HEAD value — that's intentional.  The key guarantee
+    is that commit_and_push succeeds (doesn't crash) even when the
+    working tree is dirty when it's called.
+    """
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+
+    # Unstaged modification that would normally block pull --rebase without --autostash
+    (work / "README.md").write_text("# dirty\n")
+
+    # Put something worth committing into state so the commit path runs
+    (work / "state" / "bankroll.json").write_text('{"bankroll": 1}')
+
+    # Trigger rebase-retry by pre-pushing a rival commit
+    import subprocess as sp
+    rival = tmp_path / "rival"
+    rival.mkdir()
+    sp.run(["git", "clone", str(tmp_path / "remote.git"), str(rival)], check=True, capture_output=True)
+    (rival / "rival.txt").write_text("r")
+    sp.run(["git", "add", "rival.txt"], cwd=rival, check=True)
+    sp.run(["git", "-c", "user.email=r@r", "-c", "user.name=r",
+            "commit", "-m", "rival"], cwd=rival, check=True, capture_output=True)
+    sp.run(["git", "push", "origin", "master"], cwd=rival, check=True, capture_output=True)
+
+    result = rf.commit_and_push()
+
+    # Should succeed via --autostash on the pull-rebase inside the retry branch
+    assert result["committed"] is True
+    assert result["pushed"] is True
+    # scrub_working_tree restores non-allowlisted dirty files to HEAD — that's correct
+    # behaviour. The important thing is the function didn't crash or return pushed=False.

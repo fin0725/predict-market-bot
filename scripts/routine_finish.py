@@ -81,7 +81,7 @@ def _parse_porcelain(out: str) -> List[Tuple[str, str]]:
     return entries
 
 
-def scrub_working_tree(allowlist: List[str]) -> Dict[str, Any]:
+def scrub_working_tree(allowlist: List[str], dry_run: bool = False) -> Dict[str, Any]:
     """Clean the working tree of all disallowed changes so the next
     `git pull --rebase` won't abort.
 
@@ -94,7 +94,12 @@ def scrub_working_tree(allowlist: List[str]) -> Dict[str, Any]:
 
     Iterates up to 4 times to handle cascading effects (e.g. unstaging a
     rename exposes the original path as a worktree deletion on the next pass).
+
+    When dry_run=True: short-circuits immediately without touching git.
     """
+    if dry_run:
+        return {"restored_files": [], "untracked_files_ignored": [], "dry_run": True}
+
     restored: List[Dict[str, str]] = []
     untracked: List[str] = []
 
@@ -147,12 +152,23 @@ def scrub_working_tree(allowlist: List[str]) -> Dict[str, Any]:
     return {"restored_files": restored, "untracked_files_ignored": untracked}
 
 
-def commit_and_push() -> Dict[str, Any]:
+def commit_and_push(dry_run: bool = False) -> Dict[str, Any]:
     """Scrub disallowed changes, stage the allowlist, commit if non-empty,
     push with one rebase-retry on rejection.
 
     Returns {"committed": bool, "pushed": bool, "retries": int, "scrub": {...}}.
+
+    When dry_run=True: returns a stub immediately WITHOUT calling
+    scrub_working_tree (critical — scrub itself mutates the working tree).
     """
+    if dry_run:
+        return {
+            "committed": False,
+            "pushed": False,
+            "retries": 0,
+            "scrub": {"dry_run": True, "restored_files": [], "untracked_files_ignored": []},
+        }
+
     scrub_summary = scrub_working_tree(ALLOWLIST)
 
     # Stage allowlisted paths
@@ -174,11 +190,13 @@ def commit_and_push() -> Dict[str, Any]:
 
     _run_git("commit", "-m", f"routine run {_utc_iso()}")
 
-    # Push with rebase-retry
+    # Push with rebase-retry.
+    # --autostash ensures pull --rebase doesn't abort on any local dirty state
+    # (safe for both cloud and local runs).
     push = _run_git("push", "origin", "master", check=False)
     retries = 0
     if push.returncode != 0:
-        _run_git("pull", "--rebase", "origin", "master", check=False)
+        _run_git("pull", "--rebase", "--autostash", "origin", "master", check=False)
         push = _run_git("push", "origin", "master", check=False)
         retries = 1
 
@@ -226,7 +244,7 @@ def _notify_anomaly(message: str) -> None:
         pass
 
 
-def _handle_schema_fail(errors: List[str], run_start: str) -> int:
+def _handle_schema_fail(errors: List[str], run_start: str, dry_run: bool = False) -> int:
     """SCHEMA_FAIL: release marker, write report, commit+push, notify, exit 1."""
     _release_marker()
     report = {
@@ -239,7 +257,8 @@ def _handle_schema_fail(errors: List[str], run_start: str) -> int:
     }
     _atomic_write_json(REPORT_PATH, report)
     _notify_anomaly(f"SCHEMA_FAIL: {len(errors)} errors; first: {errors[0] if errors else 'none'}")
-    commit_and_push()
+    if not dry_run:
+        commit_and_push()
     print(f"[ROUTINE-FINISH] SCHEMA_FAIL: {len(errors)} errors")
     for e in errors[:10]:
         print(f"  - {e}")
@@ -334,7 +353,11 @@ def _load_and_validate() -> Tuple[List[Dict] | None, List[Dict] | None, List[str
     return preds_obj or [], lessons_obj, []
 
 
-def _execute_predictions(preds: List[Dict]) -> Tuple[List[Dict], Dict[str, int]]:
+def _execute_predictions(preds: List[Dict], dry_run: bool = False) -> Tuple[List[Dict], Dict[str, int]]:
+    if dry_run:
+        results = [{"status": "DRY_RUN", "market_id": p.get("market_id")} for p in preds]
+        return results, {"PLACED": 0, "BLOCKED": 0, "SKIPPED": 0}
+
     from execute import execute_prediction
 
     outcomes = {"PLACED": 0, "BLOCKED": 0, "SKIPPED": 0}
@@ -378,16 +401,25 @@ def _open_positions_count() -> int:
 
 
 def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description="PolyBot routine finish wrapper")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Validate + report without executing trades or pushing")
+    args, _ = parser.parse_known_args()
+    dry_run: bool = args.dry_run
+
     run_start = _utc_iso()
     try:
         preds, lessons, errors = _load_and_validate()
         if errors:
-            return _handle_schema_fail(errors, run_start)
+            return _handle_schema_fail(errors, run_start, dry_run=dry_run)
 
         postmortem_summary = process_lessons(lessons)
-        exec_results, outcomes = _execute_predictions(preds)
+        exec_results, outcomes = _execute_predictions(preds, dry_run=dry_run)
         notif_summary = _send_notifications()
-        _release_marker()
+
+        if not dry_run:
+            _release_marker()
 
         bank = _bankroll_snapshot()
         report = {
@@ -404,9 +436,11 @@ def main() -> int:
             "notifications": notif_summary,
             "commit_allowlist_enforced": True,
         }
+        if dry_run:
+            report["dry_run"] = True
         _atomic_write_json(REPORT_PATH, report)
 
-        cp = commit_and_push()
+        cp = commit_and_push(dry_run=dry_run)
         report["scrub"] = cp["scrub"]
         _atomic_write_json(REPORT_PATH, report)
         print(f"[ROUTINE-FINISH] COMPLETED predictions={len(preds)} outcomes={outcomes} "

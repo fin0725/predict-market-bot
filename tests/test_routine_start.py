@@ -315,3 +315,95 @@ def test_scanner_empty_result_ok(tmp_path, monkeypatch):
     rc = rs.main()
     assert rc == 0
     assert _read_status()["markets_count"] == 0
+
+
+# ---------------------------------------------------------------------------
+# Local-safety patches: dry-run, autostash, lock pathspec isolation
+# ---------------------------------------------------------------------------
+
+def test_dry_run_skips_network_calls_and_push(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    def boom_net():
+        raise AssertionError("network called in dry-run")
+    monkeypatch.setattr(rs, "_run_resolve", boom_net)
+    monkeypatch.setattr(rs, "_run_pending_actions", boom_net)
+    monkeypatch.setattr(rs, "_run_scan", boom_net)
+
+    monkeypatch.setattr("sys.argv", ["routine_start.py", "--dry-run"])
+    rc = rs.main()
+    assert rc == 0
+
+    status = _read_status()
+    assert status["state"] == "READY"
+    assert status.get("dry_run") is True
+
+    # origin master has no new commits (lock was not pushed)
+    remote_count = subprocess.run(
+        ["git", "--git-dir", str(remote), "rev-list", "--count", "master"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    assert remote_count == "1"  # initial commit only, no lock commit pushed
+
+
+def test_lock_commit_does_not_sweep_staged_files(tmp_path, monkeypatch):
+    """If developer has unrelated files already in the index, the lock
+    commit must NOT include them. Otherwise a race-loss HEAD~1 reset
+    would silently delete developer's staged work."""
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    # Developer stages dashboard/data_loader.py before invoking
+    (work / "dashboard").mkdir()
+    (work / "dashboard" / "data_loader.py").write_text("# dev work\n")
+    subprocess.run(["git", "add", "dashboard/data_loader.py"], cwd=work, check=True)
+
+    result = rs.acquire_lock()
+    assert result["acquired"] is True
+
+    # The lock commit contains ONLY the marker, not dashboard/data_loader.py
+    files_in_last_commit = subprocess.run(
+        ["git", "log", "-1", "--name-only", "--format="],
+        cwd=work, capture_output=True, text=True, check=True,
+    ).stdout.strip().splitlines()
+    files_in_last_commit = [f for f in files_in_last_commit if f]
+    assert "state/run_in_progress.marker" in files_in_last_commit
+    assert "dashboard/data_loader.py" not in files_in_last_commit
+
+    # And the staged file is still staged, ready to be committed by the
+    # developer when they're done testing.
+    staged = subprocess.run(
+        ["git", "diff", "--cached", "--name-only"],
+        cwd=work, capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    assert "dashboard/data_loader.py" in staged
+
+
+def test_pull_rebase_uses_autostash(tmp_path, monkeypatch):
+    """pull --rebase must not abort on unstaged changes — autostash tucks
+    them away so local development doesn't brick the script."""
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    # Simulate an unstaged local modification
+    (work / "README.md").write_text("# dirty\n")
+
+    # Must not crash
+    result = rs.acquire_lock()
+    assert result["acquired"] is True
+
+    # README.md still has the local modification after rebase
+    assert (work / "README.md").read_text() == "# dirty\n"
