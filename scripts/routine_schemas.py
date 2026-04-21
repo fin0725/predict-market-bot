@@ -25,6 +25,17 @@ _REASONING_REQUIRED = {"base_rate", "key_evidence_for", "key_evidence_against",
 _VALID_SIDES = {"YES", "NO"}
 _VALID_CONFIDENCE = {"VERY_LOW", "LOW", "MEDIUM", "HIGH"}
 
+_LESSON_REQUIRED_FIELDS = {
+    "market_id": str,
+    "date": str,
+    "question": str,
+    "predicted": float,
+    "outcome": int,
+    "loss": float,
+    "category": str,
+    "lesson": str,
+}
+
 
 def _is_number(x: Any) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool)
@@ -83,5 +94,35 @@ def _validate_pred(pred: dict, i: int) -> List[str]:
 
 
 def validate_lessons(obj: Any) -> List[str]:
-    """Placeholder — filled in by later task."""
-    return []
+    """Validate an array of lesson objects. Returns list of error strings."""
+    errors: List[str] = []
+    if not isinstance(obj, list):
+        return [f"lessons root: expected list, got {type(obj).__name__}"]
+    for i, lesson in enumerate(obj):
+        if not isinstance(lesson, dict):
+            errors.append(f"lessons[{i}]: expected object, got {type(lesson).__name__}")
+            continue
+        errors.extend(_validate_lesson(lesson, i))
+    return errors
+
+
+def _validate_lesson(lesson: dict, i: int) -> List[str]:
+    out: List[str] = []
+    for field, typ in _LESSON_REQUIRED_FIELDS.items():
+        if field not in lesson:
+            out.append(f"lessons[{i}]: missing required field '{field}'")
+            continue
+        val = lesson[field]
+        if typ is float:
+            if not _is_number(val):
+                out.append(f"lessons[{i}].{field}: expected number, got {type(val).__name__}")
+            continue
+        if typ is int and isinstance(val, bool):
+            out.append(f"lessons[{i}].{field}: expected int, got bool")
+            continue
+        if not isinstance(val, typ):
+            out.append(f"lessons[{i}].{field}: expected {typ.__name__}, got {type(val).__name__}")
+    if isinstance(lesson.get("outcome"), int) and not isinstance(lesson["outcome"], bool):
+        if lesson["outcome"] not in (0, 1):
+            out.append(f"lessons[{i}].outcome={lesson['outcome']} must be 0 or 1")
+    return out

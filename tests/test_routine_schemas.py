@@ -107,3 +107,46 @@ def test_extra_unknown_keys_allowed():
 
 def test_non_list_root_rejected():
     assert validate_predictions({"not": "a list"})
+
+
+def _valid_lesson():
+    return {
+        "market_id": "mkt_001",
+        "date": "2026-04-21",
+        "question": "Will X happen?",
+        "predicted": 0.70,
+        "outcome": 0,
+        "loss": 5.0,
+        "category": "overconfidence",
+        "lesson": "We weighted Reddit too heavily.",
+    }
+
+
+def test_validate_lessons_accepts_valid():
+    assert validate_lessons([_valid_lesson()]) == []
+
+
+def test_validate_lessons_accepts_empty():
+    assert validate_lessons([]) == []
+
+
+def test_lesson_missing_field_rejected():
+    ls = _valid_lesson()
+    del ls["lesson"]
+    assert any("lesson" in e for e in validate_lessons([ls]))
+
+
+def test_lesson_outcome_out_of_range_rejected():
+    ls = _valid_lesson()
+    ls["outcome"] = 2
+    assert any("outcome" in e for e in validate_lessons([ls]))
+
+
+def test_lesson_wrong_type_rejected():
+    ls = _valid_lesson()
+    ls["predicted"] = "high"
+    assert any("predicted" in e for e in validate_lessons([ls]))
+
+
+def test_lessons_non_list_rejected():
+    assert validate_lessons({"foo": "bar"})
