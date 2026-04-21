@@ -218,3 +218,26 @@ def test_prediction_logging_is_idempotent(fake_client, tmp_logs, sample_predicti
     execute.execute_prediction(sample_prediction)
     rows = _read_preds_rows()
     assert len(rows) == 1
+
+
+def test_prediction_row_includes_close_time(fake_client, tmp_logs, sample_prediction):
+    """Prediction row must carry the market close_time (ISO string) so the
+    dashboard can show each prediction's ending date without extra API calls."""
+    close_dt = datetime(2026, 5, 10, 12, 0, tzinfo=timezone.utc)
+    fake_client.get_market_close_time.return_value = close_dt
+    execute.execute_prediction(sample_prediction)
+    rows = _read_preds_rows()
+    assert len(rows) == 1
+    assert rows[0].get("close_time") == close_dt.isoformat()
+
+
+def test_prediction_row_close_time_missing_when_client_returns_none(
+    fake_client, tmp_logs, sample_prediction
+):
+    """When the platform can't provide a close_time, the row should still be
+    written — close_time is either absent or an empty string."""
+    fake_client.get_market_close_time.return_value = None
+    execute.execute_prediction(sample_prediction)
+    rows = _read_preds_rows()
+    assert len(rows) == 1
+    assert not rows[0].get("close_time")

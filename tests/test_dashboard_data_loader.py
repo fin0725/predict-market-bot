@@ -156,6 +156,74 @@ def test_get_all_predictions_returns_traded_and_skipped(tmp_logs):
     assert any(r.get("skip_trade") for r in rows)
 
 
+def test_get_all_predictions_tags_exec_status_from_trades(tmp_logs):
+    """Each prediction should surface its actual execution status (PLACED,
+    BLOCKED, SKIPPED) joined from trades.jsonl — not just the intended side.
+    This fixes the UX bug where BLOCKED trades looked placed because the
+    template only showed the predicted side."""
+    from scripts.log_paths import ensure_current_month_dir, trades_path
+
+    ensure_current_month_dir()
+    # Three predictions, same run
+    log_prediction({
+        "market_id": "placed_ok", "question": "P?",
+        "p_model": 0.7, "p_market": 0.3, "edge": 0.4,
+        "side": "YES", "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": False, "logged_at": "2026-04-20T12:13:00+00:00",
+    })
+    log_prediction({
+        "market_id": "blocked_503", "question": "B?",
+        "p_model": 0.6, "p_market": 0.4, "edge": 0.2,
+        "side": "NO", "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": False, "logged_at": "2026-04-20T12:13:10+00:00",
+    })
+    log_prediction({
+        "market_id": "retried", "question": "R?",
+        "p_model": 0.8, "p_market": 0.3, "edge": 0.5,
+        "side": "NO", "confidence": "HIGH", "sources_used": 10,
+        "skip_trade": False, "logged_at": "2026-04-20T12:13:20+00:00",
+    })
+    # Matching trade rows: one PLACED, one BLOCKED, one BLOCKED then PLACED on retry.
+    import json as _json
+    with open(trades_path(), "w", encoding="utf-8") as f:
+        rows = [
+            {"status": "PLACED",  "market_id": "placed_ok",
+             "logged_at": "2026-04-20T12:13:05+00:00"},
+            {"status": "BLOCKED", "market_id": "blocked_503",
+             "reason": "PRICE_FETCH_FAILED: 503",
+             "logged_at": "2026-04-20T12:13:12+00:00"},
+            {"status": "BLOCKED", "market_id": "retried",
+             "reason": "PRICE_FETCH_FAILED: 503",
+             "logged_at": "2026-04-20T12:13:25+00:00"},
+            {"status": "PLACED",  "market_id": "retried",
+             "logged_at": "2026-04-20T12:14:05+00:00"},
+        ]
+        for r in rows:
+            f.write(_json.dumps(r) + "\n")
+
+    predictions = {r["market_id"]: r for r in get_all_predictions()}
+    assert predictions["placed_ok"].get("exec_status") == "PLACED"
+    assert predictions["blocked_503"].get("exec_status") == "BLOCKED"
+    assert predictions["blocked_503"].get("exec_reason", "").startswith(
+        "PRICE_FETCH_FAILED"
+    )
+    # Retry path: PLACED must win even though BLOCKED is chronologically closer.
+    assert predictions["retried"].get("exec_status") == "PLACED"
+
+
+def test_get_all_predictions_exec_status_none_when_no_trade_row(tmp_logs):
+    """A prediction with no corresponding trades.jsonl row (e.g. the run
+    crashed before execute.py wrote a status) stays exec_status=None."""
+    log_prediction({
+        "market_id": "orphan", "question": "O?",
+        "p_model": 0.5, "p_market": 0.5, "edge": 0.0,
+        "side": "YES", "confidence": "HIGH", "sources_used": 5,
+        "skip_trade": False, "logged_at": "2026-04-20T12:13:00+00:00",
+    })
+    rows = get_all_predictions()
+    assert rows[0].get("exec_status") is None
+
+
 def test_get_failure_summary_parses_log(tmp_logs):
     os.makedirs("references", exist_ok=True)
     with open("references/failure_log.md", "w") as f:

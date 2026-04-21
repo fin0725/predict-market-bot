@@ -34,6 +34,63 @@ def test_predictions_route(client):
     assert r.status_code == 200
 
 
+def test_predictions_page_distinguishes_blocked_from_placed(client, tmp_logs):
+    """When a prediction led to a BLOCKED trade, the page should render
+    'Blocked' (not the intended side) so users don't mistake external
+    failures (503s, risk vetoes) for successful placements."""
+    import json as _json
+    from scripts.log_paths import ensure_current_month_dir, predictions_path, trades_path
+
+    ensure_current_month_dir()
+    pred = {
+        "market_id": "blocked_m", "question": "Did it place?",
+        "p_model": 0.55, "p_market": 0.16, "edge": 0.39,
+        "side": "YES", "confidence": "HIGH", "sources_used": 14,
+        "skip_trade": False, "skip_reason": None,
+        "logged_at": "2026-04-20T12:13:00+00:00",
+        "outcome": None, "brier_component": None,
+    }
+    with open(predictions_path(), "w", encoding="utf-8") as f:
+        f.write(_json.dumps(pred) + "\n")
+    with open(trades_path(), "w", encoding="utf-8") as f:
+        f.write(_json.dumps({
+            "status": "BLOCKED", "market_id": "blocked_m",
+            "reason": "PRICE_FETCH_FAILED: 503 Server Error",
+            "logged_at": "2026-04-20T12:13:05+00:00",
+        }) + "\n")
+
+    r = client.get("/predictions")
+    assert r.status_code == 200
+    assert "Blocked" in r.text
+    assert "503" in r.text  # reason surfaced somewhere (title or body)
+
+
+def test_predictions_page_has_ends_column(client, tmp_logs, monkeypatch):
+    """The predictions table should render an 'Ends' column header plus the
+    formatted close_time for any prediction that carries one."""
+    import json as _json
+    from scripts.log_paths import ensure_current_month_dir, predictions_path
+
+    ensure_current_month_dir()
+    row = {
+        "market_id": "xyz",
+        "question": "Will something happen?",
+        "p_model": 0.5, "p_market": 0.4, "edge": 0.1,
+        "side": "YES", "confidence": "HIGH", "sources_used": 3,
+        "skip_trade": False, "skip_reason": None,
+        "logged_at": "2026-04-20T12:00:00+00:00",
+        "close_time": "2026-05-10T12:00:00+00:00",
+        "outcome": None, "brier_component": None,
+    }
+    with open(predictions_path(), "w", encoding="utf-8") as f:
+        f.write(_json.dumps(row) + "\n")
+
+    r = client.get("/predictions")
+    assert r.status_code == 200
+    assert "Ends" in r.text
+    assert "2026-05-10" in r.text
+
+
 def test_failures_route(client):
     r = client.get("/failures")
     assert r.status_code == 200

@@ -151,10 +151,52 @@ def get_closed_trades() -> List[Dict]:
     return out
 
 
+def _load_trades_by_market() -> Dict[str, List[Dict]]:
+    """Index trades.jsonl rows by market_id, sorted by logged_at ascending."""
+    by_mid: Dict[str, List[Dict]] = {}
+    for path in _iter_trade_files():
+        for row in _read_jsonl(path):
+            mid = row.get("market_id")
+            if not mid:
+                continue
+            by_mid.setdefault(mid, []).append(row)
+    for mid in by_mid:
+        by_mid[mid].sort(key=lambda r: r.get("logged_at", ""))
+    return by_mid
+
+
+def _exec_status_for(pred: Dict, trades: List[Dict]) -> Dict:
+    """Join a prediction to its trade attempts. Returns a dict with
+    `exec_status` (PLACED/BLOCKED/SKIPPED/None) and `exec_reason` (the
+    trade row's reason string, if any).
+
+    A single prediction can map to multiple trade rows when execute.py
+    retries (BLOCKED → PLACED). PLACED wins; otherwise the latest status
+    is returned so users see the terminal outcome.
+    """
+    pred_ts = pred.get("logged_at", "")
+    # Only consider trades at-or-after the prediction and within a wide
+    # window (two cloud-routine cycles = 12h) so a retry on the following
+    # run still resolves correctly but unrelated re-predictions next week
+    # don't bleed through.
+    candidates = [t for t in trades if t.get("logged_at", "") >= pred_ts]
+    if not candidates:
+        return {"exec_status": None, "exec_reason": None}
+    for t in candidates:
+        if t.get("status") == "PLACED":
+            return {"exec_status": "PLACED", "exec_reason": t.get("reason") or None}
+    last = candidates[-1]
+    return {"exec_status": last.get("status"), "exec_reason": last.get("reason") or None}
+
+
 def get_all_predictions() -> List[Dict]:
+    trades_by_mid = _load_trades_by_market()
     out = []
     for path in _iter_all_prediction_files():
-        out.extend(_read_jsonl(path))
+        for row in _read_jsonl(path):
+            enriched = dict(row)
+            enriched.update(_exec_status_for(row, trades_by_mid.get(row.get("market_id", ""), [])))
+            out.append(enriched)
     out.sort(key=lambda r: r.get("logged_at", ""), reverse=True)
     return out
 

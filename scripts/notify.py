@@ -222,15 +222,56 @@ def send_daily_digest_if_due() -> bool:
     return sent
 
 
+RUN_MARKER_PATH = "state/run_in_progress.marker"
+
+
+def _load_run_start() -> Optional["datetime"]:
+    """Read the run-start timestamp from state/run_in_progress.marker.
+
+    CLOUD_PROMPT Step 0.5 writes the marker with `date -u +%Y-%m-%dT%H:%MZ`,
+    so the file contents look like '2026-04-20T12:14Z\\n'. Returns a timezone-
+    aware UTC datetime, or None if the file is missing or unparseable.
+    """
+    from datetime import datetime
+    try:
+        with open(RUN_MARKER_PATH, "r", encoding="utf-8") as f:
+            raw = f.read().strip()
+    except (FileNotFoundError, OSError):
+        return None
+    if not raw:
+        return None
+    try:
+        # fromisoformat handles trailing 'Z' in Python 3.11+.
+        return datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
 def send_summary_from_state() -> bool:
-    """Aggregate today's trades + current state, then push a digest."""
+    """Push an end-of-run digest covering trades from THIS routine run.
+
+    Scope is the current run (trades with `logged_at >= marker_ts` where
+    `state/run_in_progress.marker` is the start-time sentinel committed at
+    Step 0.5 of CLOUD_PROMPT). If the marker is absent or malformed — e.g.
+    manual CLI invocation — falls back to per-UTC-day counting.
+    """
     from datetime import datetime, timezone
 
     import position_registry
     from scripts.log_paths import trades_path
 
-    placed = blocked = skipped = 0
+    run_start = _load_run_start()
     today = datetime.now(timezone.utc).date().isoformat()
+
+    def _in_scope(logged_at: str) -> bool:
+        if run_start is not None:
+            try:
+                return datetime.fromisoformat(logged_at) >= run_start
+            except (ValueError, TypeError):
+                return False
+        return logged_at[:10] == today
+
+    placed = blocked = skipped = 0
     try:
         with open(trades_path(), "r", encoding="utf-8") as f:
             for line in f:
@@ -241,7 +282,7 @@ def send_summary_from_state() -> bool:
                     row = json.loads(line)
                 except json.JSONDecodeError:
                     continue
-                if row.get("logged_at", "")[:10] != today:
+                if not _in_scope(row.get("logged_at", "")):
                     continue
                 status = row.get("status")
                 if status == "PLACED":

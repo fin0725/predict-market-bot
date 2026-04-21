@@ -17,6 +17,7 @@
       <th class="right">p_model</th>
       <th class="right">p_market</th>
       <th class="right">Edge</th>
+      <th>Ends</th>
       <th>Action</th>
       <th aria-hidden="true"></th>
     </tr>
@@ -33,11 +34,16 @@
       <td class="num right">{{ '%.3f'|format(r.p_model) if r.p_model is not none else '—' }}</td>
       <td class="num right mut">{{ '%.3f'|format(r.p_market) if r.p_market is not none else '—' }}</td>
       <td class="num right {% if r.edge and r.edge > 0 %}pos{% elif r.edge and r.edge < 0 %}neg{% endif %}">{{ '{:+.3f}'.format(r.edge) if r.edge is not none else '—' }}</td>
+      <td class="num dim">{{ r.close_time[:10] if r.close_time else '—' }}</td>
       <td>
-        {% if r.skip_trade %}
-          <span class="tag tag-skip" title="{{ r.skip_reason or 'skipped' }}">Skip</span>
+        {% if r.exec_status == 'PLACED' and r.side %}
+          <span class="tag tag-{{ r.side|lower }}" title="Placed {{ r.side }}">{{ r.side }}</span>
+        {% elif r.exec_status == 'BLOCKED' %}
+          <span class="tag tag-skip" title="{{ r.exec_reason or 'blocked' }}">Blocked</span>
+        {% elif r.exec_status == 'SKIPPED' or r.skip_trade %}
+          <span class="tag tag-skip" title="{{ r.exec_reason or r.skip_reason or 'skipped' }}">Skip</span>
         {% elif r.side %}
-          <span class="tag tag-{{ r.side|lower }}">{{ r.side }}</span>
+          <span class="tag tag-{{ r.side|lower }}" title="Predicted {{ r.side }} — no trade row">{{ r.side }}?</span>
         {% else %}
           <span class="tag">—</span>
         {% endif %}
@@ -45,7 +51,7 @@
       <td class="chev-cell"><span class="chev" aria-hidden="true">▾</span></td>
     </tr>
     <tr class="pred-detail">
-      <td colspan="7">
+      <td colspan="8">
         <div class="detail-grid">
           <dl>
             <dt>Base rate</dt>

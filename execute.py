@@ -59,6 +59,18 @@ def execute_prediction(prediction: Dict, expires_at: str = "") -> Dict:
     # l5ttgczEut without writing a prediction row, leaving calibration blind.
     # log_prediction is idempotent (dedups on open market_id) so this is safe
     # even if older code paths or prompts still call it upstream.
+    # Attach close_time so downstream readers (dashboard, calibration) can
+    # show each prediction's ending date without re-hitting the platform API.
+    # Best-effort: log_prediction dedups on open market_id, so it's fine if
+    # the lookup fails or the row was already written.
+    if not prediction.get("close_time"):
+        try:
+            close_dt = get_client().get_market_close_time(market_id)
+            if close_dt:
+                prediction["close_time"] = close_dt.isoformat()
+        except Exception:
+            pass
+
     try:
         log_prediction(prediction)
     except Exception:

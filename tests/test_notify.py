@@ -164,6 +164,101 @@ def test_compute_position_mtm_no_side(monkeypatch, tmp_logs):
     assert total == pytest.approx(60.0)
 
 
+def test_send_summary_filters_by_run_marker(monkeypatch, tmp_logs, fake_urlopen):
+    """When state/run_in_progress.marker exists, --summary counts only trades
+    logged at/after the marker timestamp so the notification reflects THIS
+    routine run (not the UTC day's cumulative activity)."""
+    import json
+    import os
+    from scripts.log_paths import ensure_current_month_dir, trades_path
+
+    ensure_current_month_dir()
+    # Marker written at run start; format matches CLOUD_PROMPT Step 0.5:
+    #   date -u +%Y-%m-%dT%H:%MZ > state/run_in_progress.marker
+    os.makedirs("state", exist_ok=True)
+    with open("state/run_in_progress.marker", "w", encoding="utf-8") as f:
+        f.write("2026-04-20T12:14Z\n")
+
+    rows = [
+        # Before the marker — previous run, must NOT be counted
+        {"status": "PLACED",  "logged_at": "2026-04-20T00:26:00+00:00"},
+        {"status": "PLACED",  "logged_at": "2026-04-20T00:27:00+00:00"},
+        # Within this run — MUST be counted
+        {"status": "PLACED",  "logged_at": "2026-04-20T12:15:00+00:00"},
+        {"status": "BLOCKED", "logged_at": "2026-04-20T12:16:00+00:00"},
+        {"status": "SKIPPED", "logged_at": "2026-04-20T12:17:00+00:00"},
+    ]
+    with open(trades_path(), "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    with open("state/bankroll.json", "w", encoding="utf-8") as f:
+        json.dump({"bankroll": 1000.0, "current_exposure": 0.0}, f)
+
+    monkeypatch.setenv("NTFY_TOPIC", "t")
+    assert notify_mod.send_summary_from_state() is True
+    req = fake_urlopen.call_args[0][0]
+    assert "1 placed" in req.headers["Title"]
+    body = req.data.decode()
+    assert "1 blocked" in body
+    assert "1 skipped" in body
+
+
+def test_send_summary_falls_back_to_today_when_marker_missing(
+    monkeypatch, tmp_logs, fake_urlopen
+):
+    """With no marker (e.g. manual CLI invocation), fall back to per-UTC-day
+    counting so --summary never returns nothing useful."""
+    import json
+    from datetime import datetime, timezone, timedelta
+    from scripts.log_paths import ensure_current_month_dir, trades_path
+
+    ensure_current_month_dir()
+    today = datetime.now(timezone.utc).date().isoformat()
+    yesterday = (datetime.now(timezone.utc) - timedelta(days=1)).date().isoformat()
+    rows = [
+        {"status": "PLACED",  "logged_at": f"{today}T12:00:00+00:00"},
+        {"status": "PLACED",  "logged_at": f"{today}T13:00:00+00:00"},
+        {"status": "PLACED",  "logged_at": f"{yesterday}T10:00:00+00:00"},
+    ]
+    with open(trades_path(), "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    with open("state/bankroll.json", "w", encoding="utf-8") as f:
+        json.dump({"bankroll": 1000.0, "current_exposure": 0.0}, f)
+
+    monkeypatch.setenv("NTFY_TOPIC", "t")
+    assert notify_mod.send_summary_from_state() is True
+    req = fake_urlopen.call_args[0][0]
+    assert "2 placed" in req.headers["Title"]
+
+
+def test_send_summary_ignores_malformed_marker(
+    monkeypatch, tmp_logs, fake_urlopen
+):
+    """If the marker file is corrupt/unparseable, fall back to today-UTC
+    behavior rather than raising."""
+    import json
+    import os
+    from datetime import datetime, timezone
+    from scripts.log_paths import ensure_current_month_dir, trades_path
+
+    ensure_current_month_dir()
+    os.makedirs("state", exist_ok=True)
+    with open("state/run_in_progress.marker", "w", encoding="utf-8") as f:
+        f.write("garbage-not-a-timestamp\n")
+
+    today = datetime.now(timezone.utc).date().isoformat()
+    with open(trades_path(), "w", encoding="utf-8") as f:
+        f.write(json.dumps({"status": "PLACED", "logged_at": f"{today}T12:00:00+00:00"}) + "\n")
+    with open("state/bankroll.json", "w", encoding="utf-8") as f:
+        json.dump({"bankroll": 1000.0, "current_exposure": 0.0}, f)
+
+    monkeypatch.setenv("NTFY_TOPIC", "t")
+    assert notify_mod.send_summary_from_state() is True
+    req = fake_urlopen.call_args[0][0]
+    assert "1 placed" in req.headers["Title"]
+
+
 def test_send_summary_from_state_reads_today_only(monkeypatch, tmp_logs, fake_urlopen):
     """Only today's trade rows should be counted in the digest."""
     import json
