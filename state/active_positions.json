@@ -138,5 +138,15 @@
     "p_model_at_entry": 0.15,
     "entered_at": "2026-04-20T12:13:58.766380+00:00",
     "expires_at": ""
+  },
+  "pyOPUy9NEg": {
+    "market_id": "pyOPUy9NEg",
+    "question": "Will COMEX Gold (June 2026) touch $5000.00 at any point before April 25, 2026?",
+    "side": "NO",
+    "entry_price": 0.36000000000000004,
+    "size": 55.25,
+    "p_model_at_entry": 0.15,
+    "entered_at": "2026-04-21T06:22:51.491545+00:00",
+    "expires_at": ""
   }
 }
