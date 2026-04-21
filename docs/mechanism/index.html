@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PolyBot — How It Works</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --bg-soft: #161b22;
+    --bg-card: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --purple: #bc8cff;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header h1 { margin: 0; font-size: 2em; letter-spacing: -0.02em; }
+  header p { color: var(--text-dim); margin: 8px 0 0; }
+  nav {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 40px;
+  }
+  nav h3 { margin: 0 0 10px; font-size: 0.85em; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  nav ol { margin: 0; padding-left: 20px; }
+  nav ol li { margin: 4px 0; }
+  nav a { color: var(--accent); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+
+  h2 {
+    font-size: 1.5em;
+    margin: 48px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.15em; margin: 28px 0 8px; color: var(--accent); }
+  h4 { margin: 20px 0 6px; color: var(--text); }
+  p { margin: 10px 0; }
+
+  code {
+    font-family: var(--mono);
+    background: var(--bg-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: var(--purple);
+  }
+  pre {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-size: 0.88em;
+  }
+  pre code { background: none; padding: 0; color: var(--text); }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .card.warn { border-left: 3px solid var(--yellow); }
+  .card.danger { border-left: 3px solid var(--red); }
+  .card.ok { border-left: 3px solid var(--green); }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.78em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    margin-right: 6px;
+  }
+  .pill.green { border-color: var(--green); color: var(--green); }
+  .pill.red { border-color: var(--red); color: var(--red); }
+  .pill.yellow { border-color: var(--yellow); color: var(--yellow); }
+  .pill.blue { border-color: var(--accent); color: var(--accent); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.92em;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--bg-soft); font-weight: 600; }
+  td code { font-size: 0.92em; }
+
+  .gate-list { list-style: none; padding: 0; margin: 16px 0; counter-reset: gate; }
+  .gate-list li {
+    counter-increment: gate;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px 12px 52px;
+    margin: 8px 0;
+    border-radius: 6px;
+    position: relative;
+  }
+  .gate-list li::before {
+    content: counter(gate);
+    position: absolute;
+    left: 14px; top: 12px;
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: #0f1419;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    line-height: 24px;
+    font-family: var(--mono);
+  }
+  .gate-list li b { color: var(--accent); font-family: var(--mono); }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+    align-items: center;
+  }
+  .flow .step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+  .flow .arrow { color: var(--text-dim); font-size: 1.2em; }
+
+  .kbd {
+    font-family: var(--mono);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.85em;
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>PolyBot — How the bot actually works</h1>
+  <p>Every gate, every threshold, every number. Source of truth: the code in <code>execute.py</code>, <code>validate_risk.py</code>, <code>scanner.py</code>, <code>position_registry.py</code>, <code>do_not_trade.py</code>. Last refreshed 2026-04-19.</p>
+</header>
+
+<nav>
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#overview">The big picture</a></li>
+    <li><a href="#loop">The 6-hour loop</a></li>
+    <li><a href="#scanner">Step 1 — Scanner (which markets even enter the pipeline)</a></li>
+    <li><a href="#claude">Step 2 — Claude research &amp; prediction</a></li>
+    <li><a href="#execute">Step 3 — Execute: the 8 gates in order</a></li>
+    <li><a href="#risk">Step 4 — The risk check (Kelly + 8 rules)</a></li>
+    <li><a href="#cooldown">Cooldown explained</a></li>
+    <li><a href="#dnt">Do-not-trade list — blocking markets structurally</a></li>
+    <li><a href="#close">Closing positions (and why it matters)</a></li>
+    <li><a href="#resolve">Step 5 — Resolve &amp; post-mortems</a></li>
+    <li><a href="#cloud">Cloud routine: concurrency lock</a></li>
+    <li><a href="#glossary">Glossary / cheat sheet</a></li>
+  </ol>
+</nav>
+
+<h2 id="overview">1. The big picture</h2>
+<div class="card">
+  <p>PolyBot is a <b>prediction-market trading bot</b> that trades on Manifold Markets (play-money, Thailand-friendly). Work is split cleanly:</p>
+  <ul>
+    <li><span class="pill blue">Python</span> deterministic work — fetching markets, enforcing risk rules, tracking positions, writing logs, running the dashboard. Behaviour never changes run-to-run.</li>
+    <li><span class="pill purple" style="border-color: var(--purple); color: var(--purple);">Claude</span> the judgement layer — orchestrates the loop, does web research on each candidate, outputs a calibrated probability (<code>p_model</code>) and a side (YES / NO).</li>
+  </ul>
+  <p>This split is deliberate. Risk gates live in code because language models drift; research lives in Claude because a rule engine can't read the news.</p>
+</div>
+
+<h2 id="loop">2. The 6-hour loop</h2>
+<div class="flow">
+  <div class="step">SCAN</div>
+  <div class="arrow">→</div>
+  <div class="step">RESEARCH</div>
+  <div class="arrow">→</div>
+  <div class="step">PREDICT</div>
+  <div class="arrow">→</div>
+  <div class="step">VALIDATE</div>
+  <div class="arrow">→</div>
+  <div class="step">EXECUTE</div>
+  <div class="arrow">→</div>
+  <div class="step">RESOLVE</div>
+</div>
+<p>The cloud routine runs every 6 hours (4 runs per day, within the 15-run/day plan ceiling). Each run is a <em>fresh clone</em> of the repo. Persisted state lives in the tracked <code>state/</code> directory — bankroll, active positions, cooldowns, the do-not-trade list, pending queues, and monthly JSONL history. At the end of every run the routine commits <code>state/</code> back to <code>master</code>.</p>
+
+<h2 id="scanner">3. Step 1 — Scanner</h2>
+<p>Before any market ever reaches Claude, <code>scanner.py</code> filters the entire Manifold API down to a short, tradeable shortlist. These filters are <b>cheap and mechanical</b> — they catch the obvious junk so Claude's research budget only touches real candidates.</p>
+
+<h3>Filters applied, in order</h3>
+<table>
+  <tr><th>Filter</th><th>Threshold</th><th>Why</th></tr>
+  <tr><td>Keyword blocklist</td><td><code>coinflip</code>, <code>dice</code>, <code>random</code>, <code>luck</code>, <code>infamous person</code>, <code>will i…</code>, <code>will my…</code></td><td>Joke / novelty / random-outcome markets — no information edge exists, ever. Also normalised for diacritics so "Däilÿ Cöin Flip" can't sneak through.</td></tr>
+  <tr><td>Market type</td><td>BINARY only</td><td>Simple YES/NO pricing, most liquid.</td></tr>
+  <tr><td>Already resolved</td><td>skip</td><td>Can't trade a settled market.</td></tr>
+  <tr><td>Has close time</td><td>must exist</td><td>No close time = no way to gate long-dated capital.</td></tr>
+  <tr><td>Too far out</td><td>&lt;= 15 days to close</td><td>Capital shouldn't sit locked in a 6-month market.</td></tr>
+  <tr><td>Too close</td><td>&gt;= 6 hours to close</td><td>Too little time for the thesis to play out or for a good fill.</td></tr>
+  <tr><td>Min liquidity</td><td>500 Mana</td><td>Thin markets = bad fills.</td></tr>
+  <tr><td>Min volume</td><td>200 Mana</td><td>Zero activity = nobody's pricing this.</td></tr>
+  <tr><td>Held position</td><td>must not be in <code>active_positions.json</code></td><td>One position per market, always.</td></tr>
+  <tr><td>Do-not-trade list</td><td>must not be blocked in <code>do_not_trade.json</code></td><td>Prior runs marked this market structurally unsafe — don't re-research.</td></tr>
+</table>
+
+<p>Survivors get an opportunity score (liquidity + volume, boosted if flagged for anomaly, weighted by proximity to close) and the top N are handed to Claude.</p>
+
+<h3>Anomaly flagging (soft signal, not a filter)</h3>
+<p>Scanner also tags markets with:</p>
+<ul>
+  <li>Extreme prob (&gt;90% or &lt;10%) — potential mispricing</li>
+  <li>Volume-to-liquidity spike (&gt;3×) — something is happening</li>
+  <li>Uncertain near expiry (~50% prob, ≤3 days) — high information value</li>
+</ul>
+<p>Flagged markets get a 1.5× score boost — Claude sees them, but nothing is blocked.</p>
+
+<h2 id="claude">4. Step 2 — Claude research &amp; prediction</h2>
+<div class="card">
+  <p>For each candidate market, Claude is instructed to:</p>
+  <ol>
+    <li>Read the question and current market probability.</li>
+    <li>Do web research (Exa MCP + WebFetch + Reddit JSON + RSS).</li>
+    <li>Output a JSON prediction:</li>
+  </ol>
+<pre><code>{
+  "market_id": "…",
+  "question":  "…",
+  "p_model":   0.72,       // Claude's probability (0-1)
+  "p_market":  0.58,       // market's probability at research time
+  "side":      "YES",      // YES or NO
+  "confidence":"medium",
+  "reasoning": "…",
+  "skip_trade": false,     // set true to tell execute.py not to trade
+  "skip_reason": ""        // required when skip_trade is true
+}</code></pre>
+  <p><b>Two kinds of skips:</b></p>
+  <ul>
+    <li><span class="pill yellow">Epistemic</span> — "not enough sources", "edge too small". These can legitimately flip next run; <em>not</em> persisted.</li>
+    <li><span class="pill red">Structural</span> — "fight postponed past close date", "resolves N/A", "ambiguous wording". These get added to <code>do_not_trade.json</code> so no future run wastes research on them.</li>
+  </ul>
+</div>
+
+<h2 id="execute">5. Step 3 — Execute: the 8 gates in order</h2>
+<p><code>execute.py</code> runs each of Claude's predictions through a deterministic pipeline. <b>The gates fire in this exact order.</b> First failure wins and the trade is BLOCKED or SKIPPED.</p>
+
+<ol class="gate-list">
+  <li><b>STOP_FILE_EXISTS</b> — if the file named <code>STOP</code> exists in the working dir, every trade is blocked. Kill switch. The dashboard's red button creates this file.</li>
+  <li><b>skip_trade == true</b> → status SKIPPED. If the skip reason matches the <em>structural</em> regex (postpone, cancel, n/a, unresolvable, ambiguous, resolves mkt), the market is auto-added to the do-not-trade list. Belt-and-suspenders: even if Claude forgets to call <code>do_not_trade.add()</code>, execute.py will.</li>
+  <li><b>ALREADY_HELD</b> — market is in <code>active_positions.json</code> → block. Duplicate-prevention layer 2 (scanner is layer 1, atomic writes are layer 3).</li>
+  <li><b>COOLDOWN_ACTIVE</b> — closed this market &lt; 24 hours ago → block. Prevents flip-flop whipsaws right after a close.</li>
+  <li><b>PRICE_FETCH_FAILED / SLIPPAGE</b> — if the live price has moved &gt; <b>2 percentage points</b> from the <code>p_market</code> Claude recorded during research, block. Claude's edge claim is stale.</li>
+  <li><b>CLOSE_TOO_FAR / NO_CLOSE_TIME</b> — days-to-close &gt; 15 or missing → block. Re-checked here because market close can shift between scan and execute.</li>
+  <li><b>RISK_CHECK_FAILED</b> — <a href="#risk">validate_risk.check_trade()</a> runs its 8 rules. Any failure blocks.</li>
+  <li><b>ORDER_NOT_FILLED</b> — the limit order was placed but didn't fill (or filled 0). No position row is recorded; no exposure is booked. Ghost-position defence.</li>
+</ol>
+
+<p>If all 8 gates pass, the order is PLACED:</p>
+<ul>
+  <li>Entry price, filled size (actual fill, not requested), p_model, edge, EV all written to <code>state/YYYY-MM/trades.jsonl</code>.</li>
+  <li>Position added to <code>active_positions.json</code> via atomic write.</li>
+  <li><code>current_exposure</code> incremented in <code>bankroll.json</code>.</li>
+  <li>Notification sent (<code>notify_placed</code>).</li>
+</ul>
+
+<h2 id="risk">6. Step 4 — The risk check (Kelly + 8 rules)</h2>
+<p><code>validate_risk.py</code> is the bot's sacred file. It's locked down by tests; only a human-reviewed commit with updated tests can change it.</p>
+
+<h3>Sizing: quarter Kelly</h3>
+<div class="card">
+  <p>Given <code>p_model</code> (our probability) and <code>p_market</code> (current price as a probability):</p>
+  <ul>
+    <li>Compute net odds <code>b = (1/p_market) - 1</code></li>
+    <li>Full Kelly fraction <code>f* = (p·b − q) / b</code>, floored at 0</li>
+    <li>Multiply by <b>0.25</b> (quarter Kelly — conservative)</li>
+    <li>Cap at <b>5% of bankroll</b> (max position size)</li>
+  </ul>
+  <p>For NO bets, the formula flips to NO-side probabilities so Kelly sizes the actual wager. This was a live bug found on the first cloud run (2026-04-17); patched and regression-tested.</p>
+</div>
+
+<h3>The 8 rules — ALL must pass</h3>
+<table>
+  <tr><th>#</th><th>Rule</th><th>Threshold</th><th>Failure tag</th></tr>
+  <tr><td>1</td><td>Min edge</td><td><code>|p_model − p_market| ≥ 4%</code></td><td><code>EDGE_FAIL</code></td></tr>
+  <tr><td>2</td><td>Direction valid</td><td>YES → edge &gt; 0; NO → edge &lt; 0</td><td><code>DIRECTION_FAIL</code></td></tr>
+  <tr><td>3</td><td>Size ≤ 5% bankroll</td><td>Quarter-Kelly recommended size</td><td><code>SIZE_FAIL</code></td></tr>
+  <tr><td>4</td><td>Total exposure ≤ 50% bankroll</td><td>(existing exposure + this trade)</td><td><code>EXPOSURE_FAIL</code></td></tr>
+  <tr><td>5</td><td>Open positions &lt; 15</td><td>Concurrent position cap</td><td><code>POSITIONS_FAIL</code></td></tr>
+  <tr><td>6</td><td>Daily loss &lt; 15%</td><td>Of bankroll, resets UTC midnight</td><td><code>DAILY_LOSS_FAIL</code></td></tr>
+  <tr><td>7</td><td>Drawdown &lt; 8%</td><td>From peak bankroll</td><td><code>DRAWDOWN_FAIL</code></td></tr>
+  <tr><td>8</td><td>Expected value &gt; 0</td><td><code>p·b − (1 − p) &gt; 0</code></td><td><code>EV_FAIL</code></td></tr>
+</table>
+
+<p>Warnings (not blocking): exposure above 85% of the 50% cap, or drawdown above 75% of the 8% cap.</p>
+
+<h2 id="cooldown">7. Cooldown explained</h2>
+<div class="card">
+  <p><b>What:</b> Once a position is closed (resolved, manually closed, or sold), the market is locked out for <b>24 hours</b>.</p>
+  <p><b>Where it lives:</b> <code>state/position_cooldowns.json</code> — a dict of <code>{market_id: closed_at_iso}</code>.</p>
+  <p><b>How it's enforced:</b> <code>position_registry.cooldown_active(market_id)</code> returns true if <code>now &lt; closed_at + 24h</code>. Gate 4 of execute.py consults it.</p>
+  <p><b>Why:</b> prevents flip-flop whipsaws. If we just closed a YES on a market, we shouldn't come back an hour later and buy NO based on one tick of price movement. Stops churn and locks in a deliberate cooling-off period.</p>
+</div>
+
+<h2 id="dnt">8. Do-not-trade list</h2>
+<p>A persistent JSON blocklist at <code>state/do_not_trade.json</code>. Each entry looks like:</p>
+<pre><code>{
+  "8R52Cn0nAq": {
+    "reason":    "fight postponed, resolves N/A",
+    "skip_type": "structural",
+    "until":     "2026-05-15T00:00:00+00:00",
+    "added_by":  "execute_py_backstop",
+    "added_at":  "2026-04-18T00:13:22+00:00"
+  }
+}</code></pre>
+
+<h3>Two-layer defence</h3>
+<ol>
+  <li><b>Scanner</b> filters blocked market IDs before ranking → Claude never even sees them.</li>
+  <li><b>Execute</b> backstop auto-adds structural skip reasons to the list even if Claude forgot.</li>
+</ol>
+
+<h3>Structural vs epistemic — what qualifies</h3>
+<p>Only <em>structural</em> reasons get persisted. A regex matches:</p>
+<p><code>postpone</code>, <code>cancel</code>, <code>n/a</code>, <code>not applicable</code>, <code>unresolvable</code>, <code>ambiguous</code>, <code>resolves mkt</code>, <code>resolves cancel</code>.</p>
+<p>Anything else ("low confidence", "edge too small", "need more sources") is <em>epistemic</em> — the next run is allowed to re-research because news or price may have moved.</p>
+
+<h3>Auto-expiry</h3>
+<p>Every <code>load()</code> prunes entries whose <code>until</code> date is in the past. Useful when a postponed fight gets rescheduled or an ambiguous question is clarified. The execute.py backstop uses the Manifold market's <code>closeTime</code> as the <code>until</code>, or 30 days if that isn't available.</p>
+
+<p><b>Currently on the list (as of CLAUDE.md):</b> Mayweather-vs-Tyson market <code>8R52Cn0nAq</code>, blocked until 2026-05-15.</p>
+
+<h2 id="close">9. Closing positions — why we use <code>sell_shares</code></h2>
+<div class="card danger">
+  <p><b>The 2026-04-18 incident.</b> Two cloud routines (a killed UI run + a manually-triggered retry) ran concurrently and both executed <code>pending_actions.jsonl</code>. They double-closed ~5 positions by <em>buying the opposite side</em> — an old mechanism. AMM price drift between entry and close left ~M$322 of phantom shares floating on Manifold that local state no longer tracked.</p>
+</div>
+
+<p><b>The fix:</b> <code>clients.manifold.sell_shares(market_id, side)</code> now calls Manifold's <code>POST /v0/market/{id}/sell</code> endpoint — which liquidates the actual shares at the current AMM price with no residual. Manual-close flow and <code>pending_actions.jsonl</code> consumers both use it.</p>
+
+<p><b>Exposure decrement:</b> <code>position_registry.remove_position()</code> is now the single source of truth for decrementing <code>current_exposure</code>. Previously manual closes leaked exposure, slowly starving the 50% cap. <code>resolve.py</code> used to decrement separately — that double-decrement was removed.</p>
+
+<h2 id="resolve">10. Step 5 — Resolve &amp; post-mortems</h2>
+<p><code>resolve.py</code> runs daily and:</p>
+<ol>
+  <li>Iterates every open prediction across all month folders.</li>
+  <li>Fetches live status from Manifold API.</li>
+  <li>If <code>isResolved == true</code>: parse outcome (YES→1, NO→0, MKT→threshold at 0.5).</li>
+  <li>Call <code>record_resolution()</code> — updates calibration stats.</li>
+  <li>Call <code>position_registry.remove_position()</code> — which also starts the 24h cooldown and decrements exposure.</li>
+  <li>If the trade direction was wrong AND <code>|p_model − outcome| &gt; 0.20</code>, enqueue a post-mortem stub.</li>
+</ol>
+
+<p><b>Why both conditions:</b> a correct but lukewarm call (<code>p_model=0.55</code> on a YES that resolves YES) doesn't need a post-mortem — calibration metrics already capture the noise. We only forensically review actual direction errors.</p>
+
+<h2 id="cloud">11. Cloud routine — concurrency lock</h2>
+<div class="card warn">
+  <p>The cloud runs on fresh clones — there's no persistent filesystem lock. The solution is a <b>git-committed marker</b>.</p>
+</div>
+<p><b>Step 0.5 of the cloud prompt:</b></p>
+<ol>
+  <li><code>git pull</code></li>
+  <li>Check <code>state/run_in_progress.marker</code> — if it exists and is &lt; 2h old, exit cleanly (another run is live).</li>
+  <li>Otherwise create the marker, <code>git commit</code>, <code>git push</code>.</li>
+  <li>If the push races and loses (i.e. another routine committed first), exit cleanly.</li>
+  <li>If push wins → this run owns the lock.</li>
+</ol>
+<p><b>Step 6 at end of run:</b> delete the marker, commit state, push.</p>
+<p><b>TTL is 2 hours</b> so a crashed run can't block future runs forever.</p>
+
+<h2 id="glossary">12. Glossary / cheat sheet</h2>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td><code>p_model</code></td><td>Claude's probability estimate for YES (0–1).</td></tr>
+  <tr><td><code>p_market</code></td><td>Manifold's current price expressed as a probability.</td></tr>
+  <tr><td><code>edge</code></td><td><code>p_model − p_market</code>. Positive = buy YES candidate; negative = buy NO candidate.</td></tr>
+  <tr><td>EV</td><td>Expected value in bankroll units — <code>p·b − (1−p)</code>.</td></tr>
+  <tr><td>Quarter-Kelly</td><td>25% of the Kelly-optimal bet. Sacrifices some growth for much lower variance.</td></tr>
+  <tr><td>Bankroll</td><td>Total funds. Starts at M$10 000 default; currently M$1 105 after the 2026-04-18 cleanup.</td></tr>
+  <tr><td>Exposure</td><td>Sum of open position sizes. Capped at 50% of bankroll.</td></tr>
+  <tr><td>Slippage</td><td>Difference between price Claude researched at and the live price at execute time. Max 2pp.</td></tr>
+  <tr><td>Cooldown</td><td>24h lockout after a market's position closes.</td></tr>
+  <tr><td>Structural skip</td><td>Market is broken (postponed, ambiguous, resolves MKT). Goes on do-not-trade list.</td></tr>
+  <tr><td>Epistemic skip</td><td>We just don't have enough info yet. Re-researched next run.</td></tr>
+  <tr><td>STOP file</td><td>Creating a file named <code>STOP</code> in the project root kill-switches all new trades.</td></tr>
+  <tr><td>MKT resolution</td><td>Manifold's "numeric settlement" — treated as YES if ≥ 0.5.</td></tr>
+</table>
+
+<h3>Key numbers at a glance</h3>
+<table>
+  <tr><th>Parameter</th><th>Value</th><th>File</th></tr>
+  <tr><td>Min edge</td><td>4%</td><td>validate_risk.py</td></tr>
+  <tr><td>Max position</td><td>5% of bankroll</td><td>validate_risk.py</td></tr>
+  <tr><td>Max exposure</td><td>50% of bankroll</td><td>validate_risk.py</td></tr>
+  <tr><td>Max concurrent positions</td><td>15</td><td>validate_risk.py</td></tr>
+  <tr><td>Max daily loss</td><td>15% of bankroll</td><td>validate_risk.py</td></tr>
+  <tr><td>Max drawdown</td><td>8% from peak</td><td>validate_risk.py</td></tr>
+  <tr><td>Kelly fraction</td><td>0.25 (quarter)</td><td>validate_risk.py</td></tr>
+  <tr><td>Slippage limit</td><td>2 percentage points</td><td>execute.py</td></tr>
+  <tr><td>Cooldown</td><td>24 hours</td><td>position_registry.py</td></tr>
+  <tr><td>Min liquidity</td><td>500 Mana</td><td>scanner.py</td></tr>
+  <tr><td>Min volume</td><td>200 Mana</td><td>scanner.py</td></tr>
+  <tr><td>Days-to-close window</td><td>6 hours – 15 days</td><td>scanner.py + execute.py</td></tr>
+  <tr><td>Post-mortem delta</td><td>&gt; 0.20 AND wrong side</td><td>resolve.py</td></tr>
+  <tr><td>Loop cadence</td><td>Every 6 hours (4/day)</td><td>Cloud routine</td></tr>
+  <tr><td>Cloud lock TTL</td><td>2 hours</td><td>CLOUD_PROMPT.md</td></tr>
+</table>
+
+<footer>
+  <p>Generated from the codebase. If the numbers drift from reality, treat the code as the source of truth and regenerate this page. Related: <code>CLAUDE.md</code> (project context), <code>docs/superpowers/specs/2026-04-17-polybot-v2-design.md</code> (full spec).</p>
+</footer>
+
+</div>
+</body>
+</html>
