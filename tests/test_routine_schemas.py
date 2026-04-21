@@ -38,3 +38,72 @@ def test_validate_predictions_accepts_valid_array():
 
 def test_validate_predictions_accepts_empty_array():
     assert validate_predictions([]) == []
+
+
+def test_missing_required_field_is_reported():
+    p = _valid_pred()
+    del p["p_model"]
+    errors = validate_predictions([p])
+    assert any("p_model" in e for e in errors)
+
+
+def test_wrong_type_reports_field():
+    p = _valid_pred()
+    p["p_model"] = "high"
+    errors = validate_predictions([p])
+    assert any("p_model" in e for e in errors)
+
+
+def test_p_model_out_of_range_rejected():
+    p = _valid_pred()
+    p["p_model"] = 1.05
+    errors = validate_predictions([p])
+    assert any("p_model" in e and "range" in e.lower() for e in errors)
+
+
+def test_p_model_at_zero_rejected():
+    p = _valid_pred()
+    p["p_model"] = 0.0
+    assert any("p_model" in e for e in validate_predictions([p]))
+
+
+def test_invalid_side_rejected():
+    p = _valid_pred()
+    p["side"] = "MAYBE"
+    assert any("side" in e for e in validate_predictions([p]))
+
+
+def test_invalid_confidence_rejected():
+    p = _valid_pred()
+    p["confidence"] = "KINDA"
+    assert any("confidence" in e for e in validate_predictions([p]))
+
+
+def test_reasoning_missing_subfield_rejected():
+    p = _valid_pred()
+    del p["reasoning"]["crowd_signal"]
+    assert any("crowd_signal" in e for e in validate_predictions([p]))
+
+
+def test_skip_trade_true_requires_skip_reason():
+    p = _valid_pred()
+    p["skip_trade"] = True
+    p["skip_reason"] = None
+    assert any("skip_reason" in e for e in validate_predictions([p]))
+
+
+def test_skip_trade_true_with_reason_ok():
+    p = _valid_pred()
+    p["skip_trade"] = True
+    p["skip_reason"] = "Only 4 sources"
+    assert validate_predictions([p]) == []
+
+
+def test_extra_unknown_keys_allowed():
+    p = _valid_pred()
+    p["future_claude_field"] = "something"
+    assert validate_predictions([p]) == []
+
+
+def test_non_list_root_rejected():
+    assert validate_predictions({"not": "a list"})

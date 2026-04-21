@@ -50,10 +50,35 @@ def _validate_pred(pred: dict, i: int) -> List[str]:
             out.append(f"preds[{i}]: missing required field '{field}'")
             continue
         val = pred[field]
-        if typ is float and _is_number(val):
+        if typ is float:
+            if not _is_number(val):
+                out.append(f"preds[{i}].{field}: expected number, got {type(val).__name__}")
             continue
         if not isinstance(val, typ):
             out.append(f"preds[{i}].{field}: expected {typ.__name__}, got {type(val).__name__}")
+
+    # Range + enum checks run only if the required field was present
+    if _is_number(pred.get("p_model")):
+        pm = pred["p_model"]
+        if not (0.01 <= pm <= 0.99):
+            out.append(f"preds[{i}].p_model={pm} out of range [0.01, 0.99]")
+    if _is_number(pred.get("p_market")):
+        pk = pred["p_market"]
+        if not (0.0 <= pk <= 1.0):
+            out.append(f"preds[{i}].p_market={pk} out of range [0.0, 1.0]")
+    if isinstance(pred.get("side"), str) and pred["side"] not in _VALID_SIDES:
+        out.append(f"preds[{i}].side={pred['side']!r} must be one of {sorted(_VALID_SIDES)}")
+    if isinstance(pred.get("confidence"), str) and pred["confidence"] not in _VALID_CONFIDENCE:
+        out.append(f"preds[{i}].confidence={pred['confidence']!r} must be one of {sorted(_VALID_CONFIDENCE)}")
+    if isinstance(pred.get("reasoning"), dict):
+        missing = _REASONING_REQUIRED - set(pred["reasoning"].keys())
+        for m in sorted(missing):
+            out.append(f"preds[{i}].reasoning: missing required subfield '{m}'")
+    # skip_reason conditional requirement
+    if pred.get("skip_trade") is True:
+        sr = pred.get("skip_reason")
+        if not isinstance(sr, str) or not sr.strip():
+            out.append(f"preds[{i}]: skip_trade=true requires non-empty skip_reason")
     return out
 
 
