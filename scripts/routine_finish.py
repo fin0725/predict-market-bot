@@ -141,3 +141,46 @@ def scrub_working_tree(allowlist: List[str]) -> Dict[str, Any]:
             break
 
     return {"restored_files": restored, "untracked_files_ignored": untracked}
+
+
+def commit_and_push() -> Dict[str, Any]:
+    """Scrub disallowed changes, stage the allowlist, commit if non-empty,
+    push with one rebase-retry on rejection.
+
+    Returns {"committed": bool, "pushed": bool, "retries": int, "scrub": {...}}.
+    """
+    scrub_summary = scrub_working_tree(ALLOWLIST)
+
+    # Stage allowlisted paths
+    for entry in ALLOWLIST:
+        if entry.endswith("/"):
+            _run_git("add", "--", entry, check=False)
+        else:
+            # Only stage individual files that exist
+            if os.path.exists(entry):
+                _run_git("add", "--", entry, check=False)
+
+    # Empty diff → nothing to commit
+    diff = _run_git("diff", "--cached", "--quiet", check=False)
+    if diff.returncode == 0:
+        return {
+            "committed": False, "pushed": False, "retries": 0,
+            "scrub": scrub_summary,
+        }
+
+    _run_git("commit", "-m", f"routine run {_utc_iso()}")
+
+    # Push with rebase-retry
+    push = _run_git("push", "origin", "master", check=False)
+    retries = 0
+    if push.returncode != 0:
+        _run_git("pull", "--rebase", "origin", "master", check=False)
+        push = _run_git("push", "origin", "master", check=False)
+        retries = 1
+
+    return {
+        "committed": True,
+        "pushed": push.returncode == 0,
+        "retries": retries,
+        "scrub": scrub_summary,
+    }

@@ -140,3 +140,89 @@ def test_scrub_pathological_combination_never_crashes(tmp_path, monkeypatch):
     assert "execute.py" not in status
     assert "new_top_level.py" in status  # now untracked
     assert "README.md" not in status
+
+
+def test_commit_and_push_includes_state_and_failure_log(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+
+    (work / "state" / "bankroll.json").write_text('{"bankroll": 2000}')
+    (work / "references" / "failure_log.md").write_text("# Failure Log\n\nupdated\n")
+
+    result = rf.commit_and_push()
+
+    assert result["committed"] is True
+    assert result["pushed"] is True
+
+    # Pushed to origin
+    ref = subprocess.run(
+        ["git", "--git-dir", str(remote), "log", "-1", "--format=%s", "master"],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    assert "routine run" in ref
+
+
+def test_commit_and_push_excludes_files_outside_allowlist(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+
+    (work / "state" / "bankroll.json").write_text("x")
+    (work / "execute.py").write_text("# Claude patched this")
+    subprocess.run(["git", "add", "-A"], cwd=work, check=True)
+
+    result = rf.commit_and_push()
+    assert result["committed"] is True
+
+    # execute.py in the last commit? It should have been scrubbed out.
+    committed_files = subprocess.run(
+        ["git", "log", "-1", "--name-only", "--format="],
+        cwd=work, capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    committed_files = [f for f in committed_files if f]
+    assert "execute.py" not in committed_files
+
+
+def test_commit_and_push_empty_diff_is_noop(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+
+    result = rf.commit_and_push()
+    assert result["committed"] is False
+    # Nothing to push, but no failure
+    assert result["pushed"] is False
+
+
+def test_commit_and_push_retries_once_on_rejection(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+
+    (work / "state" / "bankroll.json").write_text("x")
+
+    # Inject a rival push between our first and second push attempts
+    rival = tmp_path / "rival"
+    rival.mkdir()
+    subprocess.run(["git", "clone", str(remote), str(rival)], check=True, capture_output=True)
+    (rival / "rival.txt").write_text("r")
+    subprocess.run(["git", "add", "rival.txt"], cwd=rival, check=True)
+    subprocess.run(["git", "-c", "user.email=r@r", "-c", "user.name=r",
+                    "commit", "-m", "rival"], cwd=rival, check=True, capture_output=True)
+    subprocess.run(["git", "push", "origin", "master"], cwd=rival, check=True, capture_output=True)
+
+    result = rf.commit_and_push()
+
+    # First push rejected → pull-rebase → second push succeeds
+    assert result["committed"] is True
+    assert result["pushed"] is True
+    assert result["retries"] == 1
