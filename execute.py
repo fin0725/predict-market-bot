@@ -30,7 +30,7 @@ from scripts.log_paths import trades_path, ensure_current_month_dir
 from scripts.notify import notify_placed
 
 SLIPPAGE_LIMIT = 0.02   # 2 percentage points
-MAX_DAYS_TO_RESOLUTION = 4    # short horizon: fast resolution → fast feedback, fast exposure turnover
+MAX_DAYS_TO_RESOLUTION = 7    # short horizon: fast resolution → fast feedback, fast exposure turnover
 
 
 def _utc_now() -> str:

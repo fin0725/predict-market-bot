@@ -35,10 +35,10 @@ CONFIG = {
 
     # Markets closing more than this many days away are ignored.
     # Kept in sync with execute.py MAX_DAYS_TO_RESOLUTION — exec acts as a
-    # backstop. Tightened 2026-04-20 from 15 → 4 so the bot gets faster
-    # resolution + calibration data instead of locking capital in
-    # long-horizon markets.
-    "max_days_to_close": 4,
+    # backstop. Set 2026-04-21 to 7 after 4d window produced 0 candidates
+    # on first post-lockdown run (13 slots held, no near-term markets
+    # matched). Widens eligible pool without giving up fast-turnover goal.
+    "max_days_to_close": 7,
 
     # Markets closing in less than this many hours are too close — skip
     "min_hours_to_close": 6,

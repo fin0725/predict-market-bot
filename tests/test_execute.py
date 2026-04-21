@@ -15,7 +15,7 @@ from scripts.log_paths import trades_path
 def fake_client(monkeypatch):
     client = MagicMock()
     client.get_market_price.return_value = 0.49
-    # Default: market closes in 2 days (under the 4-day cap).
+    # Default: market closes in 2 days (under the 7-day cap).
     client.get_market_close_time.return_value = (
         datetime.now(timezone.utc) + timedelta(days=2)
     )
