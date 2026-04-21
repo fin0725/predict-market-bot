@@ -33,3 +33,28 @@ def test_first_action_wipes_state_run_and_writes_initializing(tmp_logs, monkeypa
     assert status["state"] == "INITIALIZING"
     assert "run_start" in status
     assert not os.path.exists("state/run/markets.json")
+
+
+def test_stop_file_triggers_disabled(tmp_logs, monkeypatch):
+    Path("STOP").touch()
+    # Avoid running the network-touching steps
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    rc = rs.main()
+    assert rc == 0
+
+    status = _read_status()
+    assert status["state"] == "DISABLED"
+    assert "STOP" in status["reason"]
+
+
+def test_polybot_disabled_env_triggers_disabled(tmp_logs, monkeypatch):
+    monkeypatch.setenv("POLYBOT_DISABLED", "1")
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    rc = rs.main()
+    assert rc == 0
+
+    status = _read_status()
+    assert status["state"] == "DISABLED"
+    assert "POLYBOT_DISABLED" in status["reason"]

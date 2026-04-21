@@ -54,14 +54,33 @@ def wipe_and_init_run_dir() -> None:
     write_status("INITIALIZING")
 
 
+def _check_kill_switch() -> str | None:
+    """Return a DISABLED reason string if the kill switch is tripped, else None."""
+    if os.path.exists("STOP"):
+        return "STOP file present"
+    if os.environ.get("POLYBOT_DISABLED") == "1":
+        return "POLYBOT_DISABLED=1"
+    return None
+
+
 def main() -> int:
     try:
         wipe_and_init_run_dir()
+
+        reason = _check_kill_switch()
+        if reason:
+            write_status("DISABLED", reason=reason)
+            print(f"[ROUTINE-START] DISABLED: {reason}")
+            return 0
+
+        return 0
     except Exception:
-        # If we can't even wipe state/run/, the script crashes hard.
         traceback.print_exc()
+        try:
+            write_status("FAILED", reason=traceback.format_exc(limit=5))
+        except Exception:
+            pass
         return 1
-    return 0
 
 
 if __name__ == "__main__":
