@@ -1,9 +1,5 @@
 {
-  "state": "READY",
-  "markets_count": 0,
-  "postmortems_count": 0,
-  "resolve_summary": {},
-  "pending_actions_summary": {},
-  "dry_run": true,
-  "run_start": "2026-04-21T14:33:37.851643+00:00"
+  "state": "DISABLED",
+  "reason": "lock race lost (push rejected)",
+  "run_start": "2026-04-21T14:43:11.382040+00:00"
 }
