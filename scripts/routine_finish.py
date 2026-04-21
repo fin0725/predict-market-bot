@@ -459,7 +459,7 @@ def main() -> int:
                 "run_finish": _utc_iso(),
                 "error": tb,
             })
-            commit_and_push()
+            commit_and_push(dry_run=dry_run)
         except Exception:
             pass
         return 1
