@@ -274,3 +274,44 @@ def test_main_race_loss_writes_disabled(tmp_path, monkeypatch):
     status = _read_status()
     assert status["state"] == "DISABLED"
     assert "lock race lost" in status["reason"]
+
+
+def test_resolve_exception_sets_failed_status(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    def boom():
+        raise RuntimeError("manifold 503 in resolve")
+    monkeypatch.setattr(rs, "_run_resolve", boom)
+    monkeypatch.setattr(rs, "_run_pending_actions", lambda: {})
+    monkeypatch.setattr(rs, "_run_scan", lambda: [])
+    monkeypatch.setattr(rs, "_load_postmortems", lambda: [])
+
+    rc = rs.main()
+    assert rc == 1
+
+    status = _read_status()
+    assert status["state"] == "FAILED"
+    assert "manifold 503" in status["reason"]
+
+
+def test_scanner_empty_result_ok(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+
+    monkeypatch.setattr(rs, "_run_resolve", lambda: {})
+    monkeypatch.setattr(rs, "_run_pending_actions", lambda: {})
+    monkeypatch.setattr(rs, "_run_scan", lambda: [])
+    monkeypatch.setattr(rs, "_load_postmortems", lambda: [])
+
+    rc = rs.main()
+    assert rc == 0
+    assert _read_status()["markets_count"] == 0
