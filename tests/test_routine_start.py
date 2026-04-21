@@ -58,3 +58,16 @@ def test_polybot_disabled_env_triggers_disabled(tmp_logs, monkeypatch):
     status = _read_status()
     assert status["state"] == "DISABLED"
     assert "POLYBOT_DISABLED" in status["reason"]
+
+
+def test_missing_manifold_api_key_triggers_failed(tmp_logs, monkeypatch):
+    monkeypatch.delenv("MANIFOLD_API_KEY", raising=False)
+    # Ensure kill switch is not tripped so env check is reached
+    monkeypatch.delenv("POLYBOT_DISABLED", raising=False)
+
+    rc = rs.main()
+    assert rc == 1
+
+    status = _read_status()
+    assert status["state"] == "FAILED"
+    assert "MANIFOLD_API_KEY" in status["reason"]

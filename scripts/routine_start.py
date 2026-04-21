@@ -73,6 +73,11 @@ def main() -> int:
             print(f"[ROUTINE-START] DISABLED: {reason}")
             return 0
 
+        if not os.environ.get("MANIFOLD_API_KEY"):
+            write_status("FAILED", reason="MANIFOLD_API_KEY missing")
+            print("[ROUTINE-START] FAILED: MANIFOLD_API_KEY missing")
+            return 1
+
         return 0
     except Exception:
         traceback.print_exc()
