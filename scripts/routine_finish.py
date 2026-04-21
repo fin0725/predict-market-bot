@@ -193,11 +193,11 @@ def commit_and_push(dry_run: bool = False) -> Dict[str, Any]:
     # Push with rebase-retry.
     # --autostash ensures pull --rebase doesn't abort on any local dirty state
     # (safe for both cloud and local runs).
-    push = _run_git("push", "origin", "master", check=False)
+    push = _run_git("push", "origin", "HEAD:master", check=False)
     retries = 0
     if push.returncode != 0:
         _run_git("pull", "--rebase", "--autostash", "origin", "master", check=False)
-        push = _run_git("push", "origin", "master", check=False)
+        push = _run_git("push", "origin", "HEAD:master", check=False)
         retries = 1
 
     return {

@@ -81,7 +81,7 @@ def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
         return {"acquired": True, "dry_run": True}
 
     # 3. Push — success takes the lock; rejection = race lost
-    push = _run_git("push", "origin", "master", check=False)
+    push = _run_git("push", "origin", "HEAD:master", check=False)
     if push.returncode != 0:
         # Surgical undo: drop exactly the marker commit we just made.
         # DO NOT use "reset --hard origin/master" — on laptop invocations the
