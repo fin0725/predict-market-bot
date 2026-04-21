@@ -199,3 +199,78 @@ def test_fresh_marker_under_2h_blocks(tmp_path, monkeypatch):
     result = rs.acquire_lock()
     assert result["acquired"] is False
     assert "another run active" in result["reason"].lower()
+
+
+def test_full_main_happy_path_writes_ready(tmp_path, monkeypatch):
+    """Full main() with happy lock path. Mocks out resolve/process/scanner —
+    tested separately — so we can isolate the lock+status flow here."""
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.delenv("POLYBOT_DISABLED", raising=False)
+
+    # Stub out the downstream pipeline
+    monkeypatch.setattr(rs, "_run_resolve", lambda: {"newly_resolved": 0, "still_open": 0, "skipped": 0})
+    monkeypatch.setattr(rs, "_run_pending_actions", lambda: {"processed": 0, "skipped": 0})
+    monkeypatch.setattr(rs, "_run_scan", lambda: [])
+    monkeypatch.setattr(rs, "_load_postmortems", lambda: [])
+
+    rc = rs.main()
+    assert rc == 0
+
+    status = _read_status()
+    assert status["state"] == "READY"
+    assert status["markets_count"] == 0
+    assert status["postmortems_count"] == 0
+
+
+def test_main_race_loss_writes_disabled(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.delenv("POLYBOT_DISABLED", raising=False)
+
+    # Inject race loss: intercept _run_git so that when 'push' is called,
+    # a rival wins origin just before us, causing our push to be rejected.
+    # (The naive pre-push-rival approach doesn't work because acquire_lock()
+    # calls pull --rebase first, which integrates the rival, and our push succeeds.)
+    rival = tmp_path / "rival"
+    rival.mkdir()
+    subprocess.run(["git", "clone", str(remote), str(rival)], check=True, capture_output=True)
+    (rival / "rival.txt").write_text("r")
+    subprocess.run(["git", "add", "rival.txt"], cwd=rival, check=True)
+    subprocess.run(["git", "-c", "user.email=r@r", "-c", "user.name=r",
+                    "commit", "-m", "rival"], cwd=rival, check=True, capture_output=True)
+
+    original_run_git = rs._run_git
+    push_call_count = [0]
+
+    def _inject_rival_on_push(*args, **kwargs):
+        if args and args[0] == "push":
+            push_call_count[0] += 1
+            if push_call_count[0] == 1:
+                subprocess.run(
+                    ["git", "push", "origin", "master"],
+                    cwd=rival, check=True, capture_output=True,
+                )
+        return original_run_git(*args, **kwargs)
+
+    monkeypatch.setattr(rs, "_run_git", _inject_rival_on_push)
+
+    # Ensure these would blow up if called (they must not be reached after lock loss)
+    def boom():
+        raise AssertionError("scanner called after lock loss")
+    monkeypatch.setattr(rs, "_run_scan", boom)
+
+    rc = rs.main()
+    assert rc == 0
+
+    status = _read_status()
+    assert status["state"] == "DISABLED"
+    assert "lock race lost" in status["reason"]

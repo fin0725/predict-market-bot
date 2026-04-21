@@ -115,6 +115,31 @@ def _check_kill_switch() -> str | None:
     return None
 
 
+def _configure_git_identity() -> None:
+    _run_git("config", "user.email", "polybot@noreply.local", check=False)
+    _run_git("config", "user.name", "PolyBot Routine", check=False)
+
+
+def _run_resolve() -> Dict[str, Any]:
+    from resolve import run_resolve
+    return run_resolve()
+
+
+def _run_pending_actions() -> Dict[str, Any]:
+    from scripts.process_pending_actions import run
+    return run()
+
+
+def _run_scan() -> list:
+    from scanner import run_scan
+    return run_scan(top=8)
+
+
+def _load_postmortems() -> list:
+    from scripts.postmortem_writer import load_pending
+    return load_pending()
+
+
 def main() -> int:
     try:
         wipe_and_init_run_dir()
@@ -130,11 +155,37 @@ def main() -> int:
             print("[ROUTINE-START] FAILED: MANIFOLD_API_KEY missing")
             return 1
 
+        _configure_git_identity()
+
+        lock = acquire_lock()
+        if not lock["acquired"]:
+            write_status("DISABLED", reason=lock["reason"])
+            print(f"[ROUTINE-START] DISABLED: {lock['reason']}")
+            return 0
+
+        resolve_summary = _run_resolve()
+        pending_summary = _run_pending_actions()
+        markets = _run_scan()
+        postmortems = _load_postmortems()
+
+        _atomic_write_json("state/run/markets.json", markets)
+        _atomic_write_json("state/run/pending_postmortems.json", postmortems)
+
+        write_status(
+            "READY",
+            markets_count=len(markets),
+            postmortems_count=len(postmortems),
+            resolve_summary=resolve_summary,
+            pending_actions_summary=pending_summary,
+        )
+        print(f"[ROUTINE-START] READY — {len(markets)} markets, {len(postmortems)} postmortems")
         return 0
+
     except Exception:
+        tb = traceback.format_exc()
         traceback.print_exc()
         try:
-            write_status("FAILED", reason=traceback.format_exc(limit=5))
+            write_status("FAILED", reason=tb)
         except Exception:
             pass
         return 1
