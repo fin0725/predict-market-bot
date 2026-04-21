@@ -2,8 +2,23 @@
   "state": "READY",
   "markets_count": 0,
   "postmortems_count": 0,
-  "resolve_summary": {},
-  "pending_actions_summary": {},
-  "dry_run": true,
-  "run_start": "2026-04-21T14:33:37.851643+00:00"
+  "resolve_summary": {
+    "newly_resolved": 1,
+    "still_open": 16,
+    "skipped": 5,
+    "metrics": {
+      "resolved_count": 5,
+      "win_rate": 0.8,
+      "brier_score": 0.039885000000000004,
+      "open_count": 21,
+      "skipped_count": 30,
+      "generated_at": "2026-04-21T15:06:05.071373+00:00"
+    }
+  },
+  "pending_actions_summary": {
+    "processed": 0,
+    "skipped": 0,
+    "results": []
+  },
+  "run_start": "2026-04-21T15:06:05.210372+00:00"
 }
