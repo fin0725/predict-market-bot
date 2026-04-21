@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
+from scripts.postmortem_writer import append_failure_row, load_pending
+from scripts.log_paths import pending_postmortems_path
 from scripts.routine_schemas import validate_predictions, validate_lessons
 
 PREDS_PATH = "state/run/preds.json"
@@ -242,6 +244,69 @@ def _handle_schema_fail(errors: List[str], run_start: str) -> int:
     for e in errors[:10]:
         print(f"  - {e}")
     return 1
+
+
+def _rewrite_pending_stubs(remaining: List[Dict]) -> None:
+    """Atomically replace state/pending_postmortems.jsonl with the unprocessed subset."""
+    path = pending_postmortems_path()
+    if not remaining:
+        if os.path.exists(path):
+            os.remove(path)
+        return
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        for stub in remaining:
+            f.write(json.dumps(stub, default=str) + "\n")
+    os.replace(tmp, path)
+
+
+def process_lessons(lessons: List[Dict] | None) -> Dict[str, Any]:
+    """Apply Claude's lesson prose to pending post-mortem stubs, write rows
+    to failure_log.md, and rewrite the pending file with only unprocessed
+    stubs.
+
+    Contract: a lesson only mutates state if its market_id appears in the
+    currently-pending stubs. Orphan lessons (fabricated market_ids) are
+    logged and discarded.
+    """
+    stubs = load_pending()
+    stubs_by_mid = {s.get("market_id"): s for s in stubs}
+
+    received = list(lessons or [])
+    matched = 0
+    orphaned = 0
+    processed_mids: set = set()
+
+    for lesson in received:
+        mid = lesson.get("market_id")
+        stub = stubs_by_mid.get(mid)
+        if stub is None:
+            orphaned += 1
+            print(f"[ROUTINE-FINISH] orphan lesson for market_id={mid!r} — skipping")
+            continue
+        append_failure_row(
+            date=lesson["date"],
+            question=lesson["question"],
+            predicted=lesson["predicted"],
+            outcome=lesson["outcome"],
+            loss=lesson["loss"],
+            category=lesson["category"],
+            lesson=lesson["lesson"],
+        )
+        matched += 1
+        processed_mids.add(mid)
+
+    remaining = [s for s in stubs if s.get("market_id") not in processed_mids]
+    _rewrite_pending_stubs(remaining)
+
+    return {
+        "stubs_pending_at_start": len(stubs),
+        "lessons_received": len(received),
+        "lessons_matched": matched,
+        "lessons_orphaned": orphaned,
+        "stubs_remaining_after": len(remaining),
+    }
 
 
 def _load_and_validate() -> Tuple[List[Dict] | None, List[Dict] | None, List[str]]:

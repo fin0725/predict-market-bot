@@ -332,3 +332,97 @@ def test_schema_violation_triggers_schema_fail_no_execute(tmp_path, monkeypatch)
     assert report["state"] == "SCHEMA_FAIL"
     assert report["execute_ran"] is False
     assert not os.path.exists(MARKER)
+
+
+# ---------------------------------------------------------------------------
+# process_lessons — Task 13
+# ---------------------------------------------------------------------------
+
+def _write_pending_stubs(stubs):
+    os.makedirs("state", exist_ok=True)
+    with open("state/pending_postmortems.jsonl", "w") as f:
+        for s in stubs:
+            f.write(json.dumps(s) + "\n")
+
+
+def _valid_lesson(market_id="m1"):
+    return {
+        "market_id": market_id,
+        "date": "2026-04-21",
+        "question": "Q?",
+        "predicted": 0.7,
+        "outcome": 0,
+        "loss": 5.0,
+        "category": "overconfidence",
+        "lesson": "We overweighted Reddit.",
+    }
+
+
+def test_all_lessons_matched_clears_pending(tmp_path, monkeypatch):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+    _write_pending_stubs([
+        {"market_id": "m1", "question": "Q1?", "predicted": 0.7, "actual": 0, "queued_at": "t"},
+        {"market_id": "m2", "question": "Q2?", "predicted": 0.3, "actual": 1, "queued_at": "t"},
+    ])
+
+    result = rf.process_lessons([_valid_lesson("m1"), _valid_lesson("m2")])
+
+    assert result["stubs_pending_at_start"] == 2
+    assert result["lessons_received"] == 2
+    assert result["lessons_matched"] == 2
+    assert result["lessons_orphaned"] == 0
+    assert result["stubs_remaining_after"] == 0
+    # File empty or removed
+    remaining = []
+    if os.path.exists("state/pending_postmortems.jsonl"):
+        remaining = [json.loads(l) for l in open("state/pending_postmortems.jsonl") if l.strip()]
+    assert remaining == []
+
+
+def test_partial_match_preserves_unprocessed(tmp_path, monkeypatch):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+    _write_pending_stubs([
+        {"market_id": "m1", "question": "Q1?", "predicted": 0.7, "actual": 0, "queued_at": "t"},
+        {"market_id": "m2", "question": "Q2?", "predicted": 0.3, "actual": 1, "queued_at": "t"},
+        {"market_id": "m3", "question": "Q3?", "predicted": 0.5, "actual": 0, "queued_at": "t"},
+    ])
+
+    # Claude only produced 2 of 3 lessons — for m1 and m3
+    result = rf.process_lessons([_valid_lesson("m1"), _valid_lesson("m3")])
+
+    assert result["lessons_matched"] == 2
+    assert result["stubs_remaining_after"] == 1
+
+    remaining = [json.loads(l) for l in open("state/pending_postmortems.jsonl") if l.strip()]
+    assert len(remaining) == 1
+    assert remaining[0]["market_id"] == "m2"
+
+
+def test_orphan_lesson_logged_not_appended(tmp_path, monkeypatch):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+    _write_pending_stubs([
+        {"market_id": "m1", "question": "Q1?", "predicted": 0.7, "actual": 0, "queued_at": "t"},
+    ])
+
+    # Claude invented "m_ghost"
+    result = rf.process_lessons([_valid_lesson("m_ghost")])
+
+    assert result["lessons_matched"] == 0
+    assert result["lessons_orphaned"] == 1
+    assert result["stubs_remaining_after"] == 1  # m1 untouched
+
+    # failure_log.md not touched (no rows appended)
+    log = open("references/failure_log.md").read() if os.path.exists("references/failure_log.md") else ""
+    assert "m_ghost" not in log
+
+
+def test_no_lessons_no_change(tmp_path, monkeypatch):
+    work, _ = _setup_run_workspace(tmp_path, monkeypatch)
+    _write_pending_stubs([
+        {"market_id": "m1", "question": "Q1?", "predicted": 0.7, "actual": 0, "queued_at": "t"},
+    ])
+
+    result = rf.process_lessons(None)
+
+    assert result["lessons_received"] == 0
+    assert result["stubs_remaining_after"] == 1
