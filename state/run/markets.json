@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "Uzs8PNOANz",
+    "creatorId": "mQAyH9lcrrXmk0gVstjVtBU6Lhr1",
+    "creatorUsername": "Zeolite",
+    "creatorName": "Zeolite",
+    "createdTime": 1776696647327,
+    "creatorAvatarUrl": "https://firebasestorage.googleapis.com/v0/b/mantic-markets.appspot.com/o/user-images%2FZeolite%2FzcqnZEShAc.jpg?alt=media&token=403aa549-e2e8-4f11-a615-8553b25d7d40",
+    "closeTime": 1777154340000,
+    "question": "Will Uar Bernard get drafted in the 2026 NFL draft?",
+    "slug": "will-uar-bernard-get-drafted-in-the",
+    "url": "https://manifold.markets/Zeolite/will-uar-bernard-get-drafted-in-the",
+    "pool": {
+      "NO": 1564.6967316604732,
+      "YES": 639.1014819458272
+    },
+    "probability": 0.71,
+    "p": 0.5,
+    "totalLiquidity": 1000,
+    "outcomeType": "BINARY",
+    "mechanism": "cpmm-1",
+    "volume": 1772.1813074074496,
+    "volume24Hours": 166.4606597640699,
+    "isResolved": false,
+    "uniqueBettorCount": 11,
+    "lastUpdatedTime": 1776860584052,
+    "lastBetTime": 1776860584052,
+    "lastCommentTime": 1776708870627,
+    "days_to_close": 3.4,
+    "hours_to_close": 81.5,
+    "close_date": "2026-04-25 21:59 UTC",
+    "anomaly_flagged": false,
+    "anomaly_reasons": "",
+    "opportunity_score": 274.016,
+    "scan_time": "2026-04-22 12:29 UTC"
+  }
+]

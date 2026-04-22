@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "market_id": "R96CQ5gEcn",
+    "question": "Will the Virginia Redistricting Referendum Pass?",
+    "predicted": 0.63,
+    "p_market_at_pred": 0.89,
+    "actual": 1,
+    "delta": 0.37,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Virginia has voted Democratic in all statewide elections since 2013, suggesting ~65-70% base probability for Democratic-backed measure. However, constitutional amendments in VA pass only ~55% of the time in referenda.",
+      "key_evidence_for": [
+        "CNN (April 14): early voting shows edge for Virginia Democrats",
+        "WashPost/GMU poll: YES +5 among likely voters",
+        "State Navigate poll: YES 51%-NO 45%",
+        "Strong early vote surge in Northern Virginia (Democratic stronghold) on April 11"
+      ],
+      "key_evidence_against": [
+        "Roanoke College poll: 52% of all Virginians OPPOSE the amendment",
+        "Virginia Mercury: early voting stronger in GOP-leaning areas (earlier data)",
+        "Republicans reported 7 points more 'certain to vote' (WashPost/GMU)",
+        "NBC News: 'Not a done deal' \u2014 Democrats start to sweat",
+        "Low-turnout special elections are unpredictable; GOP tends to outperform in off-cycle votes"
+      ],
+      "crowd_signal": "Market at 89% seems to overweight Virginia Democratic lean and NoVA early vote surge. Actual polls show 50-55% YES at best; special elections are notoriously unpredictable.",
+      "bias_check": "I might underweight the strength of Northern Virginia's Democratic surge (40,000 votes April 11 alone). But even with that, overall polling consensus is near 50-50.",
+      "final_reasoning": "Polls show 50-55% YES at best, with one poll showing NO ahead; the 89% market price significantly overestimates probability given the tight polling and GOP motivation advantage."
+    },
+    "queued_at": "2026-04-22T12:29:01.875081+00:00"
+  }
+]
