@@ -15,9 +15,11 @@ live test of the new sell flow.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from typing import Dict, List, Tuple
 
 # Work whether invoked from repo root (`python scripts/cleanup_...py`) or
@@ -47,6 +49,35 @@ _load_dotenv()
 
 from clients.factory import get_client  # noqa: E402 — must come after dotenv
 import position_registry  # noqa: E402
+import bankroll  # noqa: E402
+from scripts.log_paths import trades_path, ensure_current_month_dir  # noqa: E402
+
+
+def _append_cleanup_trade(row: Dict) -> None:
+    """Append a CLEANUP_SELL row to the current month's trades.jsonl so the
+    dashboard and calibration see the action. Keeps dashboard always in sync."""
+    ensure_current_month_dir()
+    with open(trades_path(), "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, default=str) + "\n")
+
+
+def _reconcile_bankroll(client) -> Dict:
+    """After any Manifold mutation, refetch real cash balance and rewrite
+    bankroll.json so the dashboard's local view matches reality. Net worth
+    = cash + sum(active_position sizes at entry price). The next routine
+    run's resolve step will roll each position's P/L in when it settles."""
+    cash = client.get_balance()
+    active = position_registry.load_active_positions()
+    exposure = sum(float(p.get("size", 0)) for p in active.values())
+    net_worth = round(cash + exposure, 2)
+
+    state = bankroll.load_state()
+    state["bankroll"] = net_worth
+    state["current_exposure"] = round(exposure, 2)
+    if net_worth > state.get("peak_bankroll", 0):
+        state["peak_bankroll"] = net_worth
+    bankroll.save_state(state)
+    return {"cash": cash, "exposure": exposure, "net_worth": net_worth}
 
 
 def aggregate_net_shares(bets: List[Dict]) -> Dict[Tuple[str, str], float]:
@@ -104,9 +135,21 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--execute", action="store_true",
                     help="Actually sell orphan holdings. Default is dry-run.")
+    ap.add_argument("--sync-only", action="store_true",
+                    help="Skip selling, only reconcile bankroll.json against "
+                         "live Manifold balance. Useful after any manual "
+                         "action that took the dashboard out of sync.")
     args = ap.parse_args()
 
     client = get_client()
+
+    if args.sync_only:
+        summary = _reconcile_bankroll(client)
+        print(f"Reconciled bankroll: cash=M${summary['cash']:.2f}  "
+              f"exposure=M${summary['exposure']:.2f}  "
+              f"net_worth=M${summary['net_worth']:.2f}")
+        return 0
+
     print("Fetching filled bets from Manifold...")
     bets = client.get_filled_bets()
     print(f"  {len(bets)} filled bets total")
@@ -132,12 +175,33 @@ def main() -> int:
         mid, side = row["market_id"], row["side"]
         try:
             resp = client.sell_shares(mid, side)
-            print(f"  SOLD  {side} {row['shares']:.2f} on {mid}  -> {resp}")
+            proceeds = -float(resp.get("amount", 0))
+            shares_sold = -float(resp.get("shares", 0))
+            print(f"  SOLD  {side} {row['shares']:.2f} on {mid}  "
+                  f"-> +M${proceeds:.2f}  ({shares_sold:.2f} shares)")
+            _append_cleanup_trade({
+                "status": "CLEANUP_SELL",
+                "market_id": mid,
+                "question": row.get("question", mid),
+                "side": side,
+                "shares_sold": shares_sold,
+                "proceeds": round(proceeds, 2),
+                "prob_after": resp.get("probAfter"),
+                "order_id": resp.get("betId"),
+                "reason": "phantom_residual_cleanup",
+                "logged_at": datetime.now(timezone.utc).isoformat(),
+            })
             successes += 1
         except Exception as e:
             print(f"  FAIL  {side} {row['shares']:.2f} on {mid}  -> {e}")
             failures += 1
     print(f"\nDone. {successes} sold, {failures} failed.")
+
+    summary = _reconcile_bankroll(client)
+    print(f"Reconciled bankroll: cash=M${summary['cash']:.2f}  "
+          f"exposure=M${summary['exposure']:.2f}  "
+          f"net_worth=M${summary['net_worth']:.2f}")
+
     return 0 if failures == 0 else 1
 
 

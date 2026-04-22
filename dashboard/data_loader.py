@@ -106,6 +106,13 @@ def get_recent_activity(limit: int = 10) -> List[Dict]:
                 summary = r.get("reason") or "skipped"
             elif status == "BLOCKED":
                 summary = r.get("reason") or "blocked"
+            elif status == "CLEANUP_SELL":
+                proceeds = r.get("proceeds") or 0
+                shares_sold = r.get("shares_sold") or 0
+                summary = (
+                    f"sold {side} {shares_sold:.2f} shares -> +M${proceeds:.2f} "
+                    f"({r.get('reason') or 'phantom_cleanup'})"
+                )
             else:
                 summary = f"{status} {side} size {size}"
             events.append({
