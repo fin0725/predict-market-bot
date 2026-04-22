@@ -1,34 +1,4 @@
 {
-  "G6Lj2ccHZyp8aHzwVchb": {
-    "market_id": "G6Lj2ccHZyp8aHzwVchb",
-    "question": "Will Andrew Tate be found guilty of human (sex) trafficking in Romania?",
-    "side": "NO",
-    "entry_price": 0.3989838178065694,
-    "size": 54.99,
-    "p_model_at_entry": 0.18,
-    "entered_at": "2026-04-17T18:51:56.036508+00:00",
-    "expires_at": ""
-  },
-  "tt0Uy260hp": {
-    "market_id": "tt0Uy260hp",
-    "question": "Will Iran's regime fall in 2026?",
-    "side": "NO",
-    "entry_price": 0.14643600050767994,
-    "size": 54.99,
-    "p_model_at_entry": 0.08,
-    "entered_at": "2026-04-17T18:51:56.616508+00:00",
-    "expires_at": ""
-  },
-  "nOXCmJFNsLx08PjOc4Qk": {
-    "market_id": "nOXCmJFNsLx08PjOc4Qk",
-    "question": "In 2028, will AI be at least as big a political issue as abortion?",
-    "side": "NO",
-    "entry_price": 0.8930609792095998,
-    "size": 54.99,
-    "p_model_at_entry": 0.4,
-    "entered_at": "2026-04-17T18:51:57.869894+00:00",
-    "expires_at": ""
-  },
   "R96CQ5gEcn": {
     "market_id": "R96CQ5gEcn",
     "question": "Will the Virginia Redistricting Referendum Pass?",
@@ -37,26 +7,6 @@
     "size": 54.989999999999995,
     "p_model_at_entry": 0.65,
     "entered_at": "2026-04-17T18:51:58.476518+00:00",
-    "expires_at": ""
-  },
-  "uCgZhL5udI": {
-    "market_id": "uCgZhL5udI",
-    "question": "Will Anthropic surpass OpenAI valuation in 2026?",
-    "side": "NO",
-    "entry_price": 0.6134967738547664,
-    "size": 54.99,
-    "p_model_at_entry": 0.4,
-    "entered_at": "2026-04-17T18:51:58.853315+00:00",
-    "expires_at": ""
-  },
-  "O5N6AAz8QI": {
-    "market_id": "O5N6AAz8QI",
-    "question": "Starmer out before July?",
-    "side": "NO",
-    "entry_price": 0.3366150394591595,
-    "size": 54.99,
-    "p_model_at_entry": 0.18,
-    "entered_at": "2026-04-17T18:51:59.106938+00:00",
     "expires_at": ""
   },
   "OlQq8h8qOh": {
@@ -77,6 +27,16 @@
     "size": 54.99,
     "p_model_at_entry": 0.5,
     "entered_at": "2026-04-18T00:15:19.675095+00:00",
+    "expires_at": ""
+  },
+  "PqSQpPyqER": {
+    "market_id": "PqSQpPyqER",
+    "question": "Will 60 ships transit the Strait of Hormuz on any day by end of April? [Polymarket]",
+    "side": "NO",
+    "entry_price": 0.1704976934945891,
+    "size": 54.99,
+    "p_model_at_entry": 0.05,
+    "entered_at": "2026-04-22T06:32:45.305901+00:00",
     "expires_at": ""
   }
 }
