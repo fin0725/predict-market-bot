@@ -15,7 +15,7 @@
       "bias_check": "Don't confuse AMM drift with edge worth trading. 1.2pp is well below the 4pp edge floor and Kelly stake would be trivial.",
       "final_reasoning": "RNG market with true p=0.08; market drift to 9.2% gives only 1.2pp edge on NO — below 4% floor, so skip."
     },
-    "sources_used": ["manifold.markets/4fa/do-you-like-8-odds description"],
+    "sources_used": 1,
     "skip_trade": true,
     "skip_reason": "edge_too_small (1.2pp vs 4pp floor)"
   },
@@ -28,23 +28,14 @@
     "side": "NO",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "NBA playoff road-team win rate is ~40%; road team down 2-0 in a series visiting a desperate home favorite by 9.5 pts historically wins ~18-22% (Vegas ML from a -9.5 spread ≈ -400 to -450).",
+      "base_rate": "NBA playoff road-team win rate is ~40%; road team visiting a desperate home favorite by 9.5 pts historically wins ~18-22% (Vegas ML from a -9.5 spread ≈ -400 to -450).",
       "key_evidence_for": "DraftKings has Rockets -9.5 at home for Game 3; SI and SportsLine flag Houston as a 'massive favorite' despite the 2-0 series deficit; Durant is back and healthy for Houston; Rockets have home-court urgency (facing 3-0 sweep risk).",
       "key_evidence_against": "Lakers are 2-0 in the series, LeBron dropped 28/8/7 in Game 2, and Marcus Smart has been defending Durant effectively. That head-to-head form could narrow the spread's implied edge somewhat.",
       "crowd_signal": "Manifold at 24.8% YES (Lakers) with low liquidity (500 vol, 3 bettors) — slightly above Vegas's ~20% implied. Noisy market but the mispricing direction is consistent with Vegas.",
       "bias_check": "Failure log warns against fading strong market signals. Here we're aligning with Vegas-derived prior against a thin-liquidity Manifold price, not fading a liquid crowd consensus. Edge is modest (4.8pp), size accordingly.",
       "final_reasoning": "Rockets -9.5 at home implies Lakers ~20% to win Game 3; Manifold at 24.8% overprices Lakers by ~5pp, so take NO with MEDIUM confidence."
     },
-    "sources_used": [
-      "ESPN NBA odds page for LAL-HOU Apr 24",
-      "SportsLine Game 3 model picks",
-      "Sports Illustrated 'Houston opens as massive favorite' article",
-      "CBS Sports Game 2 preview and odds",
-      "SportsBettingDime LAL vs HOU matchup odds",
-      "OddsShark Rockets vs Lakers playoffs series preview",
-      "Yahoo Sports NBA playoff odds update",
-      "NBA.com playoff bracket + Game 2 recap"
-    ],
+    "sources_used": 8,
     "skip_trade": false,
     "skip_reason": ""
   },
@@ -64,15 +55,7 @@
       "bias_check": "Market is probably slightly too high given FIFA's clear rejection, but the edge is small. Don't over-fade an already-low price on a novelty market — recent failure_log lesson was exactly this (fading market on thin grounds).",
       "final_reasoning": "FIFA rejected the swap and Italy didn't qualify, so true odds ~1-2% vs market 4% — edge only ~2pp, below the 4pp floor, so skip."
     },
-    "sources_used": [
-      "Fox News: Trump envoy asks FIFA to replace Iran with Italy",
-      "Yahoo Sports: Zampolli pushing for Italy to take Iran's spot",
-      "beIN Sports: Trump asked to replace Iran with Italy",
-      "The Mirror US: Paolo Zampolli diplomat article",
-      "On3: Envoy asks FIFA to swap Iran for Italy",
-      "Infantino CNBC comments: 'Iran coming for sure'",
-      "FIFA denial of Iran Mexico relocation request"
-    ],
+    "sources_used": 7,
     "skip_trade": true,
     "skip_reason": "edge_too_small (2pp vs 4pp floor)"
   },
@@ -92,16 +75,7 @@
       "bias_check": "Anchoring risk on the $84 print from Apr 17 — that was a short-lived rumor reversal, not a trend. Confirm via recent-days spot ($92-94) rather than the intraday low. Edge is 6pp which is healthy but not outsized; size via Kelly, not maximum.",
       "final_reasoning": "WTI at ~$94 needs to drop >$6 in 7 days for NO; with Hormuz seizures and no diplomatic breakthrough, p(YES)≈0.85 vs market 0.79 → 6pp edge on YES."
     },
-    "sources_used": [
-      "OilPrice.com live spot ticker ($93.96)",
-      "CNBC Apr 22: WTI settles $92.96 on ceasefire extension",
-      "CNBC Apr 21: Iran war oil-price timeline",
-      "CNBC Apr 17: WTI plunges below $84 on Hormuz-open rumor",
-      "Invezz Apr 22: Brent forecast with ceasefire extension",
-      "LiteFinance WTI forecast 2026 analyst piece",
-      "Fortune Apr 21: Current price of oil",
-      "Techi oil-price-today blog"
-    ],
+    "sources_used": 8,
     "skip_trade": false,
     "skip_reason": ""
   }
