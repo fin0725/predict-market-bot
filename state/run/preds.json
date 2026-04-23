@@ -1,34 +1,89 @@
 [
   {
-    "market_id": "DpcZWdQQJwYrpnxAPaQZ",
-    "question": "Will Robert Downey Jr. appear in Avengers: Secret Wars?",
-    "p_model": 0.98,
-    "p_market": 0.975,
-    "edge": 0.005,
+    "market_id": "zb7emCF2a6",
+    "question": "Do you like 8% odds?",
+    "p_model": 0.08,
+    "p_market": 0.0872,
+    "edge": 0.0072,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Market resolves via a FairlyRandom bot drawing a number 1-100; YES if 1-8. True probability is exactly 0.08 by construction.",
+      "key_evidence_for": [
+        "Market description explicitly states YES resolution is draw 1-8 from FairlyRandom"
+      ],
+      "key_evidence_against": [
+        "Creator explicitly labels this market as 'unranked and nonpredictive'",
+        "Market is a psychology experiment on how odds influence betting, not a predictive question"
+      ],
+      "crowd_signal": "Market trades at 8.72%, ~0.7pp above the fair 8% RNG price — likely reflects betting fees / spread, not edge to exploit.",
+      "bias_check": "No predictive edge possible — pure RNG. No research can improve on the known base rate.",
+      "final_reasoning": "Pure RNG / nonpredictive psychology-experiment market — no predictive edge exists and edge vs 8.72% is ~0.7pp, far below the 4pp floor."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "Nonpredictive RNG market — creator labels unranked/nonpredictive and resolution is a random draw. No predictive edge obtainable; structural skip."
+  },
+  {
+    "market_id": "qZZ6gnuPRg",
+    "question": "Will Trump replace Iran with Italy in the World Cup?",
+    "p_model": 0.02,
+    "p_market": 0.05,
+    "edge": 0.03,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "FIFA has effectively never swapped a qualified nation out of a World Cup for diplomatic reasons in the modern era. Base rate <1%.",
+      "key_evidence_for": [
+        "Trump special envoy Paolo Zampolli has reportedly asked FIFA to replace Iran with Italy (FT, Reuters, WaPo all reporting April 22-23)",
+        "Market creator states 'it does not matter how exactly this happens (e.g., whether or not Trump is responsible)'"
+      ],
+      "key_evidence_against": [
+        "FIFA President Gianni Infantino publicly told CNBC 'The Iranian team is coming for sure'",
+        "Italian Sports Minister Andrea Abodi rejected the proposal: 'It's not appropriate. You qualify on the pitch'",
+        "Italian government officials across the board dismissed the idea",
+        "Italy did not qualify for the 2026 World Cup, so swap would require bypassing qualification system FIFA has never overridden politically",
+        "Resolution criterion requires Italy to actually participate, not just be announced — WC doesn't start until June 11 but market closes April 29, creating a resolution-timing ambiguity"
+      ],
+      "crowd_signal": "Market at 5% after the news, implying crowd already assigns low probability. Low liquidity (M$1000) and 21 bettors — not a strong signal.",
+      "bias_check": "Failure log warns against overconfident fades of liquid markets. Here the market already prices very low — I'm mildly extending the same direction, not fading.",
+      "final_reasoning": "FIFA president and Italian government both publicly rejected the swap; YES requires actual participation which cannot occur by the April 29 close, so effectively impossible. True p ~2% vs market 5%."
+    },
+    "sources_used": 11,
+    "skip_trade": true,
+    "skip_reason": "Edge of ~3pp NO is below the 4pp edge floor; also resolution-timing ambiguity (market closes April 29, World Cup doesn't start until June 11 — 'Italy must actually participate' cannot be verified by close)."
+  },
+  {
+    "market_id": "S9ynE25Uz0",
+    "question": "Will the WTI Crude Oil Spot Price be above $88 on April 30, 2026?",
+    "p_model": 0.9,
+    "p_market": 0.81,
+    "edge": 0.09,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Announced lead cast members who finish principal photography on Part 1 of a back-to-back Marvel mega-event virtually always appear in Part 2 (Avengers Infinity War/Endgame precedent ~100%). Base rate for this narrow reference class is ~0.97.",
+      "base_rate": "WTI spot price ~$93-94 today (April 23, 2026). For resolution NO, price must drop >6% in 7 days. Typical one-week WTI 1-sigma move is ~3-4%, so a >6% drop is a ~1.5-sigma event (~7-10% probability in a normal regime).",
       "key_evidence_for": [
-        "RDJ publicly announced as Doctor Doom at SDCC 2024 (Variety, Hollywood Reporter).",
-        "Kevin Feige explicitly confirmed RDJ as the primary antagonist for BOTH Doomsday (Dec 2026) and Secret Wars (Dec 17, 2027).",
-        "Doomsday principal photography wrapped at Pinewood Studios in September 2025; a 2026 Doomsday trailer already shows RDJ's Doom fighting Thor.",
-        "Secret Wars begins shooting April 2026 (this month) per worldofreel / Marvel production reporting.",
-        "The Russo brothers framed Doomsday and Secret Wars as a paired event in the Infinity War / Endgame mold, with Doom as the thread connecting both.",
-        "IMDb and Marvel.com both list RDJ as Dr. Victor von Doom in the Secret Wars (2027) cast.",
-        "No recasting rumors, scandals, injuries, or contract-dispute reporting as of April 2026."
+        "WTI trading around $93.09-$94.14 on April 23 (multiple sources: FRED DCOILWTICO, Trading Economics, Yahoo/Fortune)",
+        "Fourth straight session of gains driven by Iran/Middle East escalation",
+        "US has reportedly intercepted at least 3 Iranian oil tankers in Asia — escalatory, not de-escalatory",
+        "Strait of Hormuz disruptions cited as choking ~4-5 mbpd of flows",
+        "OPEC+ only added modest 206 kbpd for May — no supply flood coming near-term",
+        "IEA April 2026 Oil Market Report cites global inventories down 85 mbbl in March",
+        "LiteFinance and multiple analyst forecasts project WTI to rise through April, with April 2026 range $82.72-$133.91 (lower bound still near but not below $88)",
+        "EIA weekly data shows US crude inventories only 0.1% above 5yr avg — no bearish surprise"
       ],
       "key_evidence_against": [
-        "Tail risk: death, injury, or force-majeure event between now and late-2027 wrap of Secret Wars (combined ~1%).",
-        "Non-zero chance of a radical script rewrite in which Doom dies off-screen in Doomsday and Secret Wars uses a different vessel — but Feige's public commitment and trailer footage make this highly unlikely (<0.5%).",
-        "Strict resolver interpretation of 'appear' (e.g. cameo vs. starring) could in principle matter — but the lead villain of the film comfortably clears any reasonable bar."
+        "Sudden US-Iran de-escalation or Hormuz reopening could drop price $8-15 in 1-2 days (~3-5% tail)",
+        "Unexpected OPEC+ production announcement could be bearish",
+        "Risk of demand-shock headlines (China slowdown, recession fears)"
       ],
-      "crowd_signal": "Market at 0.975 with 27 unique bettors and only $1 of 24h volume — illiquid but consensus aligns with the public record; no informed contrarian flow.",
-      "bias_check": "Failure log 2026-04-22 warns against large fades of >80% markets without a mechanical reason for miscalibration. Here I am AGREEING with the market (0.98 vs 0.975), not fading it, so anchoring risk is minimal. The tiny upward nudge reflects that the market likely hasn't fully repriced after the Doomsday trailer release and the April-2026 Secret Wars shoot start.",
-      "final_reasoning": "RDJ is publicly confirmed by Marvel as the lead villain in both Avengers films, with Doomsday already trailered and Secret Wars shooting this month — the 0.5pp edge on YES is well below the 4pp floor, so skip."
+      "crowd_signal": "Market at 81% — already strongly YES, but conservative relative to the ~$6 cushion above $88 with 7 days left.",
+      "bias_check": "Failure log cautions against overconfident fades of liquid markets with >80% confidence. Here I am agreeing with the market's direction (both YES), only extending the magnitude by ~9pp — not a 50pp fade. A mechanical basis (current price $94, only 7 days) supports the upward adjustment.",
+      "final_reasoning": "WTI at ~$94 needs to drop >6% in 7 days to fail; Middle East tensions currently pushing prices up, not down — strong YES with ~9pp edge over market."
     },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: p_model 0.98 vs p_market 0.975 -> 0.5pp edge on YES, well below 4pp floor. Market correctly prices RDJ's publicly confirmed role as the lead antagonist in Avengers: Secret Wars; no tradeable mispricing."
+    "sources_used": 15,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
