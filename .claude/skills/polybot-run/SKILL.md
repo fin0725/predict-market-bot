@@ -60,6 +60,15 @@ dict, `sources_used`, `skip_trade`, `skip_reason`).
 Set `skip_trade: true` with a non-empty `skip_reason` when confidence is
 VERY_LOW, sources < 8, or the question is unresolvable.
 
+Field types — SCHEMA_FAIL if wrong:
+- `sources_used`: integer count (e.g. `12`), NOT a list of URLs.
+- `reasoning.key_evidence_for` / `key_evidence_against`: JSON array of
+  short bullet strings (e.g. `["fact A", "fact B"]`), NOT a single
+  paragraph. Wrap single points: `["one point"]`. Empty `[]` is allowed.
+- `p_model` / `p_market` / `edge`: plain numbers, not `"67%"` strings.
+- `side`: `"YES"` or `"NO"` uppercase. `confidence`: one of
+  `"VERY_LOW" | "LOW" | "MEDIUM" | "HIGH"`.
+
 ## Step 3 — Finish
 
 ```bash

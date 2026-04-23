@@ -103,6 +103,22 @@ Emit one prediction object per market into the array in `state/run/preds.json`:
 Set `skip_trade: true` with a non-empty `skip_reason` if confidence is
 `VERY_LOW`, sources < 8, or the question is unresolvable/ambiguous.
 
+### Field types — DO NOT drift (these cause SCHEMA_FAIL and abort the run)
+
+- `sources_used` is the INTEGER COUNT of sources you consulted (e.g. `12`).
+  It is NOT a list of URLs or source names. Do not emit `["url1", "url2"]`.
+- `reasoning.key_evidence_for` and `reasoning.key_evidence_against` are
+  JSON ARRAYS of short bullet strings (e.g. `["fact A", "fact B"]`).
+  They are NOT single paragraph strings. Even if you have one point,
+  wrap it: `["the one point"]`. Empty array `[]` is allowed for
+  "nothing notable".
+- `p_model`, `p_market`, `edge` are plain JSON numbers (e.g. `0.67`),
+  not strings, not percentages (`"67%"`).
+- `side` is literally `"YES"` or `"NO"` (uppercase).
+- `confidence` is one of `"VERY_LOW" | "LOW" | "MEDIUM" | "HIGH"`.
+- `skip_reason` must be a non-empty string when `skip_trade: true`;
+  use `null` (or omit) when `skip_trade: false`.
+
 ## Step 3 — Finish (Python)
 
 ```
