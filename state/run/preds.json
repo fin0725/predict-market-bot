@@ -9,25 +9,26 @@
     "confidence": "HIGH",
     "reasoning": {
       "base_rate": "Announced lead cast members who finish principal photography on Part 1 of a back-to-back Marvel mega-event virtually always appear in Part 2 (Avengers Infinity War/Endgame precedent ~100%). Base rate for this narrow reference class is ~0.97.",
-      "key_evidence_for": "RDJ publicly announced as Doctor Doom at SDCC 2024; Kevin Feige confirmed him as the primary antagonist for BOTH Doomsday (Dec 2026) and Secret Wars (Dec 17, 2027); Doomsday principal photography wrapped at Pinewood Sept 2025; a Doomsday trailer has been released (Variety 2026) featuring RDJ as Doom fighting Thor; Secret Wars begins shooting April 2026 (i.e. this month); Russos publicly framed the two films as a paired event a la Infinity War/Endgame; no recasting rumors, scandals, or health news.",
-      "key_evidence_against": "Tail risks: death, injury, contract dispute, or a radical script rewrite that kills Doom off-screen in Doomsday (~2% combined). Also, the resolver could technically interpret 'appear' strictly (e.g. flashback vs new footage) — but on any reasonable reading the lead villain of the film qualifies.",
-      "crowd_signal": "Market at 0.975 with 27 unique bettors and only $1 of 24h volume — illiquid but consensus aligns with the public record. No informed contrarian flow.",
-      "bias_check": "Failure log 2026-04-22 warns against taking large fades of >80% markets without mechanical reason for miscalibration. Here I am AGREEING with the market, not fading it; anchoring risk is minimal. The mild upward nudge from 0.975 → 0.98 reflects that the market likely hasn't repriced after Doomsday trailer + April 2026 Secret Wars shoot start.",
+      "key_evidence_for": [
+        "RDJ publicly announced as Doctor Doom at SDCC 2024 (Variety, Hollywood Reporter).",
+        "Kevin Feige explicitly confirmed RDJ as the primary antagonist for BOTH Doomsday (Dec 2026) and Secret Wars (Dec 17, 2027).",
+        "Doomsday principal photography wrapped at Pinewood Studios in September 2025; a 2026 Doomsday trailer already shows RDJ's Doom fighting Thor.",
+        "Secret Wars begins shooting April 2026 (this month) per worldofreel / Marvel production reporting.",
+        "The Russo brothers framed Doomsday and Secret Wars as a paired event in the Infinity War / Endgame mold, with Doom as the thread connecting both.",
+        "IMDb and Marvel.com both list RDJ as Dr. Victor von Doom in the Secret Wars (2027) cast.",
+        "No recasting rumors, scandals, injuries, or contract-dispute reporting as of April 2026."
+      ],
+      "key_evidence_against": [
+        "Tail risk: death, injury, or force-majeure event between now and late-2027 wrap of Secret Wars (combined ~1%).",
+        "Non-zero chance of a radical script rewrite in which Doom dies off-screen in Doomsday and Secret Wars uses a different vessel — but Feige's public commitment and trailer footage make this highly unlikely (<0.5%).",
+        "Strict resolver interpretation of 'appear' (e.g. cameo vs. starring) could in principle matter — but the lead villain of the film comfortably clears any reasonable bar."
+      ],
+      "crowd_signal": "Market at 0.975 with 27 unique bettors and only $1 of 24h volume — illiquid but consensus aligns with the public record; no informed contrarian flow.",
+      "bias_check": "Failure log 2026-04-22 warns against large fades of >80% markets without a mechanical reason for miscalibration. Here I am AGREEING with the market (0.98 vs 0.975), not fading it, so anchoring risk is minimal. The tiny upward nudge reflects that the market likely hasn't fully repriced after the Doomsday trailer release and the April-2026 Secret Wars shoot start.",
       "final_reasoning": "RDJ is publicly confirmed by Marvel as the lead villain in both Avengers films, with Doomsday already trailered and Secret Wars shooting this month — the 0.5pp edge on YES is well below the 4pp floor, so skip."
     },
-    "sources_used": [
-      "https://variety.com/2024/film/news/robert-downey-jr-victor-von-doom-avengers-doomsday-1236088170/",
-      "https://www.hollywoodreporter.com/movies/movie-news/robert-downey-jr-doctor-doom-avengers-1235960026/",
-      "https://variety.com/2026/film/news/avengers-doomsday-trailer-robert-downey-jr-doctor-doom-1236719804/",
-      "https://www.imdb.com/title/tt21361444/",
-      "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
-      "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
-      "https://www.marvel.com/movies/avengers-secret-wars",
-      "https://www.worldofreel.com/blog/2025/11/1/avengers-secret-wars-to-shoot-in-april",
-      "https://thedirect.com/article/mcu-actors-avengers-doomsday-secret-wars",
-      "https://www.thewrap.com/creative-content/movies/robert-downey-jr-doctor-doom-avengers-doomsday-footage-description/"
-    ],
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: p_model 0.98 vs p_market 0.975 → 0.5pp edge on YES, well below 4pp floor. Market correctly prices RDJ's publicly confirmed role as the lead antagonist in Avengers: Secret Wars; no tradeable mispricing."
+    "skip_reason": "EDGE_FAIL: p_model 0.98 vs p_market 0.975 -> 0.5pp edge on YES, well below 4pp floor. Market correctly prices RDJ's publicly confirmed role as the lead antagonist in Avengers: Secret Wars; no tradeable mispricing."
   }
 ]
