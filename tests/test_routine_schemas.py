@@ -85,6 +85,35 @@ def test_reasoning_missing_subfield_rejected():
     assert any("crowd_signal" in e for e in validate_predictions([p]))
 
 
+def test_key_evidence_for_as_string_rejected():
+    p = _valid_pred()
+    p["reasoning"]["key_evidence_for"] = "a single long sentence, not a list"
+    errors = validate_predictions([p])
+    assert any("key_evidence_for" in e and "list" in e for e in errors)
+
+
+def test_key_evidence_against_as_string_rejected():
+    p = _valid_pred()
+    p["reasoning"]["key_evidence_against"] = "also a string"
+    errors = validate_predictions([p])
+    assert any("key_evidence_against" in e and "list" in e for e in errors)
+
+
+def test_key_evidence_non_string_items_rejected():
+    p = _valid_pred()
+    p["reasoning"]["key_evidence_for"] = ["ok", 42, ""]
+    errors = validate_predictions([p])
+    assert any("key_evidence_for[1]" in e and "string" in e for e in errors)
+    assert any("key_evidence_for[2]" in e and "non-empty" in e for e in errors)
+
+
+def test_key_evidence_empty_list_allowed():
+    p = _valid_pred()
+    p["reasoning"]["key_evidence_for"] = []
+    p["reasoning"]["key_evidence_against"] = []
+    assert validate_predictions([p]) == []
+
+
 def test_skip_trade_true_requires_skip_reason():
     p = _valid_pred()
     p["skip_trade"] = True

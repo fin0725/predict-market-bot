@@ -82,9 +82,28 @@ def _validate_pred(pred: dict, i: int) -> List[str]:
     if isinstance(pred.get("confidence"), str) and pred["confidence"] not in _VALID_CONFIDENCE:
         out.append(f"preds[{i}].confidence={pred['confidence']!r} must be one of {sorted(_VALID_CONFIDENCE)}")
     if isinstance(pred.get("reasoning"), dict):
-        missing = _REASONING_REQUIRED - set(pred["reasoning"].keys())
+        reasoning = pred["reasoning"]
+        missing = _REASONING_REQUIRED - set(reasoning.keys())
         for m in sorted(missing):
             out.append(f"preds[{i}].reasoning: missing required subfield '{m}'")
+        for field in ("key_evidence_for", "key_evidence_against"):
+            if field not in reasoning:
+                continue
+            val = reasoning[field]
+            if not isinstance(val, list):
+                out.append(
+                    f"preds[{i}].reasoning.{field}: expected list of strings, "
+                    f"got {type(val).__name__}"
+                )
+                continue
+            for j, item in enumerate(val):
+                if not isinstance(item, str):
+                    out.append(
+                        f"preds[{i}].reasoning.{field}[{j}]: expected string, "
+                        f"got {type(item).__name__}"
+                    )
+                elif not item.strip():
+                    out.append(f"preds[{i}].reasoning.{field}[{j}]: must be non-empty")
     # skip_reason conditional requirement
     if pred.get("skip_trade") is True:
         sr = pred.get("skip_reason")

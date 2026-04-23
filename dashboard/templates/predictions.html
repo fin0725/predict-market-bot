@@ -60,14 +60,24 @@
             <dt>Evidence for</dt>
             <dd>
               {% if r.reasoning and r.reasoning.key_evidence_for %}
-                <ul>{% for e in r.reasoning.key_evidence_for %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% set ev = r.reasoning.key_evidence_for %}
+                {% if ev is string %}
+                  <ul><li>{{ ev }}</li></ul>
+                {% else %}
+                  <ul>{% for e in ev %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
               {% else %}<span class="dim">—</span>{% endif %}
             </dd>
 
             <dt>Evidence against</dt>
             <dd>
               {% if r.reasoning and r.reasoning.key_evidence_against %}
-                <ul>{% for e in r.reasoning.key_evidence_against %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% set ev = r.reasoning.key_evidence_against %}
+                {% if ev is string %}
+                  <ul><li>{{ ev }}</li></ul>
+                {% else %}
+                  <ul>{% for e in ev %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
               {% else %}<span class="dim">—</span>{% endif %}
             </dd>
 
