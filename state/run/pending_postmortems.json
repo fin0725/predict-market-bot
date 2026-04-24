@@ -1,1 +1,31 @@
-[]
+[
+  {
+    "market_id": "sUEn62Llgz",
+    "question": "Are there more forks than spoons in the world?",
+    "predicted": 0.28,
+    "p_market_at_pred": 0.864,
+    "actual": 1,
+    "delta": 0.72,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "No global utensil census exists; historical/cultural evidence strongly favors spoon universality over fork universality",
+      "key_evidence_for": [
+        "SUPPORTS_NO HIGH: The Splendid Table: 'The spoon: Used by every human culture in the world' \u2014 forks are not universal",
+        "SUPPORTS_NO HIGH: ~1.4B Chinese, 125M Japanese, 97M Vietnamese, 700M SE Asians primarily use chopsticks + spoons, NOT forks",
+        "SUPPORTS_NO HIGH: ~1.9B South Asians and ~1.4B Africans traditionally eat by hand or with spoons \u2014 forks rare",
+        "SUPPORTS_NO MEDIUM: Even Western households have more spoon variants (teaspoon, dessert spoon, tablespoon, soup spoon, serving spoon, ladle) than fork variants",
+        "SUPPORTS_NO MEDIUM: National Geographic notes fork adoption was historically contested and limited to specific cultures"
+      ],
+      "key_evidence_against": [
+        "SUPPORTS_YES MEDIUM: Western nations (~2B people) have fork-centric place settings with multiple fork types",
+        "SUPPORTS_YES LOW: Plastic disposable forks distributed at global fast-food chains",
+        "SUPPORTS_YES LOW: Urbanization increasing fork adoption in developing world"
+      ],
+      "crowd_signal": "Market 86.4% YES reflects apparent Western-centric anchoring bias \u2014 ignoring 6B people who do not primarily use forks.",
+      "bias_check": "Could be wrong if industrial disposable fork production in China/Asia for export is vastly larger than expected; or if the market has a specific data source showing fork counts.",
+      "final_reasoning": "Spoons are universally used across all cultures while forks are primarily Western; global spoon count almost certainly exceeds forks \u2014 crowd is miscalibrated."
+    },
+    "queued_at": "2026-04-24T12:14:03.525260+00:00"
+  }
+]

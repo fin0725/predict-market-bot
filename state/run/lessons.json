@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "market_id": "sUEn62Llgz",
+    "date": "2026-04-24",
+    "question": "Are there more forks than spoons in the world?",
+    "predicted": 0.28,
+    "outcome": 1,
+    "loss": 5.0,
+    "category": "bad_prediction",
+    "lesson": "Went NO at p_model=0.28 (edge 0.58 on NO) against a market priced at 86.4% YES on an unanswerable trivia question — there is no global utensil census. The model built a confident cultural-geography argument (spoons are universal across cuisines, forks are primarily Western) but treated the question as if it had a discoverable ground truth. On joke-polls / opinion-style questions without an authoritative data source, the resolution is effectively set by the creator's judgment or platform vote — so a massive 58pp market-vs-model gap is a red flag that the crowd knows something about the resolution criterion (e.g. a specific industrial-production dataset, or creator intent) that the model does not. Takeaway: any question whose truth cannot be looked up in a reputable source — 'how many X in the world', 'is A more Y than B worldwide', subjective comparative claims — must be classified as unresolvable/ambiguous and skipped, regardless of how elegant the a priori argument seems. Confidence MEDIUM is overreach when the underlying fact is undiscoverable; default to VERY_LOW + skip_trade."
+  }
+]

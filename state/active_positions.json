@@ -59,16 +59,6 @@
     "entered_at": "2026-04-18T12:32:38.534417+00:00",
     "expires_at": ""
   },
-  "sUEn62Llgz": {
-    "market_id": "sUEn62Llgz",
-    "question": "Are there more forks than spoons in the world?",
-    "side": "NO",
-    "entry_price": 0.8638497287688639,
-    "size": 55.25,
-    "p_model_at_entry": 0.28,
-    "entered_at": "2026-04-19T06:15:53.789341+00:00",
-    "expires_at": ""
-  },
   "PqSQpPyqER": {
     "market_id": "PqSQpPyqER",
     "question": "Will 60 ships transit the Strait of Hormuz on any day by end of April? [Polymarket]",
