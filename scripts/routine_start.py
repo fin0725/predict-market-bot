@@ -77,7 +77,7 @@ def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
 
     if dry_run:
         # Clean up the local-only marker commit so the branch matches origin.
-        _run_git("reset", "--hard", "HEAD~1")
+        _drop_marker_commit()
         return {"acquired": True, "dry_run": True}
 
     # 3. Push — success takes the lock; rejection = race lost
@@ -86,10 +86,25 @@ def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
         # Surgical undo: drop exactly the marker commit we just made.
         # DO NOT use "reset --hard origin/master" — on laptop invocations the
         # developer may have unpushed legitimate commits before ours.
-        _run_git("reset", "--hard", "HEAD~1")
+        _drop_marker_commit()
         return {"acquired": False, "reason": "lock race lost (push rejected)"}
 
     return {"acquired": True}
+
+
+def _drop_marker_commit() -> None:
+    """Undo our just-made marker commit while preserving any unrelated
+    working-tree edits the developer may have in progress.
+
+    Uses --mixed (not --hard) so the developer's WIP edits survive. The marker
+    file itself is deleted explicitly because it was created by THIS function
+    call's own write, and leaving it on disk would confuse the next run's
+    marker-age check."""
+    _run_git("reset", "--mixed", "HEAD~1")
+    try:
+        os.remove(MARKER_PATH)
+    except FileNotFoundError:
+        pass
 
 
 def _atomic_write_json(path: str, obj: Any) -> None:

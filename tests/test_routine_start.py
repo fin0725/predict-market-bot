@@ -165,6 +165,63 @@ def test_lock_race_loss_discards_only_marker_commit(tmp_path, monkeypatch):
     assert (work / "dev2.txt").exists()
 
 
+def test_lock_race_loss_preserves_uncommitted_developer_edits(tmp_path, monkeypatch):
+    """On push rejection, the marker-commit reset must NOT wipe the
+    developer's uncommitted working-tree edits. Regression for the
+    `git reset --hard HEAD~1` bug that ate WIP edits during local routine
+    cycles."""
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.delenv("POLYBOT_DISABLED", raising=False)
+
+    # Developer has WIP: a modified tracked file AND a brand-new untracked file.
+    (work / "README.md").write_text("DEVELOPER WIP — must survive")
+    (work / "new_wip.txt").write_text("brand new file in WT")
+
+    # Set up rival who wins origin push race
+    rival = tmp_path / "rival"
+    rival.mkdir()
+    subprocess.run(["git", "clone", str(remote), str(rival)], check=True, capture_output=True)
+    (rival / "rival.txt").write_text("r")
+    subprocess.run(["git", "add", "rival.txt"], cwd=rival, check=True)
+    subprocess.run(["git", "-c", "user.email=r@r", "-c", "user.name=r",
+                    "commit", "-m", "rival"], cwd=rival, check=True, capture_output=True)
+
+    original_run_git = rs._run_git
+    push_call_count = [0]
+
+    def _inject_rival_on_push(*args, **kwargs):
+        if args and args[0] == "push":
+            push_call_count[0] += 1
+            if push_call_count[0] == 1:
+                subprocess.run(
+                    ["git", "push", "origin", "master"],
+                    cwd=rival, check=True, capture_output=True,
+                )
+        return original_run_git(*args, **kwargs)
+
+    monkeypatch.setattr(rs, "_run_git", _inject_rival_on_push)
+
+    result = rs.acquire_lock()
+    assert result["acquired"] is False
+    assert result["reason"].startswith("lock race lost")
+
+    # The marker file we created must be gone (we lost the race)
+    assert not (work / rs.MARKER_PATH).exists(), "marker file leaked after race loss"
+
+    # CRITICAL: developer WIP must survive
+    assert (work / "README.md").read_text() == "DEVELOPER WIP — must survive", (
+        "modified tracked file was wiped by --hard reset"
+    )
+    assert (work / "new_wip.txt").read_text() == "brand new file in WT", (
+        "untracked WIP file was wiped by --hard reset"
+    )
+
+
 def test_stale_marker_over_2h_is_taken_over(tmp_path, monkeypatch):
     work = tmp_path / "work"
     remote = tmp_path / "remote.git"

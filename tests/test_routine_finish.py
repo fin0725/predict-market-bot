@@ -37,6 +37,32 @@ def _init_git_repo(path, remote_path=None):
         subprocess.run(["git", "push", "-u", "origin", "master"], cwd=path, check=True, capture_output=True)
 
 
+def test_scrub_skips_when_dev_mode_env_set(tmp_path, monkeypatch):
+    """POLYBOT_DEV_MODE=1 makes scrub a no-op so a developer's WIP edits to
+    .py / tests / config aren't wiped by a routine cycle that fired in
+    parallel. The cloud routine never sets this var, so cloud-side scrub
+    remains strict."""
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("POLYBOT_DEV_MODE", "1")
+
+    # Developer mid-edit on a sacred file
+    wip_content = "# DEVELOPER WIP — must survive\n"
+    (work / "execute.py").write_text(wip_content)
+    subprocess.run(["git", "add", "execute.py"], cwd=work, check=True)
+
+    summary = rf.scrub_working_tree(allowlist=["state/", "references/failure_log.md"])
+
+    # File untouched
+    assert (work / "execute.py").read_text() == wip_content, "dev WIP was wiped"
+    # Summary signals it skipped
+    assert summary.get("dev_mode_skipped") is True
+    assert summary["restored_files"] == []
+
+
 def test_scrub_modified_tracked_file_restores_from_head(tmp_path, monkeypatch):
     work = tmp_path / "work"
     remote = tmp_path / "remote.git"

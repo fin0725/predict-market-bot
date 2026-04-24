@@ -96,9 +96,21 @@ def scrub_working_tree(allowlist: List[str], dry_run: bool = False) -> Dict[str,
     rename exposes the original path as a worktree deletion on the next pass).
 
     When dry_run=True: short-circuits immediately without touching git.
+
+    When POLYBOT_DEV_MODE=1 in env: also short-circuits, so a developer
+    editing .py / tests / config files locally doesn't have their WIP wiped
+    by a routine cycle that fired in parallel. The cloud routine never has
+    this var set, so cloud-side scrub remains strict.
     """
     if dry_run:
         return {"restored_files": [], "untracked_files_ignored": [], "dry_run": True}
+
+    if os.environ.get("POLYBOT_DEV_MODE") == "1":
+        return {
+            "restored_files": [],
+            "untracked_files_ignored": [],
+            "dev_mode_skipped": True,
+        }
 
     restored: List[Dict[str, str]] = []
     untracked: List[str] = []
