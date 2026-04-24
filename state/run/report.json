@@ -1,20 +1,20 @@
 {
   "state": "COMPLETED",
-  "run_start": "2026-04-24T12:18:00.514708+00:00",
-  "run_finish": "2026-04-24T12:18:01.586249+00:00",
+  "run_start": "2026-04-24T18:23:53.350298+00:00",
+  "run_finish": "2026-04-24T18:23:53.832633+00:00",
   "schema_valid": true,
-  "predictions_processed": 5,
+  "predictions_processed": 0,
   "postmortems": {
-    "stubs_pending_at_start": 1,
-    "lessons_received": 1,
-    "lessons_matched": 1,
+    "stubs_pending_at_start": 0,
+    "lessons_received": 0,
+    "lessons_matched": 0,
     "lessons_orphaned": 0,
     "stubs_remaining_after": 0
   },
   "outcomes": {
     "PLACED": 0,
-    "BLOCKED": 1,
-    "SKIPPED": 4
+    "BLOCKED": 0,
+    "SKIPPED": 0
   },
   "bankroll": 1024.22,
   "open_positions": 14,
