@@ -23,5 +23,9 @@
     "summary": "skipped_or_failed",
     "daily": "sent"
   },
-  "commit_allowlist_enforced": true
+  "commit_allowlist_enforced": true,
+  "scrub": {
+    "restored_files": [],
+    "untracked_files_ignored": []
+  }
 }
