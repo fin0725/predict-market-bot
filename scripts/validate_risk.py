@@ -20,17 +20,24 @@ from typing import List, Tuple
 BANKROLL = {
     "total"             : 10_000,   # Total paper bankroll (Mana or $)
     "max_position_pct"  : 0.05,     # Max 5% of bankroll per trade
-    "max_concurrent"    : 15,       # Max open positions at once
+    # ── PAPER_TESTING: original real-money design is 15 ──
+    # REVERT TO 15 BEFORE REAL-MONEY MIGRATION.
+    # Raised 15 → 20 on 2026-04-24 for wider paper-testing diversification,
+    # paired with the max_exposure_pct bump below.
+    "max_concurrent"    : 20,       # Max open positions at once
     "max_daily_loss_pct": 0.15,     # Stop trading if daily loss > 15%
     "max_drawdown_pct"  : 0.08,     # Block all trades if drawdown > 8%
     "kelly_fraction"    : 0.25,     # Use quarter-Kelly (conservative)
     "min_edge"          : 0.04,     # Minimum edge to consider trading (4%)
-    # PAPER_TESTING: revert to 0.50 before real-money migration.
-    # Raised from 0.50 → 0.75 on 2026-04-19 so the bot can actually fill
-    # its 15-position slot on paper (15 * 5% = 75% worst-case). Per-position
-    # cap (max_position_pct=0.05) and drawdown cap (0.08) unchanged — those
-    # are the real-money-safety rules.
-    "max_exposure_pct"  : 0.75,
+    # ── PAPER_TESTING: original real-money design is 0.50 ──
+    # REVERT TO 0.50 BEFORE REAL-MONEY MIGRATION.
+    # Bump history (all revert together):
+    #   0.50 → 0.75 on 2026-04-19: fill 15 slots (15 * 5% = 75%).
+    #   0.75 → 1.00 on 2026-04-24: fill 20 slots (20 * 5% = 100%),
+    #     paired with max_concurrent 15 → 20 above.
+    # Per-position cap (max_position_pct=0.05) and drawdown cap (0.08) are
+    # UNCHANGED — those are the real-money-safety rules we never relax.
+    "max_exposure_pct"  : 1.00,
 }
 
 

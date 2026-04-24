@@ -72,8 +72,13 @@ AI-powered prediction market trading bot. Claude produces research + probability
 
 **Cloud routine:** runs every 6h. First post-lockdown run is the next scheduled fire after `5b007f8` landed.
 
-**⚠ PAPER_TESTING PIN — revert before real-money migration:**
-- `BANKROLL["max_exposure_pct"] = 0.75` in `scripts/validate_risk.py` (was 0.50). Raised 2026-04-19 so the bot can fill its 15-position slot on paper. Per-position cap (0.05) and drawdown cap (0.08) stay at real-money values. Test `test_exposure_cap_is_pinned_at_paper_testing_value` will fail loudly if this changes silently.
+**⚠ PAPER_TESTING PINS — revert ALL before real-money migration:**
+- **Original real-money design:** `max_concurrent = 15`, `max_exposure_pct = 0.50`. Both bumped together for paper-testing only.
+- `BANKROLL["max_concurrent"] = 20` in `scripts/validate_risk.py` (was 15). Raised 2026-04-24 for wider paper-testing diversification.
+- `BANKROLL["max_exposure_pct"] = 1.00` in `scripts/validate_risk.py`. Bump history: 0.50 → 0.75 (2026-04-19, fill 15 slots × 5%) → 1.00 (2026-04-24, fill 20 slots × 5%).
+- Per-position cap (0.05) and drawdown cap (0.08) stay at real-money values — never relax those.
+- Tests `test_exposure_cap_is_pinned_at_paper_testing_value` and `test_max_concurrent_is_pinned_at_paper_testing_value` fail loudly if these change silently.
+- **Real-money revert checklist:** flip both numbers in `validate_risk.py` BANKROLL dict, update both pinned tests in `tests/test_validate_risk.py`, update this section.
 
 **Deferred (low priority):** STOP file CWD-relative path; MKT resolution Brier scoring (cascading edge case); `scripts/postmortem_writer.clear_pending()` is dead code from the routine perspective but kept for now.
 

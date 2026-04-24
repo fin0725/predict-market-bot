@@ -108,25 +108,34 @@ def test_size_never_exceeds_max_allowed_due_to_rounding():
 
 
 # ─── Exposure cap (PAPER_TESTING pin) ────────────────────────────────────
-# These tests lock in the 2026-04-19 raise from 0.50 → 0.75 for paper
-# testing. The number must be reverted to 0.50 before real-money migration
-# and these tests updated in the same human-reviewed commit.
+# Paper-testing bump history — REVERT BOTH BEFORE REAL-MONEY MIGRATION:
+#   max_exposure_pct: 0.50 → 0.75 on 2026-04-19 (fill 15 slots * 5%)
+#   max_exposure_pct: 0.75 → 1.00 on 2026-04-24 (fill 20 slots * 5%)
+#   max_concurrent : 15 → 20 on 2026-04-24 (paired with cap bump)
+# Original real-money design: max_exposure_pct=0.50, max_concurrent=15.
+# Any change must flip the PAPER_TESTING comment in validate_risk.py
+# AND update these tests in the same human-reviewed commit.
 
 def test_exposure_cap_is_pinned_at_paper_testing_value():
     """Pin: do not change max_exposure_pct without updating these tests
     and flipping the PAPER_TESTING comment in validate_risk.py."""
-    assert BANKROLL["max_exposure_pct"] == 0.75
+    assert BANKROLL["max_exposure_pct"] == 1.00
+
+
+def test_max_concurrent_is_pinned_at_paper_testing_value():
+    """Pin: original real-money design is 15; paper-testing uses 20."""
+    assert BANKROLL["max_concurrent"] == 20
 
 
 def test_exposure_just_under_cap_passes():
     """A trade that lands just below the cap should not raise EXPOSURE_FAIL."""
     bankroll = 1000.0
-    cap = bankroll * BANKROLL["max_exposure_pct"]   # 750
+    cap = bankroll * BANKROLL["max_exposure_pct"]   # 1000
     # Rec size for a high-confidence YES at pm=0.50 is capped at 5% of
-    # bankroll = 50. Existing exposure 695 + 50 = 745 < 750 → pass.
+    # bankroll = 50. Existing exposure 945 + 50 = 995 < 1000 → pass.
     prop = _proposal(
         p_model=0.80, p_market=0.50, side="YES",
-        bankroll=bankroll, current_exposure=695.0,
+        bankroll=bankroll, current_exposure=945.0,
     )
     result = check_trade(prop)
     assert not any(f.startswith("EXPOSURE_FAIL") for f in result.failures), result.failures
@@ -135,10 +144,10 @@ def test_exposure_just_under_cap_passes():
 def test_exposure_over_cap_fails():
     """A trade whose existing exposure + rec_size exceeds the cap must fail."""
     bankroll = 1000.0
-    # Existing exposure 720 + any new position of 50 = 770 > 750 → fail.
+    # Existing exposure 960 + any new position of 50 = 1010 > 1000 → fail.
     prop = _proposal(
         p_model=0.80, p_market=0.50, side="YES",
-        bankroll=bankroll, current_exposure=720.0,
+        bankroll=bankroll, current_exposure=960.0,
     )
     result = check_trade(prop)
     assert any(f.startswith("EXPOSURE_FAIL") for f in result.failures), (
@@ -153,7 +162,7 @@ def test_exposure_failure_message_uses_configured_percent():
     bankroll = 1000.0
     prop = _proposal(
         p_model=0.80, p_market=0.50, side="YES",
-        bankroll=bankroll, current_exposure=720.0,
+        bankroll=bankroll, current_exposure=960.0,
     )
     result = check_trade(prop)
     pct = int(BANKROLL["max_exposure_pct"] * 100)
@@ -166,10 +175,10 @@ def test_exposure_warning_at_85_percent_of_cap():
     """Approaching the cap (> 85% of it, but still under) should emit a warning
     without blocking the trade."""
     bankroll = 1000.0
-    # Cap = 750; 85% = 637.5. Existing 620 + 50 = 670 > 637.5 but < 750 → warn only.
+    # Cap = 1000; 85% = 850. Existing 820 + 50 = 870 > 850 but < 1000 → warn only.
     prop = _proposal(
         p_model=0.80, p_market=0.50, side="YES",
-        bankroll=bankroll, current_exposure=620.0,
+        bankroll=bankroll, current_exposure=820.0,
     )
     result = check_trade(prop)
     assert not any(f.startswith("EXPOSURE_FAIL") for f in result.failures)
