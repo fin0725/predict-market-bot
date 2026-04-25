@@ -12,7 +12,7 @@
       "brier_score": 0.186840625,
       "open_count": 23,
       "skipped_count": 36,
-      "generated_at": "2026-04-25T12:22:07.523272+00:00"
+      "generated_at": "2026-04-25T18:11:27.779319+00:00"
     }
   },
   "pending_actions_summary": {
@@ -20,5 +20,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-04-25T12:22:07.643328+00:00"
+  "run_start": "2026-04-25T18:11:27.998574+00:00"
 }
