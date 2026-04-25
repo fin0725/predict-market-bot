@@ -1,0 +1,12 @@
+[
+  {
+    "market_id": "qc6qAPIPtP",
+    "date": "2026-04-25",
+    "question": "Lakers vs Rockets, April 24th",
+    "predicted": 0.2,
+    "outcome": 1,
+    "loss": 5.0,
+    "category": "bad_prediction",
+    "lesson": "Took NO (Rockets win) at p_model=0.20 anchored on Vegas Rockets -9.5 home line, fading a thin-liquidity Manifold market at 24.8% for only ~5pp of edge. Lakers won outright. Two failures compounded: (1) overweighted a single Vegas point spread as if it were the ground-truth probability while underweighting the explicit head-to-head evidence already in the model's own notes (Lakers 2-0 in series, LeBron 28/8/7 in Game 2, Marcus Smart effectively defending Durant) — series momentum and matchup-specific form should systematically widen the prior when they contradict the betting line; (2) on a single NBA game with high outcome variance, a 5pp edge against a 500-vol Manifold market is below the noise floor — thin-liquidity sports markets that price within ~5pp of Vegas don't offer enough edge to justify a MEDIUM-confidence position. Takeaway: for individual sports games, require either >=8pp edge vs Vegas-implied OR a specific fundamental Vegas hasn't priced (injury news within the hour, lineup change). When model's own key_evidence_against directly contradicts the Vegas prior (winning team, in-form star, scheme matchup), drop to LOW confidence or skip."
+  }
+]
