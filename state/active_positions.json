@@ -138,5 +138,35 @@
     "p_model_at_entry": 0.2,
     "entered_at": "2026-04-23T06:15:28.716986+00:00",
     "expires_at": ""
+  },
+  "ZUyOquuQEg": {
+    "market_id": "ZUyOquuQEg",
+    "question": "US x Iran permanent peace deal by April 30? [Polymarket]",
+    "side": "NO",
+    "entry_price": 0.09207577047818566,
+    "size": 51.21,
+    "p_model_at_entry": 0.03,
+    "entered_at": "2026-04-25T00:18:24.684841+00:00",
+    "expires_at": ""
+  },
+  "S9ynE25Uz0": {
+    "market_id": "S9ynE25Uz0",
+    "question": "Will the WTI Crude Oil Spot Price be above $88 on April 30, 2026?",
+    "side": "YES",
+    "entry_price": 0.7847706046710565,
+    "size": 51.21,
+    "p_model_at_entry": 0.87,
+    "entered_at": "2026-04-25T00:18:30.385344+00:00",
+    "expires_at": ""
+  },
+  "EsEQPPlNLR": {
+    "market_id": "EsEQPPlNLR",
+    "question": "Will Google release a Gemini version > 3.1 before May 2026?",
+    "side": "NO",
+    "entry_price": 0.2429415755063303,
+    "size": 51.21,
+    "p_model_at_entry": 0.07,
+    "entered_at": "2026-04-25T00:18:31.968010+00:00",
+    "expires_at": ""
   }
 }
