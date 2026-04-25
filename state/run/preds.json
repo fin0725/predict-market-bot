@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "market_id": "RcRy5POOpq",
+    "question": "Will the US/Israel strike 3 or more Iranian power plants in April 2026",
+    "p_model": 0.07,
+    "p_market": 0.102,
+    "edge": 0.032,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Coordinated strikes on 3+ distinct national-grid power plants in a single calendar month is historically rare even in active wars. In the Iran war so far (since late Feb 2026), confirmed grid-power-plant strikes have been very limited; most damage has been to refineries, gas processing, petrochemicals, heavy water and nuclear research sites, not electricity-generating plants feeding the national grid. Base rate for the question as written is low.",
+      "key_evidence_for": [
+        "Trump has repeatedly threatened to 'knock out every single power plant and every single bridge' in Iran if no deal (April 19 quote)",
+        "Bushehr nuclear power plant area was struck on April 4 (4th incident in recent weeks); some reporting could count this as a power-plant strike",
+        "Two units producing electricity for the South Pars gasfield were reportedly targeted, which could be argued as 'power plant' strikes if loosely interpreted",
+        "Ceasefire has been violated by both sides multiple times since April 8; could collapse"
+      ],
+      "key_evidence_against": [
+        "Two-week ceasefire announced April 8, extended by Trump on April 21 to allow more talks",
+        "Witkoff and Kushner arriving in Islamabad ~April 27 for direct talks with Iran's FM — active diplomacy reduces strike probability",
+        "Globe and Mail (April 9) explicitly states no power plants confirmed struck as of that date; threats are still threats",
+        "IAEA stated Bushehr power plant itself was undamaged from April 4 incident — only auxiliary building hit",
+        "Resolution criteria require 'facilities generating electricity for Iran's national grid' confirmed by major outlets — high bar excluding refineries/petrochem/nuclear-research targets",
+        "Only 5 days remain in April; would need at minimum 2-3 fresh, confirmed grid-plant strikes in that window while diplomacy is active"
+      ],
+      "crowd_signal": "Market sits at ~10.2% with 80 bettors and M$14k volume, likely pricing in tail risk of ceasefire collapse + Trump's volatility. 24h volume of M$151 suggests light recent trading.",
+      "bias_check": "Failure log lesson #1: avoid large fades against >80% liquid markets on political referenda. This is not a referendum and the market is at 10%, not 80%, so the heuristic doesn't trigger. Risk of underweighting Trump's escalation rhetoric — tempered by explicitly active diplomacy.",
+      "final_reasoning": "Ceasefire holding (extended April 21), envoys en route, only 5 days left, and resolution requires confirmed grid-plant strikes which have been near-zero so far in April per major outlets — NO is favored but edge over market is thin (~3pp), likely below execute gate."
+    },
+    "sources_used": 15,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "22dA0cEypN",
+    "question": "Will Trump visit Pakistan in April 2026?",
+    "p_model": 0.025,
+    "p_market": 0.04,
+    "edge": 0.015,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Sitting US presidents rarely make unscheduled foreign trips with ~5 days notice, especially to a non-allied region without a finalized deliverable. Trump's 2026 travel through April has not included Pakistan; trips are typically pre-announced weeks in advance for security/staff prep.",
+      "key_evidence_for": [
+        "Trump told NYT (April 17) he might travel to Pakistan if an Iran deal were signed there",
+        "Active second-round ceasefire talks in Islamabad starting ~April 27 with Witkoff and Kushner as Trump's envoys",
+        "If a breakthrough deal is signed, Trump might want to fly in for a signing photo-op"
+      ],
+      "key_evidence_against": [
+        "White House (April 24) explicitly said Trump, Vance, and Secretary of State will be waiting in the US for updates while envoys negotiate",
+        "Trump dispatched Witkoff and Kushner specifically because he is NOT going personally",
+        "Iran said April 25 'no meeting with US negotiators planned' — talks still uncertain, deal far from imminent",
+        "CNN (April 20): a deal seemed close, then Trump's social-media posts pushed it back; talks ongoing without near-term resolution",
+        "Ceasefire is holding only via extensions; signing a comprehensive deal in 5 days is implausible",
+        "Even conditional on a deal being signed, Trump signaled the deal would be signed by negotiators, not him in person"
+      ],
+      "crowd_signal": "Market at 4% with 26 bettors, M$2.6k 24h volume. Crowd already heavily NO. Anomaly tag flags extreme low probability but that just reflects the obvious reality.",
+      "bias_check": "Failure log lesson #1: don't take large fades against high-confidence markets without strong contrary evidence. Here we agree with the market direction (NO); only question is whether the residual 4% can be compressed to ~2.5%. Risk of underweighting Trump's spontaneity — tempered by the explicit White House statement that he is not traveling.",
+      "final_reasoning": "White House confirmed envoys go, Trump stays — only a hypothetical signed deal in <5 days could trigger a personal visit, and a deal is not imminent; agree with market direction, but residual edge ~1.5pp is below execute floor."
+    },
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": ""
+  }
+]
