@@ -1,0 +1,12 @@
+[
+  {
+    "market_id": "Uzs8PNOANz",
+    "date": "2026-04-26",
+    "question": "Will Uar Bernard get drafted in the 2026 NFL draft?",
+    "predicted": 0.35,
+    "outcome": 1,
+    "loss": 5.0,
+    "category": "bad_prediction",
+    "lesson": "Took NO at p_model=0.35 (effective NO=0.65) against a 71% YES market on a thin (11-bettor) Manifold pool, anchored on Zierlein's 'late 7th OR UDFA' quote and the IPP 17th-roster exemption as a structural anti-draft pressure. He was drafted. Two compounding errors: (1) overweighted ONE analyst's 50/50 framing while six+ teams were reportedly in active pursuit — when multiple teams have to spend a real pick to lock him out of UDFA bidding wars, only ONE needs to bite, which is exactly what happened; (2) treated the IPP exemption as a binding structural ceiling when historically it's been overcome (Mailata 2018 R7, Wishnowsky 2019 R4) precisely in cases of elite athletic-testing outliers — a perfect 10.0 RAS at 306 lbs is by definition that profile. Combined with mainstream Day-3 projections from multiple outlets and the 'cheaper than elite UDFA bonus' arithmetic, the 71% market was integrating exactly the right team-action signal. Takeaway: on player-draft markets where (a) 5+ team-interest reports exist AND (b) multiple credentialed analysts publish Day-3 projections AND (c) the alternative (UDFA) requires every interested team to pass — a >70% market is a strong consensus signal, not a hype premium. Cap edge at ~5pp against the market unless there's hard mechanical evidence (e.g. failed medicals, character flags) the crowd is missing. Generic structural arguments and one analyst's 50/50 quote do not justify a 36pp fade."
+  }
+]

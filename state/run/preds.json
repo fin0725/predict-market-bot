@@ -1,56 +1,120 @@
 [
   {
+    "market_id": "22dA0cEypN",
+    "question": "Will Trump visit Pakistan in April 2026?",
+    "p_model": 0.025,
+    "p_market": 0.0297,
+    "edge": 0.005,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Sitting US presidents rarely visit Pakistan — last presidential visit was Bush in March 2006. With 4-5 days left in April 2026 and no announced presidential itinerary, base rate is well under 5%.",
+      "key_evidence_for": [
+        "Trump on April 20 said he 'might go' to Pakistan if a US-Iran peace deal were signed there",
+        "Pakistan has been hosting US-Iran shuttle diplomacy with Pakistan's field marshal facilitating"
+      ],
+      "key_evidence_against": [
+        "Trump on April 25 explicitly cancelled the Witkoff/Kushner envoy trip saying 'We're not going to spend 15 hours in airplanes' and that talks would be by phone",
+        "Iran's foreign minister Araghchi has already left Pakistan; talks are stalled with no peace deal in sight",
+        "Only 4-5 calendar days remain before April 30; presidential travel of this magnitude requires longer advance planning",
+        "No White House schedule, advance team, or Pakistani-side announcement of a Trump visit"
+      ],
+      "crowd_signal": "Manifold at 3% (15K volume, 30 bettors) is well-priced — reflects the cancelled envoy trip and absence of any concrete travel signal.",
+      "bias_check": "Edge against the market is razor-thin (~0.5pp). Per failure log, fading liquid markets that already price the situation correctly is exactly the failure pattern from Virginia Redistricting. Skip rather than trade on cosmetic edge.",
+      "final_reasoning": "Market correctly prices the cancelled envoy trip and absence of any presidential travel signal; edge is negligible — skip."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4pp floor (~0.5pp). Market at 3% accurately reflects Trump's explicit April 25 refusal to fly and absence of any confirmed presidential itinerary with 4 days remaining."
+  },
+  {
     "market_id": "pI2OcZQ6Eg",
     "question": "PSG vs Bayern, Champions League Semi Final Leg 1, April 28th",
     "p_model": 0.43,
-    "p_market": 0.4456,
-    "edge": 0.0156,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Two-team home/away/draw market with the home side getting roughly a 55/45 lift in even-quality matchups; UCL knockout-leg-1 hosts win ~38-42% of the time historically. Resolves YES only on a regular-time PSG win in leg 1 (draws and Bayern wins both → NO).",
-      "key_evidence_for": [
-        "PSG playing at Parc des Princes — modest home advantage (~+5pp).",
-        "PSG's QF: 4-0 aggregate demolition of Liverpool shows current peak form.",
-        "Bayern missing Serge Gnabry (torn adductor, season-ending), reducing wide attacking depth.",
-        "Bayern manager-Kompany suspension reportedly in effect for the leg."
-      ],
-      "key_evidence_against": [
-        "Historical H2H: Bayern leads 8-3 (or 8-2-0) over PSG, a strong stylistic edge.",
-        "Bayern recent form is hotter: 4-3 win at Real Madrid, 5-0 St Pauli, 4-2 Stuttgart, 2-0 Leverkusen — 4 wins / 5.",
-        "PSG just lost 2-1 to Lyon in Ligue 1 with Vitinha picking up heel inflammation; Vitinha now doubtful for leg 1.",
-        "Draw outcome (priced ~24% on Polymarket) eats into PSG-win probability — only an outright PSG win resolves YES."
-      ],
-      "crowd_signal": "Manifold 44.6% PSG vs Polymarket 42.5% PSG (deep liquidity), FanDuel implied ~43% PSG. All three independent venues cluster within ~2pp; Manifold's 1500-volume book is essentially in-line with Vegas/Polymarket consensus.",
-      "bias_check": "Watch for recency bias from the Liverpool 4-0 — that was a different opponent's structural weakness, not a transferable skill against Bayern's press. Also resist anchoring on home-field heuristics: UCL home leg-1 win rates against equal opponents are ~40%, not 50%.",
-      "final_reasoning": "Manifold price (44.6%) sits within ~2pp of deep liquid markets and Vegas consensus — edge floor for sports games per failure_log.md is 8pp or a specific fundamental Vegas hasn't priced; neither is met, so skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Sports market with edge ~1.6pp vs Polymarket/FanDuel consensus — well below the 8pp floor for individual sports games established in the 2026-04-25 Lakers-vs-Rockets failure_log lesson. No specific fundamental Vegas hasn't already priced (Gnabry, Vitinha both in the public-injury feed)."
-  },
-  {
-    "market_id": "R00SLtCRs5",
-    "question": "This market will resolve to whichever resolution makes me the most Mana.",
-    "p_model": 0.5,
-    "p_market": 0.2244,
+    "p_market": 0.4304,
     "edge": 0.0,
     "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "No applicable base rate — outcome is unilaterally chosen by the creator post-close.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Description verbatim: 'Shortly after the close date, I will resolve this market to YES or NO (No partial resolutions), depending on which resolution I believe would result in me making the most mana.'",
-        "Resolution is a function of creator's net Mana exposure at close, not any external fact — manipulable by their own (and bribers') final-second betting.",
-        "The 22% market price is itself a Schelling-coordination guess about what the creator will do, not a probability estimate of an external event."
+      "base_rate": "Single 90-minute Champions League knockout match between two elite-tier squads with similar quality; home-field advantage for PSG suggests slight edge but with three-way outcomes (W/D/L), home win typically prices ~40-45%.",
+      "key_evidence_for": [
+        "PSG playing at home at Parc des Princes",
+        "PSG won 5 of last 6 overall; reached SF via 4-0 aggregate over Liverpool",
+        "Bayern missing Serge Gnabry (torn adductor)"
       ],
-      "crowd_signal": "Thin liquidity (vol 817, 9 unique bettors). 22.4% is well below 50% — reflects either skew in current creator-position or a coordination focal point, neither of which a fundamentals model can extract signal from.",
-      "bias_check": "Avoid the trap of building any 'elegant' argument here — per the 2026-04-24 fork-vs-spoons lesson, a question whose truth cannot be looked up in a reputable source is undiscoverable and must be skipped at VERY_LOW regardless of how persuasive a priori reasoning seems.",
-      "final_reasoning": "Self-referential creator-judgment market with no objective resolution criterion — structural skip."
+      "key_evidence_against": [
+        "Bayern won all of their last 6 matches and 5 of 6 recent away games in UCL",
+        "Bayern advanced via dramatic 6-4 aggregate over Real Madrid — they handle elite away ties",
+        "PSG's Vitinha doubtful with heel inflammation after Lyon loss",
+        "Both teams scored 38 UCL goals — top of competition — high-variance shoot-out likely"
+      ],
+      "crowd_signal": "Polymarket has PSG 43% / Bayern 34% / Draw 23%. Manifold at 43% YES essentially mirrors the Vegas/Polymarket consensus, suggesting no informational edge.",
+      "bias_check": "Per the Lakers-Rockets failure log entry: thin-liquidity sports markets within ~5pp of Vegas-implied don't offer enough edge to justify a position on a high-variance single game. Required threshold is >=8pp. Here edge is ~0.",
+      "final_reasoning": "Market matches Vegas-implied PSG win probability; zero edge on a high-variance single match — skip per sports-betting discipline rule."
     },
-    "sources_used": 1,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Self-referential creator-judgment market: creator explicitly resolves to whichever outcome makes them the most Mana, with no external fact pinning the outcome. Maps to the 2026-04-24 fork-vs-spoons failure_log.md lesson — undiscoverable truth → VERY_LOW + skip."
+    "skip_reason": "Zero edge vs Vegas/Polymarket consensus (~43%). Per failure log Lakers-Rockets lesson, individual sports games require >=8pp edge. Single-match variance too high without a fundamental Vegas hasn't priced."
+  },
+  {
+    "market_id": "sO82POICOd",
+    "question": "Will Mojtaba Khamenei be first shown alive on video between April 1st and May 1, 2026?",
+    "p_model": 0.08,
+    "p_market": 0.1637,
+    "edge": 0.0837,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "From Feb 28 (the airstrike that killed his father) through April 26, Mojtaba has never appeared on authenticated video despite ~57 days of opportunity. Empirical per-week rate of authenticated appearance is ~0%. Base rate for the next 5 days is correspondingly low.",
+      "key_evidence_for": [
+        "Iran has incentive to demonstrate continuity of leadership during the Strait of Hormuz crisis",
+        "State media has released SOMETHING described as a Mojtaba video previously, suggesting willingness to use the channel",
+        "Five days remaining is enough for a single staged appearance if the regime decides to mobilize"
+      ],
+      "key_evidence_against": [
+        "Manifold creator's resolution criteria explicitly EXCLUDE deepfakes, AI-generated content, and unverified social media — must be Reuters/AP/BBC/Al Jazeera/IRIB/Fars",
+        "The April 6 'war command center' video was fact-checked as 100% AI-generated by Grok and never confirmed by IRNA/IRIB/Tasnim — does NOT count under the resolution criteria",
+        "CNN April 21: 'Iranians have still not seen or heard Mojtaba Khamenei' — six+ weeks after assumption of power",
+        "Multiple reports (Aawsat, Israel Hayom April 23) describe him as 'gravely wounded,' 'disfigured,' ruling through a tight inner circle, refusing video so as not to appear 'weak or vulnerable'",
+        "Recent IRIB broadcasts on April 18 transmitted a WRITTEN message read on TV, not a video of Mojtaba — confirming the regime's preference for surrogate-delivery channels",
+        "Communication is reportedly routed through 'secret courier chains' — operational pattern incompatible with imminent video appearance"
+      ],
+      "crowd_signal": "Manifold at 16.4% appears to be pricing in the April 6 viral 'first appearance' video without discounting for the AI fact-check. Crowd may also be over-weighting the generic possibility of a propaganda release while not reading the resolution criteria's deepfake exclusion.",
+      "bias_check": "Failure log warns against aggressive fades of >80%-confident liquid markets — but here the market is at 16% and we're going further toward NO, not against an established crowd consensus. The fade is modest (~8pp), well below the failure-log danger zone, and supported by a hard mechanical reason (AI exclusion clause + regime's documented refusal pattern).",
+      "final_reasoning": "Resolution criteria exclude AI-generated content and the regime has refused video for 57+ days; with only 5 days left and active disfigurement reports, NO is meaningfully underpriced at 84%."
+    },
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "S9lE0syPnd",
+    "question": "Will the price of WTI Crude Oil experience a single-day rise or fall of $7.00 or more before Thursday, April 30?",
+    "p_model": 0.55,
+    "p_market": 0.5812,
+    "edge": 0.0312,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Resolution measures Daily Open vs Daily Close (NOT intraday), $7+ move, between April 21 and April 30. Creator notes this happened twice in the two weeks BEFORE market creation. WTI's normal daily volatility (open-to-close) is ~$1-2; in current Strait of Hormuz crisis regime it's been ~$2-4. A $7 daily close is roughly a 7-8% one-day move at current ~$94 levels — historically rare even in crises.",
+      "key_evidence_for": [
+        "Strait of Hormuz crisis ongoing; Pentagon says 6 months to clear mines",
+        "WTI added 13% in the week of April 25 — large weekly amplitude implies tail-risk daily moves possible",
+        "Creator confirmed two prior $7+ daily moves in the recent 2-week window — base rate of ~1/week argues for ~50-60% in 4 remaining trading days",
+        "Active geopolitical headlines (Trump cancelling envoy trip, Israel attack threats) could trigger gap-up or gap-down sessions"
+      ],
+      "key_evidence_against": [
+        "April 23 close was +3% (~$2.79 move), April 25 close was -1.5% (~$1.15 move) — recent action well under $7 threshold despite the crisis",
+        "Open-to-close (not high-low) is a stricter requirement — most volatile sessions reverse intraday",
+        "Only 4 trading days remain (April 27-30); fewer days = lower cumulative chance",
+        "Some of the volatility is being absorbed pre-market via overnight/weekend gaps that don't count as open-to-close moves"
+      ],
+      "crowd_signal": "Manifold at 58% (12 bettors, low liquidity) is roughly consistent with my ~55% base-rate estimate. The market may also already have partial information about whether April 21-26 sessions cleared the threshold, which I don't have full data on.",
+      "bias_check": "Edge is ~3pp on NO, below the 4pp floor. Per failure log, thin-liquidity (12-bettor) markets at sub-floor edges should be skipped. Also, my data on intra-window April 21-26 daily open-to-close prints is incomplete — I cannot confidently rule out that the market has already resolved or is about to.",
+      "final_reasoning": "Edge of ~3pp is below the 4pp floor on a low-liquidity market with incomplete intra-window data — skip rather than risk a hidden-resolution surprise."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge ~3pp below 4pp floor. Intra-window April 21-26 daily open-to-close data incomplete; cannot confidently rule out market has already resolved or will imminently. Low liquidity (12 bettors) compounds the risk."
   }
 ]

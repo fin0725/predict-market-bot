@@ -119,16 +119,6 @@
     "entered_at": "2026-04-21T18:20:26.292195+00:00",
     "expires_at": ""
   },
-  "Uzs8PNOANz": {
-    "market_id": "Uzs8PNOANz",
-    "question": "Will Uar Bernard get drafted in the 2026 NFL draft?",
-    "side": "NO",
-    "entry_price": 0.71,
-    "size": 21.64,
-    "p_model_at_entry": 0.65,
-    "entered_at": "2026-04-22T12:32:42.090033+00:00",
-    "expires_at": ""
-  },
   "ZUyOquuQEg": {
     "market_id": "ZUyOquuQEg",
     "question": "US x Iran permanent peace deal by April 30? [Polymarket]",
@@ -157,6 +147,16 @@
     "size": 51.21,
     "p_model_at_entry": 0.07,
     "entered_at": "2026-04-25T00:18:31.968010+00:00",
+    "expires_at": ""
+  },
+  "sO82POICOd": {
+    "market_id": "sO82POICOd",
+    "question": "Will Mojtaba Khamenei be first shown alive on video between April 1st and May 1, 2026?",
+    "side": "NO",
+    "entry_price": 0.1637302444497669,
+    "size": 51.21,
+    "p_model_at_entry": 0.08,
+    "entered_at": "2026-04-26T00:15:55.715108+00:00",
     "expires_at": ""
   }
 }

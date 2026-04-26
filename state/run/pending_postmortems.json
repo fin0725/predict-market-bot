@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "market_id": "Uzs8PNOANz",
+    "question": "Will Uar Bernard get drafted in the 2026 NFL draft?",
+    "predicted": 0.65,
+    "p_market_at_pred": 0.71,
+    "actual": 1,
+    "delta": 0.35,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Since the NFL International Player Pathway (IPP) program began in 2017, ~70 IPP players have reached NFL rosters but only a handful (Mailata 2018 R7, Wishnowsky 2019 R4, a few others) were actually DRAFTED. Most enter via UDFA under the IPP 17th-roster exemption, which structurally disincentivizes using a pick. Raw IPP-draft base rate: ~6-10%.",
+      "key_evidence_for": [
+        "Perfect 10.0 Relative Athletic Score \u2014 4.63 40 at 306 lbs, 39\" vertical, 10'10\" broad (would have led all DTs at 2026 Combine by large margins)",
+        "Reportedly six+ teams with active interest per beat writers: Chiefs, 49ers, Colts, Broncos, Patriots, Buccaneers \u2014 only one needs to pull the trigger on a Day 3 pick",
+        "Multiple tier-1 analysts (Feldman, Brugler, Zierlein, Wyche, Dulgerian) explicitly hyping; NFL.com, NYT, BBC, Denver Post, NY Post all published profiles",
+        "Mainstream Day-3 projections from several outlets \u2014 late-round flyer cost (~$900K base) is cheaper than an elite UDFA signing bonus if a bidding war erupts",
+        "Wembanyama comp from HBCU combine coach + 'generational athlete' framing creates FOMO pressure on teams"
+      ],
+      "key_evidence_against": [
+        "Lance Zierlein (NFL.com lead draft analyst) explicitly: 'practice squad type at best but teams bet on traits so he could be a late 7th or a UDFA' \u2014 50/50 framing",
+        "Has literally never played organized football at any level \u2014 raw-er than Mailata (rugby league) or Jakob Johnson (IPP drafted? no, UDFA)",
+        "IPP 17th-roster exemption means a team can sign him as UDFA AND still keep him without consuming a regular roster spot \u2014 strong structural anti-draft pressure",
+        "Sportsjone explicitly lists projection as 'UDFA'; Big Cat Country names him as a likely UDFA target the Jags might pursue",
+        "Thin Manifold market (11 bettors, M$2.2K pool) \u2014 71% reflects hype cycle more than structural odds"
+      ],
+      "crowd_signal": "Manifold at 71% reflects the NYT/BBC/NFL.com hype coverage and the 'multiple teams interested' narrative, but this is a low-liquidity market (11 bettors) likely driven by a few retail bettors anchoring on viral combine-testing videos rather than the IPP structural disincentive.",
+      "bias_check": "Just lost on Virginia Redistricting (commit today's post-mortem) for fading an 89% market with thin evidence \u2014 must not over-fade here. But Zierlein's explicit 50/50 quote + IPP structural factor is MUCH stronger evidence than the VA poll-vs-market gap was. Six-point edge on NO is modest, not a 50-point fade.",
+      "final_reasoning": "Market at 71% prices in hype but under-weights the IPP UDFA exemption (teams can get him free); Zierlein's 'late 7th OR UDFA' puts true odds near 60-65%."
+    },
+    "queued_at": "2026-04-26T00:11:46.496854+00:00"
+  }
+]
