@@ -1,132 +1,34 @@
 [
   {
-    "market_id": "22dA0cEypN",
-    "question": "Will Trump visit Pakistan in April 2026?",
-    "p_model": 0.005,
-    "p_market": 0.013,
-    "edge": 0.008,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Sitting US presidents almost never make unannounced foreign trips in a 4-day window, especially not to Pakistan (last sitting POTUS visit: G.W. Bush 2006). Base rate <1% for any given month.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Trump publicly cancelled even his ENVOYS' (Witkoff/Kushner) trip to Pakistan on 2026-04-25 over Iran talks",
-        "Trump is hosting King Charles III at White House April 27-30 for state visit (concurrent with the market window)",
-        "No White House schedule, presidential trip filing, or POTUS trip Wikipedia entry shows any Pakistan stop"
-      ],
-      "crowd_signal": "Manifold market priced at 1.3% YES with 35 bettors and M$25k volume — already very NO-leaning, integrating the cancellation news.",
-      "bias_check": "No fade temptation here — crowd and reality agree. Risk is overconfidence in 'definitely won't happen' when surprise visits do exist (Biden Kyiv 2023). 0.5% floor reflects that.",
-      "final_reasoning": "Trump is hosting state visit for King Charles April 27-30; envoy trip just cancelled; market already at 1.3% — too little NO edge left to trade."
-    },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Edge only 0.8pp on NO side (market 1.3%, model 0.5%) — well below 4pp threshold."
-  },
-  {
-    "market_id": "8dONzhst6C",
-    "question": "Claude app redesign in April?",
-    "p_model": 0.1,
-    "p_market": 0.031,
-    "edge": 0.069,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Question resolves on whether a leaked-video-style redesign of 'the Claude app' shipped in April. Anthropic did rebuild Claude Code desktop app on April 14 and launched Claude Design April 17 — but the leak was reportedly suspected to be an April Fools joke per the creator's own comments.",
-      "key_evidence_for": [
-        "Claude Code desktop redesign shipped April 14, 2026 (parallel sessions, sidebar, file editor)",
-        "Anthropic launched Claude Design (separate visual creation product) April 17, 2026"
-      ],
-      "key_evidence_against": [
-        "Resolution requires the actual leaked video to have been a 'real leak' indicative of THIS redesign — creator hinted it looked like an April Fools joke",
-        "Market priced at 3.1% with 23 bettors — community signal is strongly NO, suggesting the leak doesn't match what shipped"
-      ],
-      "crowd_signal": "Market at 3.1% YES — crowd believes the specific leaked redesign did NOT ship even though some Anthropic redesigns happened. Probably better-informed about which app the leak referred to than I am.",
-      "bias_check": "I'm tempted by surface-level news that 'a Claude redesign happened' but the resolution criteria are tied to a specific leaked video I haven't seen. Lesson 2026-04-24: don't trade questions whose ground truth is undiscoverable.",
-      "final_reasoning": "Resolution depends on whether shipped redesigns match a leaked video I can't review; creator hinted April Fools — skip as ambiguous."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Resolution criteria depend on subjective match to a leaked video Claude cannot review; creator implied April Fools origin. Ambiguous question per 2026-04-24 lesson."
-  },
-  {
-    "market_id": "DpcZWdQQJwYrpnxAPaQZ",
-    "question": "Will Robert Downey Jr. appear in Avengers: Secret Wars?",
-    "p_model": 0.97,
-    "p_market": 0.99,
-    "edge": 0.02,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "RDJ publicly confirmed at 2024 Comic-Con as Doctor Doom in BOTH Avengers: Doomsday (Dec 2026) and Avengers: Secret Wars (Dec 2027). Production filming with full ensemble cast lists confirmed across multiple outlets.",
-      "key_evidence_for": [
-        "Deadline + Marvel official: RDJ cast as Doctor Doom for both Doomsday and Secret Wars (July 2024 announcement)",
-        "Wikipedia + ComicBookMovie cast lists across 2025-2026 still list RDJ as headliner",
-        "RDJ shared Doctor Doom concept art publicly in 2026 (active engagement with role)"
-      ],
-      "key_evidence_against": [
-        "Market closes April 30 2026 but film releases December 2027 — resolution may be delayed years",
-        "Tail risk: actor death/contract dispute in 18-month window before filming wraps"
-      ],
-      "crowd_signal": "Market pinned at 99% — strong consensus he'll appear. Lesson 2026-04-22 + 2026-04-26: do not fade strong markets without mechanical evidence the crowd is missing.",
-      "bias_check": "No reason to take NO. YES at 99% leaves essentially zero edge after Manifold AMM slippage on a 99% market.",
-      "final_reasoning": "RDJ confirmed cast across all sources; market at 99% is correct; no edge to capture and resolution date is years away."
-    },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "Edge only ~2pp on YES at extreme 99% price; market won't resolve until film releases Dec 2027 (1.5 years post-close)."
-  },
-  {
-    "market_id": "9vVGDXCSsitrYvlmgKLM",
-    "question": "Will more than 200,000 US truck drivers lose their jobs by 2026?",
-    "p_model": 0.04,
-    "p_market": 0.091,
-    "edge": 0.051,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Resolves on May 2026 BLS OES Heavy/Tractor-Trailer count being 200K+ below May 2023 (~2.2M baseline). 200K = ~10% of workforce — would require unprecedented disruption.",
-      "key_evidence_for": [
-        "Truck transportation industry employment down 33,400 YoY (May 2024 → May 2025)"
-      ],
-      "key_evidence_against": [
-        "BLS OOH projects +5% growth for heavy/tractor-trailer drivers 2023-2033",
-        "Autonomous trucking still in limited commercial pilot — no fleet-scale displacement",
-        "May 2025 OES data isn't even released until May 15, 2026 — May 2026 data won't exist until ~mid-2027"
-      ],
-      "crowd_signal": "Market at 9.1% YES with only 14 bettors and M$1.2k volume — thin liquidity, weak signal.",
-      "bias_check": "Tempting to take NO with structural employment data but resolution timing is broken: market closes April 30, 2026 but the resolution data point (May 2026 OES) doesn't publish until ~May 2027. This is effectively a multi-year hold.",
-      "final_reasoning": "Resolution data (May 2026 OES) won't publish until 2027; locking 5% bankroll for 1+ year on a 5pp edge is poor capital allocation."
-    },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Resolution data (May 2026 BLS OES) not released until ~May 2027; market would lock capital for 1+ year for marginal 5pp edge."
-  },
-  {
     "market_id": "zEqy2lAyhE",
     "question": "Anglo American & Teck Resources merge by May 1, 2026?",
     "p_model": 0.02,
-    "p_market": 0.163,
-    "edge": 0.143,
+    "p_market": 0.162,
+    "edge": 0.142,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Cross-border mining mega-mergers (>$30B) historically take 12-18 months from announcement to legal close due to multi-jurisdiction antitrust review. Anglo-Teck announced Sept 9, 2025 — only 7-8 months to the May 1 deadline.",
+      "base_rate": "Cross-border $50B+ mining mergers historically take 12-18 months from announcement to legal close once major-jurisdiction antitrust review is required. Base rate for a deal announced in September 2025 closing by May 1, 2026 (~7.5 months) is well under 10%.",
       "key_evidence_for": [
-        "Shareholders approved Dec 9, 2025; Government of Canada approved under Investment Canada Act"
+        "Shareholders of both companies approved the merger in December 2025",
+        "Investment Canada Act approval received December 2025",
+        "South Korea regulatory approval reportedly granted",
+        "Both boards and managements unanimously support the deal"
       ],
       "key_evidence_against": [
-        "Anglo American's OWN guidance (per MINING.com): final regulatory approval expected Q3 2026 to Q1 2027 — explicitly AFTER May 1, 2026",
-        "China and South Korea antitrust approvals still pending as of latest reporting; both required before close",
-        "Resolution criteria require legal close (>50% voting control effective, statutory merger filed) — not announcement, not shareholder vote, not partial approvals",
-        "Only 5 days remain to deadline; no surprise close in mining M&A within a 5-day window without prior public completion notice"
+        "Anglo American CEO Duncan Wanblad publicly stated (March 18, 2026) final regulatory approval expected between September 2026 and March 2027",
+        "China MOFCOM antitrust approval still pending as of late April 2026 — primary remaining hurdle per Teck CEO at BMO conference",
+        "Resolution criteria requires LEGAL completion of merger, not just announcement or shareholder vote — explicitly excludes announced-but-not-closed deals",
+        "Only 5 days remain until the May 1 deadline; no plausible fast-track mechanism exists for MOFCOM clearance in that window",
+        "Original deal timeline guidance was 12-18 months from September 2025, putting close in Sept 2026 to March 2027 — directly aligned with current status",
+        "Even after final approval, customary closing mechanics (filings, share issuance, listing changes) take additional weeks"
       ],
-      "crowd_signal": "Market at 16.3% YES with 13 bettors / M$2.3k volume — thinly traded, may be over-pricing residual probability of a surprise close. One bot comment already flagged the Q3 2026-Q1 2027 timeline.",
-      "bias_check": "This is NOT fading a strong consensus market (the lesson against >80% fades) — market is already weak (16%) and I'm pushing it further toward where the company's own guidance points. Mechanical evidence (issuer's filed timeline + pending China/SK) is exactly the 'specific reason crowd is miscalibrated' criterion. Thin liquidity is a real risk but 14pp edge >> 5pp lesson floor.",
-      "final_reasoning": "Anglo American's own guidance says Q3 2026-Q1 2027 close; China/South Korea approvals still pending; legal close in 5 days has near-zero probability."
+      "crowd_signal": "Manifold market is 16.2% YES on thin liquidity (13 unique bettors, M$2349 volume). Likely overpriced on YES due to (a) thin participation, (b) confusion between deal-announced vs deal-closed semantics. Polymarket / institutional pricing not directly available but Anglo American share price implies similar timing.",
+      "bias_check": "Failure log warns against fading >50pp markets without hard mechanical evidence. Here the evidence IS hard mechanical: the company's own CEO guided Q3 2026 to Q1 2027 close; China antitrust is the gating item and has not approved. Not a generic structural argument or one analyst quote — it is the official issuer disclosure. The 14pp edge is well above noise floor for a clearly-defined factual outcome 5 days out.",
+      "final_reasoning": "Anglo-Teck merger legally cannot close by May 1, 2026 — Anglo CEO publicly guided Sept 2026–Mar 2027 close, China antitrust still pending; market at 16.2% YES is overpriced on thin liquidity; fade to NO with HIGH confidence."
     },
-    "sources_used": 11,
+    "sources_used": 12,
     "skip_trade": false,
-    "skip_reason": null
+    "skip_reason": ""
   }
 ]
