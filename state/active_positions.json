@@ -158,5 +158,15 @@
     "p_model_at_entry": 0.08,
     "entered_at": "2026-04-26T00:15:55.715108+00:00",
     "expires_at": ""
+  },
+  "llt8uhPPRA": {
+    "market_id": "llt8uhPPRA",
+    "question": "Will President Paul Biya of Cameroon appoint a Vice President before April 30, 2026?",
+    "side": "NO",
+    "entry_price": 0.2,
+    "size": 51.21,
+    "p_model_at_entry": 0.1,
+    "entered_at": "2026-04-26T06:13:18.757686+00:00",
+    "expires_at": ""
   }
 }
