@@ -40,5 +40,12 @@
     "until": "2026-04-30T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-25T00:18:25.531006+00:00"
+  },
+  "22dA0cEypN": {
+    "reason": "Edge 0.7pp below 4pp floor \u2014 market correctly prices near zero after April 25 delegation cancellation",
+    "skip_type": "structural",
+    "until": "2026-04-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-04-27T00:34:57.044198+00:00"
   }
 }

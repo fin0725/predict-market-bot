@@ -2,9 +2,9 @@
   {
     "market_id": "22dA0cEypN",
     "question": "Will Trump visit Pakistan in April 2026?",
-    "p_model": 0.005,
+    "p_model": 0.01,
     "p_market": 0.012,
-    "edge": 0.007,
+    "edge": 0.002,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
