@@ -1,89 +1,31 @@
 [
   {
-    "market_id": "22dA0cEypN",
-    "question": "Will Trump visit Pakistan in April 2026?",
-    "p_model": 0.01,
-    "p_market": 0.012,
-    "edge": 0.002,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "US presidents almost never visit Pakistan; last sitting-president visit was George W. Bush in 2006. Base rate for any president visiting in a specific calendar month is well under 1%.",
-      "key_evidence_for": [
-        "Trump previously hinted he 'might go' to Pakistan to seal a US-Iran agreement if Pakistan brokered one"
-      ],
-      "key_evidence_against": [
-        "On April 25, 2026 Trump cancelled even a delegation trip (Witkoff/Kushner) to Pakistan, citing 15-hour flight times",
-        "Trump explicitly said 'we'll deal by telephone' rather than fly to Pakistan",
-        "Iran's foreign minister already left Pakistan, removing the diplomatic rationale for a visit",
-        "No official presidential travel schedule lists Pakistan",
-        "Only 3.98 days remain until close (April 30); a presidential visit requires advance security/logistics that would already be public"
-      ],
-      "crowd_signal": "Market priced at 1.2% YES (essentially zero); crowd correctly integrating the April 25 cancellation news",
-      "bias_check": "Watching for recency bias from the cancelled-trip news. Even ignoring it, with only 4 days left and zero public indication of a personal Trump trip, p_model remains <1%. No model-vs-market disagreement to fade.",
-      "final_reasoning": "Trump cancelled the delegation trip on April 25 citing flight time; with only 4 days left and no scheduled presidential visit, NO is correct but market already prices it at 1.2% — edge below noise floor."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 0.7pp below 4pp floor — market correctly prices near zero after April 25 delegation cancellation"
-  },
-  {
-    "market_id": "CqptuuhR5c",
-    "question": "Bitcoin $64K in April?",
-    "p_model": 0.01,
-    "p_market": 0.011,
-    "edge": 0.001,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "BTC requires roughly an 18% drop from current $78K to reach $64K. 4-day BTC drawdowns of 18%+ have occurred only a handful of times historically (e.g. May 2021, March 2020); base rate <2% in any given 4-day window.",
-      "key_evidence_for": [
-        "Crypto markets are volatile and a black-swan macro shock could trigger a flash crash",
-        "BTC tested $77.2K support recently — a break could accelerate selling"
-      ],
-      "key_evidence_against": [
-        "BTC trading $77,875–$78,019 on April 26, 2026, well above $64K",
-        "BTC up 2.6% over past 7 days and ~15% since March 27 — momentum is positive, not negative",
-        "Tight $77K–$78.5K consolidation range with $79.5K resistance, no breakdown signal",
-        "CryptoBriefing analysis: 'Bitcoin unlikely to dip to $60,000 in April, market shows'",
-        "Only ~4 days remain in April (closes May 1) — too short a window for an 18% drop absent a black swan"
-      ],
-      "crowd_signal": "Market at 1.1% YES — crowd correctly prices a sub-2% black-swan tail",
-      "bias_check": "Checked for selection bias in recent BTC drawdown history; even the 2020 COVID crash took >2 weeks to develop. No reason to think model is overconfident on the NO side here.",
-      "final_reasoning": "BTC at $78K needs an 18% crash in 4 days to reach $64K; market correctly priced at 1.1%, edge below noise floor — skip."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 0.1pp far below 4pp floor — market correctly prices the black-swan tail"
-  },
-  {
-    "market_id": "IuOpLtLgNU",
-    "question": "Will Pam Bondi disparage Trump in the next month?",
-    "p_model": 0.05,
-    "p_market": 0.099,
-    "edge": 0.049,
-    "side": "NO",
+    "market_id": "8Pzhup6hqh",
+    "question": "Will the winner of the 2026 Kentucky Derby finish in under 2:02.00?",
+    "p_model": 0.40,
+    "p_market": 0.3567,
+    "edge": 0.0433,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Recently fired Trump cabinet officials rarely disparage Trump publicly within their first month out (Tillerson, Kelly, Bolton waited months-to-years; Sessions never publicly attacked). Base rate for a fired loyalist publicly disparaging Trump in a 5-day window is <5%.",
+      "base_rate": "Modern-era Kentucky Derby sub-2:02 base rate is ~33-44% depending on window: 25-yr (2000-2024) 11/25=44%, 15-yr (2010-2024) 5/15=33%, 10-yr (2015-2024) 4/10=40%. Track condition is the dominant driver: dry/fast tracks regularly produce 2:01.x times, while sloppy/wet tracks (2018, 2019, 2024) ran 2:03-2:04+. Only two sub-2:00 winners ever (Secretariat 1973, Monarchos 2001).",
       "key_evidence_for": [
-        "Bondi was fired in a humiliating fashion on April 2 over Epstein-files mishandling",
-        "April 26 reports indicate she 'can't get a callback' for private-sector roles and Trump has gone radio silent on her",
-        "Subjective resolution criterion — a creator could count even a mild critique as 'disparage'"
+        "Multiple analysts project a contested early pace with at least 4 speed types entered (Six Speed, Chip Honcho, Pavlovian, The Puma) — pressured fractions historically push final times faster.",
+        "Headline forecast as of Apr 27 calls for cool 64°F high with NW winds 10-15 mph and a 'mild, dry stretch' heading into Derby week — fast-track scenario favors sub-2:02.",
+        "20-horse field with strong rail-favorite (Renegade 4-1) suggests competitive pace through first 3/4 mile."
       ],
       "key_evidence_against": [
-        "Bondi's exit statement on X said she is 'eternally grateful' to Trump and will 'continue fighting for President Trump and this Administration'",
-        "She refused to testify before House Judiciary on Epstein files (April 8) — protecting Trump, not attacking him",
-        "She is actively seeking a private-sector role in MAGA-aligned spaces; disparaging Trump would torpedo those prospects",
-        "No public criticism of Trump from Bondi found in any April 2026 reporting through April 27",
-        "Only 5 days remain until close — a sudden 180-degree pivot from public loyalty to public attack within that window is unlikely"
+        "A weather system is forecast to move in late Friday with showers/thunderstorms possibly into Saturday morning — track could be anywhere from fast to sloppy, and even a 'good' track typically adds 0.5-1.0s.",
+        "Recent decade trends slower: only 4 of last 10 Derbies ran sub-2:02. The 2010-2024 base rate (33%) is below the market.",
+        "Large 20-horse field magnifies traffic variance — a slow-pace meltdown or wide trip can easily push winning time past 2:02 even on a fast track.",
+        "Kentucky Derby winning time is a single high-variance event with no individual horse-skill dominance over the time threshold itself."
       ],
-      "crowd_signal": "Market at 9.9% YES — crowd is already on NO side directionally; my model is just tighter than theirs",
-      "bias_check": "Watching for the failure_log lesson on subjective questions: 'disparage' is fuzzy but at least observable (statement vs no statement). Capped confidence at LOW given creator-judgment resolution risk and the recent forks-vs-spoons lesson on subjective markets. No 50pp fade — only a ~5pp tightening in line with market direction.",
-      "final_reasoning": "Bondi has stayed publicly loyal post-firing and is courting MAGA private-sector roles; a disparage-Trump 180 in 5 days is unlikely (~5%) vs market 9.9%, modest NO edge with LOW confidence."
+      "crowd_signal": "Manifold market at 35.7% with M$493 volume across 5 bettors — thin liquidity and modest sample, but sits squarely inside the 33-44% historical band, so the crowd is anchoring on base rate without strong directional info.",
+      "bias_check": "Tempting to fade slightly toward 40-42% on hot-pace narrative, but failure-log lessons (Lakers vs Rockets 2026-04-25, Uar Bernard 2026-04-26) explicitly warn that single-event sports markets need >=8pp edge, and that fading thin-liquidity markets on narrative-driven priors is exactly how the model has lost recently. Weather scenario uncertainty (sloppy outcome would tank p_model to ~10-15%) makes any directional bet fragile.",
+      "final_reasoning": "Skip — p_model 0.40 vs market 0.3567 is only 4.3pp edge on a one-off race with material weather/track-condition uncertainty and 20-horse traffic variance; below the 8pp threshold the failure log requires for single-event sports."
     },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 4,
+    "skip_trade": true,
+    "skip_reason": "INSUFFICIENT_EDGE_AND_SOURCES: only 4 web sources gathered (threshold is 8); edge ~4.3pp is below the >=8pp single-event-sports threshold codified in the failure log; weather forecast still has a Friday-night-into-Saturday-morning shower risk that could flip the track from fast to sloppy and swing p_model from ~0.45 to ~0.13."
   }
 ]
