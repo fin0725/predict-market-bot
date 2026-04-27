@@ -27,13 +27,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-20T06:15:04.113538+00:00"
   },
-  "zb7emCF2a6": {
-    "reason": "Unresolvable opinion-poll / joke market with no objective resolution criterion",
-    "skip_type": "structural",
-    "until": "2026-04-27T15:21:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-04-25T00:18:23.138022+00:00"
-  },
   "ys2pyzyOU6": {
     "reason": "Unresolvable: market about a specific private individual with no public information available",
     "skip_type": "structural",
@@ -47,5 +40,19 @@
     "until": "2026-04-30T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-27T00:34:57.044198+00:00"
+  },
+  "RcRy5POOpq": {
+    "reason": "VERY_LOW confidence \u2014 geopolitical resolution criterion ambiguous (boundary between power plants vs petrochemical/gas/refinery facilities; whether pre-ceasefire strikes count toward April total) and 83-bettor liquid market already prices NO consensus tightly. No mechanical reason to fade further.",
+    "skip_type": "structural",
+    "until": "2026-05-27T18:26:59.885763+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-04-27T18:26:59.886132+00:00"
+  },
+  "1wLY6p4Hy0": {
+    "reason": "Unresolvable joke/meta market with no objective ground truth \u2014 resolution is creator's whim. Failure_log 2026-04-24 forks-vs-spoons lesson explicitly forbids trading these regardless of apparent edge.",
+    "skip_type": "structural",
+    "until": "2026-05-27T18:27:00.007141+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-04-27T18:27:00.007567+00:00"
   }
 }

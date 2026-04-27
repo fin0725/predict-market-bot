@@ -1,1 +1,109 @@
-[]
+[
+  {
+    "market_id": "RcRy5POOpq",
+    "question": "Will the US/Israel strike 3 or more Iranian power plants in April 2026",
+    "p_model": 0.08,
+    "p_market": 0.0559,
+    "edge": 0.024,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Geopolitical infrastructure-strike question with ambiguous resolution boundary (does Bandar Abbas plant area on April 1 count? do the South Pars electrical generation units count individually or jointly? do mere ceasefire-violation skirmishes count as 'strikes'?). 2026 Iran war ceasefire began April 8 (Pakistani-mediated, two-week). Both sides have committed minor violations but no documented mass-strike on dedicated power plants since the ceasefire. Trump rhetoric has stayed at the threat level (April 19, April 21 social posts) without execution.",
+      "key_evidence_for": [
+        "Trump publicly threatened to 'knock out every single Power Plant' on April 21 in response to alleged ceasefire violations",
+        "Two electrical generation units serving the South Pars gasfield were struck before April 8 ceasefire",
+        "Bandar Abbas port-area facilities hit April 1 (capacity 1300-1400 MW)",
+        "Ceasefire is fragile; Trump cancelled negotiator trip to Pakistan on April 25"
+      ],
+      "key_evidence_against": [
+        "Ceasefire formally still in effect; Pakistan continues mediation",
+        "Most April energy-infrastructure damage hit oil refineries, gas plants, petrochemical sites — not strictly 'power plants'",
+        "Only 3 days remain in April (April 28-30) for any new strikes to land",
+        "83-bettor liquid market consensus pricing 5.6% — strong crowd signal that the count has not crossed 3 and the ceasefire is reducing tail risk"
+      ],
+      "crowd_signal": "Strong NO consensus — 83 bettors, M$1900 24h volume, market priced at 5.6%. Crowd is integrating both the ceasefire status and the resolution-criterion ambiguity.",
+      "bias_check": "Per failure_log 2026-04-22 lesson: do not fade liquid consensus markets above 80% (or below 20%) without a specific mechanical reason the crowd is miscalibrated. I have no such reason here — the crowd has the same news I do.",
+      "final_reasoning": "Resolution criterion ambiguous (what counts as a 'power plant'?) and crowd already prices low; not enough conviction to fade further or trade NO at thin edge. SKIP."
+    },
+    "sources_used": 12,
+    "skip_trade": true,
+    "skip_reason": "VERY_LOW confidence — geopolitical resolution criterion ambiguous (boundary between power plants vs petrochemical/gas/refinery facilities; whether pre-ceasefire strikes count toward April total) and 83-bettor liquid market already prices NO consensus tightly. No mechanical reason to fade further."
+  },
+  {
+    "market_id": "1wLY6p4Hy0",
+    "question": "Do you like 4% odds?",
+    "p_model": 0.5,
+    "p_market": 0.0494,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Joke/meta market with no objective ground-truth resolution. Resolution depends on creator's whim or platform vote. Per failure_log 2026-04-24 (forks vs spoons): any question whose truth cannot be looked up in a reputable source must be classified unresolvable and skipped, regardless of how elegant the a priori argument seems.",
+      "key_evidence_for": [],
+      "key_evidence_against": [],
+      "crowd_signal": "3 unique bettors, low volume — minimal information content. Price of 4.9% is itself a meta-joke nodding to the question's text.",
+      "bias_check": "No bias check applicable — any p_model on this question is a guess. Default to VERY_LOW + skip per failure_log rule.",
+      "final_reasoning": "Joke market with no objective resolution criterion — covered exactly by failure_log lesson #2. Hard skip."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable joke/meta market with no objective ground truth — resolution is creator's whim. Failure_log 2026-04-24 forks-vs-spoons lesson explicitly forbids trading these regardless of apparent edge."
+  },
+  {
+    "market_id": "5gAECOClQg",
+    "question": "VIX hits 40 by end of April?",
+    "p_model": 0.02,
+    "p_market": 0.0866,
+    "edge": 0.0666,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "VIX closed at 18.71 on April 24, 2026 (sub-19, sub-20 'normal' band). April 2026 high was 31.65 (during Iran war tensions before April 8 ceasefire). For VIX to touch 40 in remaining 3 trading sessions (April 28-30), it would need to nearly double. Top-10 historical single-day VIX point spikes are 9-15 points, occurring almost exclusively during major crisis events (COVID-March-2020, GFC, Volmageddon-2018, Aug-2024 yen-carry-unwind). Absent a fresh systemic shock, VIX-doubling-in-3-days base rate is well under 2%.",
+      "key_evidence_for": [
+        "Iran war ceasefire is fragile — Trump cancelled Pakistan negotiator trip April 25, threatening to attack Iranian energy infrastructure",
+        "Strait of Hormuz reopening dispute could re-escalate within days",
+        "VIX did print 31.65 in late March, so cross-trough-to-40 momentum within recent memory"
+      ],
+      "key_evidence_against": [
+        "VIX at 18.71 close April 24 is in the calm 15-20 band — needs roughly +21 points (113%) in 3 trading days",
+        "Historical VIX>=40 events all coincide with full-scale market crises (COVID, GFC, 2018 Volmageddon, Aug-2024 carry-unwind) — none on radar",
+        "Iran ceasefire still nominally in effect; equity markets are pricing geopolitical risk through oil futures, not S&P put-vol",
+        "The largest VIX move in April 2026 to date (March-27 to April-27) maxed at 31.65 — even prior crisis tension did not reach 40",
+        "Only 3 trading sessions left to print 40 intraday or close"
+      ],
+      "crowd_signal": "Manifold market priced at 8.7% with 10 bettors and M$500 24h volume — modest liquidity but consistent with market underpricing 'no spike' tail outcomes (anchor bias toward recent VIX 31 print).",
+      "bias_check": "Risk: I'm potentially anchoring on the calm-regime base rate and underweighting Trump tail risk. Mitigation: even a war-restart shock typically takes 2-3 sessions to push VIX from 18 to 30; getting to 40 in 3 sessions requires both a shock AND continuing escalation. Compound probability stays <3%. Failure_log lesson #4 (sports-game variance) does not apply here — this is a continuous market index with 30+ years of base-rate data, not a single discrete event.",
+      "final_reasoning": "VIX needs to roughly double in 3 sessions to hit 40; historical base rate of such moves outside named crises is well under 2%, market priced at 8.7% — clean ~7pp NO edge."
+    },
+    "sources_used": 11,
+    "skip_trade": false
+  },
+  {
+    "market_id": "nsQ90Zccu0",
+    "question": "Will the 2026 Kentucky Derby have a close finish?",
+    "p_model": 0.2,
+    "p_market": 0.301,
+    "edge": 0.101,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Resolution: margin between 1st and 2nd <= 1/2 length, with creator's discretion on edge cases per market description. Historical Derby base rate: 44 finishes have been decided by less than one length out of 151 runnings (~29%); of those, roughly half are <= 1/2 length, giving an estimated base rate of 15-20% for the specific <=1/2 length cutoff. Recent Derbies that qualified: Mystik Dan 2024 (nose), Medina Spirit/Mandaloun 2021 (1/2 length). Most recent decade had 1-2 of 10 races qualify.",
+      "key_evidence_for": [
+        "Recent decade contains two qualifying half-length-or-less finishes (Mystik Dan 2024, Mandaloun/Medina Spirit 2021)",
+        "Derby field is notoriously congested (20-horse field maximum) which mechanically increases chance of close finish vs smaller stakes races"
+      ],
+      "key_evidence_against": [
+        "Long-run historical base rate for margin <= 1/2 length is approximately 15-20%, well below the 30% market price",
+        "Single-race outcome — failure_log 2026-04-25 Lakers-Rockets lesson explicitly warns that single-event sports markets carry high outcome variance and ~10pp edge against a thin pool is below the noise floor",
+        "Manifold pool has 1 unique bettor and only M$300 volume — price has essentially no informational content beyond the creator's seeded prior",
+        "Resolution carries subjective edge-case risk — 'defer to online sources' on margin reports, creator final say on disagreement"
+      ],
+      "crowd_signal": "1 bettor, M$300 volume — essentially no crowd signal; the 30% price reflects the creator's initial seeding rather than aggregated information.",
+      "bias_check": "Even though my modeled edge (~10pp NO) looks attractive, failure_log 2026-04-25 (Lakers-Rockets) and 2026-04-26 (Uar Bernard draft) both punished MEDIUM-confidence fades on thin sports/event markets with subjective resolution edge cases. Skipping per the explicit rule.",
+      "final_reasoning": "Single-race variance + thin 1-bettor pool + creator-discretion edge cases on margin reports — exactly the failure pattern the log warns against. SKIP despite nominal base-rate edge."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "VERY_LOW confidence — single high-variance horse race + thin 1-bettor Manifold pool (no real crowd signal) + subjective edge-case resolution on 1/2-length boundary calls. Failure_log 2026-04-25/26 lessons explicitly forbid MEDIUM fades in this profile."
+  }
+]
