@@ -1,31 +1,197 @@
 [
   {
+    "market_id": "CqptuuhR5c",
+    "question": "Bitcoin $64K in April?",
+    "p_model": 0.005,
+    "p_market": 0.01,
+    "edge": 0.005,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Resolves YES only if BTC dips to $64,000 or below at any point in April 2026 (intraday 1-min candles, Coinbase). With 2 days remaining, would require a ~17%+ drop from current ~$77K.",
+      "key_evidence_for": [
+        "BTC tumbled from above $100K to near $65K during Q1 2026, so $64K isn't unprecedented this year",
+        "Geopolitical risk (stalled US-Iran talks) and Fed meeting create downside catalysts"
+      ],
+      "key_evidence_against": [
+        "April 2026 low so far is ~$75,300 (mid-April per Fortune); never tested $64K this month",
+        "April 27 close ~$77,698 (Yahoo Finance); 2-day path to $64K = 17% drop, ~3+ standard deviations",
+        "Late-April price action: tested $79,500 highs Asian session, recovery trend intact",
+        "Daily BTC vol ~3%; 2-day implied 1-sigma move ~5%, far short of 17% required"
+      ],
+      "crowd_signal": "Manifold market at 1.0% with $24K volume and 54 bettors — strong consensus NO. Pool heavily skewed toward NO probability.",
+      "bias_check": "Avoiding the failure-log overconfident-fade trap. Market at 1% is approximately correct; my point estimate is slightly lower (~0.5%) but well within noise.",
+      "final_reasoning": "BTC at $77K with April low $75K — needs ~17% drop in 2 days for YES. Market correctly priced near 1%. Edge below 4pp floor."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge ~0.5pp on NO side, well below 4pp floor. Market efficient at 1% probability."
+  },
+  {
+    "market_id": "zACQ82SQd6",
+    "question": "Bitcoin $60K in April?",
+    "p_model": 0.003,
+    "p_market": 0.01,
+    "edge": 0.007,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Resolves YES only if BTC dips to $60,000 or below at any point in April 2026 (intraday, Coinbase 1-min candles). With 2 days left, requires ~22%+ drop from $77K.",
+      "key_evidence_for": [
+        "Bear-case Q1 2026 saw BTC near $65K, so $60K isn't an order-of-magnitude move",
+        "Macro tail risk (Fed, Iran talks) could trigger crypto liquidation cascade"
+      ],
+      "key_evidence_against": [
+        "April 2026 low ~$75,300; April high ~$79,500 — never touched $60K this month",
+        "Required 22% 2-day drop is ~4-5 standard deviations, near-zero historical frequency",
+        "Late-April momentum is upward (touched $79.5K Asian session)",
+        "Even Q1 2026 lows bottomed near $65K, not $60K"
+      ],
+      "crowd_signal": "Market at 1.0% with $23.7K volume / 35 bettors — same consensus pattern as the $64K twin market.",
+      "bias_check": "Same fade-trap risk as $64K market. Resisting the temptation to take a tiny edge against an efficient market.",
+      "final_reasoning": "BTC needs to crash 22% in 2 days to trigger YES — vanishingly unlikely. Market 1% is fair; insufficient edge to trade."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge ~0.7pp on NO side, well below 4pp floor. No tradeable disagreement with crowd."
+  },
+  {
+    "market_id": "8dONzhst6C",
+    "question": "Claude app redesign in April?",
+    "p_model": 0.05,
+    "p_market": 0.0203,
+    "edge": 0.03,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Resolves YES if a Claude app redesign matching a referenced leaked video is made available in April 2026. Resolution criteria explicitly tie to the leaked video, not generic Anthropic UI changes.",
+      "key_evidence_for": [
+        "Anthropic DID redesign Claude Code desktop app on April 14, 2026 (parallel sessions, sidebar, side chat)",
+        "Anthropic launched Claude Design product April 17, 2026"
+      ],
+      "key_evidence_against": [
+        "The leaked video referenced was for the consumer Claude.ai app, not Claude Code desktop — different product",
+        "Market creator commented the leak 'looks like April Fool's joke', suggesting they don't expect it to resolve YES",
+        "No evidence of a consumer Claude.ai redesign matching a specific leaked video shipping in April",
+        "Only 2 days left; a major consumer app redesign is unlikely to ship 2026-04-29 or 30"
+      ],
+      "crowd_signal": "Market at 2.0% with 25 bettors — crowd is confident NO, consistent with creator's April Fool's hint.",
+      "bias_check": "Resolution criteria are subjective ('similar to' the leak) and creator-arbitrated. Per failure-log lesson on undiscoverable-truth questions, default to VERY_LOW.",
+      "final_reasoning": "Resolution depends on subjective match to a leaked video the creator suspects is fake. Unresolvable cleanly; skip per failure-log unresolvability rule."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Resolution criteria subjective and creator-arbitrated; per failure-log lesson on undiscoverable/subjective questions, classify as unresolvable."
+  },
+  {
+    "market_id": "5gAECOClQg",
+    "question": "VIX hits 40 by end of April?",
+    "p_model": 0.012,
+    "p_market": 0.0524,
+    "edge": 0.04,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Resolves YES if VIX intraday high >= 40.00 on any trading day through April 30, 2026 ET. Currently mid-day Tuesday April 28 — only ~2.5 trading days remain.",
+      "key_evidence_for": [
+        "Tech mega-cap earnings (Wed-Thu) plus stalled US-Iran talks create concentrated event risk",
+        "Late-March VIX peak was 31.05, so spikes are within recent regime"
+      ],
+      "key_evidence_against": [
+        "VIX closed Friday at 18.71, Monday around 19.31 — needs to more than double in 2 days",
+        "Historical base rate for VIX doubling in 2 trading days: ~0.5-1% (requires Black-Monday or COVID-March-2020 type shock)",
+        "VIX is in its 'normal 15-20 range', not elevated regime",
+        "Even March 2026 panic only reached 31, well short of 40"
+      ],
+      "crowd_signal": "Market at 5.2% with $5.2K volume / 11 bettors — thin liquidity, retail-skewed pricing. Slightly elevated due to earnings-week tail risk premium.",
+      "bias_check": "Failure log explicitly warns about thin-liquidity fades on tail markets. 11 bettors is below my comfort threshold for taking a 4pp edge.",
+      "final_reasoning": "VIX at 19 needs to hit 40 in 2 days — historically rare (~1%) but market 5.2% includes thin-liquidity premium. Edge ~4pp at noise floor."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge sits right at 4pp floor on a thin-liquidity (11-bettor) tail market. Failure-log lesson on thin-liquidity fades applies — skip."
+  },
+  {
+    "market_id": "pI2OcZQ6Eg",
+    "question": "PSG vs Bayern, Champions League Semi Final Leg 1, April 28th",
+    "p_model": 0.4,
+    "p_market": 0.38,
+    "edge": 0.02,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Resolves YES only if PSG wins the first leg in regular time (90 mins). Match tonight at Parc des Princes, kickoff 19:00 GMT.",
+      "key_evidence_for": [
+        "PSG home ground (Parc des Princes) historically a fortress; defending UCL champions",
+        "PSG won 8 of last 9 across all comps; 6 points clear top of Ligue 1",
+        "Opta supercomputer: PSG win probability 41.1% in pre-match simulations"
+      ],
+      "key_evidence_against": [
+        "Bayern won 5 successive H2H vs PSG including the most recent 2-1 at Parc des Princes",
+        "Bayern won last 9 matches; sealed Bundesliga, in DFB-Pokal final — peak form",
+        "Sportsgambler/RotoWire analysts favor Bayern with +0.25 AH at 1.85 odds",
+        "Vincent Kompany has gone 2-for-2 vs Luis Enrique"
+      ],
+      "crowd_signal": "Manifold market at 38% YES with 26 bettors — closely tracks Opta's 41.1% supercomputer estimate.",
+      "bias_check": "Failure-log Lakers/Rockets lesson: individual sports games at <8pp edge versus market are below noise floor. My 40% vs market 38% = 2pp edge, well inside that floor.",
+      "final_reasoning": "PSG ~40% to win in regulation vs market 38%. Edge 2pp on a high-variance single match — well below the 8pp floor required by failure log."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge ~2pp on individual sports game; failure-log lesson requires >=8pp edge plus mechanical signal Vegas missed. Neither met."
+  },
+  {
+    "market_id": "Egp9ht2u5I",
+    "question": "I remember this market and open this page between May 1-3, 2026?",
+    "p_model": 0.78,
+    "p_market": 0.7842,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Self-referential meta-market: resolves YES if the creator opens the market page during May 1-3, 2026. Truth depends entirely on the creator's future personal behavior — undiscoverable from any external source.",
+      "key_evidence_for": [
+        "Manifold meta-markets like this typically resolve in line with stated intent (~75-85% historical YES rate when creator publicly commits to remembering)"
+      ],
+      "key_evidence_against": [
+        "No external research can update prior — pure introspection question",
+        "Activity is stale (last bet 2026-04-24, last comment months old)"
+      ],
+      "crowd_signal": "Market at 78.4% with 9 bettors / $1968 volume — thin, but not anomalous for the meta-market base rate.",
+      "bias_check": "Per the 2026-04-24 forks-vs-spoons failure-log lesson, any question whose truth cannot be looked up must be classified as unresolvable and skipped at VERY_LOW confidence.",
+      "final_reasoning": "Self-referential meta-market with no external resolution source. Per failure-log unresolvability rule: skip with VERY_LOW confidence."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable from external sources (depends on creator's future behavior). Per failure-log lesson, default VERY_LOW + skip."
+  },
+  {
     "market_id": "nsQ90Zccu0",
     "question": "Will the 2026 Kentucky Derby have a close finish?",
-    "p_model": 0.25,
-    "p_market": 0.297,
-    "edge": 0.047,
+    "p_model": 0.18,
+    "p_market": 0.3434,
+    "edge": 0.16,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Resolution criterion (per market description): margin between 1st and 2nd ≤ 1/2 length. Historical Kentucky Derby base rate from search: 26 of ~150 derbies decided by a neck or less (~17%); 45 of ~150 decided by less than a length (~30%). The ≤1/2 length window sits between those two cuts at roughly 22–25%. Recent 14 derbies (2011–2024): only 2024 (Mystik Dan, nose) and arguably 2021 (Medina Spirit, ~1/2 length) qualify, i.e. ~14% in the modern era — noisy because n is small.",
+      "base_rate": "Resolves YES if winner-vs-runner-up margin <= 1/2 length. Race is May 2 at Churchill Downs. Historical Kentucky Derby base rate for <=0.5L margin in last 20 runnings: roughly 2-3 instances (Mystik Dan 2024 by nose; Grindstone 1996 by nose) ~10-15%.",
       "key_evidence_for": [
-        "2024 Derby was a 3-horse photo finish (Mystik Dan by a nose), most recent memory; bettors may extrapolate.",
-        "2026 field is competitive: 4-1 favorite (Renegade) is not a runaway, with Further Ado/Commandment at 6-1 and several at 8–10-1; field of 20 horses tends to compress finishing margins via traffic.",
-        "Reports characterize the field as 'razor thin' between contenders — closely matched odds correlate weakly but positively with closer finishes."
+        "2026 field is wide-open (favorite Renegade only 4-1, Commandment/Further Ado 6-1) — no dominant horse",
+        "Wide-open fields historically slightly raise close-finish probability (no runaway winner)",
+        "20-horse field traffic creates pace scenarios that compress finishes"
       ],
       "key_evidence_against": [
-        "Long-run base rate for ≤1/2 length finishes is ~22–25%, below the 29.7% market price.",
-        "10 of last 14 derbies decided by 1+ lengths; modal margin is ~1–2 lengths.",
-        "Single-race variance is huge — pace shape, traffic, and weather dominate over field-strength priors.",
-        "1/2-length threshold is at the edge of subjective stewards/chart judgment; a 0.55–0.75 length finish would resolve NO and there is no precise mechanical signal pre-race."
+        "Historical base rate for <=0.5L Derby margins is ~10-15%, well below market 34%",
+        "Most Derbies finish with 1+ length winning margins (Sovereignty 2025: 3L; Mage 2023: 1L; Authentic 2020: 1.25L)",
+        "Renegade drew rail (post 1) — historically a tough draw, reduces favorite's win/close probability",
+        "Single-race outcome variance is enormous; market may include creator-judgment buffer"
       ],
-      "crowd_signal": "Manifold market priced at 29.7% YES with only 4 unique bettors and M$366 lifetime volume — thin-liquidity, low-information signal. Likely anchored on 2024's photo finish rather than long-run base rate.",
-      "bias_check": "Anchor risk on 2024 memory and on competitive-odds field both push toward over-estimating YES — the model's slight NO lean (25% vs 30%) is consistent with reverting to base rate. Failure log lessons reinforce the call to skip: thin liquidity sports markets within ~5pp of fair don't justify a position, and single-event high-variance bets need >=8pp edge. Both gates fail here.",
-      "final_reasoning": "Base rate ~22–25% for ≤1/2 length Derby finish; market 29.7%; edge ~5pp on NO is below the 8pp sports-market threshold and sources are below the 8-minimum — skip."
+      "crowd_signal": "Manifold market at 34.3% with only 7 bettors / $517 volume — extremely thin. Likely retail anchoring on 'photo finish potential' narrative.",
+      "bias_check": "Failure-log Lakers/Rockets and Uar Bernard lessons both apply — high-variance single event, thin-liquidity fade, base-rate argument vs efficient market. Exactly the pattern that has cost the bot 4 losses in the last 6 days.",
+      "final_reasoning": "Base rate ~12% vs market 34% suggests big NO edge — but thin liquidity (7 bettors) plus single-race variance makes this exactly the failure pattern. Skip."
     },
-    "sources_used": 3,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Insufficient sources (3 < 8 minimum); edge ~5pp on NO is below the 8pp threshold for thin-liquidity single-event sports markets per failure-log lesson on Lakers vs Rockets; only 4 unique bettors so market signal is weak in either direction."
+    "skip_reason": "16pp apparent edge on NO, but 7-bettor thin market plus single-race variance fits the recent failure-log pattern (Lakers/Rockets, Uar Bernard). VERY_LOW confidence."
   }
 ]
