@@ -54,5 +54,19 @@
     "until": "2026-05-27T18:27:00.007141+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-27T18:27:00.007567+00:00"
+  },
+  "8dONzhst6C": {
+    "reason": "Resolution criteria subjective and creator-arbitrated; per failure-log lesson on undiscoverable/subjective questions, classify as unresolvable.",
+    "skip_type": "structural",
+    "until": "2026-04-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-04-28T06:16:45.109272+00:00"
+  },
+  "Egp9ht2u5I": {
+    "reason": "Unresolvable from external sources (depends on creator's future behavior). Per failure-log lesson, default VERY_LOW + skip.",
+    "skip_type": "structural",
+    "until": "2026-05-04T21:19:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-04-28T06:16:47.566776+00:00"
   }
 }

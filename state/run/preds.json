@@ -2,9 +2,9 @@
   {
     "market_id": "CqptuuhR5c",
     "question": "Bitcoin $64K in April?",
-    "p_model": 0.005,
+    "p_model": 0.01,
     "p_market": 0.01,
-    "edge": 0.005,
+    "edge": 0.0,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
@@ -30,9 +30,9 @@
   {
     "market_id": "zACQ82SQd6",
     "question": "Bitcoin $60K in April?",
-    "p_model": 0.003,
+    "p_model": 0.01,
     "p_market": 0.01,
-    "edge": 0.007,
+    "edge": 0.0,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
