@@ -1,87 +1,35 @@
 [
   {
-    "market_id": "pI2OcZQ6Eg",
-    "question": "PSG vs Bayern, Champions League Semi Final Leg 1, April 28th",
-    "p_model": 0.42,
-    "p_market": 0.39,
-    "edge": 0.03,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Home favourite in UCL knockout leg 1 wins ~40-45% of regular-time matches; ~25% draw, ~30-35% away win.",
-      "key_evidence_for": [
-        "Bayern reportedly missing key duo for first leg (Bavarian Football Works pre-match report)",
-        "PSG home at Parc des Princes, won 8 of last 9, beat Liverpool 4-0 on aggregate in QF",
-        "Vegas implies PSG ~40-43% in regulation (PSG +130, Bayern +175, draw 14-5)"
-      ],
-      "key_evidence_against": [
-        "Bayern enters on 9-match win streak with Europe's top-scoring attack (3.2 g/match in UCL)",
-        "Sportytrader algorithm: 35% PSG / 55% Bayern win",
-        "First leg in 2-leg ties trends conservative, raising draw probability"
-      ],
-      "crowd_signal": "Manifold 0.39 YES is essentially in line with Vegas-implied PSG regulation win (~0.40-0.43); Polymarket has no equivalent regulation-only market.",
-      "bias_check": "Failure log 2026-04-25 (Lakers/Rockets): single high-variance sports games priced within ~5pp of Vegas don't offer enough edge. Edge here is ~3pp. Bayern-injury bump is speculative (specific players not yet confirmed missing in our sources).",
-      "final_reasoning": "Manifold ~ Vegas; ~3pp edge is below 8pp sports floor and below 4% min_edge gate — skip."
-    },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "Edge ~3pp on a single high-variance sports event is below the 8pp threshold mandated by the 2026-04-25 failure-log lesson and below the 4% min_edge gate."
-  },
-  {
-    "market_id": "OI2E5Cl0Pt",
-    "question": "Bab el-Mandeb strait closed by April 30?",
-    "p_model": 0.03,
-    "p_market": 0.118,
-    "edge": -0.088,
+    "market_id": "S9lE0syPnd",
+    "question": "Will the price of WTI Crude Oil experience a single-day rise or fall of $7.00 or more before Thursday, April 30?",
+    "p_model": 0.25,
+    "p_market": 0.315,
+    "edge": 0.065,
     "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Bab el-Mandeb 7-day MA of ship arrivals has run ~30-33/day for months; reaching ≤10 requires near-total cessation of traffic for several consecutive days.",
-      "key_evidence_for": [
-        "Houthi strike on April 27 raised regional alert level (MSN, OilPrice.com)",
-        "Iran/Houthi rhetoric about a 'tollbooth' model and threats to Red Sea oil exports",
-        "Council on Foreign Relations and Military Times note continued moderate threat to Red Sea shipping"
-      ],
-      "key_evidence_against": [
-        "IMF PortWatch traffic stable at 30-33 ships/day; 7-day MA mathematically cannot fall to ≤10 by April 30 absent multi-day total halt",
-        "Polymarket equivalent market trades at ~1% YES — strong cross-market consensus",
-        "Israel-Hamas ceasefire from October 2025 still in place; Houthis pursuing selective-pressure tolls, not closure",
-        "Even hypothetical zero arrivals April 27-30 would only drop the 7-day MA to ~13, still above 10"
-      ],
-      "crowd_signal": "Thin Manifold market (11 bettors, M$1.9k volume) at 11.77% YES is the outlier; deeper Polymarket pool prices the same exact event at ~1%.",
-      "bias_check": "Failure log 2026-04-22 (Virginia referendum) warns against fading high-confidence liquid markets. Here the liquid market (Polymarket 1%) AGREES with the NO position; Manifold is the thin outlier. Confidence capped at MEDIUM because PortWatch live feed not directly verified and 2-day window leaves residual extreme-tail risk.",
-      "final_reasoning": "Cross-market arbitrage: Polymarket says 1%, Manifold says 12% on same PortWatch criterion — bet NO at 0.882 with 8.8pp edge."
-    },
-    "sources_used": 13,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "hEP8h6SnSZ",
-    "question": "NHL Playoffs 2026 1st Round: Will Montreal and Tampa Bay series go to a Game 7?",
-    "p_model": 0.55,
-    "p_market": 0.51,
-    "edge": 0.04,
-    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Best-of-7 series tied 2-2 historically reaches Game 7 ~50-55% of the time across NHL playoffs.",
+      "base_rate": "WTI at $99.24, so $7 = 7.1% single-day move. At ~4% daily vol (elevated for current oil-crisis regime), P(|move|>=7%) per day ~10-12%. Over 2 trading days remaining (Apr 29, Apr 30), aggregate P ~19-23%. If realized vol jumps to 5-6% (Hormuz crisis spike), P could reach 25-30%.",
       "key_evidence_for": [
-        "Series tied 2-2 with all four games decided by one goal (3 of 4 in OT) — extreme parity signals split G5/G6",
-        "G5 in Tampa, G6 in Montreal — home-ice splits typical pattern would force G7",
-        "No major injury news disrupting either roster"
+        "Strait of Hormuz effectively closed (~20% of global energy flows) - jump risk from news",
+        "UAE just quit OPEC, OPEC+ fracturing - regime-change catalyst",
+        "Iran-US ceasefire stalled, Trump dissatisfied with Iran's Hormuz proposal",
+        "WTI sitting at $99-100 psychological level - breakout could trigger momentum",
+        "Recent daily moves ~3% (Apr 28: +2.98%), one shock-news day could clear $7",
+        "Oil has historical fat tails - Brent did 32% reversal in March"
       ],
       "key_evidence_against": [
-        "Tampa rallied with momentum in Game 4 (Hagel 2-goal third period)",
-        "Coin-flip outcomes mean small modeling errors swing edge",
-        "Naive independence assumption ignores potential momentum cascades"
+        "7-session winning streak built gradually, none hit $7+ - regime is grind-higher not gap",
+        "Market at 31.5% YES implies no $7 day has occurred in window yet (would be ~99% if it had)",
+        "Only ~1.5-2 trading days remain, narrowing the window",
+        "Even at elevated vol, $7 single-day moves are tail events, not modal",
+        "Iran-US negotiations ongoing reduces probability of complete breakdown gap"
       ],
-      "crowd_signal": "Manifold at 0.51 matches the naive 50-55% base rate; no other prediction market with deep liquidity for direct comparison.",
-      "bias_check": "Failure log 2026-04-25 (Lakers/Rockets): sports markets within ~5pp of fair value don't clear noise floor. Edge here is 4pp; series outcome variance is high; resist anchoring on tight-game narrative.",
-      "final_reasoning": "Edge ~4pp on a high-variance series outcome is below the 8pp sports floor — skip."
+      "crowd_signal": "Thin market (M$1000 liquidity, 14 bettors) at 31.5% YES. Price is consistent with ~80% annualized implied vol, which is plausible for OVX during Hormuz crisis. Crowd may be integrating options-implied vol I cannot directly observe.",
+      "bias_check": "Failure log lesson: thin-liquidity markets pricing within 5-7pp of model in high-vol environments do not offer enough edge for confident trades; my vol estimate could easily be off by 50% in either direction since I cannot see live OVX.",
+      "final_reasoning": "Edge ~6.5pp on NO is real but borderline; high vol-estimation uncertainty plus thin liquidity (M$1000, 14 bettors) make this a skip per failure-log discipline."
     },
-    "sources_used": 13,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge ~4pp on a high-variance NHL series outcome is below the 8pp threshold mandated by the 2026-04-25 failure-log lesson."
+    "skip_reason": "Thin liquidity + edge dominated by unobservable options-implied vol; per failure-log lessons, skip thin-liquidity markets pricing within 5-7pp of model when key input (OVX) is unobservable."
   }
 ]
