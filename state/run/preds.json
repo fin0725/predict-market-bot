@@ -1,110 +1,34 @@
 [
   {
-    "market_id": "qZZ6gnuPRg",
-    "question": "Will Trump replace Iran with Italy in the World Cup?",
-    "p_model": 0.02,
-    "p_market": 0.06,
-    "edge": 0.04,
-    "side": "NO",
-    "confidence": "HIGH",
+    "market_id": "IL5Igys99z",
+    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
+    "p_model": 0.6,
+    "p_market": 0.5813,
+    "edge": 0.0187,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Mid-tournament team substitution by FIFA at the request of a host-nation political figure has zero precedent in modern World Cup history; base rate <1%.",
+      "base_rate": "Home team win-rate in CL knockout 2nd legs ~50-55%; Bayern's home CL win-rate is ~94% (34W in last 36 home group/league-phase matches, unbeaten run of 36).",
       "key_evidence_for": [
-        "US special envoy Paolo Zampolli formally asked FIFA to swap Italy for Iran (Apr 23, 2026), raising the proposal to a public agenda item.",
-        "Trump's prior comments about whether Iran's participation was 'appropriate' show some willingness to entertain political pressure on FIFA."
+        "Bayern unbeaten in last 36 home CL matches (34 wins) — Allianz fortress effect.",
+        "Bayern MUST win to advance after losing 5-4 in leg 1, so they will play full-attack — maximizes win probability (at expense of higher variance on the loss/draw side).",
+        "PSG have lost their last 4 CL trips to the Allianz historically.",
+        "Bayern came from behind 3 separate times to beat Real Madrid 6-4 in the QF 2nd leg at home — proven home comeback capacity at this level.",
+        "PSG may sit deeper to protect the 1-goal aggregate cushion, slightly reducing their chance to win on the night."
       ],
       "key_evidence_against": [
-        "FIFA President Gianni Infantino publicly stated Iran 'for sure' will play, and BBC Sport reported FIFA has 'no plans' to swap.",
-        "Italy's own sports minister Andrea Abodi rejected the swap as 'shameful' and noted such a switch 'is not possible' — Italy itself has refused the slot.",
-        "Italy failed to qualify (lost playoff vs Bosnia and Herzegovina); CONMEBOL/UEFA process gives no procedural pathway for FIFA to insert Italy.",
-        "Trump publicly said he 'really doesn't care' about Iran's involvement and told Infantino the US welcomes the team — reversing/diluting the envoy's request.",
-        "Market closes in ~16h; FIFA cannot reverse a public commitment, get Italy to accept, and execute a tournament-bracket swap in that window."
+        "PSG won leg 1 5-4 in Paris and showed elite forward firepower (Dembele x2, Kvaratskhelia x2, Joao Neves).",
+        "PSG beat Bayern 2-0 at Club World Cup July 2025 — recent precedent of winning vs this Bayern squad.",
+        "Bayern conceded 5 in leg 1; defense looked overrun by PSG transitions.",
+        "PSG are reigning European champions (5-0 over Inter in 2025 final, also at the Allianz) — they have already won big at this venue within the last 12 months.",
+        "Vincent Kompany suspended for the leg 1 was already absent; Guerreiro out injured — Bayern depth thinned."
       ],
-      "crowd_signal": "Manifold market sits at 6% with 39 bettors — crowd is broadly aligned with the FIFA-rejection signal; my fade is only ~4pp tighter, not a contrarian position.",
-      "bias_check": "Failure-log warning on political-referendum fades doesn't apply (this is a procedural FIFA decision with on-record refusal, not a polling-vs-market disagreement). Edge is small, not a 50pp swing.",
-      "final_reasoning": "FIFA already publicly committed Iran plays; Italy refused; Trump backed off; <16h to resolution makes a swap mechanically impossible."
-    },
-    "sources_used": 11,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "6pO2AZERcP",
-    "question": "Will the farm bill with Save Our Bacon Act pass, meaning state animal welfare laws are destroyed / federally preempted?",
-    "p_model": 0.03,
-    "p_market": 0.51,
-    "edge": 0.48,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "US farm bills historically take months-to-years to enact (House → Senate → reconcile → sign). Base rate of full enactment within a 3-day window from a House Rules Committee step is ~0%.",
-      "key_evidence_for": [
-        "House Rules Committee (Apr 28) declined to allow a floor vote on Luna's amendment to strip the Save Our Bacon Act, leaving Section 12006 intact.",
-        "House GOP leaders cleared a rule advancing HR 7567 to the floor this week."
-      ],
-      "key_evidence_against": [
-        "Creator clarification (Apr 28, 2026) explicitly requires the bill to BECOME LAW with the SOB provision; House passage alone does not resolve YES.",
-        "Senate has not scheduled, marked up, or voted on a 2026 farm bill — there is no Senate vehicle to reconcile with.",
-        "Historical farm-bill timelines: House+Senate+reconcile+signature spans weeks-to-months; never <3 days from a Rules Committee meeting.",
-        "Bipartisan opposition (Luna R-FL, Garbarino R-NY, Fitzpatrick R-PA, Costa D-CA) plus pesticide-immunity controversy raises probability of House delay or amendment, further reducing chance of any chamber passing fast.",
-        "Even if the House passes this week, May 1 close is too tight for any Senate action, which is the binding constraint."
-      ],
-      "crowd_signal": "Market sits at 51% with only 6 bettors and M$351 volume — extremely thin and likely misreading the resolution criterion as 'will House pass it' rather than 'will it become law'.",
-      "bias_check": "Failure-log lesson on political fades demands a mechanical reason — here the reason is procedural and ironclad (Senate has not acted; reconciliation impossible in 2.7 days). Resolution criterion confirmed by creator pin.",
-      "final_reasoning": "The bill cannot become LAW by May 1 — Senate has not even started; no farm bill ever cleared Congress this fast; creator's update made enactment the bar."
+      "crowd_signal": "Manifold 58.1% YES (Bayern win regulation). Polymarket 3-way: Bayern 58% / Draw 20% / PSG 26%. Two independent prediction markets agree to within 0.5pp — strong sharp consensus.",
+      "bias_check": "Tempted to bias upward on Bayern's 94% home CL win-rate, but base rate is biased by weaker group-phase opponents. PSG is materially stronger than the average Allianz visitor. Failure log entry from 2026-04-25 (Lakers vs Rockets) explicitly warns against fading sharp sports lines for <8pp edge, citing single-game variance noise floor.",
+      "final_reasoning": "Bayern slight favorite at home (~60%) but Manifold/Polymarket already price this fairly at 58%; ~2pp edge is below the 8pp sports-market floor — SKIP."
     },
     "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "hLqt0qp8R5",
-    "question": "Will somebody managram me at least 1500 mana before market close?",
-    "p_model": 0.39,
-    "p_market": 0.39,
-    "edge": 0.0,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Idiosyncratic Manifold-internal social question — outcome depends on creator's social network and whether any user spontaneously sends a 1500-mana gift. No public dataset for this base rate.",
-      "key_evidence_for": [
-        "Market sits at 39% with 10 bettors — internal Manifold users likely have better-than-mine information about creator's standing."
-      ],
-      "key_evidence_against": [
-        "Web research cannot inform an internal Manifold social outcome; the bot has no signal advantage here."
-      ],
-      "crowd_signal": "Manifold-internal traders are the only informed source; my model has no edge to add.",
-      "bias_check": "Failure-log lesson: any question whose truth cannot be verified via reputable public sources should be skipped. This fits.",
-      "final_reasoning": "Skip — Manifold-internal social-favor question with no external research signal."
-    },
-    "sources_used": 1,
     "skip_trade": true,
-    "skip_reason": "Manifold-internal social/favor question; no external public sources can inform the outcome and the bot has no information edge over the existing internal traders."
-  },
-  {
-    "market_id": "nsQ90Zccu0",
-    "question": "Will the 2026 Kentucky Derby have a close finish?",
-    "p_model": 0.2,
-    "p_market": 0.33,
-    "edge": 0.13,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Historical Kentucky Derby winning margin ≤0.5 lengths roughly 15-20% of years (2024 Mystik Dan nose, 2005 Giacomo 0.5L, 1996 Grindstone nose; most years ≥1L). Base-rate uncertainty wide.",
-      "key_evidence_for": [
-        "20-horse competitive field with top 5 morning-line favorites within ~6 points (Renegade 4-1, Further Ado/Commandment 6-1, Chief Wallabee 8-1, The Puma 10-1) increases close-finish probability vs a Derby with a dominant favorite.",
-        "Recent 2024 Derby photo finish keeps close-finish frequency salient."
-      ],
-      "key_evidence_against": [
-        "Most Derbys finish with ≥1L margin; market 33% appears above historical base rate (~15-20%).",
-        "No mechanical reason to expect this particular Derby to deviate strongly from base rate."
-      ],
-      "crowd_signal": "Thin Manifold market (12 bettors, M$699 vol) — could easily be biased by recency from 2024 photo finish.",
-      "bias_check": "Failure-log 2026-04-25 lesson explicitly warns against single-event sports fades with high variance; my base-rate estimate has ±5pp uncertainty, and Derby-specific competitive field could push true probability above my central estimate. Skipping is the safer call.",
-      "final_reasoning": "Skip — single-race horse outcome with wide base-rate uncertainty and high variance; same failure mode as the Lakers/Rockets sport-fade lesson."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "One-shot 20-horse race with high single-event variance and ±5pp base-rate uncertainty around the close-finish probability; per the 2026-04-25 failure-log lesson, single-event sports fades on thin Manifold markets without a Vegas-line discrepancy or hard fundamental should be skipped."
+    "skip_reason": "edge too small (1.9pp on YES) — both Manifold and Polymarket sharp prices agree at ~58%, well below the 8pp single-game sports edge floor mandated by failure_log entry 2026-04-25"
   }
 ]
