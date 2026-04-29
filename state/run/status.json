@@ -1,6 +1,6 @@
 {
   "state": "READY",
-  "markets_count": 1,
+  "markets_count": 4,
   "postmortems_count": 0,
   "resolve_summary": {
     "newly_resolved": 0,
@@ -12,7 +12,7 @@
       "brier_score": 0.17969166666666667,
       "open_count": 28,
       "skipped_count": 44,
-      "generated_at": "2026-04-29T00:27:51.135611+00:00"
+      "generated_at": "2026-04-29T06:34:51.828589+00:00"
     }
   },
   "pending_actions_summary": {
@@ -20,5 +20,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-04-29T00:27:51.333330+00:00"
+  "run_start": "2026-04-29T06:34:52.107037+00:00"
 }
