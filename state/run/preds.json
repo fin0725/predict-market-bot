@@ -1,34 +1,128 @@
 [
   {
-    "market_id": "IL5Igys99z",
-    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
-    "p_model": 0.6,
-    "p_market": 0.5813,
-    "edge": 0.0187,
+    "market_id": "6pO2AZERcP",
+    "question": "Will the farm bill (HR 7567) pass and destroy / federally preempt state animal welfare laws?",
+    "p_model": 0.32,
+    "p_market": 0.467,
+    "edge": 0.147,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Historical EATS Act / Save Our Bacon Act-style preemption attempts: 0/2 enacted (2018 King amendment died, 2024 EATS Act failed). Comprehensive farm bills with controversial preemption riders historically get stripped or stall in Senate. Base rate for major Senate-disputed farm bill provisions surviving conference: ~25-30%.",
+      "key_evidence_for": [
+        "House Rules Committee cleared HR 7567 by 9-4 vote on April 28, 2026; floor vote possible through May 1",
+        "Section 12006 (Save Our Bacon Act text) survived Costa-amendment attempt during Ag Committee markup (Costa withdrew his amendment)",
+        "Bill reported favorably out of House Ag Committee 34-17 on March 5, 2026 with preemption intact",
+        "GOP House leadership and Big Ag lobby pushing hard for Prop 12 fix"
+      ],
+      "key_evidence_against": [
+        "Padilla, Feinstein, Booker, Schiff, Markey + 28 Senate colleagues actively organizing bipartisan opposition (33+ senators on record)",
+        "Senate Ag leadership has signaled their own version with no committed timeline — slow-walking",
+        "Senate filibuster requires only 41 votes to block; opposition already exceeds that",
+        "Animal Legal Defense Fund, ASPCA, IDA USA running coordinated opposition campaigns",
+        "14 House GOP members publicly warned against preemption rider",
+        "Market closes May 1 same day as last possible House vote; bill cannot be law by close — resolution depends on uncertain Senate path"
+      ],
+      "crowd_signal": "Manifold market at 46.7% YES, 18 bettors, M$4,656 volume. Roughly evenly priced — crowd does not have high conviction either way. Market has not yet integrated April 28 Rules Committee clearance fully but also not the Senate opposition organizing.",
+      "bias_check": "Risk of overconfidence in Senate filibuster math — reconciliation-style bypass is theoretically possible but Byrd Rule typically strips non-budgetary preemption riders. Risk of underweighting bipartisan-agriculture-coalition deal-making. Past failure log warns about fading political markets aggressively (Virginia Redistricting loss); however that was an >80% market and this is a 47% market — different regime. Going LOW confidence rather than MEDIUM to size cautiously.",
+      "final_reasoning": "Senate filibuster math (41+ Democratic + 14 GOP-defector senators) makes preemption survival ~25-35% regardless of House passage; market 47% is overpriced — go NO at LOW confidence."
+    },
+    "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "S9lE0syPnd",
+    "question": "Will the price of WTI Crude Oil experience a single-day rise or fall of $7.00 or more before Thursday, April 30?",
+    "p_model": 0.78,
+    "p_market": 0.6749,
+    "edge": 0.1051,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Home team win-rate in CL knockout 2nd legs ~50-55%; Bayern's home CL win-rate is ~94% (34W in last 36 home group/league-phase matches, unbeaten run of 36).",
+      "base_rate": "Single-day $7+ WTI open-to-close moves are tail events in normal regimes (~2-5% of trading days). In active geopolitical crises (2022 Russia invasion, Sept 2019 Saudi attacks), frequency rises to 15-25% of days. Current 2026 Iran war + Strait of Hormuz closure regime is the most acute supply shock in modern history per IEA.",
       "key_evidence_for": [
-        "Bayern unbeaten in last 36 home CL matches (34 wins) — Allianz fortress effect.",
-        "Bayern MUST win to advance after losing 5-4 in leg 1, so they will play full-attack — maximizes win probability (at expense of higher variance on the loss/draw side).",
-        "PSG have lost their last 4 CL trips to the Allianz historically.",
-        "Bayern came from behind 3 separate times to beat Real Madrid 6-4 in the QF 2nd leg at home — proven home comeback capacity at this level.",
-        "PSG may sit deeper to protect the 1-goal aggregate cushion, slightly reducing their chance to win on the night."
+        "Strait of Hormuz remains closed, halting ~20% of global oil shipments — IEA called it 'largest supply shock on record'",
+        "Today April 29 WTI intraday range $98.43-$107.01; currently up $6.92 (+6.92%) — likely to close near $7+ open-to-close move if rally holds",
+        "April 28 close $98.31 vs April 25 close $94.40 — week-over-week ~13% gain implies multiple large daily moves in window",
+        "Market creator notes '$7+ day happened each of the last two weeks' (pre-window context establishing regime)",
+        "Tomorrow April 30 still trading day — additional chance for $7+ move on stalled US-Iran talks headlines",
+        "WTI April range expected $82.72-$133.91 per analyst projections — implies frequent extreme daily moves",
+        "Multiple geopolitical catalysts pending: Trump-Iran peace talk status, Pakistan-mediation outcome"
       ],
       "key_evidence_against": [
-        "PSG won leg 1 5-4 in Paris and showed elite forward firepower (Dembele x2, Kvaratskhelia x2, Joao Neves).",
-        "PSG beat Bayern 2-0 at Club World Cup July 2025 — recent precedent of winning vs this Bayern squad.",
-        "Bayern conceded 5 in leg 1; defense looked overrun by PSG transitions.",
-        "PSG are reigning European champions (5-0 over Inter in 2025 final, also at the Allianz) — they have already won big at this venue within the last 12 months.",
-        "Vincent Kompany suspended for the leg 1 was already absent; Guerreiro out injured — Bayern depth thinned."
+        "Need OPEN-to-CLOSE difference >= $7 specifically — intraday excursions don't count",
+        "Today's $6.92 currently borderline; if WTI mean-reverts intraday could close below $7 threshold",
+        "Cannot confirm any earlier day Apr 21-28 already had $7+ open-to-close (only weekly aggregate confirmed)",
+        "Market at 67.5% suggests informed traders already discounted the high-vol regime"
       ],
-      "crowd_signal": "Manifold 58.1% YES (Bayern win regulation). Polymarket 3-way: Bayern 58% / Draw 20% / PSG 26%. Two independent prediction markets agree to within 0.5pp — strong sharp consensus.",
-      "bias_check": "Tempted to bias upward on Bayern's 94% home CL win-rate, but base rate is biased by weaker group-phase opponents. PSG is materially stronger than the average Allianz visitor. Failure log entry from 2026-04-25 (Lakers vs Rockets) explicitly warns against fading sharp sports lines for <8pp edge, citing single-game variance noise floor.",
-      "final_reasoning": "Bayern slight favorite at home (~60%) but Manifold/Polymarket already price this fairly at 58%; ~2pp edge is below the 8pp sports-market floor — SKIP."
+      "crowd_signal": "Manifold market 67.5% YES, 17 bettors, M$4,072 volume, vol_spike 4.1x. Volume spike indicates informed traders piling in on the Hormuz-crisis narrative. Direction confirms YES, but level ~67% leaves room for upside if today's move closes above threshold.",
+      "bias_check": "Biggest risk: anchoring on intraday $6.92 number that doesn't necessarily equal close-to-close. Also assuming the trading window includes April 30 fully — close time 2026-04-30 23:59 UTC means tomorrow's full trading day counts. Past failure log: 'Took NO against thin liquidity sports markets for ~5pp edge' — here I'm going WITH the market direction with broader edge, not fading. Risk reduction: confidence MEDIUM not HIGH given borderline today's value.",
+      "final_reasoning": "Hormuz crisis + today's $6.92 intraday move + remaining April 30 session make $7+ open-to-close very likely in window; going YES at MEDIUM confidence with ~10pp edge over market."
     },
-    "sources_used": 12,
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "IL5Igys99z",
+    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
+    "p_model": 0.6,
+    "p_market": 0.5877,
+    "edge": 0.0123,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Champions League home favorites in must-win second legs win regulation ~55-65% of the time when trailing on aggregate by 1 goal. Top-tier home teams against top-tier away teams: 50-58% home win in regulation.",
+      "key_evidence_for": [
+        "First leg April 28: PSG won 5-4 at home, but Bayern scored 4 away goals showing offensive viability",
+        "Bayern playing at Allianz Arena home advantage May 6",
+        "Bayern is must-win and aggregate-trailing only by 1 — high motivation",
+        "PSG just shipped 4 goals defensively at home — defensive frailty exposed",
+        "Resolution criterion only counts regular time (90 min) for Bayern win"
+      ],
+      "key_evidence_against": [
+        "PSG attack (Dembele x2, Kvaratskhelia x2, Joao Neves) is in red-hot form",
+        "PSG has aggregate cushion — can play conservatively, draw is good for them",
+        "Single-game high variance — football regulation outcome volatile",
+        "Bayern conceded 5 home-or-away — defensive structure issues persist",
+        "Edge vs market (~1-2pp) below noise floor for single-game sports"
+      ],
+      "crowd_signal": "Manifold 58.8% YES, 28 bettors, M$3,293 volume — moderate liquidity, market consensus aligns with home-must-win advantage. Market is roughly correctly priced.",
+      "bias_check": "Past failure log explicitly warned: 'on individual sports games, a 5pp edge against a 500-vol Manifold market is below the noise floor' (Lakers vs Rockets loss). Here edge is ~1pp, well below threshold. No fundamental Vegas hasn't priced. Skipping is the disciplined choice per learned lesson.",
+      "final_reasoning": "Bayern home regulation win plausible at 55-62% but market 58.8% essentially correctly priced; 1-2pp edge below sports-noise-floor — skip per Lakers-Rockets failure lesson."
+    },
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "edge too small (1.9pp on YES) — both Manifold and Polymarket sharp prices agree at ~58%, well below the 8pp single-game sports edge floor mandated by failure_log entry 2026-04-25"
+    "skip_reason": "Edge ~1-2pp on single-game sports is below noise floor per Lakers-Rockets failure lesson; market roughly correctly priced."
+  },
+  {
+    "market_id": "hLqt0qp8R5",
+    "question": "Will somebody managram me at least 1500 mana before market close?",
+    "p_model": 0.4,
+    "p_market": 0.3922,
+    "edge": 0.0078,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Manifold managram-themselves joke markets resolve based on community gift-giving behavior — no external base rate exists.",
+      "key_evidence_for": [
+        "Creator explicitly reserves right to bet on this market — incentivizes self-coordination",
+        "Single 1500-mana managram is a small ask if any whale wants to manipulate"
+      ],
+      "key_evidence_against": [
+        "Self-resolving by creator behavior with manipulation potential",
+        "Only 11 bettors, M$338 volume — thin and easily moved",
+        "Question is fundamentally unresolvable from external research; outcome depends entirely on Manifold-internal community behavior",
+        "Past failure log lesson: questions whose truth cannot be looked up in reputable sources must be skipped (forks-vs-spoons loss)",
+        "Joke / opinion-style market with high creator-discretion risk"
+      ],
+      "crowd_signal": "Market 39.2% YES, 11 bettors, M$338 volume — extremely thin. Crowd skeptical no managram will happen. No informational signal worth following.",
+      "bias_check": "Forks-vs-spoons failure lesson applies directly: 'any question whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped, regardless of how elegant the a priori argument seems. Confidence MEDIUM is overreach when the underlying fact is undiscoverable; default to VERY_LOW + skip_trade.' This is precisely that pattern.",
+      "final_reasoning": "Self-resolving manifold-internal joke market with creator self-bet allowed; structurally unresolvable from external research — skip per forks-vs-spoons failure lesson."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "Manifold-internal joke market with creator self-betting allowed and only 11 bettors; structurally unresolvable from external research per forks-vs-spoons lesson."
   }
 ]
