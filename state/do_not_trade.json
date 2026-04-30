@@ -89,5 +89,19 @@
     "until": "2026-05-01T11:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-30T00:21:43.405980+00:00"
+  },
+  "S9lE0syPnd": {
+    "reason": "Resolution criterion ambiguous: close-to-close interpretation gives April 29 = $6.95 (NO), but intraday range or April 30's continuing rally on Iran war headlines could push to $7+ (YES). Cannot fade 97.6% market on a 5-cent technicality without a second corroborating signal per failure log.",
+    "skip_type": "structural",
+    "until": "2026-04-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-04-30T06:15:31.308167+00:00"
+  },
+  "OdALhI05O2": {
+    "reason": "Joke/lottery market; resolves to creator-derived numeric percentage from LHAASO cosmic-ray data, not a forecastable binary. Per failure log unresolvable questions default to skip.",
+    "skip_type": "structural",
+    "until": "2026-05-01T02:51:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-04-30T06:15:31.828732+00:00"
   }
 }
