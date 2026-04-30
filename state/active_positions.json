@@ -69,16 +69,6 @@
     "entered_at": "2026-04-19T06:15:54.629952+00:00",
     "expires_at": ""
   },
-  "S05Q0AOctQ": {
-    "market_id": "S05Q0AOctQ",
-    "question": "Atletico vs Arsenal, Champions League Semi Final Leg 1, April 29th",
-    "side": "YES",
-    "entry_price": 0.3861763284267806,
-    "size": 50.98,
-    "p_model_at_entry": 0.5,
-    "entered_at": "2026-04-19T12:33:18.744158+00:00",
-    "expires_at": ""
-  },
   "l5ttgczEut": {
     "market_id": "l5ttgczEut",
     "question": "Will US average gas price reach $4.300 in April, 2026?",

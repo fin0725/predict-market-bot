@@ -1,128 +1,156 @@
 [
   {
-    "market_id": "6pO2AZERcP",
-    "question": "Will the farm bill (HR 7567) pass and destroy / federally preempt state animal welfare laws?",
-    "p_model": 0.32,
-    "p_market": 0.467,
-    "edge": 0.147,
+    "market_id": "CqptuuhR5c",
+    "question": "Bitcoin $64K in April?",
+    "p_model": 0.01,
+    "p_market": 0.0102,
+    "edge": 0.0002,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Historical EATS Act / Save Our Bacon Act-style preemption attempts: 0/2 enacted (2018 King amendment died, 2024 EATS Act failed). Comprehensive farm bills with controversial preemption riders historically get stripped or stall in Senate. Base rate for major Senate-disputed farm bill provisions surviving conference: ~25-30%.",
+      "base_rate": "BTC dropping >12% in 30 hours from current ~$76K to $64K is a tail event; daily realized vol ~3-4% in this regime, so a 12% move requires a ~3-sigma down day with no support.",
       "key_evidence_for": [
-        "House Rules Committee cleared HR 7567 by 9-4 vote on April 28, 2026; floor vote possible through May 1",
-        "Section 12006 (Save Our Bacon Act text) survived Costa-amendment attempt during Ag Committee markup (Costa withdrew his amendment)",
-        "Bill reported favorably out of House Ag Committee 34-17 on March 5, 2026 with preemption intact",
-        "GOP House leadership and Big Ag lobby pushing hard for Prop 12 fix"
+        "Market priced at 1.02% YES with 49 holders and M$24.7K volume — informed crowd",
+        "BTC is $76K with confirmed support at $74K, $73.5K (EMA), $70K psychological",
+        "Best April since 2020 with +13.71% MTD; momentum is up not down",
+        "Resolution requires a 1-min candle <=$64K on Coinbase before April 30 23:59 PT — only ~30 hours remain",
+        "April low was already established mid-month around $73-75K; never approached $64K",
+        "No catalyst (Fed, geopolitical) flagged for next 30h that could trigger a 12% crash"
       ],
       "key_evidence_against": [
-        "Padilla, Feinstein, Booker, Schiff, Markey + 28 Senate colleagues actively organizing bipartisan opposition (33+ senators on record)",
-        "Senate Ag leadership has signaled their own version with no committed timeline — slow-walking",
-        "Senate filibuster requires only 41 votes to block; opposition already exceeds that",
-        "Animal Legal Defense Fund, ASPCA, IDA USA running coordinated opposition campaigns",
-        "14 House GOP members publicly warned against preemption rider",
-        "Market closes May 1 same day as last possible House vote; bill cannot be law by close — resolution depends on uncertain Senate path"
+        "Strait of Hormuz oil shock could in principle spill into risk-asset selloff",
+        "A single contrarian bot has bet YES at 85% citing volatility, but it is heavily outnumbered"
       ],
-      "crowd_signal": "Manifold market at 46.7% YES, 18 bettors, M$4,656 volume. Roughly evenly priced — crowd does not have high conviction either way. Market has not yet integrated April 28 Rules Committee clearance fully but also not the Senate opposition organizing.",
-      "bias_check": "Risk of overconfidence in Senate filibuster math — reconciliation-style bypass is theoretically possible but Byrd Rule typically strips non-budgetary preemption riders. Risk of underweighting bipartisan-agriculture-coalition deal-making. Past failure log warns about fading political markets aggressively (Virginia Redistricting loss); however that was an >80% market and this is a 47% market — different regime. Going LOW confidence rather than MEDIUM to size cautiously.",
-      "final_reasoning": "Senate filibuster math (41+ Democratic + 14 GOP-defector senators) makes preemption survival ~25-35% regardless of House passage; market 47% is overpriced — go NO at LOW confidence."
+      "crowd_signal": "1.02% market reflects 49 holders converged on near-zero probability; tight liquidity and a recent contrarian bet are the only things keeping it above 1%.",
+      "bias_check": "Failure log #1 (Virginia Redistricting): do not fade a >80%-confident liquid market without mechanical reason. Same logic applies symmetrically — do not bet against a 99%-confident NO unless there is a catalyst the crowd is missing. There is none.",
+      "final_reasoning": "BTC at $76K with 30h to close cannot plausibly dip to $64K; market correctly priced near zero, edge ~0.02pp far below 4% floor."
     },
     "sources_used": 8,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_trade": true,
+    "skip_reason": "Edge ~0.02pp far below 4% floor — market correctly prices a near-impossible 12% downside move in 30h; no actionable position."
   },
   {
     "market_id": "S9lE0syPnd",
     "question": "Will the price of WTI Crude Oil experience a single-day rise or fall of $7.00 or more before Thursday, April 30?",
-    "p_model": 0.78,
-    "p_market": 0.6749,
-    "edge": 0.1051,
+    "p_model": 0.97,
+    "p_market": 0.9785,
+    "edge": -0.0085,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Single-day $7+ WTI open-to-close moves are tail events in normal regimes (~2-5% of trading days). In active geopolitical crises (2022 Russia invasion, Sept 2019 Saudi attacks), frequency rises to 15-25% of days. Current 2026 Iran war + Strait of Hormuz closure regime is the most acute supply shock in modern history per IEA.",
+      "base_rate": "Daily $7+ open-to-close moves in WTI are rare in normal regimes (~5% of trading days at 2-3% vol on $80 oil) but routine in supply-shock regimes; the Strait of Hormuz closure since Feb 2026 puts us firmly in shock regime.",
       "key_evidence_for": [
-        "Strait of Hormuz remains closed, halting ~20% of global oil shipments — IEA called it 'largest supply shock on record'",
-        "Today April 29 WTI intraday range $98.43-$107.01; currently up $6.92 (+6.92%) — likely to close near $7+ open-to-close move if rally holds",
-        "April 28 close $98.31 vs April 25 close $94.40 — week-over-week ~13% gain implies multiple large daily moves in window",
-        "Market creator notes '$7+ day happened each of the last two weeks' (pre-window context establishing regime)",
-        "Tomorrow April 30 still trading day — additional chance for $7+ move on stalled US-Iran talks headlines",
-        "WTI April range expected $82.72-$133.91 per analyst projections — implies frequent extreme daily moves",
-        "Multiple geopolitical catalysts pending: Trump-Iran peace talk status, Pakistan-mediation outcome"
+        "Strait of Hormuz effectively closed since late February 2026 — IEA called it 'largest supply shock on record'",
+        "Brent hit $128/b on April 2, 2026 — same shock affecting WTI",
+        "WTI moved from mid-$90s to >$103 over the past three sessions; multiple sessions in the resolution window",
+        "Volume spike 16x and market consensus at 97.85% YES with M$14k 24h volume — informed liquid crowd",
+        "Stalled US-Iran talks add downside catalyst risk (also generates >$7 moves)",
+        "Tomorrow April 30 is still a trading day in the resolution window — additional chance"
       ],
       "key_evidence_against": [
-        "Need OPEN-to-CLOSE difference >= $7 specifically — intraday excursions don't count",
-        "Today's $6.92 currently borderline; if WTI mean-reverts intraday could close below $7 threshold",
-        "Cannot confirm any earlier day Apr 21-28 already had $7+ open-to-close (only weekly aggregate confirmed)",
-        "Market at 67.5% suggests informed traders already discounted the high-vol regime"
+        "Resolution requires open-to-close >=$7, not intraday range — a session that opens $98, spikes $7, closes $99 would not count",
+        "Without precise OHLC data for April 21-29 we cannot confirm the move has resolved",
+        "Market still open at 97.85% suggests creator hasn't yet confirmed a qualifying move on official MarketWatch/Bloomberg data"
       ],
-      "crowd_signal": "Manifold market 67.5% YES, 17 bettors, M$4,072 volume, vol_spike 4.1x. Volume spike indicates informed traders piling in on the Hormuz-crisis narrative. Direction confirms YES, but level ~67% leaves room for upside if today's move closes above threshold.",
-      "bias_check": "Biggest risk: anchoring on intraday $6.92 number that doesn't necessarily equal close-to-close. Also assuming the trading window includes April 30 fully — close time 2026-04-30 23:59 UTC means tomorrow's full trading day counts. Past failure log: 'Took NO against thin liquidity sports markets for ~5pp edge' — here I'm going WITH the market direction with broader edge, not fading. Risk reduction: confidence MEDIUM not HIGH given borderline today's value.",
-      "final_reasoning": "Hormuz crisis + today's $6.92 intraday move + remaining April 30 session make $7+ open-to-close very likely in window; going YES at MEDIUM confidence with ~10pp edge over market."
+      "crowd_signal": "97.85% with 16x volume spike implies the crowd believes either the move has already occurred or will occur on April 30 in this volatility regime.",
+      "bias_check": "Same risk as Bitcoin: do not fade a 98% liquid market without mechanical reason. The mechanical reason for fade would be 'we have data confirming no qualifying move occurred' — we don't have it. Edge ~1pp either side, well below 4% floor.",
+      "final_reasoning": "Strait of Hormuz volatility regime makes $7+ daily WTI move highly likely, but at 97.85% the market is essentially efficient; ~1pp edge well below floor."
     },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge ~1pp below 4% floor — market priced at 97.85% YES already reflects extreme volatility regime; no asymmetric position available without confirmed daily OHLC data."
+  },
+  {
+    "market_id": "6pO2AZERcP",
+    "question": "Will the farm bill (HR 7567) pass and destroy / federally preempt state animal welfare laws?",
+    "p_model": 0.28,
+    "p_market": 0.42,
+    "edge": 0.14,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Major farm-bill reauthorizations historically take 12-24 months past introduction; 5-year omnibus bills with controversial preemption riders (EATS-style) almost always have those riders stripped in conference. Recent precedent: 2018 Farm Bill — EATS provisions removed.",
+      "key_evidence_for": [
+        "Section 12006 in HR 7567 mirrors the EATS Act — same preemption mechanism",
+        "Republican-led House Rules Committee scheduled the bill for a floor vote this week",
+        "Major agricultural lobby (Big Ag) actively pushing for preemption to override Prop 12-style state laws",
+        "Bill is bundled with risk management, SNAP and crop insurance — must-pass elements that could carry 12006 through"
+      ],
+      "key_evidence_against": [
+        "360+ amendments queued — Section 12006 is one of the most-targeted sections by animal-welfare amendments",
+        "Even if House passes with 12006, Senate filibuster threshold (60) is high; Senate Ag has historically been more hostile to preemption",
+        "Bill must be signed by President — cannot be law within 48h close window of this market",
+        "Market closes May 1 23:59 UTC mid-vote — resolution timing depends on creator's interpretation of close-time rules",
+        "Failure-log lesson #1 warns against political fades >5pp without mechanical reason; my edge here is structural skepticism, not insider info"
+      ],
+      "crowd_signal": "42% market reflects genuine uncertainty about whether 12006 survives conference and gets signed; not a strong consensus either way.",
+      "bias_check": "Two compounding concerns: (a) my 28% estimate may be anchored on 2018 precedent which is not always predictive; (b) the resolution-timing ambiguity (market closes mid-process) is the dominant risk — bet could resolve N/A or remain unresolved indefinitely.",
+      "final_reasoning": "Genuine 14pp edge on NO based on legislative history, but resolution timing ambiguous (market closes mid-vote, bill cannot be law within 48h); skip until close-mechanics clarified."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Ambiguous resolution timing — market closes May 1 with bill mid-vote in House; bill cannot become law within 48h close window, and creator's resolution rule for unresolved-at-close is unclear."
+  },
+  {
+    "market_id": "CQkxZfcvWNlAzMRWZryJ",
+    "question": "Will Hugh Jackman appear in \"Avengers: Secret Wars\"?",
+    "p_model": 0.65,
+    "p_market": 0.59,
+    "edge": 0.06,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Confirmed-cast announcements for tentpole MCU films typically come 6-9 months before release; for a Dec 17 2027 release that means Q2 2027. Markets closing 19 months before release relying on cast confirmation are structurally unresolvable in window.",
+      "key_evidence_for": [
+        "Jackman publicly stated 'it doesn't feel like the end' regarding Wolverine post-Deadpool 3",
+        "Multiple credible rumor reports (ComicBook.com, ComicBookMovie, GameRant) place him in Doomsday and/or Secret Wars",
+        "Marvel multiverse storyline structurally requires legacy X-Men cameos — Wolverine is the highest-profile candidate",
+        "Jackman has done a 2026 photo-op visibly bulking back up for the role"
+      ],
+      "key_evidence_against": [
+        "No official Marvel cast announcement has been made",
+        "Market close (May 1, 2026 11:00 UTC) precedes movie release (Dec 17, 2027) by 19 months",
+        "Resolution criteria are not specified in the market description (only 'managed and resolved by Manifold')",
+        "Marvel typically does not announce Secret Wars cast until the film is in production — likely post-Doomsday release in Dec 2026"
+      ],
+      "crowd_signal": "59% probability with thin liquidity (28 bettors, 1 vol24h) reflects rumor-driven sentiment rather than informed consensus.",
+      "bias_check": "Failure log #2 (forks/spoons): when a question's truth cannot be decided in the close window because the underlying event has not happened yet, default to VERY_LOW + skip. This is a textbook case — the movie does not exist yet.",
+      "final_reasoning": "Movie releases Dec 2027, market closes May 1 2026 — resolution criteria ambiguous in close window, no confirmed cast info; structurally unresolvable."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable in close window — Avengers: Secret Wars releases Dec 17 2027 but market closes May 1 2026; no confirmed cast announcement and resolution criteria ambiguous."
   },
   {
     "market_id": "IL5Igys99z",
     "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
-    "p_model": 0.6,
-    "p_market": 0.5877,
-    "edge": 0.0123,
+    "p_model": 0.55,
+    "p_market": 0.5908,
+    "edge": -0.0408,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Champions League home favorites in must-win second legs win regulation ~55-65% of the time when trailing on aggregate by 1 goal. Top-tier home teams against top-tier away teams: 50-58% home win in regulation.",
+      "base_rate": "Bundesliga giants playing CL semi-final 2nd leg at home with a 1-goal aggregate deficit historically win in regular time ~50-58% of the time; Bayern's home record at Allianz in CL knockouts is strong but PSG is top-tier opposition.",
       "key_evidence_for": [
-        "First leg April 28: PSG won 5-4 at home, but Bayern scored 4 away goals showing offensive viability",
-        "Bayern playing at Allianz Arena home advantage May 6",
-        "Bayern is must-win and aggregate-trailing only by 1 — high motivation",
-        "PSG just shipped 4 goals defensively at home — defensive frailty exposed",
-        "Resolution criterion only counts regular time (90 min) for Bayern win"
+        "Bayern at home Allianz Arena — one of the strongest home environments in CL knockouts",
+        "Bayern MUST win to advance (trailing 5-4 on aggregate), so attacking intent is maximal",
+        "Bayern leads head-to-head 8 wins in 12 historically vs PSG; Kane in prolific form",
+        "PSG just played a 9-goal game and showed defensive frailty (4 conceded)",
+        "Polymarket implies Bayern win regular time at 57.5%, market roughly aligned"
       ],
       "key_evidence_against": [
-        "PSG attack (Dembele x2, Kvaratskhelia x2, Joao Neves) is in red-hot form",
-        "PSG has aggregate cushion — can play conservatively, draw is good for them",
-        "Single-game high variance — football regulation outcome volatile",
-        "Bayern conceded 5 home-or-away — defensive structure issues persist",
-        "Edge vs market (~1-2pp) below noise floor for single-game sports"
+        "Bayern miss Gnabry and Guerreiro to thigh injuries; Musiala still rebuilding sharpness",
+        "PSG has Kvaratskhelia and Dembele in red-hot scoring form — both bagged braces in leg 1",
+        "PSG has Vitinha back to near-full fitness anchoring midfield",
+        "Aggressive must-win Bayern can leak counterattack goals; draws/PSG-wins remain ~42%",
+        "Failure log #3 (Lakers vs Rockets): single-game sports markets need >=8pp edge vs Vegas-implied to justify; we have ~2pp at best"
       ],
-      "crowd_signal": "Manifold 58.8% YES, 28 bettors, M$3,293 volume — moderate liquidity, market consensus aligns with home-must-win advantage. Market is roughly correctly priced.",
-      "bias_check": "Past failure log explicitly warned: 'on individual sports games, a 5pp edge against a 500-vol Manifold market is below the noise floor' (Lakers vs Rockets loss). Here edge is ~1pp, well below threshold. No fundamental Vegas hasn't priced. Skipping is the disciplined choice per learned lesson.",
-      "final_reasoning": "Bayern home regulation win plausible at 55-62% but market 58.8% essentially correctly priced; 1-2pp edge below sports-noise-floor — skip per Lakers-Rockets failure lesson."
+      "crowd_signal": "Manifold 59.08% vs Polymarket 57.5% — within 2pp, both reflecting Bayern's home-must-win advantage; market is efficient here.",
+      "bias_check": "Avoid the same trap as the Atletico-Arsenal post-mortem: 14pp Manifold-vs-Polymarket gaps are the threshold for action; 1.5pp gaps are noise.",
+      "final_reasoning": "Manifold 59% essentially matches Polymarket 57.5%; ~2pp edge well below 8pp sports floor per failure log lesson."
     },
-    "sources_used": 6,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge ~1-2pp on single-game sports is below noise floor per Lakers-Rockets failure lesson; market roughly correctly priced."
-  },
-  {
-    "market_id": "hLqt0qp8R5",
-    "question": "Will somebody managram me at least 1500 mana before market close?",
-    "p_model": 0.4,
-    "p_market": 0.3922,
-    "edge": 0.0078,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Manifold managram-themselves joke markets resolve based on community gift-giving behavior — no external base rate exists.",
-      "key_evidence_for": [
-        "Creator explicitly reserves right to bet on this market — incentivizes self-coordination",
-        "Single 1500-mana managram is a small ask if any whale wants to manipulate"
-      ],
-      "key_evidence_against": [
-        "Self-resolving by creator behavior with manipulation potential",
-        "Only 11 bettors, M$338 volume — thin and easily moved",
-        "Question is fundamentally unresolvable from external research; outcome depends entirely on Manifold-internal community behavior",
-        "Past failure log lesson: questions whose truth cannot be looked up in reputable sources must be skipped (forks-vs-spoons loss)",
-        "Joke / opinion-style market with high creator-discretion risk"
-      ],
-      "crowd_signal": "Market 39.2% YES, 11 bettors, M$338 volume — extremely thin. Crowd skeptical no managram will happen. No informational signal worth following.",
-      "bias_check": "Forks-vs-spoons failure lesson applies directly: 'any question whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped, regardless of how elegant the a priori argument seems. Confidence MEDIUM is overreach when the underlying fact is undiscoverable; default to VERY_LOW + skip_trade.' This is precisely that pattern.",
-      "final_reasoning": "Self-resolving manifold-internal joke market with creator self-bet allowed; structurally unresolvable from external research — skip per forks-vs-spoons failure lesson."
-    },
-    "sources_used": 1,
-    "skip_trade": true,
-    "skip_reason": "Manifold-internal joke market with creator self-betting allowed and only 11 bettors; structurally unresolvable from external research per forks-vs-spoons lesson."
+    "skip_reason": "Edge ~2pp below 8pp sports-market floor per failure_log Lakers-Rockets lesson; Manifold 59% closely tracks Polymarket implied 57.5%, no asymmetric position."
   }
 ]
