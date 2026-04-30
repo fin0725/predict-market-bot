@@ -1,85 +1,34 @@
 [
   {
-    "market_id": "S9lE0syPnd",
-    "question": "Will the price of WTI Crude Oil experience a single-day rise or fall of $7.00 or more before Thursday, April 30?",
-    "p_model": 0.7,
-    "p_market": 0.976,
-    "edge": 0.276,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "WTI single-day moves of >=$7 absolute are historically rare (a few times per year in normal conditions, more frequent during oil shocks). In April 2026 the Iran war and Strait of Hormuz disruption have produced extreme volatility (March 2026 had largest-ever monthly gain), so a $7 move during this specific 9-day window is plausible.",
-      "key_evidence_for": [
-        "Market priced at 97.6% YES on a thin pool (19 bettors, M$1000 liquidity) with a 16.5x volume spike, suggesting strong informed-trader signal that a $7 move has already occurred or is about to.",
-        "April 29 WTI settled at $106.88, up nearly 7% from $99.93 prior close (close-to-close move = $6.95, intraday range likely >$7 given the volatility).",
-        "Brent topped $123 today (April 30) on news US military to brief Trump on Iran action; WTI sympathetic move from $106.88 to $109-110+ already, with 12+ trading hours remaining, leaving real probability today's close-to-close move itself hits $7+.",
-        "Multi-day price action April 22 ($88.82) -> April 24 (~$95-100) -> April 25 ($94.40) -> April 28 ($99.93) -> April 29 ($106.88) -> April 30 ($110+) shows wartime-grade swings that frequently produce $7 days.",
-        "Headlines describe oil 'biggest daily gain since the Russia-Ukraine war,' supporting market interpretation that a qualifying move occurred."
-      ],
-      "key_evidence_against": [
-        "Strict close-to-close reading: April 29 move was $6.95 (settle $99.93 -> $106.88), 5 cents under the $7 threshold; no other day in the April 21-29 window appears to have closed >=$7 absolute.",
-        "Manifold market resolution typically follows literal threshold language; a $6.95 move would resolve NO under strict interpretation.",
-        "Thin market (19 bettors, M$1000 liquidity) traders may be anchoring on 'nearly 7%' headlines without verifying exact dollar threshold.",
-        "No precise resolution language confirms whether intraday range, close-to-close, or cumulative moves count."
-      ],
-      "crowd_signal": "Manifold 97.6% YES strongly says 'this has happened.' Polymarket and oddsmakers have not priced this exact threshold. Reddit r/wallstreetbets and r/oil discussions reference oil's 7% jump but not the exact dollar amount.",
-      "bias_check": "I am close to fading a 97.6% market based on a single 5-cent technicality. Failure log lesson 2026-04-22 (Virginia referendum) explicitly warns: do not fade markets >80% confident without (a) multiple independent disagreeing signals AND (b) a mechanical reason the crowd is miscalibrated. I have only the mechanical reason ($6.95 vs $7); no second corroborating signal. Failure log lesson 2026-04-24 (forks/spoons) also warns against confident edges on resolution-ambiguous questions.",
-      "final_reasoning": "Skip: resolution ambiguous (close-to-close vs intraday vs forward moves on April 30) and 97.6% market may be reading 'nearly 7%' headlines charitably; technically April 29 close-to-close was $6.95 just under threshold but today's continued $3-7 move on Iran war escalation could trigger YES intraday."
-    },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Resolution criterion ambiguous: close-to-close interpretation gives April 29 = $6.95 (NO), but intraday range or April 30's continuing rally on Iran war headlines could push to $7+ (YES). Cannot fade 97.6% market on a 5-cent technicality without a second corroborating signal per failure log."
-  },
-  {
-    "market_id": "OdALhI05O2",
-    "question": "Free Lottery (LHAASO)",
-    "p_model": 0.15,
-    "p_market": 0.15,
-    "edge": 0.0,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Joke/lottery-format Manifold markets where the creator pre-sets probability and resolves to a derived numeric percentage have no discoverable ground truth.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Resolution criterion: market resolves to x% based on highest-energy cosmic ray observed by LHAASO observatory in electronvolts as 10^x; not a binary YES/NO question.",
-        "Only 5 unique bettors and probability sits exactly at the creator's 15% prior, indicating no informed trading.",
-        "Creator's title 'Free Lottery' confirms entertainment/lottery format, not a forecastable proposition."
-      ],
-      "crowd_signal": "Crowd has not engaged (5 bettors, no movement from creator-set 15%).",
-      "bias_check": "Failure log 2026-04-24 (forks/spoons) explicitly says: any question whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped, defaulting to VERY_LOW + skip_trade.",
-      "final_reasoning": "Skip: joke/lottery-format market that resolves to a derived numeric percentage (10^x of LHAASO's highest cosmic-ray energy observation), not a forecastable binary."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Joke/lottery market; resolves to creator-derived numeric percentage from LHAASO cosmic-ray data, not a forecastable binary. Per failure log unresolvable questions default to skip."
-  },
-  {
-    "market_id": "p2zNEhRSOC",
-    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
-    "p_model": 0.52,
-    "p_market": 0.5765,
-    "edge": 0.0565,
+    "market_id": "IL5Igys99z",
+    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
+    "p_model": 0.55,
+    "p_market": 0.5853,
+    "edge": 0.0353,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Home team in a Champions League semifinal second leg following a 1-1 first-leg draw wins in 90 minutes ~50-55% of the time historically; Atletico Madrid under Simeone is a notorious low-block side that produces draws in roughly 25-30% of away CL knockout matches.",
+      "base_rate": "Home team in UCL knockout 2nd leg trailing 5-4 from leg 1 must attack — wins the 2nd-leg match (regular time) roughly 45-55% of the time historically; the must-attack posture cuts both ways (forces goals, but opens defense). Vegas/Polymarket consensus pegs Bayern at ~56-58%.",
       "key_evidence_for": [
-        "Arsenal at home (Emirates) with home advantage worth ~10-15pp in big-six EPL/CL data.",
-        "Arsenal advanced through the Bayern QF and looked sharp vs Atletico in Madrid (Sky Sports rated the 1-1 draw as a fair result with a controversial penalty overturn).",
-        "Atletico just lost the Copa del Rey final to Real Sociedad 10 days ago and was reported tired in the first leg; same fatigue persists into Leg 2."
+        "Bayern home at Allianz Arena, strong UCL knockout home record",
+        "Must attack the tie (5-4 deficit, no away-goals rule), so will create chances",
+        "Kompany has won 2 of last 3 head-to-heads vs Luis Enrique's PSG",
+        "PSG missing Hakimi (hamstring, ruled out for leg 2) — meaningful right-back downgrade",
+        "Bayern scored 4 in Paris despite being away — home boost should add"
       ],
       "key_evidence_against": [
-        "Atletico is one of the strongest defensive sides in Europe; their road CL record under Simeone produces draws or low-scoring losses, not blowouts.",
-        "Tied 1-1 on aggregate gives Atletico an incentive to defend and play for extra time/penalties; that posture historically suppresses Arsenal's chance of a 90-min win.",
-        "Bookmaker market (when available) shows Arsenal closer to 50-55% to win on the night, not 57.6%; the Manifold price likely overweights home-fan sentiment."
+        "PSG just put 5 past Bayern's defense at Parc des Princes — Kvaratskhelia and Dembele both bagged braces",
+        "Bayern still without Gnabry (thigh, ruled out) and Guerreiro (hamstring); Musiala not at top sharpness post-injury",
+        "PSG only need a draw in 90' to progress; will sit deep and counter, which suits Dembele/Kvara on the break",
+        "Single soccer knockout leg = one early goal flips the entire match dynamic",
+        "Draw is a NO in this market (resolution: only Bayern winning resolves YES) — and a draw is fully ~20% on Polymarket"
       ],
-      "crowd_signal": "Bookmaker implied Arsenal-win probability for Leg 2 is roughly 50-55% (drawing implied 25-28%, Atletico 18-22%), close to but slightly below Manifold's 57.6%.",
-      "bias_check": "Failure log 2026-04-25 (Lakers/Rockets) and 2026-04-30 (Atletico Leg 1) warn explicitly: individual sports matches require >=8pp edge for NBA, >=15pp for soccer knockout legs; we have only ~5.6pp edge on NO. Same tie just lost yesterday on a similar 14pp fade. Skip.",
-      "final_reasoning": "Skip: only ~5.6pp edge on NO on a soccer knockout leg, well below the >=15pp threshold the failure log requires; same Arsenal/Atletico tie just produced a loss yesterday on a 14pp fade."
+      "crowd_signal": "Manifold 58.5% YES vs Polymarket devigged ~56.3% YES (58/103). Both sharp markets agree closely; Manifold ~2pp richer on Bayern but well within noise. ~36 unique bettors and 24h vol_spike of 3.9x indicates the market just absorbed the leg 1 result.",
+      "bias_check": "Recent failure log explicitly burned on Atletico vs Arsenal leg 1 (took YES on similar 14pp gap and lost) — lesson was that ANY soccer match needs >=15pp edge AND a concrete fundamental the market hasn't priced. Hakimi out is already in the price. Don't double-count home advantage on top of an already home-favored line.",
+      "final_reasoning": "Manifold (58.5%) ≈ Polymarket-devigged (56.3%) — only ~2-3pp gap, far below the 15pp soccer threshold. No fundamental edge. Skip."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge ~5.6pp on NO is below the >=15pp threshold the failure log requires for individual soccer knockout legs; same tie produced a losing trade yesterday on Leg 1 fading the market."
+    "skip_reason": "edge_too_small (3.5pp on NO) — well below the 15pp threshold the failure log mandates for individual soccer knockout legs. Manifold and Polymarket devigged agree to within ~2pp, and Hakimi's absence is already in the price. No mechanical signal the market has missed."
   }
 ]
