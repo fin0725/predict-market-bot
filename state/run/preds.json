@@ -1,34 +1,32 @@
 [
   {
-    "market_id": "IL5Igys99z",
-    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
-    "p_model": 0.55,
-    "p_market": 0.5853,
-    "edge": 0.0353,
+    "market_id": "cqpLP0PAZn",
+    "question": "Bitcoin $62K in April?",
+    "p_model": 0.005,
+    "p_market": 0.022,
+    "edge": 0.017,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Home team in UCL knockout 2nd leg trailing 5-4 from leg 1 must attack — wins the 2nd-leg match (regular time) roughly 45-55% of the time historically; the must-attack posture cuts both ways (forces goals, but opens defense). Vegas/Polymarket consensus pegs Bayern at ~56-58%.",
+      "base_rate": "Historical base rate for Bitcoin to drop ~18% intraday to a specific price level on any given day is ~0.1-0.5% (a handful of such moves per decade since 2017). Resolution requires a Coinbase 1-min candle high/low touching or breaching $62,000 in April 2026; with ~13 hours left in the month and BTC at ~$76,300, only an extreme black-swan crash can flip this to YES.",
       "key_evidence_for": [
-        "Bayern home at Allianz Arena, strong UCL knockout home record",
-        "Must attack the tie (5-4 deficit, no away-goals rule), so will create chances",
-        "Kompany has won 2 of last 3 head-to-heads vs Luis Enrique's PSG",
-        "PSG missing Hakimi (hamstring, ruled out for leg 2) — meaningful right-back downgrade",
-        "Bayern scored 4 in Paris despite being away — home boost should add"
+        "Crypto markets are 24/7 and have a documented history of flash crashes (e.g. Dec 2025 Binance USD1 pair to $24K, Feb 2026 dip to ~$60K)",
+        "Yahoo article notes BTC values 'moving lower each morning this week' heading into April 30",
+        "Manifold pool is thin (M$1K liquidity, 27 unique bettors) so the 2.2% price could carry small mispricing"
       ],
       "key_evidence_against": [
-        "PSG just put 5 past Bayern's defense at Parc des Princes — Kvaratskhelia and Dembele both bagged braces",
-        "Bayern still without Gnabry (thigh, ruled out) and Guerreiro (hamstring); Musiala not at top sharpness post-injury",
-        "PSG only need a draw in 90' to progress; will sit deep and counter, which suits Dembele/Kvara on the break",
-        "Single soccer knockout leg = one early goal flips the entire match dynamic",
-        "Draw is a NO in this market (resolution: only Bayern winning resolves YES) — and a draw is fully ~20% on Polymarket"
+        "Bitcoin traded $74,000-$78,000 throughout April 2026 (mid-March recovery from Feb $60K low)",
+        "April 2026 was BTC's best April since 2020 (+13.71% MTD per Changelly)",
+        "April 30 spot: $76,316 (Fortune, 8:45 ET) — touching $62K requires ~18.7% intraday crash in <13h",
+        "No headline catalyst in the next 13 hours (Fed meeting already digested, no scheduled macro)",
+        "Lowest April 2026 print reported anywhere is ~$67K early-April; never near $62K"
       ],
-      "crowd_signal": "Manifold 58.5% YES vs Polymarket devigged ~56.3% YES (58/103). Both sharp markets agree closely; Manifold ~2pp richer on Bayern but well within noise. ~36 unique bettors and 24h vol_spike of 3.9x indicates the market just absorbed the leg 1 result.",
-      "bias_check": "Recent failure log explicitly burned on Atletico vs Arsenal leg 1 (took YES on similar 14pp gap and lost) — lesson was that ANY soccer match needs >=15pp edge AND a concrete fundamental the market hasn't priced. Hakimi out is already in the price. Don't double-count home advantage on top of an already home-favored line.",
-      "final_reasoning": "Manifold (58.5%) ≈ Polymarket-devigged (56.3%) — only ~2-3pp gap, far below the 15pp soccer threshold. No fundamental edge. Skip."
+      "crowd_signal": "Manifold 2.2% YES — crowd is highly confident NO. Volume24h M$51 with 13.6x volume spike vs daily average suggests recent trading has reinforced, not challenged, the low YES price. Implied NO 97.8%.",
+      "bias_check": "Am I underweighting tail risk? Recent failure log warns against fading liquid markets at >80% confidence by 50pp without mechanical reason. Here I'd be fading by only ~1.7pp on the NO side, not a contrarian bet — I am AGREEING with the crowd, just slightly more confident. Risk: if a flash crash hits in the next 13h, NO resolves wrong; but Kelly stake on 1.7% edge is tiny and the loss-of-stake outcome is already baked into the M-tiered position size. Bigger concern: thin edge below 4% floor means execute.py will EDGE_FAIL it anyway, so this is functionally a skip.",
+      "final_reasoning": "BTC has traded $74-78K all April; touching $62K in the final 13 hours would require an ~18% black-swan crash. Market correctly prices this near zero — only 1.7pp edge on NO, below the 4% floor."
     },
-    "sources_used": 12,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "edge_too_small (3.5pp on NO) — well below the 15pp threshold the failure log mandates for individual soccer knockout legs. Manifold and Polymarket devigged agree to within ~2pp, and Hakimi's absence is already in the price. No mechanical signal the market has missed."
+    "skip_reason": "Edge of 1.7% on NO side is below the 4% edge floor. The market at 2.2% YES is already correctly priced — agreeing with the crowd's near-certain NO does not produce actionable edge on a tail event with only 13h remaining."
   }
 ]

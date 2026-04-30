@@ -1,27 +1,10 @@
 {
-  "state": "COMPLETED",
-  "run_start": "2026-04-30T12:08:53.087441+00:00",
-  "run_finish": "2026-04-30T12:08:54.081844+00:00",
-  "schema_valid": true,
-  "predictions_processed": 1,
-  "postmortems": {
-    "stubs_pending_at_start": 0,
-    "lessons_received": 0,
-    "lessons_matched": 0,
-    "lessons_orphaned": 0,
-    "stubs_remaining_after": 0
-  },
-  "outcomes": {
-    "PLACED": 0,
-    "BLOCKED": 0,
-    "SKIPPED": 1
-  },
-  "bankroll": 1024.22,
-  "open_positions": 18,
-  "exposure_pct": 86.93932944094045,
-  "notifications": {
-    "summary": "sent",
-    "daily": "already_sent_today_or_failed"
-  },
-  "commit_allowlist_enforced": true
+  "state": "SCHEMA_FAIL",
+  "run_start": "2026-04-30T18:07:32.482979+00:00",
+  "run_finish": "2026-04-30T18:07:32.483265+00:00",
+  "errors": [
+    "preds[0].p_model=0.005 out of range [0.01, 0.99]"
+  ],
+  "execute_ran": false,
+  "marker_released": true
 }
