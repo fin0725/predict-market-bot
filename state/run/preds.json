@@ -1,32 +1,108 @@
 [
   {
-    "market_id": "cqpLP0PAZn",
-    "question": "Bitcoin $62K in April?",
-    "p_model": 0.005,
-    "p_market": 0.022,
-    "edge": 0.017,
+    "market_id": "hEP8h6SnSZ",
+    "question": "NHL Playoffs 2026 1st Round: Will Montreal and Tampa Bay series go to a Game 7?",
+    "p_model": 0.46,
+    "p_market": 0.503,
+    "edge": 0.04,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Historical base rate for Bitcoin to drop ~18% intraday to a specific price level on any given day is ~0.1-0.5% (a handful of such moves per decade since 2017). Resolution requires a Coinbase 1-min candle high/low touching or breaching $62,000 in April 2026; with ~13 hours left in the month and BTC at ~$76,300, only an extreme black-swan crash can flip this to YES.",
+      "base_rate": "P(series goes to G7) = P(trailing team wins G6). NHL home teams in Game 6 facing elimination win ~40-45% historically; Tampa is the trailer, Game 6 is in Montreal (Bell Centre). So base rate for series-goes-to-G7 is ~40-45%.",
       "key_evidence_for": [
-        "Crypto markets are 24/7 and have a documented history of flash crashes (e.g. Dec 2025 Binance USD1 pair to $24K, Feb 2026 dip to ~$60K)",
-        "Yahoo article notes BTC values 'moving lower each morning this week' heading into April 30",
-        "Manifold pool is thin (M$1K liquidity, 27 unique bettors) so the 2.2% price could carry small mispricing"
+        "Montreal won Game 5 in Tampa 3-2 (April 29) — both teams have shown they can win on the road, suggesting close series likely to extend",
+        "Five consecutive 3-2 / one-goal games per CBS — series narrative has been razor-thin",
+        "Polymarket 67.5% MTL-to-advance reverse-engineers to ~46-54% P(MTL wins G6 home), implying P(series→G7) of ~46-54% — bracketing the Manifold price"
       ],
       "key_evidence_against": [
-        "Bitcoin traded $74,000-$78,000 throughout April 2026 (mid-March recovery from Feb $60K low)",
-        "April 2026 was BTC's best April since 2020 (+13.71% MTD per Changelly)",
-        "April 30 spot: $76,316 (Fortune, 8:45 ET) — touching $62K requires ~18.7% intraday crash in <13h",
-        "No headline catalyst in the next 13 hours (Fed meeting already digested, no scheduled macro)",
-        "Lowest April 2026 print reported anywhere is ~$67K early-April; never near $62K"
+        "Montreal up 3-2 with home ice in Game 6 — 'great opportunity' framing per NHL.com",
+        "Lightning veteran-core narrative ('time is running out... show up') signals Tampa morale issue",
+        "Closeout pressure favors leader: NHL teams up 3-2 historically close out at home ~58-62%"
       ],
-      "crowd_signal": "Manifold 2.2% YES — crowd is highly confident NO. Volume24h M$51 with 13.6x volume spike vs daily average suggests recent trading has reinforced, not challenged, the low YES price. Implied NO 97.8%.",
-      "bias_check": "Am I underweighting tail risk? Recent failure log warns against fading liquid markets at >80% confidence by 50pp without mechanical reason. Here I'd be fading by only ~1.7pp on the NO side, not a contrarian bet — I am AGREEING with the crowd, just slightly more confident. Risk: if a flash crash hits in the next 13h, NO resolves wrong; but Kelly stake on 1.7% edge is tiny and the loss-of-stake outcome is already baked into the M-tiered position size. Bigger concern: thin edge below 4% floor means execute.py will EDGE_FAIL it anyway, so this is functionally a skip.",
-      "final_reasoning": "BTC has traded $74-78K all April; touching $62K in the final 13 hours would require an ~18% black-swan crash. Market correctly prices this near zero — only 1.7pp edge on NO, below the 4% floor."
+      "crowd_signal": "Manifold 50.3% YES is essentially a coin flip; pool slightly NO-leaning (NO=1181 vs YES=779). Polymarket prices Montreal advancement at 67.5%, which under standard NHL home/away splits implies P(series→G7) anywhere from 0.46-0.54 depending on how much you discount Montreal's G7 chances in Tampa.",
+      "bias_check": "Recent 2026-04-25 Lakers-Rockets failure: thin-edge sports games against Vegas-implied are below noise floor. Here my 0.46 estimate sits inside the Polymarket-implied 0.46-0.54 range, so the 4pp gap to Manifold 50.3% is well within model uncertainty. Could easily be flipping the wrong way.",
+      "final_reasoning": "Single-game variance + Polymarket-implied range brackets the Manifold price → no actionable edge; skip per Lakers calibration lesson."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge of 1.7% on NO side is below the 4% edge floor. The market at 2.2% YES is already correctly priced — agreeing with the crowd's near-certain NO does not produce actionable edge on a tail event with only 13h remaining."
+    "skip_reason": "P(series→G7) reduces to a single hockey game (TB winning G6 in Montreal). Polymarket 67.5% MTL-to-advance reverse-engineers to ~0.46-0.54 P(series→G7) depending on G7 home-ice value assumed; Manifold 50.3% sits inside that band. 4pp edge is below the 8pp single-game threshold per the 2026-04-25 Lakers-Rockets calibration lesson."
+  },
+  {
+    "market_id": "p2zNEhRSOC",
+    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
+    "p_model": 0.6,
+    "p_market": 0.588,
+    "edge": 0.012,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Two-leg knockout tied 1-1 after the away leg, with the second-leg host advancing in roughly 55-60% of historical UCL semifinal scenarios. Arsenal hosts Leg 2 at Emirates after a 1-1 draw at the Metropolitano on April 29.",
+      "key_evidence_for": [
+        "Polymarket 57.5% Arsenal-to-advance — independent market consensus matches Manifold within 1.3pp",
+        "Arsenal home advantage at Emirates + creative attack kept Atletico to one goal in Madrid",
+        "Atletico carrying fatigue from recent Copa del Rey final loss to Real Sociedad (10 days prior)"
+      ],
+      "key_evidence_against": [
+        "1-1 away draw means Atletico has the away-goal advantage in legacy UEFA-style scoring (now abolished — extra time/penalties decide ties), so Arsenal can't draw 0-0 without going to ET",
+        "Atletico defensive setup blunted Arsenal in Madrid — same approach at Emirates could force ET where outcome variance is enormous",
+        "Manifold question wording ambiguous — could resolve on leg 2 result OR aggregate advancement; resolution criterion not visible from market metadata"
+      ],
+      "crowd_signal": "Manifold 58.8% YES (presumed Arsenal) ≈ Polymarket 57.5% Arsenal-to-advance. Two independent prediction markets agreeing tightly is strong signal that the consensus is well-priced.",
+      "bias_check": "2026-04-30 Atletico-Arsenal Leg 1 failure: took YES on Atletico at +14pp edge, lost on a 1-1 draw. Lesson explicitly: single soccer leg/aggregate variance requires >=15pp edge AND a concrete fundamental the market hasn't absorbed. Here I have neither — 1.3pp gap and no info edge over Polymarket.",
+      "final_reasoning": "Manifold 58.8% effectively ties Polymarket 57.5%; no edge to fade and Leg 1 calibration lesson explicitly bars sub-15pp soccer-leg trades."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Manifold 58.8% YES sits within 1.3pp of Polymarket Arsenal-to-advance at 57.5%. No information edge; well below 2026-04-30 Atletico-Arsenal Leg 1 lesson threshold of >=15pp for single-soccer-leg trades. Question wording ambiguity (leg result vs aggregate) compounds the case for skipping."
+  },
+  {
+    "market_id": "zy0q2pUtpZ",
+    "question": "Will Ukraine gain more territory than it loses in April 2026, according to pro-Ukraine mappers?",
+    "p_model": 0.35,
+    "p_market": 0.4483,
+    "edge": 0.1,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Throughout 2025-2026 Russia has consistently posted small monthly net territorial gains (avg ~150 sqmi/month per ISW data showing 1,768 sqmi captured Apr 2025-Apr 2026). Months in which Ukraine net-gained territory have been the exception, not the rule.",
+      "key_evidence_for": [
+        "April 21-28 alone DeepState logged Russian advances at ≥10 settlements (Hryshyne, Novooleksandrivka, Rodynske, Synkivka, Petropavlivka, Kostiantynivka, Pokrovsk, Myrnohrad, Berestok, Myrne)",
+        "Multiple ISW 'Russian Offensive Campaign Assessments' through April 2026 — framing emphasizes Russia on the offensive, not Ukraine",
+        "Russia Matters War Report Cards (April 1, 8, 15, 22, 29) show no major April Ukrainian counteroffensive headline"
+      ],
+      "key_evidence_against": [
+        "One ISW-data analysis cited net Russian *loss* of 26 sqmi for March 31-April 28 — this would resolve YES if 'pro-Ukraine mappers' is read as ISW",
+        "Mick Ryan's 'Scales Begin to Tip: Ukraine's New Strategic Momentum 2026' (Apr 21) argues qualitative momentum shift",
+        "Resolution methodology uncertainty: 'pro-Ukraine mappers' could mean DeepState (which highlights Russian advances daily) OR ISW analysis (showing net loss); two reasonable interpretations point opposite ways"
+      ],
+      "crowd_signal": "Manifold 44.8% YES with 22 unique bettors — the closest to a liquid market in this scan. Crowd leans NO but only mildly, suggesting traders also see the resolution-methodology ambiguity.",
+      "bias_check": "2026-04-22 Virginia Redistricting failure: don't take >40pp fades on liquid political markets without (a) multiple independent sources contradicting AND (b) a mechanical reason for crowd error. Here I have multiple Russian-advance sources but the resolution criterion itself is ambiguous, which is exactly the kind of 'crowd knows the resolution criterion the model doesn't' setup from the Forks lesson.",
+      "final_reasoning": "Strong directional signal toward NO from DeepState daily updates, but 'pro-Ukraine mappers' resolution criterion is ambiguous and could flip the answer; skip rather than fade."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Resolution methodology ambiguous: 'pro-Ukraine mappers' could mean DeepState (April 21-28 alone logged Russian advances at 10+ settlements → NO resolution) OR ISW analysis (which estimated net Russian loss of 26 sqmi for the period → YES resolution). Conflicting authoritative sources point opposite directions; skip per Forks lesson on creator-judgment-resolved questions."
+  },
+  {
+    "market_id": "Cu662CORlh",
+    "question": "Red vs. Blue button (Free Mana, resolves N/A)",
+    "p_model": 0.5,
+    "p_market": 0.5011,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Question text explicitly says 'resolves N/A' — by design no YES/NO outcome, only mana refund.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Question literally states 'resolves N/A' in the title — structurally unresolvable for trading purposes"
+      ],
+      "crowd_signal": "Pool symmetric (NO=1002, YES=998), 12 bettors — consistent with a free-mana joke market with no informational content.",
+      "bias_check": "do_not_trade.is_structural_reason() regex covers 'resolves N/A' — backstop in execute.py would block this anyway, but I'm flagging it explicitly so it lands in the persistent block-list.",
+      "final_reasoning": "Free-mana joke market that resolves N/A by design — structural skip, add to do_not_trade."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Question text explicitly says 'resolves N/A' — structural unresolvable per do_not_trade classifier. No research warranted; should be added to persistent block list."
   }
 ]

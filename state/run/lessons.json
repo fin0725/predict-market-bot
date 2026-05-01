@@ -1,0 +1,12 @@
+[
+  {
+    "market_id": "QgsNNzSRE0",
+    "date": "2026-05-01",
+    "question": "Will OpenAI release a super-app combining ChatGPT, Codex, and Atlass apps, before May 1 2026?",
+    "predicted": 0.55,
+    "outcome": 0,
+    "loss": 5.0,
+    "category": "overconfidence",
+    "lesson": "Took YES at p_model=0.55 against a 16.2% market on a strict-criterion question ('not merely bundle them as separate components') resolved NO. Three compounding errors: (1) over-weighted mid-tier AI-SEO blogs (happycapyguide, zenvanriel, quasa.io) as if they were OpenAI press confirmations — when the strongest sources for a 'unified launch' claim are second-tier aggregators rather than the company's own announcement, that asymmetric source quality is itself a tell that no formal SuperApp SKU exists; (2) misread the Codex Mac app's added features (ChatGPT integration + Atlas browser + image gen) as evidence of a unified product, when in fact it was Codex absorbing capabilities — the bias_check flagged this exact ambiguity but the model didn't downgrade confidence; (3) on a strict-resolution criterion question (single named integrated product) with a market 39pp below the model, the market is integrating creator-judgment about what counts as 'super-app' that the model lacks visibility into. Takeaway: when a market's required interpretation is strict ('not merely bundle them') AND the model's evidence comes from SEO/aggregator blogs rather than first-party announcements AND the price gap exceeds 25pp, treat the gap as evidence the crowd has read the resolution criterion correctly and the model has not. Drop to LOW or VERY_LOW + skip_trade unless OpenAI's own newsroom or a major outlet confirms a single-product launch by name."
+  }
+]
