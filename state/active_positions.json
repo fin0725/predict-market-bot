@@ -108,5 +108,15 @@
     "p_model_at_entry": 0.02,
     "entered_at": "2026-04-29T06:40:37.857438+00:00",
     "expires_at": ""
+  },
+  "yq9hpgsgsU": {
+    "market_id": "yq9hpgsgsU",
+    "question": "Will pro-independence parties win a majority of seats at the 2026 Welsh election?",
+    "side": "NO",
+    "entry_price": 0.7151460440180987,
+    "size": 51.21,
+    "p_model_at_entry": 0.32,
+    "entered_at": "2026-05-01T18:12:30.868029+00:00",
+    "expires_at": ""
   }
 }

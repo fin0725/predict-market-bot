@@ -2,9 +2,9 @@
   {
     "market_id": "zEqy2lAyhE",
     "question": "Anglo American & Teck Resources merge by May 1, 2026?",
-    "p_model": 0.005,
+    "p_model": 0.01,
     "p_market": 0.0102,
-    "edge": 0.005,
+    "edge": 0.0002,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
