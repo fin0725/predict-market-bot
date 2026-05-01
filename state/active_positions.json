@@ -39,16 +39,6 @@
     "entered_at": "2026-04-18T08:07:07.150837+00:00",
     "expires_at": ""
   },
-  "QsQUZ22Z28": {
-    "market_id": "QsQUZ22Z28",
-    "question": "Will Trump attempt to fire Jerome Powell before May 2026?",
-    "side": "YES",
-    "entry_price": 0.14353071539531378,
-    "size": 24.66,
-    "p_model_at_entry": 0.22,
-    "entered_at": "2026-04-18T12:32:37.466178+00:00",
-    "expires_at": ""
-  },
   "NLPzcQ2Cy9": {
     "market_id": "NLPzcQ2Cy9",
     "question": "Will the US strike Yemen by April 30, 2026?",
@@ -67,26 +57,6 @@
     "size": 55.25,
     "p_model_at_entry": 0.19,
     "entered_at": "2026-04-19T06:15:54.629952+00:00",
-    "expires_at": ""
-  },
-  "l5ttgczEut": {
-    "market_id": "l5ttgczEut",
-    "question": "Will US average gas price reach $4.300 in April, 2026?",
-    "side": "NO",
-    "entry_price": 0.08159745471076382,
-    "size": 55.25,
-    "p_model_at_entry": 0.025,
-    "entered_at": "2026-04-20T00:26:12.624274+00:00",
-    "expires_at": ""
-  },
-  "5ztuCIqnuL": {
-    "market_id": "5ztuCIqnuL",
-    "question": "Bitcoin 60000\u20ac at the end of april?",
-    "side": "YES",
-    "entry_price": 0.6706517888433688,
-    "size": 49.78,
-    "p_model_at_entry": 0.73,
-    "entered_at": "2026-04-20T00:26:13.161964+00:00",
     "expires_at": ""
   },
   "5lCp68nI9Q": {
@@ -119,16 +89,6 @@
     "entered_at": "2026-04-25T00:18:24.684841+00:00",
     "expires_at": ""
   },
-  "S9ynE25Uz0": {
-    "market_id": "S9ynE25Uz0",
-    "question": "Will the WTI Crude Oil Spot Price be above $88 on April 30, 2026?",
-    "side": "YES",
-    "entry_price": 0.7847706046710565,
-    "size": 51.21,
-    "p_model_at_entry": 0.87,
-    "entered_at": "2026-04-25T00:18:30.385344+00:00",
-    "expires_at": ""
-  },
   "EsEQPPlNLR": {
     "market_id": "EsEQPPlNLR",
     "question": "Will Google release a Gemini version > 3.1 before May 2026?",
@@ -137,16 +97,6 @@
     "size": 51.21,
     "p_model_at_entry": 0.07,
     "entered_at": "2026-04-25T00:18:31.968010+00:00",
-    "expires_at": ""
-  },
-  "sO82POICOd": {
-    "market_id": "sO82POICOd",
-    "question": "Will Mojtaba Khamenei be first shown alive on video between April 1st and May 1, 2026?",
-    "side": "NO",
-    "entry_price": 0.1637302444497669,
-    "size": 51.21,
-    "p_model_at_entry": 0.08,
-    "entered_at": "2026-04-26T00:15:55.715108+00:00",
     "expires_at": ""
   },
   "IuOpLtLgNU": {

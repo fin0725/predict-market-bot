@@ -1,12 +1,22 @@
 [
   {
-    "market_id": "QgsNNzSRE0",
+    "market_id": "QsQUZ22Z28",
     "date": "2026-05-01",
-    "question": "Will OpenAI release a super-app combining ChatGPT, Codex, and Atlass apps, before May 1 2026?",
-    "predicted": 0.55,
+    "question": "Will Trump attempt to fire Jerome Powell before May 2026?",
+    "predicted": 0.22,
     "outcome": 0,
     "loss": 5.0,
-    "category": "overconfidence",
-    "lesson": "Took YES at p_model=0.55 against a 16.2% market on a strict-criterion question ('not merely bundle them as separate components') resolved NO. Three compounding errors: (1) over-weighted mid-tier AI-SEO blogs (happycapyguide, zenvanriel, quasa.io) as if they were OpenAI press confirmations — when the strongest sources for a 'unified launch' claim are second-tier aggregators rather than the company's own announcement, that asymmetric source quality is itself a tell that no formal SuperApp SKU exists; (2) misread the Codex Mac app's added features (ChatGPT integration + Atlas browser + image gen) as evidence of a unified product, when in fact it was Codex absorbing capabilities — the bias_check flagged this exact ambiguity but the model didn't downgrade confidence; (3) on a strict-resolution criterion question (single named integrated product) with a market 39pp below the model, the market is integrating creator-judgment about what counts as 'super-app' that the model lacks visibility into. Takeaway: when a market's required interpretation is strict ('not merely bundle them') AND the model's evidence comes from SEO/aggregator blogs rather than first-party announcements AND the price gap exceeds 25pp, treat the gap as evidence the crowd has read the resolution criterion correctly and the model has not. Drop to LOW or VERY_LOW + skip_trade unless OpenAI's own newsroom or a major outlet confirms a single-product launch by name."
+    "category": "bad_prediction",
+    "lesson": "Took YES at p_model=0.22 against a 14.4% market on a low-base-rate institutional-action question, anchored on Trump's April-15 threat and self-imposed May-15 deadline. Powell was not fired and the market resolved NO. Two compounding errors: (1) treated political rhetoric and a self-set deadline as commitment devices when they are typically negotiating leverage — Trump's stated deadlines (border emergency, China tariff timelines, NATO ultimatums) historically slip or get walked back; (2) underweighted the market's own pricing as already reflecting both the never-happened-before base rate AND the institutional friction (SCOTUS Humphrey's Executor, counsel pushback, market reaction risk). When a liquid market is below 15% on an extreme-institutional-action question (firing Fed chair, invoking Insurrection Act, declaring martial law), it is integrating both base rate and friction; absent concrete operational signals (named replacement candidate, leaked draft order, counsel terminations, formal procedural moves), cap edge at ~3-5pp on the YES side. Threats on Truth Social and self-imposed deadlines do not justify a 7-8pp YES bet on questions of this magnitude. Default to LOW confidence on 'will [politician] do extreme institutional action' markets unless there are operational receipts the market hasn't seen."
+  },
+  {
+    "market_id": "l5ttgczEut",
+    "date": "2026-05-01",
+    "question": "Will US average gas price reach $4.300 in April, 2026?",
+    "predicted": 0.025,
+    "outcome": 1,
+    "loss": 55.0,
+    "category": "bad_prediction",
+    "lesson": "Took NO at p_model=0.025 against an 8.16% market on a short-window commodity strike; gas reached $4.30 and the market resolved YES. The original reasoning was lost (row was backfilled from trades.jsonl on 2026-04-20), so the only generalizable signal here is the structural failure: pricing 2.5% on an event the market priced at 8.16% is a 3.3x model-vs-market gap on a 30-day commodity strike. On commodity-price strikes (gas, oil, gold, electricity) the short-window outcome is dominated by path-dependent shocks the model cannot enumerate — OPEC+ surprise cuts, Iran/Israel/Houthi escalation, Gulf refinery outages, Atlantic hurricane disruptions, sanctions deadlines, summer-driving demand spikes. When the model sits at <3% on a strike the market is pricing at >8%, the crowd almost certainly has supply/demand or geopolitical signal the model has not absorbed. Lesson: short-window (<60d) commodity-strike markets default to confidence VERY_LOW + skip_trade unless the model can name (a) the specific calendar catalyst within the resolution window AND (b) a concrete supply/demand mechanic. Also: never log a trade row without simultaneously persisting the reasoning, so future post-mortems aren't reduced to structural inference. (execute.py now calls log_prediction() deterministically — guardrail in place since 2026-04-20.)"
   }
 ]

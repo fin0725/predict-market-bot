@@ -1,31 +1,44 @@
 [
   {
-    "market_id": "QgsNNzSRE0",
-    "question": "Will OpenAI release a super-app combining ChatGPT, Codex, and Atlass apps, before May 1 2026?",
-    "predicted": 0.55,
-    "p_market_at_pred": 0.162,
+    "market_id": "QsQUZ22Z28",
+    "question": "Will Trump attempt to fire Jerome Powell before May 2026?",
+    "predicted": 0.22,
+    "p_market_at_pred": 0.144,
     "actual": 0,
-    "delta": 0.55,
+    "delta": 0.22,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Big-tech 'super-app' consolidation launches historically telegraphed weeks in advance. Criterion requires a single integrated interface, not multi-product bundle.",
+      "base_rate": "No Fed chair has ever been fired; but Trump explicitly threatened it on April 15 with May 15 deadline \u2014 probability elevated to 20-30%.",
       "key_evidence_for": [
-        "Multiple sources report OpenAI launched a unified desktop super-app on April 6, 2026, merging ChatGPT 5.5 + Codex + Atlas (happycapyguide, zenvanriel, quasa.io)",
-        "April 16, 2026: Codex Mac app update consolidates ChatGPT integration + Atlas in-app browser + image gen into one interface (Adam Holter, 9to5Mac)",
-        "March 20 MacRumors: OpenAI CEO Fidji Simo publicly committed to stopping fragmentation \u2014 aligned with an actual unified release",
-        "Codex app already at 2M+ weekly users by March 2026 \u2014 shipping velocity supports consolidation"
+        "NPR/CNN/CNBC/NYT/Al Jazeera/Politico/Reuters all confirm Trump threatened firing on April 15",
+        "Trump set May 15 resignation deadline \u2014 formal ultimatum issued",
+        "Pattern of escalating rhetoric suggests action imminent"
       ],
       "key_evidence_against": [
-        "Strongest sources for 'single-interface unified launch' are mid-tier AI-SEO blogs, not OpenAI's own press release",
-        "Market creator's criterion is strict: 'not merely bundle them as separate components'",
-        "9to5Mac framing ('Codex app adds three key features beyond agentic coding') reads as Codex absorbing capabilities rather than a new product named SuperApp \u2014 resolution could go either way",
-        "ChatGPT mobile/web still exists separately"
+        "Trump set May 15 deadline suggesting he plans to wait, not act before April 30",
+        "SCOTUS precedent may deter formal firing",
+        "White House counsel likely advising caution",
+        "Financial market volatility could deter escalation"
       ],
-      "crowd_signal": "Market at 16.2% \u2014 traders appear to be waiting for a specific OpenAI-branded 'SuperApp' SKU that may not appear; one Manifold trader estimated 22%",
-      "bias_check": "I may be over-counting low-credibility SEO sources. If creator resolves by strict 'single named product' test, YES may fail. Setting p_model to 0.55 rather than 0.75 to account for resolution uncertainty.",
-      "final_reasoning": "Real April-6 and April-16 unified-app launches are well attested \u2014 market looks mispriced even under a moderately strict reading of the criteria."
+      "crowd_signal": "Market at 14.4% with vol_spike 7.8x \u2014 traders reacted to news but may be underpricing Trump impulsivity.",
+      "bias_check": "I may underweight Trump sticking to his own May 15 deadline; he typically follows through on stated timelines when he gives them.",
+      "final_reasoning": "Trump formally threatened to fire Powell by May 15 \u2014 impulsive action before April 30 is possible but deadline-setting suggests 22% probability."
     },
-    "queued_at": "2026-05-01T00:08:11.735756+00:00"
+    "queued_at": "2026-05-01T06:34:35.105008+00:00"
+  },
+  {
+    "market_id": "l5ttgczEut",
+    "question": "Will US average gas price reach $4.300 in April, 2026?",
+    "predicted": 0.025,
+    "p_market_at_pred": 0.0816,
+    "actual": 1,
+    "delta": 0.975,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "backfilled_note": "Row reconstructed 2026-04-20 from trades.jsonl after discovering execute.py wasn't logging predictions when Claude skipped log_prediction. Fields are accurate (from trade row); reasoning was lost."
+    },
+    "queued_at": "2026-05-01T06:34:35.470236+00:00"
   }
 ]
