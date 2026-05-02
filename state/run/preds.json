@@ -1,125 +1,60 @@
 [
   {
-    "market_id": "zEqy2lAyhE",
-    "question": "Anglo American & Teck Resources merge by May 1, 2026?",
-    "p_model": 0.01,
-    "p_market": 0.0102,
-    "edge": 0.0002,
+    "market_id": "hEP8h6SnSZ",
+    "question": "NHL Playoffs 2026 1st Round: Will Montreal and Tampa Bay series go to a Game 7?",
+    "p_model": 0.40,
+    "p_market": 0.53,
+    "edge": 0.13,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Cross-border mining mergers of this size (~$53B all-share deal) historically take 12-18 months from announcement to legal completion; <5% close in <8 months.",
+      "base_rate": "Historically, when an NHL playoff team leads 3-2 and plays Game 6 at home, they close out the series in Game 6 about 60-65% of the time, so the base rate for Game 7 occurring (= Tampa wins Game 6 in Montreal) is ~35-40%.",
       "key_evidence_for": [
-        "Shareholders approved merger on Sep-12-2025",
-        "Government of Canada cleared the deal under Investment Canada Act on April 25, 2026",
-        "All other major announced milestones suggest deal is progressing"
+        "Manifold market priced at 53% YES, suggesting the crowd sees Tampa winning Game 6 as more likely than the historical base rate would suggest",
+        "Tampa Bay is a battle-tested team facing elimination, which historically correlates with elevated effort/performance",
+        "Series has been extremely tight: four of five games decided in OT or by one goal, indicating teams are evenly matched"
       ],
       "key_evidence_against": [
-        "Final regulatory approvals from China and South Korea are publicly anticipated between September 2026 and March 2027",
-        "Resolution criteria require legal completion, not announcement or shareholder approval",
-        "Today is 2026-05-01; deadline 11:59pm ET 2026-05-01 leaves <12 hours and no path to closing",
-        "Companies' own communications target 12-18 month closing window from Sep-2025, i.e. Sep-2026 to Mar-2027",
-        "Market is correctly priced at 1.0% YES"
+        "Montreal leads 3-2 and is playing Game 6 at Bell Centre, one of the loudest playoff environments in hockey",
+        "Vegas-implied probability for Tampa pre-game was ~40-43%, well below the 53% Manifold price",
+        "Montreal has a power play to start the second period after Guentzel high-stick at end of P1, potential momentum"
       ],
-      "crowd_signal": "Manifold market at 1.02% YES with 17 bettors and M$13.9k volume, anomaly-flagged for extreme probability — crowd has correctly identified structural impossibility.",
-      "bias_check": "No fade is being attempted; model agrees with market direction. Only risk would be confusing 'shareholder approval' with 'legal completion' but resolution criteria are explicit.",
-      "final_reasoning": "Structurally impossible to close by deadline (China/Korea approvals expected Sep-2026 to Mar-2027); skipping because NO edge is only 0.5pp, well below the 4pp floor."
+      "crowd_signal": "Manifold at 53% YES is materially above the historical base rate (~35-40%) and pre-game Vegas-implied (~40%). The 13pp gap suggests Manifold has integrated live in-game information I cannot access — for example, a Tampa shot/possession advantage in the still-ongoing Game 6 — that I would need to see to fade.",
+      "bias_check": "Two compounding red flags: (1) the game is LIVE and in progress (P2 just starting at scan time), so any market price reflects information I have less of than the crowd, not more; (2) per failure log (Atletico-Arsenal, Lakers-Rockets), single-game sports markets with <15pp edge against a reasonable-looking line are below the noise floor for a binary high-variance event. Even if my historical-base-rate prior of 35-40% is correct, fading a live in-game market is exactly the asymmetric-information setup I should not take.",
+      "final_reasoning": "Live in-progress Game 6 means market sees data I can't; per failure log, single-event sports markets need >=8pp edge AND a concrete fundamental Vegas hasn't priced — neither condition is met cleanly here, so skip rather than fade a live market."
     },
-    "sources_used": 8,
+    "sources_used": 15,
     "skip_trade": true,
-    "skip_reason": "EDGE_TOO_SMALL: structurally certain NO but market already prices this at 99%, leaving only ~0.5pp of edge — below the 4pp execution threshold."
+    "skip_reason": "Game 6 is currently in progress (0-0 after P1 at scan time). Manifold can integrate live possession/shot data faster than my research, so any apparent edge against the live price is asymmetric-information against me, not for me. Per failure log, single-game sports markets default to LOW/VERY_LOW with no trade absent a concrete fundamental the live market hasn't seen."
   },
   {
-    "market_id": "IL5Igys99z",
-    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
-    "p_model": 0.575,
-    "p_market": 0.5554,
-    "edge": 0.02,
+    "market_id": "PIUt9ZNlqN",
+    "question": "Will \"The Devil Wears Prada 2\" gross  greater than $102.5M in its domestic opening weekend?",
+    "p_model": 0.18,
+    "p_market": 0.118,
+    "edge": 0.062,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "In two-legged Champions League knockouts, the team trailing on aggregate at home wins the second leg in regular time roughly 45-55% of the time; Bayern at home vs a PSG team up 1 goal sits in this range.",
+      "base_rate": "Most professional box-office tracking services have Devil Wears Prada 2 opening at $75M-$95M domestically (Deadline: $75-80M, Goldderby: $85M, Variety: ~$80-85M). BoxOffice Pro is the bullish outlier at $95-105M. The $102.5M threshold sits at the upper-edge of the bullish range and well above most base cases. Historically, ~15-25% of films exceed bullish-end tracking by 7%+, and ~5-10% hit a true cultural-event multiplier.",
       "key_evidence_for": [
-        "Bayern at home (Allianz Arena) historically a fortress, especially in must-attack scenarios",
-        "Bayern needs to push for goals to overturn 5-4 aggregate deficit, which often produces decisive results either way",
-        "PSG missing Hakimi (hamstring tear from leg 1) — significant attacking outlet gone",
-        "Polymarket consensus has Bayern at 57.5% to win in regular time, suggesting Manifold's 55.5% slightly underprices Bayern"
+        "Reported $10M in previews (per Variety) is a strong cultural-event signal — proportional to Wicked ($19M previews → $114M opening)",
+        "20-year-nostalgia legacy IP with the original cast (Streep/Hathaway/Blunt) returning, similar female-skew demographic to Barbie/Wicked which both massively over-performed tracking",
+        "International is already $40M+ across 45 markets in two days — domestic strength typically correlates",
+        "BoxOffice Pro range top of $105M would clear the threshold by a thin margin"
       ],
       "key_evidence_against": [
-        "PSG won 5-4 at Parc des Princes — they have momentum and away-goal psychological edge",
-        "Bayern's own injury list: Gnabry, Guerreiro, others; Kompany suspended for the leg",
-        "Drawing or losing for PSG is enough to advance, so PSG can play efficient counter-attacking football",
-        "Single soccer match has high outcome variance"
+        "Most credentialed tracking (Deadline, Variety, Goldderby) sits at $75-90M, well below the $102.5M strike — the film would need to outperform median tracking by ~15-30%",
+        "Manifold market is thin: only 5 unique bettors, $1.7K volume — pricing may be noisy in either direction but is also low-conviction",
+        "Resolution is on a strict numeric threshold ($102.5M); even a strong $98M opening (which would be a major hit) resolves NO",
+        "Wednesday/Thursday final-day tracking and weather data may already have moved private projections — Manifold's 11.8% may reflect that signal"
       ],
-      "crowd_signal": "Manifold 55.5% YES with M$5.3k volume and 47 bettors. Polymarket 57.5%. Both prediction markets agree Bayern is a slight favorite. Convergent crowd signal across two venues.",
-      "bias_check": "Failure log lesson 2026-04-30 (Atletico-Arsenal leg 1, lost YES at 14pp Vegas-vs-Manifold gap) and 2026-04-25 (Lakers-Rockets, 5pp insufficient on single sports game) both warn: do not trade single-game soccer with <8pp edge. This is 2pp.",
-      "final_reasoning": "Polymarket consensus and Manifold within 2pp; soccer single-game variance plus failure-log lesson on <8pp sports edges → skip."
+      "crowd_signal": "Manifold at 11.8% YES is broadly aligned with the implied probability from professional tracking — a ~1-in-9 chance of clearing the $102.5M threshold matches the BoxOffice Pro outlier scenario weighted against the consensus base case. The price is reasonable but thin.",
+      "bias_check": "Risk of double-counting cultural-event nostalgia: I'm anchoring the upside scenario on Wicked/Barbie analogs, but those films had broader four-quadrant appeal than a fashion-comedy sequel. Risk of underweighting friction: a $102.5M strike requires not just 'strong opening' but 'top-of-tracking' opening, which is rare. Also: per failure log gas-strike lesson, short-window commodity-style strikes default to VERY_LOW + skip_trade unless I can name a specific catalyst the market hasn't priced — I cannot.",
+      "final_reasoning": "Threshold sits at the upper edge of bullish tracking; thin Manifold liquidity (5 bettors); per failure log, short-window single-event strike markets default to skip absent a specific catalyst the market has missed."
     },
-    "sources_used": 11,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "EDGE_TOO_SMALL: 2pp edge on a single soccer match, well below the 8pp threshold codified in the failure_log lesson on individual sports games."
-  },
-  {
-    "market_id": "yq9hpgsgsU",
-    "question": "Will pro-independence parties win a majority of seats at the 2026 Welsh election?",
-    "p_model": 0.32,
-    "p_market": 0.7151,
-    "edge": 0.395,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "First-time-ever event: pro-independence majority in the Senedd has never occurred. Plaid Cymru's historical seat ceiling has been ~13-17 seats in the 60-seat chamber; the new 96-seat D'Hondt PR system is untested.",
-      "key_evidence_for": [
-        "First YouGov MRP earlier in cycle projected Plaid 43 + Greens 10 = 53 seats (clear majority)",
-        "Plaid Cymru has been polling first or tied-first for months",
-        "Welsh Greens officially support independence, giving a coalition path",
-        "Late polling momentum can swing 5-10pp in final week"
-      ],
-      "key_evidence_against": [
-        "Most recent YouGov MRP (Apr 6-15, 2026) central projection: Plaid 36 + Greens 7 = 43 seats — six SHORT of the 49-seat majority",
-        "Same MRP shows Reform UK leading with 37 seats (Reform is anti-independence)",
-        "PollCheck 5-poll moving average (Apr 28): Plaid 28.2%, Reform 27.2% — tied race, not Plaid blowout",
-        "Only 11% of Welsh adults support full independence; only 21% of likely Plaid voters do",
-        "Coalition math: Plaid+Labour majority in 47% of model simulations, but Labour is NOT pro-independence",
-        "Welsh Greens leader publicly stated party will not push independence this cycle — meaningful classification ambiguity (~85% qualify per market commenter)",
-        "Trend over the campaign has been Reform UK eroding Plaid's lead, not Plaid consolidating"
-      ],
-      "crowd_signal": "Manifold at 71.5% YES with 22 bettors, M$4.2k volume, vol_spike 4.2x. Looks anchored on the FIRST YouGov MRP (53 seats) and has not fully repriced after the second MRP showed 43 seats. Thin liquidity supports staleness hypothesis.",
-      "bias_check": "Failure log warns: (a) 2026-04-22 Virginia referendum NO at 0.37 vs 0.89 market, lost — fading >80% political markets is dangerous; (b) 2026-04-26 Uar Bernard NO at 0.35 vs 0.71 market, lost — cap edge at ~5pp on >70% consensus markets unless hard mechanical evidence. Mitigant here: latest YouGov MRP IS hard mechanical evidence (14k+ respondents, central projection 6 seats short of majority), and market is at 71.5% not 80%+.",
-      "final_reasoning": "Latest YouGov MRP shows pro-independence coalition six seats short of majority and Reform leading; market appears anchored on stale first MRP. Taking NO at LOW confidence to respect political volatility."
-    },
-    "sources_used": 14,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "p2zNEhRSOC",
-    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
-    "p_model": 0.575,
-    "p_market": 0.5795,
-    "edge": 0.005,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Home team in a tied-aggregate Champions League knockout wins the second leg in regular time ~50-58% of the time; Arsenal at the Emirates after a 1-1 draw in Madrid sits in this range.",
-      "key_evidence_for": [
-        "Arsenal at home (Emirates), unbeaten in this UCL campaign per match preview",
-        "Arsenal's home form 1.67 PPG, defensively strong (Saliba/Gabriel partnership)",
-        "Atletico's away record in Europe poor (0.6 PPG), with multiple absences (Giménez, Barrios, González)",
-        "1-1 leg 1 means Arsenal needs only to win to advance outright in regular time"
-      ],
-      "key_evidence_against": [
-        "Atletico under Simeone famously absorbs pressure and forces draws/extra time",
-        "Single soccer matches have high outcome variance, especially knockout legs",
-        "Atletico had VAR-overturned penalty in leg 1 — they're carrying grievance and tactical adjustments",
-        "Arsenal's recent attack has had penalty-conversion luck more than open play dominance"
-      ],
-      "crowd_signal": "Manifold 57.95% YES; Polymarket 57.5% YES. Two independent prediction markets within 0.5pp of each other — convergent consensus that Arsenal is a moderate favorite.",
-      "bias_check": "Failure log 2026-04-30 explicitly warns about the EXACT prior leg of this tie: model went YES at 0.50 on Atletico (leg 1 home) vs Manifold 0.386 and lost. The lesson is to require >=15pp edge on soccer matches AND a concrete fundamental. Edge here is 0.5pp.",
-      "final_reasoning": "Polymarket and Manifold within 0.5pp; below the 8-15pp soccer-edge threshold codified in failure_log; skip per the locked-in lesson."
-    },
-    "sources_used": 14,
-    "skip_trade": true,
-    "skip_reason": "EDGE_TOO_SMALL: 0.5pp edge on a single soccer match. Polymarket and Manifold are in agreement; no exploitable gap. Soccer-edge floor is 8pp+ per failure_log."
+    "skip_reason": "Thin Manifold market (5 bettors, $1.7K volume) on a short-window single-event strike at the upper edge of credentialed tracking. Per failure log gas-commodity-strike lesson, default to VERY_LOW + skip_trade unless I can name a specific catalyst the market hasn't already integrated. The $10M previews signal is real but not concrete-enough fundamental to fade an otherwise-reasonable 11.8% price."
   }
 ]

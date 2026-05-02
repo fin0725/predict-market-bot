@@ -55,13 +55,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-29T18:35:31.177219+00:00"
   },
-  "6pO2AZERcP": {
-    "reason": "Ambiguous resolution timing \u2014 market closes May 1 with bill mid-vote in House; bill cannot become law within 48h close window, and creator's resolution rule for unresolved-at-close is unclear.",
-    "skip_type": "structural",
-    "until": "2026-05-01T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-04-30T00:21:42.242615+00:00"
-  },
   "zy0q2pUtpZ": {
     "reason": "Resolution methodology ambiguous: 'pro-Ukraine mappers' could mean DeepState (April 21-28 alone logged Russian advances at 10+ settlements \u2192 NO resolution) OR ISW analysis (which estimated net Russian loss of 26 sqmi for the period \u2192 YES resolution). Conflicting authoritative sources point opposite directions; skip per Forks lesson on creator-judgment-resolved questions.",
     "skip_type": "structural",
