@@ -29,16 +29,6 @@
     "entered_at": "2026-04-18T08:07:05.055825+00:00",
     "expires_at": ""
   },
-  "NLPzcQ2Cy9": {
-    "market_id": "NLPzcQ2Cy9",
-    "question": "Will the US strike Yemen by April 30, 2026?",
-    "side": "YES",
-    "entry_price": 0.25908512962411495,
-    "size": 55.25,
-    "p_model_at_entry": 0.88,
-    "entered_at": "2026-04-18T12:32:38.534417+00:00",
-    "expires_at": ""
-  },
   "PqSQpPyqER": {
     "market_id": "PqSQpPyqER",
     "question": "Will 60 ships transit the Strait of Hormuz on any day by end of April? [Polymarket]",
@@ -77,16 +67,6 @@
     "size": 51.21,
     "p_model_at_entry": 0.07,
     "entered_at": "2026-04-25T00:18:31.968010+00:00",
-    "expires_at": ""
-  },
-  "IuOpLtLgNU": {
-    "market_id": "IuOpLtLgNU",
-    "question": "Will Pam Bondi disparage Trump in the next month?",
-    "side": "NO",
-    "entry_price": 0.09947928500148213,
-    "size": 51.21,
-    "p_model_at_entry": 0.05,
-    "entered_at": "2026-04-27T00:34:57.522894+00:00",
     "expires_at": ""
   },
   "OI2E5Cl0Pt": {

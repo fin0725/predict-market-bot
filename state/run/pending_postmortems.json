@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "market_id": "NLPzcQ2Cy9",
+    "question": "Will the US strike Yemen by April 30, 2026?",
+    "predicted": 0.88,
+    "p_market_at_pred": 0.259,
+    "actual": 0,
+    "delta": 0.88,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "US conducted hundreds of Yemen strikes in 2025 (Operation Rough Rider). Base rate of any strike in any 30-day period: ~95% given ongoing campaign.",
+      "key_evidence_for": [
+        "Middle East Institute (Jan 2026): stepped-up US strikes ongoing",
+        "Houthis entered Iran war April 2026 \u2014 escalation increases US military response",
+        "US coordinating with Israel on Houthi missile responses (March 2026)",
+        "US naval blockade of Iranian ports active (April 15) \u2014 full military engagement"
+      ],
+      "key_evidence_against": [
+        "Iran proposing nuclear suspension could signal de-escalation",
+        "Diplomatic talks ongoing (CBS: Trump weighs more Iran talks)"
+      ],
+      "crowd_signal": "Market at 25.9% (vol_spike=4.5x) \u2014 dramatically underpriced given historical operations.",
+      "bias_check": "Could a ceasefire have been agreed that halted all operations? No evidence of formal ceasefire. Escalating context (Houthis joining Iran war) argues against.",
+      "final_reasoning": "US has been striking Yemen continuously since 2025 with recent Houthi escalation \u2014 88% probability of at least one strike by April 30."
+    },
+    "queued_at": "2026-05-02T18:02:00.106246+00:00"
+  }
+]
