@@ -1,60 +1,34 @@
 [
   {
-    "market_id": "hEP8h6SnSZ",
-    "question": "NHL Playoffs 2026 1st Round: Will Montreal and Tampa Bay series go to a Game 7?",
-    "p_model": 0.40,
-    "p_market": 0.53,
-    "edge": 0.13,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Historically, when an NHL playoff team leads 3-2 and plays Game 6 at home, they close out the series in Game 6 about 60-65% of the time, so the base rate for Game 7 occurring (= Tampa wins Game 6 in Montreal) is ~35-40%.",
-      "key_evidence_for": [
-        "Manifold market priced at 53% YES, suggesting the crowd sees Tampa winning Game 6 as more likely than the historical base rate would suggest",
-        "Tampa Bay is a battle-tested team facing elimination, which historically correlates with elevated effort/performance",
-        "Series has been extremely tight: four of five games decided in OT or by one goal, indicating teams are evenly matched"
-      ],
-      "key_evidence_against": [
-        "Montreal leads 3-2 and is playing Game 6 at Bell Centre, one of the loudest playoff environments in hockey",
-        "Vegas-implied probability for Tampa pre-game was ~40-43%, well below the 53% Manifold price",
-        "Montreal has a power play to start the second period after Guentzel high-stick at end of P1, potential momentum"
-      ],
-      "crowd_signal": "Manifold at 53% YES is materially above the historical base rate (~35-40%) and pre-game Vegas-implied (~40%). The 13pp gap suggests Manifold has integrated live in-game information I cannot access — for example, a Tampa shot/possession advantage in the still-ongoing Game 6 — that I would need to see to fade.",
-      "bias_check": "Two compounding red flags: (1) the game is LIVE and in progress (P2 just starting at scan time), so any market price reflects information I have less of than the crowd, not more; (2) per failure log (Atletico-Arsenal, Lakers-Rockets), single-game sports markets with <15pp edge against a reasonable-looking line are below the noise floor for a binary high-variance event. Even if my historical-base-rate prior of 35-40% is correct, fading a live in-game market is exactly the asymmetric-information setup I should not take.",
-      "final_reasoning": "Live in-progress Game 6 means market sees data I can't; per failure log, single-event sports markets need >=8pp edge AND a concrete fundamental Vegas hasn't priced — neither condition is met cleanly here, so skip rather than fade a live market."
-    },
-    "sources_used": 15,
-    "skip_trade": true,
-    "skip_reason": "Game 6 is currently in progress (0-0 after P1 at scan time). Manifold can integrate live possession/shot data faster than my research, so any apparent edge against the live price is asymmetric-information against me, not for me. Per failure log, single-game sports markets default to LOW/VERY_LOW with no trade absent a concrete fundamental the live market hasn't seen."
-  },
-  {
     "market_id": "PIUt9ZNlqN",
-    "question": "Will \"The Devil Wears Prada 2\" gross  greater than $102.5M in its domestic opening weekend?",
-    "p_model": 0.18,
-    "p_market": 0.118,
-    "edge": 0.062,
+    "question": "Will \"The Devil Wears Prada 2\" gross greater than $102.5M in its domestic opening weekend?",
+    "p_model": 0.06,
+    "p_market": 0.055,
+    "edge": 0.005,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Most professional box-office tracking services have Devil Wears Prada 2 opening at $75M-$95M domestically (Deadline: $75-80M, Goldderby: $85M, Variety: ~$80-85M). BoxOffice Pro is the bullish outlier at $95-105M. The $102.5M threshold sits at the upper-edge of the bullish range and well above most base cases. Historically, ~15-25% of films exceed bullish-end tracking by 7%+, and ~5-10% hit a true cultural-event multiplier.",
+      "base_rate": "Non-superhero, non-animated sequels rarely open above $100M domestic. In recent years only event-tier films (Wicked $114M, Barbie $162M, Top Gun Maverick $126M) cleared the bar; most adult-skewing comedy/drama sequels open in the $30-70M range. A $102.5M opening would put DWP2 in roughly the top 5-10% of all 2026 openings.",
       "key_evidence_for": [
-        "Reported $10M in previews (per Variety) is a strong cultural-event signal — proportional to Wicked ($19M previews → $114M opening)",
-        "20-year-nostalgia legacy IP with the original cast (Streep/Hathaway/Blunt) returning, similar female-skew demographic to Barbie/Wicked which both massively over-performed tracking",
-        "International is already $40M+ across 45 markets in two days — domestic strength typically correlates",
-        "BoxOffice Pro range top of $105M would clear the threshold by a thin margin"
+        "Disney/20th Century reported $10M Thursday previews — strong for adult-skewing sequel; Hollywood Reporter called it 'trend-setting'",
+        "Friday actuals (with previews) hit $33M across 4,150 theaters per Deadline — highest opener since Super Mario Galaxy",
+        "Female-skewing date-crowd films historically have stronger Sat/Sun multipliers (2.6-3.0x Friday) than front-loaded action; ladies-night surge could push past $90M",
+        "Boxoffice Pro framed the bow as 'potential $100M' and AOL noted the film is 'massively outperforming' the original ($27M opening in 2006)",
+        "International strength ($50.5M day-1 across 45 markets, ~$180M global projected) suggests genuine cultural-event status, not just niche fan service"
       ],
       "key_evidence_against": [
-        "Most credentialed tracking (Deadline, Variety, Goldderby) sits at $75-90M, well below the $102.5M strike — the film would need to outperform median tracking by ~15-30%",
-        "Manifold market is thin: only 5 unique bettors, $1.7K volume — pricing may be noisy in either direction but is also low-conviction",
-        "Resolution is on a strict numeric threshold ($102.5M); even a strong $98M opening (which would be a major hit) resolves NO",
-        "Wednesday/Thursday final-day tracking and weather data may already have moved private projections — Manifold's 11.8% may reflect that signal"
+        "Variety, Deadline, and Disney distribution sources all converged on $75-80M three-day after Friday data was in — $102.5M is ~28% above the high end of that range",
+        "Deadline article explicitly noted exceeding $80M would require unusually strong date-crowd/ladies-night turnout — suggests $80M is closer to the ceiling than the floor",
+        "Friday ($33M with previews loaded) implies $76-86M weekend at typical 2.3-2.6x multiplier; needs ~3.1x multiplier to clear $102.5M, which is rare even for female-skew openers (Wicked's actual multiplier was ~2.8x off a much larger Friday)",
+        "Gold Derby projection $85M, earlier Deadline tracking from April $66M — entire pre-Friday tracking range topped out below $90M",
+        "Production budget $100M and worldwide marketing spend implies Disney is happy with $75-90M domestic — they aren't messaging 'event film' in the same tier as Wicked"
       ],
-      "crowd_signal": "Manifold at 11.8% YES is broadly aligned with the implied probability from professional tracking — a ~1-in-9 chance of clearing the $102.5M threshold matches the BoxOffice Pro outlier scenario weighted against the consensus base case. The price is reasonable but thin.",
-      "bias_check": "Risk of double-counting cultural-event nostalgia: I'm anchoring the upside scenario on Wicked/Barbie analogs, but those films had broader four-quadrant appeal than a fashion-comedy sequel. Risk of underweighting friction: a $102.5M strike requires not just 'strong opening' but 'top-of-tracking' opening, which is rare. Also: per failure log gas-strike lesson, short-window commodity-style strikes default to VERY_LOW + skip_trade unless I can name a specific catalyst the market hasn't priced — I cannot.",
-      "final_reasoning": "Threshold sits at the upper edge of bullish tracking; thin Manifold liquidity (5 bettors); per failure log, short-window single-event strike markets default to skip absent a specific catalyst the market has missed."
+      "crowd_signal": "Manifold market at 5.5% YES with 7 bettors and only $1k liquidity is thin, but 5.5% is consistent with industry tracking: trade consensus is $75-80M, threshold is $102.5M, so probability mass above threshold is roughly the 5-8% tail.",
+      "bias_check": "Avoiding the 2026-04-25/26/30 'fade the consensus market on a single high-variance event' pattern. Industry tracking from Variety/Deadline/Disney post-Friday is exactly the type of insider signal the failure log warns me to respect. Also avoiding the 2026-04-22 'massive fade against >80% market' overconfidence trap — 5.5% is the equivalent on the other tail. The Boxoffice Pro 'potential $100M' framing is bullish, but it pre-dated Friday's softer-than-event-tier numbers.",
+      "final_reasoning": "Friday $33M (with previews) extrapolates to $76-86M weekend at typical multipliers; trade consensus is $75-80M; market at 5.5% is well-calibrated to the right tail above $102.5M. Edge below 4pp floor — skip."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Thin Manifold market (5 bettors, $1.7K volume) on a short-window single-event strike at the upper edge of credentialed tracking. Per failure log gas-commodity-strike lesson, default to VERY_LOW + skip_trade unless I can name a specific catalyst the market hasn't already integrated. The $10M previews signal is real but not concrete-enough fundamental to fade an otherwise-reasonable 11.8% price."
+    "skip_reason": "Edge ~0.5pp below 4pp floor — Friday actuals ($33M with previews) and trade consensus ($75-80M weekend, Variety/Deadline) are tightly aligned with market's 5.5% pricing. Threshold $102.5M is in the right tail above all post-Friday projections; market is well-calibrated."
   }
 ]
