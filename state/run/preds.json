@@ -1,34 +1,91 @@
 [
   {
-    "market_id": "PIUt9ZNlqN",
-    "question": "Will \"The Devil Wears Prada 2\" gross greater than $102.5M in its domestic opening weekend?",
-    "p_model": 0.06,
-    "p_market": 0.055,
-    "edge": 0.005,
+    "market_id": "i0gxu4hz50xefKXiKCI8",
+    "question": "Will the Scottish Labour Party be the second largest party in Holyrood after the next election?",
+    "p_model": 0.42,
+    "p_market": 0.404,
+    "edge": 0.016,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Non-superhero, non-animated sequels rarely open above $100M domestic. In recent years only event-tier films (Wicked $114M, Barbie $162M, Top Gun Maverick $126M) cleared the bar; most adult-skewing comedy/drama sequels open in the $30-70M range. A $102.5M opening would put DWP2 in roughly the top 5-10% of all 2026 openings.",
+      "base_rate": "Holyrood second-place is decided by combined seat count under the d'Hondt list system; in 2021 the Conservatives took 2nd with 31 seats. With Reform UK polling 18.6% and Labour 18.0% in the latest 5-poll average, this is the first Holyrood race in modern history where 2nd place is genuinely unsettled days before the vote.",
       "key_evidence_for": [
-        "Disney/20th Century reported $10M Thursday previews — strong for adult-skewing sequel; Hollywood Reporter called it 'trend-setting'",
-        "Friday actuals (with previews) hit $33M across 4,150 theaters per Deadline — highest opener since Super Mario Galaxy",
-        "Female-skewing date-crowd films historically have stronger Sat/Sun multipliers (2.6-3.0x Friday) than front-loaded action; ladies-night surge could push past $90M",
-        "Boxoffice Pro framed the bow as 'potential $100M' and AOL noted the film is 'massively outperforming' the original ($27M opening in 2006)",
-        "International strength ($50.5M day-1 across 45 markets, ~$180M global projected) suggests genuine cultural-event status, not just niche fan service"
+        "Norstat (30 Mar - 1 Apr 2026) found Reform UK support at its lowest in a year with Labour 'clear in second place' in Scotland.",
+        "Electoral Calculus April 2026 MRP projects Labour 17 seats with Reform tied with Greens at 14 — i.e., Labour 2nd.",
+        "PollCheck 5-poll moving average has Labour at 18.0% vs Reform 18.6% — within 0.6pp, well inside margin of error.",
+        "Reform vote is geographically concentrated and runs into d'Hondt list-seat ceilings; Labour vote is more efficiently distributed across constituencies."
       ],
       "key_evidence_against": [
-        "Variety, Deadline, and Disney distribution sources all converged on $75-80M three-day after Friday data was in — $102.5M is ~28% above the high end of that range",
-        "Deadline article explicitly noted exceeding $80M would require unusually strong date-crowd/ladies-night turnout — suggests $80M is closer to the ceiling than the floor",
-        "Friday ($33M with previews loaded) implies $76-86M weekend at typical 2.3-2.6x multiplier; needs ~3.1x multiplier to clear $102.5M, which is rare even for female-skew openers (Wicked's actual multiplier was ~2.8x off a much larger Friday)",
-        "Gold Derby projection $85M, earlier Deadline tracking from April $66M — entire pre-Friday tracking range topped out below $90M",
-        "Production budget $100M and worldwide marketing spend implies Disney is happy with $75-90M domestic — they aren't messaging 'event film' in the same tier as Wicked"
+        "YouGov MRP (April 2026) projects Reform 20 MSPs vs Labour 15 — Reform 2nd by 5 seats.",
+        "More in Common MRP projects Reform 22 (2 constituencies + 20 list) vs Labour 17 — Reform 2nd by 5 seats.",
+        "Survation 17-23 April poll seat projection: Reform 19, Labour 18 — Reform 2nd by 1 seat.",
+        "Labour is on track for its worst Scottish result since 1910 (excluding 2019 European election); momentum strongly against."
       ],
-      "crowd_signal": "Manifold market at 5.5% YES with 7 bettors and only $1k liquidity is thin, but 5.5% is consistent with industry tracking: trade consensus is $75-80M, threshold is $102.5M, so probability mass above threshold is roughly the 5-8% tail.",
-      "bias_check": "Avoiding the 2026-04-25/26/30 'fade the consensus market on a single high-variance event' pattern. Industry tracking from Variety/Deadline/Disney post-Friday is exactly the type of insider signal the failure log warns me to respect. Also avoiding the 2026-04-22 'massive fade against >80% market' overconfidence trap — 5.5% is the equivalent on the other tail. The Boxoffice Pro 'potential $100M' framing is bullish, but it pre-dated Friday's softer-than-event-tier numbers.",
-      "final_reasoning": "Friday $33M (with previews) extrapolates to $76-86M weekend at typical multipliers; trade consensus is $75-80M; market at 5.5% is well-calibrated to the right tail above $102.5M. Edge below 4pp floor — skip."
+      "crowd_signal": "Manifold market 40.4% YES. Implied 50/50 toss-up tilted slightly toward Reform 2nd, consistent with the 3-2 forecast split and the 0.6pp polling gap.",
+      "bias_check": "Risk of recency bias toward whichever poll was last seen. The MRP modal forecast is Reform 2nd, but the most recent individual polls from Norstat and Electoral Calculus suggest Labour ascendant. Genuine uncertainty 5 days before vote.",
+      "final_reasoning": "Forecasts genuinely split 3-2 toward Reform 2nd with polling within MOE; Manifold's 40% YES is fair pricing for a coin-flip with slight Reform lean. No actionable edge."
     },
-    "sources_used": 12,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.5pp below 4pp floor — Friday actuals ($33M with previews) and trade consensus ($75-80M weekend, Variety/Deadline) are tightly aligned with market's 5.5% pricing. Threshold $102.5M is in the right tail above all post-Friday projections; market is well-calibrated."
+    "skip_reason": "Five major forecasters split 3-2 (YouGov/More in Common/Survation say Reform 2nd; Norstat/Electoral Calculus say Labour 2nd) with poll average within 0.6pp; market 40.4% YES fairly reflects genuine uncertainty leaving no actionable edge above the 4pp risk-gate floor."
+  },
+  {
+    "market_id": "0LANIqZUhp",
+    "question": "Will there be a banking crisis in the United States before the midterms?",
+    "p_model": 0.10,
+    "p_market": 0.155,
+    "edge": 0.055,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "US systemic banking crises listed on Wikipedia's 'List of banking crises' (the resolution source) are rare: 2007-08, 2023 March (SVB/Signature/First Republic). Base rate for a fresh crisis in any given 6-month window is roughly 5-10%, elevated modestly when macro conditions are stressed.",
+      "key_evidence_for": [
+        "Bankers fear a US recession in 2026 (American Banker survey); tariff volatility flagged as a top-tier 2026 risk by ABA.",
+        "Federal Reserve's 2026 stress test scenario assumes a severe global recession with heightened CRE and residential RE stress, signalling regulator focus on weak-link banks.",
+        "Underlying vulnerabilities at smaller/regional banks in a still-elevated rate environment; CRE refinance wall coming due.",
+        "Resolution can wait until November 2026 even though the betting market closes May 5, giving ~6 months of additional event risk."
+      ],
+      "key_evidence_against": [
+        "Only one US bank failure in 2026 to date — Metropolitan Capital ($261M, Illinois) — described by Arlingclose as a 'routine resolution' with $19.7M DIF loss; no systemic spillover.",
+        "Just two US bank failures in all of 2025 (combined assets $113M); the system has been derisking for two years post-2023.",
+        "S&P Global Ratings 2026 outlook: 'a system performing well'; no SVB/Signature-style funding mismatch sitting visible on a major regional balance sheet today.",
+        "No leading-indicator distress signals (KBW Bank index stable, no 'bank run on Twitter' episodes, no major preferred dividend suspensions, no FDIC emergency announcements)."
+      ],
+      "crowd_signal": "Manifold 15.5% YES. Above the pure base rate but not extreme — looks like the crowd is pricing recession-tail risk rather than a specific imminent catalyst.",
+      "bias_check": "Risk of anchoring on 2023's recency. Also: the question's resolution is fuzzy because Wikipedia's banking-crises list is updated retrospectively and the threshold for inclusion is creator-judgment. Failure log strongly cautions against fading low-base-rate institutional/macro events with thin operational evidence.",
+      "final_reasoning": "Market 15.5% YES reasonably reflects base rate plus recession tail; my ~5.5pp NO edge sits below the threshold for fading low-base-rate macro events absent a specific catalyst, and the Wikipedia-list resolution criterion is ambiguous."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Resolution criterion (Wikipedia banking-crisis list) is retrospectively updated and creator-judgment dependent; current macro backdrop shows only one routine small-bank failure with no systemic-stress signals, market 15.5% YES is well-calibrated to base rate plus tariff/recession tail risk; only ~5.5pp NO edge sits below the failure-log threshold for low-base-rate macro events without a specific catalyst."
+  },
+  {
+    "market_id": "nsQ90Zccu0",
+    "question": "Will the 2026 Kentucky Derby have a close finish?",
+    "p_model": 0.25,
+    "p_market": 0.392,
+    "edge": 0.142,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Resolution criterion: 1st-2nd margin ≤ ½ length. Looking at the last 30 Derbies, qualifying close finishes are 2024 (Mystik Dan by a nose), 2021 (Medina Spirit by ½ length), 1996 (Grindstone by a nose) — about 3/30 = 10%. Over the full 151 runnings, ≤½ length finishes are roughly 15-20%.",
+      "key_evidence_for": [
+        "20-horse field with no dominant favourite (Renegade only 4-1 morning line, four horses at 10-1 or better) — a more even contender pool can produce closer top-2 finishes.",
+        "Last two Derbies featured tight finishes (2024 nose, 2023 1 length), possibly indicating a recent regime of more competitive pace setups.",
+        "Market 39.2% may be partially capturing the unusual openness of this year's field that historical base rate doesn't account for."
+      ],
+      "key_evidence_against": [
+        "Long-run historical base rate (last 30 years): only ~10% of Derbies finish ≤ ½ length between 1st and 2nd.",
+        "Open fields don't necessarily yield close top-2 finishes — 2009's Mine That Bird (50-1 longshot win) was decided by 6¼ lengths; 2022 Rich Strike won by ¾ length, just outside the ≤½ cutoff.",
+        "20-horse fields produce traffic and trip variance, which historically widens the gap between the eventual winner and 2nd more than it tightens it.",
+        "Resolution criterion is strict (≤½ length, not ≤1 length) — even '1 length' finishes like 2023 and 2015 do not qualify."
+      ],
+      "crowd_signal": "Manifold 39.2% YES on a thin market (14 bettors, $1k liquidity, $231 24h vol). Crowd appears to overweight recent close finishes (2024 nose) and the open-field narrative.",
+      "bias_check": "Failure log strongly warns against fading thin-liquidity single-event sports markets; Lakers/Rockets and Atletico/Arsenal both lost on 5-14pp edges. Need ≥15pp + concrete fundamental beyond historical base rate to act on a single sports event.",
+      "final_reasoning": "Historical ≤½ length base rate of ~10-18% suggests market 39% YES is high, but small-sample uncertainty + thin Manifold liquidity + 14pp edge being below the failure-log 15pp single-sports threshold means no high-conviction trade."
+    },
+    "sources_used": 13,
+    "skip_trade": true,
+    "skip_reason": "Single high-variance sports event with thin Manifold market (14 bettors, $1k liquidity); historical close-finish (≤½ length) base rate ~10-18% over last 30 Derbies suggests market 39% YES is high, but 20-horse open-field uncertainty widens my CI to 18-30%; 14pp NO edge sits below the failure-log ≥15pp threshold for individual sports events without a specific fundamental Manifold has missed."
   }
 ]
