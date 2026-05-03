@@ -1,154 +1,33 @@
 [
   {
     "market_id": "PIUt9ZNlqN",
-    "question": "Will \"The Devil Wears Prada 2\" gross greater than $102.5M in its domestic opening weekend?",
-    "p_model": 0.015,
-    "p_market": 0.035,
-    "edge": 0.02,
+    "question": "Will \"The Devil Wears Prada 2\" gross  greater than $102.5M in its domestic opening weekend?",
+    "p_model": 0.005,
+    "p_market": 0.0105,
+    "edge": 0.0055,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Domestic opening weekends >$100M are rare for adult-skewing comedies/dramas; typically blockbuster franchise/superhero films. Movies opening Friday $32.5M usually weekend at 2.3-2.6x = $75-85M.",
+      "base_rate": "The original 2006 Devil Wears Prada opened to $27.5M. Adult-skewing legacy comedies/dramas almost never crack $100M opening — that tier is reserved for tentpole superhero, animation (Inside Out 2 $154M), or massive musicals (Wicked $114M). Historical base rate for this category opening above $100M: <2%.",
       "key_evidence_for": [
-        "Pre-release Boxoffice Pro projection cited 'potential $100M bow'",
-        "Deadline noted some early estimates floated $90-100M ceiling",
-        "Strong female-skewing audience showing definite-recommend score 76%"
+        "BoxOfficePro pre-release weekend preview suggested 'potential $100M bow'",
+        "$10M Thursday previews was strong for the genre",
+        "Strong 79% RT critic / 88% audience scores"
       ],
       "key_evidence_against": [
-        "Variety reports actual Friday opening day at $32.5M (incl $10M previews) — implies $75-85M weekend at typical multipliers",
-        "Deadline updated tracking to $75-80M U.S. opening weekend mid-weekend",
-        "Hollywood Outbreak reports $80M debut as past-tense weekend result",
-        "To exceed $102.5M would need Sat+Sun ≈ $70M (>3.1x Friday) — historically unusual",
-        "Adult-skewing female-targeted films typically have lower Sat-Sun multipliers (frontload Friday) than tentpoles"
+        "Friday $32.5M (incl $10M previews) — implies Friday-only ~$22.5M post-previews",
+        "Saturday estimates $24.8M-$27M per Deadline; walk-up business slowed",
+        "Variety, Deadline, Hollywood Reporter consensus three-day projection: $75M-$80M",
+        "TheWrap projects $80.5M (matching Project Hail Mary)",
+        "Even optimistic outlier projections cap at ~$90M",
+        "Friday $32.5 + Saturday $26 + Sunday ~$20 = ~$78.5M arithmetic"
       ],
-      "crowd_signal": "Manifold market at 3.5% YES is consistent with multiple trade press reporting actual ~$80M weekend, well below $102.5M threshold.",
-      "bias_check": "Risk: Box Office Mojo final 3-day figure may differ slightly from estimates; Sunday data still firming. But gap from $80M to $102.5M is ~28% — not a measurement-error band.",
-      "final_reasoning": "Friday $32.5M and tracking $75-80M weekend make $102.5M effectively impossible; market priced at 3.5% leaves only ~2pp edge on NO, below the 4pp floor."
+      "crowd_signal": "Manifold market at 1.05% YES is essentially fully priced for NO. The crowd has clearly absorbed the same Friday/Saturday actuals showing the movie tracking $75-80M, well short of $102.5M.",
+      "bias_check": "Directionally I am confident in NO, but my p_model (~0.5%) sits inside the market's 1.05% pricing. Any conviction below that adds noise rather than signal. The temptation to take 'a small NO edge on near-certain outcomes' is a known failure mode — gas-price-strike post-mortem from 2026-05-01 warned against pricing 2.5% on events the market sets at 8% on path-dependent commodity strikes; same epistemic shape applies here, where remaining downside risk is dominated by unknowable Sunday hold patterns.",
+      "final_reasoning": "Movie is tracking $75M-$80M domestic per Variety/Deadline/HR consensus, with $90M as optimistic ceiling — $102.5M is well out of reach. Market is already priced at 1.05% capturing this. NO-side edge is 0.55pp, far below 4pp floor. Skip."
     },
-    "sources_used": 10,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge ~2pp below 4pp floor — market already prices the near-certain NO outcome efficiently."
-  },
-  {
-    "market_id": "i0gxu4hz50xefKXiKCI8",
-    "question": "Will the Scottish Labour Party be the second largest party in Holyrood after the next election?",
-    "p_model": 0.3,
-    "p_market": 0.366,
-    "edge": 0.066,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "In 2021 Holyrood result, Conservatives were 2nd (31 seats), Labour 3rd (22). Election scheduled Thursday May 7 2026 — 4 days away. Holyrood uses AMS hybrid system (constituency FPTP + regional list).",
-      "key_evidence_for": [
-        "Labour has more concentrated central-belt vote which can convert to constituency seats more efficiently than Reform's diffuse vote",
-        "Reform UK is a newer entrant with limited Scottish ground game and untested vote efficiency in AMS",
-        "Conservatives polling weak (10-12%) per polling aggregator",
-        "Anas Sarwar's Labour leadership has been more visible than Reform's Scottish operation"
-      ],
-      "key_evidence_against": [
-        "PollCheck 5-poll moving average (April 2026): SNP 34.6%, Reform 18.6%, Labour 18.0% — Reform now narrowly ahead",
-        "YouGov MRP projects SNP 67 / Labour just 15 (all regional list)",
-        "Electoral Calculus MRP: SNP 67, Labour drops to 17 — lowest since 1999",
-        "More in Common MRP: SNP 56, narrowly short of majority — 2nd-place identity not specified but Labour not flagged as runner-up",
-        "Multiple MRPs converge on Labour collapse to 15-17 seats"
-      ],
-      "crowd_signal": "Market at 36.6% reflects three-way race for 2nd between Reform, Labour, Conservatives — within a few pp of each other in vote share.",
-      "bias_check": "Risk: AMS seat allocation can scramble vote→seat translation; Labour's geographic concentration could outperform Reform's flat distribution. Polls have under-counted incumbents in past Scottish elections. Avoiding over-confidence given recent Virginia referendum and OpenAI super-app failures (overconfident fades against liquid markets).",
-      "final_reasoning": "MRP polls suggest Labour 3rd not 2nd, but vote shares are within margin; political uncertainty + close 3-way race makes a 6.6pp edge insufficient given lessons on political fade overconfidence."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Political 3-way race for 2nd within polling margin; ~7pp edge below threshold for political fade per failure-log lesson capping politics-market edge unless >80% confident."
-  },
-  {
-    "market_id": "MnjSi19wbJ8OQ74ykfVi",
-    "question": "Will Sir David Attenborough live to 100 years old?",
-    "p_model": 0.995,
-    "p_market": 0.99,
-    "edge": 0.005,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "UK life-tables daily mortality at age 99 is ~0.1%/day; over the 5 days from May 3 to May 8 (his 100th birthday) cumulative survival probability ≈ 99.5%.",
-      "key_evidence_for": [
-        "BBC has scheduled live 'David Attenborough's 100 Years on Planet Earth' special for May 8 — broadcaster confidence in his appearance",
-        "Royal Albert Hall live celebration event scheduled for his 100th birthday",
-        "Just released 'Ocean with David Attenborough' documentary (Netflix/National Geographic) — actively working",
-        "Kew Gardens, Discover Wildlife, multiple recent celebrity-tribute events imply good current health",
-        "FoodBible May 1 article references his diet and 100th birthday plans without health concerns"
-      ],
-      "key_evidence_against": [
-        "Age 99 mortality is non-trivial; daily ~0.1% means 5-day risk ~0.5%",
-        "No public detailed medical bulletin"
-      ],
-      "crowd_signal": "Market at 99% reflects high confidence in survival to May 8.",
-      "bias_check": "Tail-risk question with limited upside; market has efficiently priced near the structural ceiling.",
-      "final_reasoning": "Survival probability over 5 remaining days near 99.5%; market 99% leaves ~0.5pp edge — well below floor."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 0.5pp; market already prices near structural ceiling for short-window mortality bet."
-  },
-  {
-    "market_id": "IL5Igys99z",
-    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th (Bayern wins regular time = YES)",
-    "p_model": 0.55,
-    "p_market": 0.579,
-    "edge": 0.029,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Home team in Champions League knockout 2nd legs wins regulation ~50-55% baseline. Bayern at Allianz Arena historically strong; PSG away in Munich face hostile crowd.",
-      "key_evidence_for": [
-        "Bayern at home (Allianz Arena) — must-win after losing Leg 1 5-4 at PSG",
-        "Harry Kane scored opener in Leg 1 — in form",
-        "Bayern need to chase aggregate, will attack heavily",
-        "Manifold/Vegas style pricing suggests roughly even with home edge"
-      ],
-      "key_evidence_against": [
-        "Bayern conceded 5 goals to PSG attack in Leg 1 — defensive concerns vs Kvaratskhelia, Dembele, Olise",
-        "PSG showed they can score on Bayern (5 goals away)",
-        "Leg 1 was the joint-highest-scoring Champions League semi-final ever — both attacks elite",
-        "Upamecano also scored in Leg 1 indicating set-piece vulnerability cuts both ways",
-        "PSG defending champions, deep squad with Dembele/Kvaratskhelia in form"
-      ],
-      "crowd_signal": "Market at 57.9% YES (Bayern home win regulation) is reasonable home favorite pricing.",
-      "bias_check": "Failure-log lesson 2026-04-30: Atletico vs Arsenal Leg 1 lost on a 14pp soccer fade — soccer single-game variance is enormous. Avoid sub-15pp edges in soccer markets.",
-      "final_reasoning": "Bayern at home is genuine ~50-55% favorite; market 57.9% leaves only ~3pp edge on NO — well below 15pp soccer threshold from prior failures."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Soccer single-match edge ~3pp; failure-log lesson requires >=15pp soccer edge AND specific fundamental — neither present."
-  },
-  {
-    "market_id": "p2zNEhRSOC",
-    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th (Arsenal wins regular time = YES)",
-    "p_model": 0.6,
-    "p_market": 0.6,
-    "edge": 0.0,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Home team in CL knockout 2nd legs wins regulation ~50-55% baseline; Arsenal at Emirates with form advantage tilts toward 55-62%.",
-      "key_evidence_for": [
-        "Arsenal at home (Emirates) for Leg 2",
-        "Leg 1 finished 1-1 in Madrid — Arsenal got result at Atletico's fortress",
-        "Gyokeres scored on the road in Leg 1 — Arsenal attack functioning",
-        "Arteta has Eze and other creative options",
-        "Arsenal had a controversial penalty overturned at Metropolitano — narrative momentum at home"
-      ],
-      "key_evidence_against": [
-        "Atletico defensive structure under Simeone is elite away in knockouts",
-        "Julian Alvarez scored in Leg 1 — Atletico can score on counter",
-        "Knockout single-game variance is enormous regardless of home edge",
-        "Failure-log: directly bet wrong on Atletico vs Arsenal Leg 1 — soccer fades on close markets routinely fail"
-      ],
-      "crowd_signal": "Market at 60% YES is textbook home-favorite-vs-strong-defensive-away-side pricing — efficient.",
-      "bias_check": "Recent failure (2026-04-30) on this exact tie (Leg 1) was a soccer-fade at 14pp. Lesson: avoid soccer fades under 15pp. My p_model essentially matches market — no edge to take.",
-      "final_reasoning": "p_model and p_market both 0.60; no edge to capture, especially after failure-log lesson on Leg 1 of this tie."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Zero edge (p_model = p_market); soccer-fade failure-log lesson reinforces skip."
+    "skip_reason": "edge_too_small: NO-side edge is ~0.55pp (p_market 0.0105 vs p_model 0.005), well below the 4pp edge floor. Market has already integrated the actual Friday/Saturday box-office numbers showing the film tracking $75-80M, far short of the $102.5M threshold."
   }
 ]
