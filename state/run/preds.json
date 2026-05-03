@@ -2,9 +2,9 @@
   {
     "market_id": "PIUt9ZNlqN",
     "question": "Will \"The Devil Wears Prada 2\" gross  greater than $102.5M in its domestic opening weekend?",
-    "p_model": 0.005,
+    "p_model": 0.01,
     "p_market": 0.0105,
-    "edge": 0.0055,
+    "edge": 0.0005,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
@@ -24,10 +24,10 @@
       ],
       "crowd_signal": "Manifold market at 1.05% YES is essentially fully priced for NO. The crowd has clearly absorbed the same Friday/Saturday actuals showing the movie tracking $75-80M, well short of $102.5M.",
       "bias_check": "Directionally I am confident in NO, but my p_model (~0.5%) sits inside the market's 1.05% pricing. Any conviction below that adds noise rather than signal. The temptation to take 'a small NO edge on near-certain outcomes' is a known failure mode — gas-price-strike post-mortem from 2026-05-01 warned against pricing 2.5% on events the market sets at 8% on path-dependent commodity strikes; same epistemic shape applies here, where remaining downside risk is dominated by unknowable Sunday hold patterns.",
-      "final_reasoning": "Movie is tracking $75M-$80M domestic per Variety/Deadline/HR consensus, with $90M as optimistic ceiling — $102.5M is well out of reach. Market is already priced at 1.05% capturing this. NO-side edge is 0.55pp, far below 4pp floor. Skip."
+      "final_reasoning": "Movie is tracking $75M-$80M domestic per Variety/Deadline/HR consensus, with $90M as optimistic ceiling — $102.5M is well out of reach. Market already priced at 1.05% capturing this; with p_model clamped at the 0.01 schema floor, NO-side edge is essentially zero, far below 4pp floor. Skip."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "edge_too_small: NO-side edge is ~0.55pp (p_market 0.0105 vs p_model 0.005), well below the 4pp edge floor. Market has already integrated the actual Friday/Saturday box-office numbers showing the film tracking $75-80M, far short of the $102.5M threshold."
+    "skip_reason": "edge_too_small: NO-side edge is ~0.05pp (p_market 0.0105 vs schema-clamped p_model 0.01), well below the 4pp edge floor. Market has already integrated the actual Friday/Saturday box-office numbers showing the film tracking $75-80M, far short of the $102.5M threshold."
   }
 ]
