@@ -29,16 +29,6 @@
     "entered_at": "2026-04-20T12:13:58.766380+00:00",
     "expires_at": ""
   },
-  "EsEQPPlNLR": {
-    "market_id": "EsEQPPlNLR",
-    "question": "Will Google release a Gemini version > 3.1 before May 2026?",
-    "side": "NO",
-    "entry_price": 0.2429415755063303,
-    "size": 51.21,
-    "p_model_at_entry": 0.07,
-    "entered_at": "2026-04-25T00:18:31.968010+00:00",
-    "expires_at": ""
-  },
   "OI2E5Cl0Pt": {
     "market_id": "OI2E5Cl0Pt",
     "question": "Bab el-Mandeb strait closed by April 30?",
