@@ -9,26 +9,6 @@
     "entered_at": "2026-04-18T00:15:19.036990+00:00",
     "expires_at": ""
   },
-  "y2ZIUOq0ZC": {
-    "market_id": "y2ZIUOq0ZC",
-    "question": "Trump announces US blockade of Hormuz lifted by April 30?",
-    "side": "NO",
-    "entry_price": 0.7000000000000002,
-    "size": 54.99,
-    "p_model_at_entry": 0.5,
-    "entered_at": "2026-04-18T00:15:19.675095+00:00",
-    "expires_at": ""
-  },
-  "gZbgFM1nLNUjtP2CfJee": {
-    "market_id": "gZbgFM1nLNUjtP2CfJee",
-    "question": "Will Redwood Research still exist in 3 years?",
-    "side": "NO",
-    "entry_price": 0.9886753103365727,
-    "size": 16.32,
-    "p_model_at_entry": 0.93,
-    "entered_at": "2026-04-18T08:07:05.055825+00:00",
-    "expires_at": ""
-  },
   "PqSQpPyqER": {
     "market_id": "PqSQpPyqER",
     "question": "Will 60 ships transit the Strait of Hormuz on any day by end of April? [Polymarket]",
@@ -47,16 +27,6 @@
     "size": 55.25,
     "p_model_at_entry": 0.15,
     "entered_at": "2026-04-20T12:13:58.766380+00:00",
-    "expires_at": ""
-  },
-  "pyOPUy9NEg": {
-    "market_id": "pyOPUy9NEg",
-    "question": "Will COMEX Gold (June 2026) touch $5000.00 at any point before April 25, 2026?",
-    "side": "NO",
-    "entry_price": 0.29838112329438926,
-    "size": 55.25,
-    "p_model_at_entry": 0.14,
-    "entered_at": "2026-04-21T18:20:26.292195+00:00",
     "expires_at": ""
   },
   "EsEQPPlNLR": {

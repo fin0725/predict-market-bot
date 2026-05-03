@@ -93,13 +93,21 @@ def _enqueue_postmortem(prediction: Dict, outcome: int) -> None:
 
 
 def run_resolve() -> Dict:
-    open_preds = _iter_open_predictions()
+    # Source of truth is the union of (a) open prediction rows and
+    # (b) currently-held positions. log_prediction dedups on first open
+    # row per market_id, so a market that was SKIPPED then later TRADED
+    # has only the SKIPPED row in predictions.jsonl — iterating only
+    # predictions misses these and they linger as phantom positions
+    # after Manifold resolves the market.
+    pred_by_mid: Dict[str, Dict] = {p["market_id"]: p for p in _iter_open_predictions()}
+    held = position_registry.load_active_positions()
+    all_mids = set(pred_by_mid.keys()) | set(held.keys())
+
     newly_resolved = 0
     still_open = 0
     skipped = 0
 
-    for pred in open_preds:
-        market_id = pred["market_id"]
+    for market_id in sorted(all_mids):
         market = fetch_market(market_id)
         if market is None:
             skipped += 1
@@ -119,6 +127,12 @@ def run_resolve() -> Dict:
         # AND the magnitude of error exceeds the threshold. A correct
         # but lukewarm call (e.g. p_model=0.55 -> YES) does not need a
         # post-mortem — calibration metrics already capture the noise.
+        # Held-but-no-prediction-row positions skip post-mortem (no p_model
+        # to compare against — calibration is recorded against the stale
+        # skip row by record_resolution above).
+        pred = pred_by_mid.get(market_id)
+        if pred is None:
+            continue
         side = (pred.get("side") or "").upper()
         side_correct = (side == "YES" and outcome == 1) or (side == "NO" and outcome == 0)
         if not side_correct and abs(pred["p_model"] - outcome) > POSTMORTEM_DELTA_THRESHOLD:

@@ -99,6 +99,32 @@ def test_resolve_decrements_current_exposure(tmp_logs, monkeypatch):
     assert state_after["current_exposure"] == 300.0
 
 
+def test_resolve_clears_held_position_with_only_skip_trade_prediction(tmp_logs, monkeypatch):
+    # Reproduces the dashboard-shows-10-but-Manifold-shows-1 incident:
+    # log_prediction dedups on first open row per market_id, so a market
+    # that was SKIPPED then later actually TRADED has only the skip_trade=True
+    # row in predictions.jsonl. The old _iter_open_predictions filtered
+    # those out, so resolve.py never checked Manifold and the position
+    # lingered after the market resolved.
+    log_prediction({
+        "market_id": "m_skip_then_trade", "question": "Q?", "p_model": 0.95,
+        "p_market": 0.99, "edge": 0.04, "side": "NO", "confidence": "HIGH",
+        "sources_used": 12, "skip_trade": True,
+    })
+    position_registry.add_position(
+        market_id="m_skip_then_trade", question="Q?", side="NO",
+        entry_price=0.99, size=50, p_model_at_entry=0.05,
+        expires_at="2026-12-31T00:00:00Z",
+    )
+    monkeypatch.setattr(
+        resolve, "fetch_market",
+        lambda mid: {"isResolved": True, "resolution": "NO"},
+    )
+    summary = resolve.run_resolve()
+    assert summary["newly_resolved"] == 1
+    assert not position_registry.is_held("m_skip_then_trade")
+
+
 def test_post_mortem_not_queued_when_prediction_close(tmp_logs, monkeypatch):
     log_prediction({
         "market_id": "m_ok", "question": "Q?", "p_model": 0.55, "p_market": 0.5,
