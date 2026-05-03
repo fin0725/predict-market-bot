@@ -1,33 +1,58 @@
 [
   {
-    "market_id": "PIUt9ZNlqN",
-    "question": "Will \"The Devil Wears Prada 2\" gross  greater than $102.5M in its domestic opening weekend?",
-    "p_model": 0.01,
-    "p_market": 0.0105,
-    "edge": 0.0005,
-    "side": "NO",
+    "market_id": "MnjSi19wbJ8OQ74ykfVi",
+    "question": "Will Sir David Attenborough (British broadcaster, biologist, historian and author) live to 100 years old?",
+    "p_model": 0.992,
+    "p_market": 0.99,
+    "edge": 0.002,
+    "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "The original 2006 Devil Wears Prada opened to $27.5M. Adult-skewing legacy comedies/dramas almost never crack $100M opening — that tier is reserved for tentpole superhero, animation (Inside Out 2 $154M), or massive musicals (Wicked $114M). Historical base rate for this category opening above $100M: <2%.",
+      "base_rate": "UK male life expectancy at age 99 implies roughly 30-35% annual mortality, or about 0.4-0.5% probability of death in any 5-day window. For a centenarian who is publicly active and clearly healthy, baseline survival to May 8, 2026 is approximately 99-99.5%.",
       "key_evidence_for": [
-        "BoxOfficePro pre-release weekend preview suggested 'potential $100M bow'",
-        "$10M Thursday previews was strong for the genre",
-        "Strong 79% RT critic / 88% audience scores"
+        "BBC has scheduled a 90-minute live primetime special '100 Years on Planet Earth' for May 8 plus a star-studded Royal Albert Hall event with Sigur Ros and Bastille — the corporation does not commit to live programming around a frail 99-year-old without confidence he will be present.",
+        "Mirror article published May 1 ('David Attenborough's long life diet as he turns 100 in a few days') and BBC piece dated May 2 ('Sir David Attenborough's 100th Birthday on the BBC - everything you need to know') both written in present tense with no health caveats.",
+        "May 3 lifestyle features still framing him as alive ('Five ways family life was different when Sir David Attenborough was born'), Sheffield DocFest unveiling a 2026 tribute timed to his physical participation, Kew Gardens, Londonist and Yahoo all running celebratory features through April 28-May 3.",
+        "No death announcements, hospitalisation reports, or serious-illness stories surface in Google News, BBC, or Mirror coverage in the past 14 days — and a death of this magnitude would be a global front-page story within minutes."
       ],
       "key_evidence_against": [
-        "Friday $32.5M (incl $10M previews) — implies Friday-only ~$22.5M post-previews",
-        "Saturday estimates $24.8M-$27M per Deadline; walk-up business slowed",
-        "Variety, Deadline, Hollywood Reporter consensus three-day projection: $75M-$80M",
-        "TheWrap projects $80.5M (matching Project Hail Mary)",
-        "Even optimistic outlier projections cap at ~$90M",
-        "Friday $32.5 + Saturday $26 + Sunday ~$20 = ~$78.5M arithmetic"
+        "Centenarian survival has irreducible day-by-day mortality risk; sudden cardiac or cerebrovascular events in any 5-day window are non-zero even for active 99-year-olds.",
+        "Volume spike of 12.5x on a 99% market may reflect insider hedging or arbitrage activity right at the YES ceiling, suggesting the market is fully priced."
       ],
-      "crowd_signal": "Manifold market at 1.05% YES is essentially fully priced for NO. The crowd has clearly absorbed the same Friday/Saturday actuals showing the movie tracking $75-80M, well short of $102.5M.",
-      "bias_check": "Directionally I am confident in NO, but my p_model (~0.5%) sits inside the market's 1.05% pricing. Any conviction below that adds noise rather than signal. The temptation to take 'a small NO edge on near-certain outcomes' is a known failure mode — gas-price-strike post-mortem from 2026-05-01 warned against pricing 2.5% on events the market sets at 8% on path-dependent commodity strikes; same epistemic shape applies here, where remaining downside risk is dominated by unknowable Sunday hold patterns.",
-      "final_reasoning": "Movie is tracking $75M-$80M domestic per Variety/Deadline/HR consensus, with $90M as optimistic ceiling — $102.5M is well out of reach. Market already priced at 1.05% capturing this; with p_model clamped at the 0.01 schema floor, NO-side edge is essentially zero, far below 4pp floor. Skip."
+      "crowd_signal": "Manifold at 99% with anomaly flag is exactly where actuarial reality plus the strong public-health signal would put it — fair-value range 99.0-99.5%, well within crowd's price.",
+      "bias_check": "Could be over-weighting promotional coverage; if a death had occurred very recently, BBC would still air programming as tribute. Even adjusting downward, fair value remains within 0.3pp of market.",
+      "final_reasoning": "Attenborough is alive, active, and publicly scheduled for live events 5 days out — market correctly priced at 99% ceiling, edge under 1pp."
     },
-    "sources_used": 9,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "edge_too_small: NO-side edge is ~0.05pp (p_market 0.0105 vs schema-clamped p_model 0.01), well below the 4pp edge floor. Market has already integrated the actual Friday/Saturday box-office numbers showing the film tracking $75-80M, far short of the $102.5M threshold."
+    "skip_reason": "Market is at the 99% ceiling and edge is under 1pp on the YES side, far below the 4% trade threshold. No actionable spread on a fully priced centenarian-survival market."
+  },
+  {
+    "market_id": "p2zNEhRSOC",
+    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
+    "p_model": 0.55,
+    "p_market": 0.62,
+    "edge": 0.07,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Aggregate-tied (1-1) home leg-2 in CL knockouts: top-tier home team wins the 90-minute leg roughly 50-55% of the time. Vegas-implied Arsenal moneyline historically devigs around 0.55-0.60 in similar Arsenal-vs-Atletico configurations.",
+      "key_evidence_for": [
+        "Atletico under Simeone is built to defend a draw — with the tie level after Leg 1, they can rationally play for 0-0 and force extra time, pushing resolution outside the 90-min YES window.",
+        "Arteta pre-match update flagged Odegaard, Havertz and Timber as injury concerns; depleted creative spine could blunt Arsenal at the Emirates.",
+        "Knockout-leg variance is enormous — a single early goal flips the entire dynamic and there is no in-play information the model can see."
+      ],
+      "key_evidence_against": [
+        "Arsenal at home, six points clear in the EPL after a 3-0 win over Fulham, Saka leading the line per Goal.com prediction.",
+        "Atletico carry their own injury list (Julian Alvarez, David Hancko, Giuliano Simeone) that blunts their counter-attacking edge.",
+        "Arteta also delivered a 'huge boost' two-man injury update suggesting key starters available."
+      ],
+      "crowd_signal": "Manifold 62% YES sits inside the consensus pundit/Vegas band of Arsenal as moderate home favourites — no asymmetric sharp signal pointing one direction.",
+      "bias_check": "Direct repeat of the failure pattern logged on 2026-04-30: Atletico vs Arsenal Leg 1 had a 14pp model-vs-market gap on a knockout leg and lost. The encoded lesson is to require >=15pp edge AND a concrete fundamental Vegas has not priced. Current setup is 7pp edge with no smoking-gun fundamental — exactly the case the lesson says to skip.",
+      "final_reasoning": "Arsenal moderate home favorites at 62% but knockout-leg variance plus the Leg 1 loss lesson (>=15pp edge required) makes a 7pp gap insufficient — skip."
+    },
+    "sources_used": 12,
+    "skip_trade": true,
+    "skip_reason": "Knockout-leg soccer market with only ~7pp edge against the 62% market; failure_log lesson from Leg 1 explicitly requires >=15pp edge plus a concrete fundamental Vegas hasn't priced — neither condition met."
   }
 ]
