@@ -67,6 +67,16 @@ def test_p_model_at_zero_rejected():
     assert any("p_model" in e for e in validate_predictions([p]))
 
 
+def test_p_model_near_certain_accepted():
+    # Near-certain markets (e.g. "movie grosses $X opening weekend"
+    # already at 1% YES) need room for sub-1% / >99% model estimates.
+    # Cromwell's rule still bars exact 0/1.
+    for pm in (0.005, 0.995, 0.001, 0.999):
+        p = _valid_pred()
+        p["p_model"] = pm
+        assert validate_predictions([p]) == [], f"p_model={pm} should be valid"
+
+
 def test_invalid_side_rejected():
     p = _valid_pred()
     p["side"] = "MAYBE"

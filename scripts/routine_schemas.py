@@ -71,8 +71,8 @@ def _validate_pred(pred: dict, i: int) -> List[str]:
     # Range + enum checks run only if the required field was present
     if _is_number(pred.get("p_model")):
         pm = pred["p_model"]
-        if not (0.01 <= pm <= 0.99):
-            out.append(f"preds[{i}].p_model={pm} out of range [0.01, 0.99]")
+        if not (0.001 <= pm <= 0.999):
+            out.append(f"preds[{i}].p_model={pm} out of range [0.001, 0.999]")
     if _is_number(pred.get("p_market")):
         pk = pred["p_market"]
         if not (0.0 <= pk <= 1.0):
