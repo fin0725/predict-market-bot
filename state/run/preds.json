@@ -1,61 +1,154 @@
 [
   {
-    "market_id": "pCdqOngC6E",
-    "question": "Will Delcy Rodríguez still be President of Venezuela on May 4, 2026?",
-    "p_model": 0.985,
-    "p_market": 0.982,
-    "edge": 0.003,
+    "market_id": "PIUt9ZNlqN",
+    "question": "Will \"The Devil Wears Prada 2\" gross greater than $102.5M in its domestic opening weekend?",
+    "p_model": 0.015,
+    "p_market": 0.035,
+    "edge": 0.02,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Domestic opening weekends >$100M are rare for adult-skewing comedies/dramas; typically blockbuster franchise/superhero films. Movies opening Friday $32.5M usually weekend at 2.3-2.6x = $75-85M.",
+      "key_evidence_for": [
+        "Pre-release Boxoffice Pro projection cited 'potential $100M bow'",
+        "Deadline noted some early estimates floated $90-100M ceiling",
+        "Strong female-skewing audience showing definite-recommend score 76%"
+      ],
+      "key_evidence_against": [
+        "Variety reports actual Friday opening day at $32.5M (incl $10M previews) — implies $75-85M weekend at typical multipliers",
+        "Deadline updated tracking to $75-80M U.S. opening weekend mid-weekend",
+        "Hollywood Outbreak reports $80M debut as past-tense weekend result",
+        "To exceed $102.5M would need Sat+Sun ≈ $70M (>3.1x Friday) — historically unusual",
+        "Adult-skewing female-targeted films typically have lower Sat-Sun multipliers (frontload Friday) than tentpoles"
+      ],
+      "crowd_signal": "Manifold market at 3.5% YES is consistent with multiple trade press reporting actual ~$80M weekend, well below $102.5M threshold.",
+      "bias_check": "Risk: Box Office Mojo final 3-day figure may differ slightly from estimates; Sunday data still firming. But gap from $80M to $102.5M is ~28% — not a measurement-error band.",
+      "final_reasoning": "Friday $32.5M and tracking $75-80M weekend make $102.5M effectively impossible; market priced at 3.5% leaves only ~2pp edge on NO, below the 4pp floor."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge ~2pp below 4pp floor — market already prices the near-certain NO outcome efficiently."
+  },
+  {
+    "market_id": "i0gxu4hz50xefKXiKCI8",
+    "question": "Will the Scottish Labour Party be the second largest party in Holyrood after the next election?",
+    "p_model": 0.3,
+    "p_market": 0.366,
+    "edge": 0.066,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "In 2021 Holyrood result, Conservatives were 2nd (31 seats), Labour 3rd (22). Election scheduled Thursday May 7 2026 — 4 days away. Holyrood uses AMS hybrid system (constituency FPTP + regional list).",
+      "key_evidence_for": [
+        "Labour has more concentrated central-belt vote which can convert to constituency seats more efficiently than Reform's diffuse vote",
+        "Reform UK is a newer entrant with limited Scottish ground game and untested vote efficiency in AMS",
+        "Conservatives polling weak (10-12%) per polling aggregator",
+        "Anas Sarwar's Labour leadership has been more visible than Reform's Scottish operation"
+      ],
+      "key_evidence_against": [
+        "PollCheck 5-poll moving average (April 2026): SNP 34.6%, Reform 18.6%, Labour 18.0% — Reform now narrowly ahead",
+        "YouGov MRP projects SNP 67 / Labour just 15 (all regional list)",
+        "Electoral Calculus MRP: SNP 67, Labour drops to 17 — lowest since 1999",
+        "More in Common MRP: SNP 56, narrowly short of majority — 2nd-place identity not specified but Labour not flagged as runner-up",
+        "Multiple MRPs converge on Labour collapse to 15-17 seats"
+      ],
+      "crowd_signal": "Market at 36.6% reflects three-way race for 2nd between Reform, Labour, Conservatives — within a few pp of each other in vote share.",
+      "bias_check": "Risk: AMS seat allocation can scramble vote→seat translation; Labour's geographic concentration could outperform Reform's flat distribution. Polls have under-counted incumbents in past Scottish elections. Avoiding over-confidence given recent Virginia referendum and OpenAI super-app failures (overconfident fades against liquid markets).",
+      "final_reasoning": "MRP polls suggest Labour 3rd not 2nd, but vote shares are within margin; political uncertainty + close 3-way race makes a 6.6pp edge insufficient given lessons on political fade overconfidence."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Political 3-way race for 2nd within polling margin; ~7pp edge below threshold for political fade per failure-log lesson capping politics-market edge unless >80% confident."
+  },
+  {
+    "market_id": "MnjSi19wbJ8OQ74ykfVi",
+    "question": "Will Sir David Attenborough live to 100 years old?",
+    "p_model": 0.995,
+    "p_market": 0.99,
+    "edge": 0.005,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Sitting heads of state rarely lose office in any 2-day window absent an existing crisis. Base rate of incumbent leader still in office two days from now: ~99% under stable conditions, ~95-98% during active US-aligned consolidation (no faction openly contesting her).",
+      "base_rate": "UK life-tables daily mortality at age 99 is ~0.1%/day; over the 5 days from May 3 to May 8 (his 100th birthday) cumulative survival probability ≈ 99.5%.",
       "key_evidence_for": [
-        "Sworn in as acting president Jan 5, 2026 after US captured Maduro Jan 3 (Al Jazeera, CNN, Britannica)",
-        "Met with Eni CEO Claudio Descalzi on April 28, 2026 in Caracas as Acting President — confirms still in office <5 days before resolution",
-        "US lifted sanctions on her April 1, 2026 (Al Jazeera) — Trump administration actively backing her continued tenure",
-        "Has replaced 17 ministers in three months, consolidating control on White House instructions (Pravda UK, May 1 2026)",
-        "Maduro's son backed her even while she extended a hand to Trump (Bloomberg) — chavista internal support locked in",
-        "No reporting of any coup, ouster, or resignation in the search results spanning Jan-May 2026"
+        "BBC has scheduled live 'David Attenborough's 100 Years on Planet Earth' special for May 8 — broadcaster confidence in his appearance",
+        "Royal Albert Hall live celebration event scheduled for his 100th birthday",
+        "Just released 'Ocean with David Attenborough' documentary (Netflix/National Geographic) — actively working",
+        "Kew Gardens, Discover Wildlife, multiple recent celebrity-tribute events imply good current health",
+        "FoodBible May 1 article references his diet and 100th birthday plans without health concerns"
       ],
       "key_evidence_against": [
-        "Maduro still claims to be de jure president from US prison (March 26 court appearance) — symbolic only, no operational power",
-        "Possibility of an opposition-led upheaval cannot be fully ruled out, but no current signal of one"
+        "Age 99 mortality is non-trivial; daily ~0.1% means 5-day risk ~0.5%",
+        "No public detailed medical bulletin"
       ],
-      "crowd_signal": "Market at 98.2% YES (vol_spike=13.1x flagged, but consistent with end-of-life price discovery as resolution approaches in 53h). 36 unique bettors aligned strongly YES. Crowd correctly pricing near-certainty.",
-      "bias_check": "Could she be removed in the next 53 hours? Would require either (a) US reversal — opposite of current direction (sanctions just lifted), (b) chavista internal coup — Maduro's son endorsement makes unlikely, (c) opposition uprising — no operational signal. None appear active. Anomaly_flagged is a structural artifact of the 98% price level near resolution, not new information.",
-      "final_reasoning": "Stable acting president with active US backing 5 days before resolution; model agrees with market at ~98% — no edge to exploit on either side."
+      "crowd_signal": "Market at 99% reflects high confidence in survival to May 8.",
+      "bias_check": "Tail-risk question with limited upside; market has efficiently priced near the structural ceiling.",
+      "final_reasoning": "Survival probability over 5 remaining days near 99.5%; market 99% leaves ~0.5pp edge — well below floor."
     },
-    "sources_used": 12,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "no_edge — model p=0.985 vs market 0.982, edge only 0.3pp far below 4pp floor; market correctly priced near certainty with 53h to resolution"
+    "skip_reason": "Edge 0.5pp; market already prices near structural ceiling for short-window mortality bet."
   },
   {
-    "market_id": "U6nscZ06I8",
-    "question": "Will the Robonomics-powered citizen sensor mesh detect another dust storm over Cyprus in the next 14 days?",
-    "p_model": 0.50,
-    "p_market": 0.578,
-    "edge": 0.078,
+    "market_id": "IL5Igys99z",
+    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th (Bayern wins regular time = YES)",
+    "p_model": 0.55,
+    "p_market": 0.579,
+    "edge": 0.029,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Cyprus experiences multiple Saharan dust events per year, particularly in spring; April 3, 2026 saw a severe Sahara dust cloud forcing outdoor-activity suspension (Cyprus Mail, Greek City Times). Base rate of at least one notable dust event in any 14-day spring window over Cyprus: ~50-65%.",
+      "base_rate": "Home team in Champions League knockout 2nd legs wins regulation ~50-55% baseline. Bayern at Allianz Arena historically strong; PSG away in Munich face hostile crowd.",
       "key_evidence_for": [
-        "Severe African dust cloud engulfed Cyprus April 3, 2026 — confirms active dust season",
-        "Cyprus is on the southeastern Mediterranean dust corridor; Sahara dust events are recurrent in May",
-        "Robonomics has documented Cyprus presence (Limassol Residence 28 Home Assistant project) and Altruist sensors do measure PM10/dust"
+        "Bayern at home (Allianz Arena) — must-win after losing Leg 1 5-4 at PSG",
+        "Harry Kane scored opener in Leg 1 — in form",
+        "Bayern need to chase aggregate, will attack heavily",
+        "Manifold/Vegas style pricing suggests roughly even with home edge"
       ],
       "key_evidence_against": [
-        "Resolution criterion ambiguous — what threshold counts as 'dust storm' vs elevated PM10?",
-        "Sensor mesh coverage in Cyprus is unspecified — no evidence of how many Altruist nodes are deployed or operational",
-        "Only 7 unique bettors — thin liquidity provides no reliable crowd signal",
-        "Creator-judgment-driven resolution on a niche blockchain-IoT project's specific telemetry"
+        "Bayern conceded 5 goals to PSG attack in Leg 1 — defensive concerns vs Kvaratskhelia, Dembele, Olise",
+        "PSG showed they can score on Bayern (5 goals away)",
+        "Leg 1 was the joint-highest-scoring Champions League semi-final ever — both attacks elite",
+        "Upamecano also scored in Leg 1 indicating set-piece vulnerability cuts both ways",
+        "PSG defending champions, deep squad with Dembele/Kvaratskhelia in form"
       ],
-      "crowd_signal": "Market at 57.8% YES, 7 unique bettors, M$452 volume — extremely thin liquidity. Crowd signal is essentially noise.",
-      "bias_check": "Failure log explicitly warns: questions whose resolution requires reading a specific creator-controlled or undiscoverable data source (joke polls, niche project telemetry, undefined thresholds) must default to VERY_LOW + skip_trade regardless of how plausible the underlying physical event is. The dust event itself is plausibly ~55%, but the detection-and-attestation pathway is the real uncertainty and it cannot be researched independently.",
-      "final_reasoning": "Plausible base rate for a dust event but resolution depends on opaque Robonomics sensor mesh + creator judgment on thin (7-bettor) market — skip with VERY_LOW per failure-log doctrine on undiscoverable resolution criteria."
+      "crowd_signal": "Market at 57.9% YES (Bayern home win regulation) is reasonable home favorite pricing.",
+      "bias_check": "Failure-log lesson 2026-04-30: Atletico vs Arsenal Leg 1 lost on a 14pp soccer fade — soccer single-game variance is enormous. Avoid sub-15pp edges in soccer markets.",
+      "final_reasoning": "Bayern at home is genuine ~50-55% favorite; market 57.9% leaves only ~3pp edge on NO — well below 15pp soccer threshold from prior failures."
     },
-    "sources_used": 8,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "unresolvable_criterion — niche Robonomics-mesh detection pathway with undefined threshold, unknown Cyprus sensor coverage, and only 7 unique bettors; per failure_log VERY_LOW + skip is the correct default for opaque-resolution questions"
+    "skip_reason": "Soccer single-match edge ~3pp; failure-log lesson requires >=15pp soccer edge AND specific fundamental — neither present."
+  },
+  {
+    "market_id": "p2zNEhRSOC",
+    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th (Arsenal wins regular time = YES)",
+    "p_model": 0.6,
+    "p_market": 0.6,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Home team in CL knockout 2nd legs wins regulation ~50-55% baseline; Arsenal at Emirates with form advantage tilts toward 55-62%.",
+      "key_evidence_for": [
+        "Arsenal at home (Emirates) for Leg 2",
+        "Leg 1 finished 1-1 in Madrid — Arsenal got result at Atletico's fortress",
+        "Gyokeres scored on the road in Leg 1 — Arsenal attack functioning",
+        "Arteta has Eze and other creative options",
+        "Arsenal had a controversial penalty overturned at Metropolitano — narrative momentum at home"
+      ],
+      "key_evidence_against": [
+        "Atletico defensive structure under Simeone is elite away in knockouts",
+        "Julian Alvarez scored in Leg 1 — Atletico can score on counter",
+        "Knockout single-game variance is enormous regardless of home edge",
+        "Failure-log: directly bet wrong on Atletico vs Arsenal Leg 1 — soccer fades on close markets routinely fail"
+      ],
+      "crowd_signal": "Market at 60% YES is textbook home-favorite-vs-strong-defensive-away-side pricing — efficient.",
+      "bias_check": "Recent failure (2026-04-30) on this exact tie (Leg 1) was a soccer-fade at 14pp. Lesson: avoid soccer fades under 15pp. My p_model essentially matches market — no edge to take.",
+      "final_reasoning": "p_model and p_market both 0.60; no edge to capture, especially after failure-log lesson on Leg 1 of this tie."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Zero edge (p_model = p_market); soccer-fade failure-log lesson reinforces skip."
   }
 ]
