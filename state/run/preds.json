@@ -2,66 +2,89 @@
   {
     "market_id": "p2zNEhRSOC",
     "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
-    "p_model": 0.58,
-    "p_market": 0.608,
-    "edge": -0.028,
-    "side": "YES",
+    "p_model": 0.56,
+    "p_market": 0.604,
+    "edge": 0.044,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Home leg of CL knockout level on aggregate: home side wins regulation ~55-60% historically. Arsenal's home form in 2025/26 CL is unbeaten. Tie level at 1-1 from Madrid first leg (Gyokeres pen, Alvarez pen).",
+      "base_rate": "Home leg favorites in 1-1 first-leg draws win regulation roughly 50-55% of the time (UCL knockouts, last decade). Arsenal at home is a slight favorite vs Atletico without prior advantage.",
       "key_evidence_for": [
-        "Vegas: Arsenal 8/13 to win regulation = ~61.9% devigged",
-        "1X2 implied: Arsenal 58.5% / Draw 23.5% / Atletico 18.5%",
-        "Opta supercomputer: 56% Arsenal in regulation",
-        "Home advantage at Emirates with 1-1 first leg = strong incentive structure",
-        "Atletico making 11 changes to LaLiga lineup signals priority is here, but Simeone away knockout record is mixed",
-        "Declan Rice dominant in midfield first leg (83 passes, 12 line-breaking)"
+        "Arsenal hosts at Emirates after 1-1 draw at Metropolitano on Apr 29",
+        "Opta supercomputer: Arsenal 56% to win in regulation",
+        "DraftKings ML implies ~58% Arsenal regulation win (devig of -155/+425/+300)",
+        "Arsenal won 4-0 at home vs Atletico in October 2025 group stage",
+        "Simeone made 11 changes in LaLiga rotation but does not erase form gap"
       ],
       "key_evidence_against": [
-        "Arsenal injury list: Havertz (groin) and Timber (muscle) out, Odegaard doubt",
-        "Alvarez integral for Atletico (goal/assist every 80min in CL)",
-        "Knockout legs are high-variance; one early goal flips everything",
-        "Manifold rules: only regulation counts — extra time/pens don't help YES even if Arsenal advances",
-        "VAR-disallowed Eze penalty in first leg shows refereeing variance"
+        "Four Arsenal stars absent from training pre-match (Football London, May 4)",
+        "Atletico kept it level at home with Alvarez penalty equalizer; defensive shape held",
+        "Knockout single-leg variance is high; one early goal flips momentum",
+        "Manifold pool is thin (2.8k volume, 29 bettors) — not a deep liquidity signal"
       ],
-      "crowd_signal": "Manifold 60.8% YES sits squarely within the Vegas/Opta consensus band of 56-62%. Liquid sportsbook markets are integrating real-time injury news and lineup leaks the model lacks visibility into. No divergence to fade.",
-      "bias_check": "2026-04-30 failure log explicitly burned the prior Atletico-vs-Arsenal first leg: took YES at p_model=0.50 vs market 0.386 anchored on Vegas + home pedigree, lost. The lesson: soccer matches require >=15pp edge AND a concrete fundamental the market hasn't absorbed. Here the gap is ~3pp; nothing close to the threshold. Also: Arsenal's injury list is a soft veto similar to Atletico's Copa final fatigue last leg.",
-      "final_reasoning": "Manifold 60.8% sits inside the Vegas/Opta consensus band; ~3pp gap is far below the 15pp soccer threshold from failure_log. Skip."
+      "crowd_signal": "Manifold 60.4% YES is ~4pp above devigged Vegas (~56%) and matches Opta exactly. No pricing anomaly to fade.",
+      "bias_check": "Failure log Apr 30 entry: previous Atletico vs Arsenal Leg 1 bet at similar 14pp gap lost. Lesson: soccer matches need ≥15pp edge AND a concrete fundamental Vegas hasn't priced. Neither condition met here.",
+      "final_reasoning": "Skip — 4pp NO edge is well below the 15pp soccer threshold from the failure log; Vegas/Opta/Manifold all clustered at 56-60%."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge below 15pp soccer-match threshold per 2026-04-30 failure_log lesson. Manifold 60.8% sits inside Vegas (~62%) and Opta (~56%) consensus — no actionable divergence."
+    "skip_reason": "Edge ~4pp on NO side is below the failure log's required ≥15pp threshold for individual soccer matches; Vegas, Opta, and Manifold all clustered within 4pp of each other"
+  },
+  {
+    "market_id": "rz8yvGTC9K",
+    "question": "Do you like 96% odds?",
+    "p_model": 0.96,
+    "p_market": 0.96,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Market resolves via FairlyRandom RNG calling 1-100; YES if number is 1-96, NO otherwise. Fair value is mechanically exactly 0.96.",
+      "key_evidence_for": [
+        "Market description specifies @FairlyRandom RNG resolution at 1-96 = YES"
+      ],
+      "key_evidence_against": [
+        "No information asymmetry or edge possible by construction"
+      ],
+      "crowd_signal": "Market priced at 96% — exactly matches the stated RNG odds. Crowd has correctly identified the fair value.",
+      "bias_check": "No bias risk — resolution is deterministic from a published random number generator. Trading provides no edge.",
+      "final_reasoning": "Skip — fair value equals market price exactly (96% by RNG construction); zero edge available."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "RNG-based resolution at 96% per market description; market price equals fair value exactly, zero edge available. Sources < 8."
   },
   {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.6,
-    "p_market": 0.726,
-    "edge": 0.126,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "p_model": 0.85,
+    "p_market": 0.772,
+    "edge": 0.078,
+    "side": "YES",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Short-window (8 days) commodity strike. WTI currently $101.62 (May 3, 2026 close) — only $1.62 above strike. Historical 8-day WTI vol ~8-10% normally; current crisis-driven realized vol ~12-15%. Implied probability of staying above $100 from a $101.62 base under elevated vol: 55-65%.",
+      "base_rate": "WTI spot has held >$100 every business day since the Iran war began Feb 28 and the Strait of Hormuz blockade. Conditional on current war/blockade, ~85-90% of one-week-out days print >$100.",
       "key_evidence_for": [
-        "WTI spot $101.62 as of May 3, 2026 — already above strike",
-        "Strait of Hormuz effectively closed by US blockade after Iran briefly reopened April 17",
-        "IEA estimates 12% of global oil supply removed from market — bigger disruption than Yom Kippur, Iran-Iraq war, Kuwait invasion",
-        "OPEC+ June output rise (188k bpd) is symbolic; UAE just quit OPEC, signaling supply discipline weakening but not enough to flood market",
-        "Active US-Israel war on Iran context with fragile Lebanon ceasefire keeps risk premium embedded"
+        "WTI spot ~$101.62 on May 4 (Fortune); some sources show $105.46",
+        "Strait of Hormuz blockade ongoing since Feb 28 (~20% of world oil trade disrupted)",
+        "US 'Project Freedom' operation underway but tanker incidents continued May 4",
+        "Iran-fired projectile struck container ship and tanker near UAE on May 4",
+        "Kalshi traders see oil rising to $125 if conflict drags",
+        "WTI futures in backwardation per CME — tight near-term supply"
       ],
       "key_evidence_against": [
-        "WTI fell from $105+ on May 1 to $101.62 on May 3 — momentum is downward",
-        "Iran's April 17 Hormuz-reopening announcement triggered an 11% one-day oil drop; same announcement could recur any time and obliterate the $1.62 cushion",
-        "Lebanon ceasefire extension and ongoing diplomacy are de-escalation pathway",
-        "Strike is 'above $100' — exactly $100 resolves NO, narrowing the buffer further",
-        "Resolution uses spot (EIA Cushing), which can lag intraday futures moves either direction"
+        "Oil futures pulled back from earlier highs on May 4 (WSJ) — single-day moves can be sharp",
+        "If Project Freedom succeeds rapidly and Iran-US ceasefire announces in 7 days, prices could crash through $100 in one session",
+        "Strike resolves on a single calendar day — path matters, not aggregate level",
+        "Description has resolution-date discrepancy: title says May 11, body mentions April 30 — creator-judgment risk on resolution",
+        "Bot positioned NO at 71% argues 20pp Black-Scholes overprice given vol"
       ],
-      "crowd_signal": "Manifold 72.6% YES is plausibly anchored on current spot already above strike + ongoing supply shock. But it may be underweighting the 11pp move-on-news risk demonstrated 16 days ago. Either way, no obvious mispricing direction the model can confidently exploit.",
-      "bias_check": "2026-05-01 failure log on US gas $4.30 strike is the canonical warning: pricing 2.5% on event market priced 8.16% blew up. Lesson: short-window (<60d) commodity strikes default to VERY_LOW + skip unless model can name a calendar catalyst AND a concrete supply/demand mechanic. I CAN name both (May 11 close + Hormuz status), but the path is precisely the kind of high-volatility news-driven shock the lesson warns about. The 11% one-day move on Iran's April-17 announcement is the live precedent.",
-      "final_reasoning": "Path-dependent commodity strike with fragile Hormuz status and an 11% precedent move on de-escalation news. Default to VERY_LOW + skip per failure_log."
+      "crowd_signal": "Manifold 77% YES is below conditional fair value but consistent with crowd discounting for tail-risk ceasefire and the resolution-date ambiguity. Thin pool (25 bettors, 1k liquidity).",
+      "bias_check": "Failure log May 1 entry: gas $4.30 strike — short-window (<60d) commodity strikes default to VERY_LOW + skip_trade unless model can name specific calendar catalyst AND concrete supply/demand mechanic. Both clauses are satisfied here (Project Freedom + Hormuz blockade), but the gas loss (-M$55) was on similar conviction.",
+      "final_reasoning": "Skip — short-window commodity strike per failure log; resolution-date ambiguity (April 30 vs May 11 in description) compounds path risk; 7.8pp edge insufficient to override commodity-strike caution."
     },
-    "sources_used": 10,
+    "sources_used": 13,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike with extreme path dependence (Iran's April-17 Hormuz reopening triggered an 11% one-day WTI drop; same announcement could recur). Per 2026-05-01 failure_log lesson, default VERY_LOW + skip on <60d commodity strikes regardless of nominal edge."
+    "skip_reason": "Short-window commodity strike — failure log default is VERY_LOW + skip. Resolution-date ambiguity in description (April 30 vs May 11) plus single-day path risk during active Iran war and Hormuz blockade make 7.8pp YES edge insufficient."
   }
 ]
