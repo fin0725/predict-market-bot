@@ -1,35 +1,67 @@
 [
   {
-    "market_id": "IL5Igys99z",
-    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
-    "p_model": 0.6,
-    "p_market": 0.58,
+    "market_id": "p2zNEhRSOC",
+    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
+    "p_model": 0.58,
+    "p_market": 0.60,
     "edge": 0.02,
-    "side": "YES",
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "CL knockout home-leg winners historically ~55-60% in regulation when chasing a one-goal deficit; Bayern at Allianz vs elite opponents ~60-65% regulation-win baseline.",
+      "base_rate": "EPL home favorites in CL knockout 2nd legs after a 1-1 away draw win the regular-time leg ~50-55% of the time historically. Vegas-implied (devigged) Arsenal home win is ~57% vs draw 24% / Atletico 19%.",
       "key_evidence_for": [
-        "Bayern at home Allianz Arena with must-win urgency (1-goal aggregate deficit)",
-        "Bayern attack scored 4 in Paris despite the away leg",
-        "Recent comeback from 3-0 down vs Mainz shows resilience under pressure",
-        "PSG confirmed without RB Achraf Hakimi (hamstring); Vitinha doubtful (heel)",
-        "Kompany returns from suspension on the touchline"
+        "Arsenal at home at Emirates after 1-1 first-leg draw at Metropolitano (Gyokeres pen + Alvarez pen).",
+        "Arsenal unbeaten in this CL season (10W-3D-0L across 13 matches).",
+        "Atletico's Julian Alvarez left Leg 1 with an ankle injury (potential downgrade or absence Tuesday).",
+        "Bookmaker headline price: Arsenal 4/6 (~60%), Draw 29/10, Atletico 4/1 — devigged ~57% Arsenal.",
+        "Home advantage in CL knockouts historically worth ~5-7pp."
       ],
       "key_evidence_against": [
-        "PSG are defending champions and held a 5-2 lead in leg 1 before late Bayern push",
-        "Kvaratskhelia + Dembele combined for 4 of PSG's 5 goals — both healthy",
-        "Bayern defense conceded 5 in leg 1; structural exploits not fixable in 8 days",
-        "This market resolves on regulation only — a draw (~18.5% Polymarket) loses YES even if Bayern advance via ET",
-        "Bayern missing Gnabry (adductor) and Guerreiro (hamstring); attacking depth thinned",
-        "Polymarket Bayern-regulation-win at 56% — liquid market efficient with Manifold's 58%"
+        "Arsenal missing Havertz (groin) and Timber (muscle); Odegaard a doubt — material attacking/midfield disruption.",
+        "Atletico's road defensive record under Simeone in CL is well-organized; they only need a draw-or-better in regular time to bank away.",
+        "Knockout 2nd legs after 1-1 first leg historically high draw rate (~25-30%) — every draw resolves NO.",
+        "VAR in Leg 1 already disallowed an Arsenal pen (Eze) and Tuesday-night CL refereeing variance is a coin flip on tight calls.",
+        "Single-match outcome variance is enormous: one early goal flips everything."
       ],
-      "crowd_signal": "Manifold 58% YES essentially aligned with Polymarket 56% Bayern-in-regulation; ~2pp gap is within noise. No information asymmetry detected.",
-      "bias_check": "Risk of double-counting home-advantage + PSG injury news that the market has already absorbed (same Atletico/Arsenal trap as 2026-04-30). Risk of treating Bayern's leg-1 four goals as durable when defense was the actual weak link.",
-      "final_reasoning": "Skip — soccer knockout leg with ~2pp edge against an efficient market (Manifold/Polymarket aligned), well below 4% edge floor and 15pp threshold the failure log demands for individual match legs."
+      "crowd_signal": "Manifold 60% YES on M$2,531 vol with 27 bettors — closely aligned with Vegas devigged ~57% Arsenal. Two-sided market, no obvious mispricing.",
+      "bias_check": "Failure log 2026-04-30 entry on the EXACT same tie (Atletico vs Arsenal Leg 1) burned us for taking a 14pp soccer-match edge: lesson explicitly requires >=15pp edge AND a concrete fundamental Vegas hasn't priced. Here edge is ~2-3pp at best — well below the noise floor. Injuries are public and already in odds. Skip is mandatory.",
+      "final_reasoning": "Market 60% YES vs Vegas-devigged 57% — edge ~0-3pp on a knockout soccer leg. Failure log mandates skip below 15pp edge for single soccer matches. SKIP."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge ~2-3pp on a single knockout-soccer match. Failure log (2026-04-30 Atletico-Arsenal Leg 1 entry) requires >=15pp edge AND a concrete fundamental the market has not absorbed before trading individual soccer matches. Neither met."
+  },
+  {
+    "market_id": "APzUZNUS8I",
+    "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
+    "p_model": 0.62,
+    "p_market": 0.66,
+    "edge": 0.04,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Short-window (<14 day) commodity-strike survival probability when spot is ~1.7% above strike with annualized vol ~30-40% (elevated by Hormuz crisis): Black-Scholes-style estimate gives P(above strike at expiry) ~60-66%. Market 65.7% sits inside that band.",
+      "key_evidence_for": [
+        "WTI futures $101.71 on May 4, settled $101.94 on May 1 — comfortably above $100 strike.",
+        "Strait of Hormuz remains de facto closed (US-Iran talks broke down Feb 2026, ~20% of global oil flow disrupted).",
+        "EIA raised 2026 price forecast citing Hormuz constraints; Brent peak forecast near $115 in Q2.",
+        "UAE exits OPEC/OPEC+ effective May 1 — supply-coordination uncertainty supports prices.",
+        "5-day WTI gain +2.54%, YTD +43.91% — strong momentum regime."
+      ],
+      "key_evidence_against": [
+        "Last EIA Cushing spot reading $99.89 on April 27 — was BELOW $100 a week before market resolution.",
+        "WTI dropped ~3% from $106 to $101.94 last week on ceasefire-negotiation optimism — sentiment is fragile.",
+        "Spot typically trades $1-2 below front-month futures; quoted '$101.71 futures' may correspond to spot ~$99-100.",
+        "May range forecast spans $74.51-$138.97 — implied vol is enormous, downside scenarios live.",
+        "Only $1.71 cushion above strike with 7 trading days to expiry; routine 2% daily move down clears it.",
+        "Resolution uses EIA Cushing spot specifically (DCOILWTICO), not Brent or futures — a noisier, lower-priced reference."
+      ],
+      "crowd_signal": "Manifold 65.7% YES on M$1,069 vol, 12 bettors. Liquid enough to integrate Hormuz/ceasefire/OPEC narrative. Pool ratio (NO 1385 / YES 722) confirms NO-side activity is real, not a thin one-side market.",
+      "bias_check": "Failure log 2026-05-01 gas-strike entry: NO at p_model=0.025 vs market 0.0816 on a short-window commodity strike resolved YES — explicit lesson 'short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless model can name (a) specific calendar catalyst AND (b) concrete supply/demand mechanic'. Here I can name catalysts (Hormuz + ceasefire negotiations + OPEC dynamics) but they cut BOTH ways — exactly the path-dependent shock structure the lesson warns about. Spot at $99.89 last reading is the smoking gun: market knows something my futures-quote anchor misses.",
+      "final_reasoning": "Spot at $99.89 last EIA reading vs futures $101.71 — only $1.71 cushion to strike with 7 days left and high vol. Model 60-66% range overlaps market 65.7% — no actionable edge. Commodity-strike skip rule applies. SKIP."
     },
     "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Soccer knockout-leg market priced efficiently (Manifold 58% vs Polymarket 56% Bayern-regulation-win); 2pp edge below 4% floor and far below the 15pp threshold the failure log requires for single-match legs. No concrete fundamental the market has not already absorbed."
+    "skip_reason": "Short-window (<14 day) commodity-price strike with WTI spot last reading $99.89 (April 27 EIA) only marginally below strike, futures at $101.71 only $1.71 above strike, and market 65.7% inside my Black-Scholes-band 60-66%. Failure log commodity-strike rule mandates VERY_LOW + skip when path-dependent shocks (Hormuz, ceasefire, OPEC) cut both ways."
   }
 ]
