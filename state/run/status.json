@@ -1,24 +1,5 @@
 {
-  "state": "READY",
-  "markets_count": 2,
-  "postmortems_count": 0,
-  "resolve_summary": {
-    "newly_resolved": 0,
-    "still_open": 13,
-    "skipped": 0,
-    "metrics": {
-      "resolved_count": 30,
-      "win_rate": 0.6,
-      "brier_score": 0.1786716666666667,
-      "open_count": 12,
-      "skipped_count": 64,
-      "generated_at": "2026-05-04T00:04:38.569674+00:00"
-    }
-  },
-  "pending_actions_summary": {
-    "processed": 0,
-    "skipped": 0,
-    "results": []
-  },
-  "run_start": "2026-05-04T00:04:38.785685+00:00"
+  "state": "DISABLED",
+  "reason": "lock race lost (push rejected)",
+  "run_start": "2026-05-04T06:02:39.731405+00:00"
 }
