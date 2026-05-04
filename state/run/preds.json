@@ -3,65 +3,65 @@
     "market_id": "p2zNEhRSOC",
     "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
     "p_model": 0.58,
-    "p_market": 0.60,
-    "edge": 0.02,
-    "side": "NO",
+    "p_market": 0.608,
+    "edge": -0.028,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "EPL home favorites in CL knockout 2nd legs after a 1-1 away draw win the regular-time leg ~50-55% of the time historically. Vegas-implied (devigged) Arsenal home win is ~57% vs draw 24% / Atletico 19%.",
+      "base_rate": "Home leg of CL knockout level on aggregate: home side wins regulation ~55-60% historically. Arsenal's home form in 2025/26 CL is unbeaten. Tie level at 1-1 from Madrid first leg (Gyokeres pen, Alvarez pen).",
       "key_evidence_for": [
-        "Arsenal at home at Emirates after 1-1 first-leg draw at Metropolitano (Gyokeres pen + Alvarez pen).",
-        "Arsenal unbeaten in this CL season (10W-3D-0L across 13 matches).",
-        "Atletico's Julian Alvarez left Leg 1 with an ankle injury (potential downgrade or absence Tuesday).",
-        "Bookmaker headline price: Arsenal 4/6 (~60%), Draw 29/10, Atletico 4/1 — devigged ~57% Arsenal.",
-        "Home advantage in CL knockouts historically worth ~5-7pp."
+        "Vegas: Arsenal 8/13 to win regulation = ~61.9% devigged",
+        "1X2 implied: Arsenal 58.5% / Draw 23.5% / Atletico 18.5%",
+        "Opta supercomputer: 56% Arsenal in regulation",
+        "Home advantage at Emirates with 1-1 first leg = strong incentive structure",
+        "Atletico making 11 changes to LaLiga lineup signals priority is here, but Simeone away knockout record is mixed",
+        "Declan Rice dominant in midfield first leg (83 passes, 12 line-breaking)"
       ],
       "key_evidence_against": [
-        "Arsenal missing Havertz (groin) and Timber (muscle); Odegaard a doubt — material attacking/midfield disruption.",
-        "Atletico's road defensive record under Simeone in CL is well-organized; they only need a draw-or-better in regular time to bank away.",
-        "Knockout 2nd legs after 1-1 first leg historically high draw rate (~25-30%) — every draw resolves NO.",
-        "VAR in Leg 1 already disallowed an Arsenal pen (Eze) and Tuesday-night CL refereeing variance is a coin flip on tight calls.",
-        "Single-match outcome variance is enormous: one early goal flips everything."
+        "Arsenal injury list: Havertz (groin) and Timber (muscle) out, Odegaard doubt",
+        "Alvarez integral for Atletico (goal/assist every 80min in CL)",
+        "Knockout legs are high-variance; one early goal flips everything",
+        "Manifold rules: only regulation counts — extra time/pens don't help YES even if Arsenal advances",
+        "VAR-disallowed Eze penalty in first leg shows refereeing variance"
       ],
-      "crowd_signal": "Manifold 60% YES on M$2,531 vol with 27 bettors — closely aligned with Vegas devigged ~57% Arsenal. Two-sided market, no obvious mispricing.",
-      "bias_check": "Failure log 2026-04-30 entry on the EXACT same tie (Atletico vs Arsenal Leg 1) burned us for taking a 14pp soccer-match edge: lesson explicitly requires >=15pp edge AND a concrete fundamental Vegas hasn't priced. Here edge is ~2-3pp at best — well below the noise floor. Injuries are public and already in odds. Skip is mandatory.",
-      "final_reasoning": "Market 60% YES vs Vegas-devigged 57% — edge ~0-3pp on a knockout soccer leg. Failure log mandates skip below 15pp edge for single soccer matches. SKIP."
+      "crowd_signal": "Manifold 60.8% YES sits squarely within the Vegas/Opta consensus band of 56-62%. Liquid sportsbook markets are integrating real-time injury news and lineup leaks the model lacks visibility into. No divergence to fade.",
+      "bias_check": "2026-04-30 failure log explicitly burned the prior Atletico-vs-Arsenal first leg: took YES at p_model=0.50 vs market 0.386 anchored on Vegas + home pedigree, lost. The lesson: soccer matches require >=15pp edge AND a concrete fundamental the market hasn't absorbed. Here the gap is ~3pp; nothing close to the threshold. Also: Arsenal's injury list is a soft veto similar to Atletico's Copa final fatigue last leg.",
+      "final_reasoning": "Manifold 60.8% sits inside the Vegas/Opta consensus band; ~3pp gap is far below the 15pp soccer threshold from failure_log. Skip."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge ~2-3pp on a single knockout-soccer match. Failure log (2026-04-30 Atletico-Arsenal Leg 1 entry) requires >=15pp edge AND a concrete fundamental the market has not absorbed before trading individual soccer matches. Neither met."
+    "skip_reason": "Edge below 15pp soccer-match threshold per 2026-04-30 failure_log lesson. Manifold 60.8% sits inside Vegas (~62%) and Opta (~56%) consensus — no actionable divergence."
   },
   {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.62,
-    "p_market": 0.66,
-    "edge": 0.04,
+    "p_model": 0.6,
+    "p_market": 0.726,
+    "edge": 0.126,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window (<14 day) commodity-strike survival probability when spot is ~1.7% above strike with annualized vol ~30-40% (elevated by Hormuz crisis): Black-Scholes-style estimate gives P(above strike at expiry) ~60-66%. Market 65.7% sits inside that band.",
+      "base_rate": "Short-window (8 days) commodity strike. WTI currently $101.62 (May 3, 2026 close) — only $1.62 above strike. Historical 8-day WTI vol ~8-10% normally; current crisis-driven realized vol ~12-15%. Implied probability of staying above $100 from a $101.62 base under elevated vol: 55-65%.",
       "key_evidence_for": [
-        "WTI futures $101.71 on May 4, settled $101.94 on May 1 — comfortably above $100 strike.",
-        "Strait of Hormuz remains de facto closed (US-Iran talks broke down Feb 2026, ~20% of global oil flow disrupted).",
-        "EIA raised 2026 price forecast citing Hormuz constraints; Brent peak forecast near $115 in Q2.",
-        "UAE exits OPEC/OPEC+ effective May 1 — supply-coordination uncertainty supports prices.",
-        "5-day WTI gain +2.54%, YTD +43.91% — strong momentum regime."
+        "WTI spot $101.62 as of May 3, 2026 — already above strike",
+        "Strait of Hormuz effectively closed by US blockade after Iran briefly reopened April 17",
+        "IEA estimates 12% of global oil supply removed from market — bigger disruption than Yom Kippur, Iran-Iraq war, Kuwait invasion",
+        "OPEC+ June output rise (188k bpd) is symbolic; UAE just quit OPEC, signaling supply discipline weakening but not enough to flood market",
+        "Active US-Israel war on Iran context with fragile Lebanon ceasefire keeps risk premium embedded"
       ],
       "key_evidence_against": [
-        "Last EIA Cushing spot reading $99.89 on April 27 — was BELOW $100 a week before market resolution.",
-        "WTI dropped ~3% from $106 to $101.94 last week on ceasefire-negotiation optimism — sentiment is fragile.",
-        "Spot typically trades $1-2 below front-month futures; quoted '$101.71 futures' may correspond to spot ~$99-100.",
-        "May range forecast spans $74.51-$138.97 — implied vol is enormous, downside scenarios live.",
-        "Only $1.71 cushion above strike with 7 trading days to expiry; routine 2% daily move down clears it.",
-        "Resolution uses EIA Cushing spot specifically (DCOILWTICO), not Brent or futures — a noisier, lower-priced reference."
+        "WTI fell from $105+ on May 1 to $101.62 on May 3 — momentum is downward",
+        "Iran's April 17 Hormuz-reopening announcement triggered an 11% one-day oil drop; same announcement could recur any time and obliterate the $1.62 cushion",
+        "Lebanon ceasefire extension and ongoing diplomacy are de-escalation pathway",
+        "Strike is 'above $100' — exactly $100 resolves NO, narrowing the buffer further",
+        "Resolution uses spot (EIA Cushing), which can lag intraday futures moves either direction"
       ],
-      "crowd_signal": "Manifold 65.7% YES on M$1,069 vol, 12 bettors. Liquid enough to integrate Hormuz/ceasefire/OPEC narrative. Pool ratio (NO 1385 / YES 722) confirms NO-side activity is real, not a thin one-side market.",
-      "bias_check": "Failure log 2026-05-01 gas-strike entry: NO at p_model=0.025 vs market 0.0816 on a short-window commodity strike resolved YES — explicit lesson 'short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless model can name (a) specific calendar catalyst AND (b) concrete supply/demand mechanic'. Here I can name catalysts (Hormuz + ceasefire negotiations + OPEC dynamics) but they cut BOTH ways — exactly the path-dependent shock structure the lesson warns about. Spot at $99.89 last reading is the smoking gun: market knows something my futures-quote anchor misses.",
-      "final_reasoning": "Spot at $99.89 last EIA reading vs futures $101.71 — only $1.71 cushion to strike with 7 days left and high vol. Model 60-66% range overlaps market 65.7% — no actionable edge. Commodity-strike skip rule applies. SKIP."
+      "crowd_signal": "Manifold 72.6% YES is plausibly anchored on current spot already above strike + ongoing supply shock. But it may be underweighting the 11pp move-on-news risk demonstrated 16 days ago. Either way, no obvious mispricing direction the model can confidently exploit.",
+      "bias_check": "2026-05-01 failure log on US gas $4.30 strike is the canonical warning: pricing 2.5% on event market priced 8.16% blew up. Lesson: short-window (<60d) commodity strikes default to VERY_LOW + skip unless model can name a calendar catalyst AND a concrete supply/demand mechanic. I CAN name both (May 11 close + Hormuz status), but the path is precisely the kind of high-volatility news-driven shock the lesson warns about. The 11% one-day move on Iran's April-17 announcement is the live precedent.",
+      "final_reasoning": "Path-dependent commodity strike with fragile Hormuz status and an 11% precedent move on de-escalation news. Default to VERY_LOW + skip per failure_log."
     },
-    "sources_used": 12,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Short-window (<14 day) commodity-price strike with WTI spot last reading $99.89 (April 27 EIA) only marginally below strike, futures at $101.71 only $1.71 above strike, and market 65.7% inside my Black-Scholes-band 60-66%. Failure log commodity-strike rule mandates VERY_LOW + skip when path-dependent shocks (Hormuz, ceasefire, OPEC) cut both ways."
+    "skip_reason": "Short-window commodity strike with extreme path dependence (Iran's April-17 Hormuz reopening triggered an 11% one-day WTI drop; same announcement could recur). Per 2026-05-01 failure_log lesson, default VERY_LOW + skip on <60d commodity strikes regardless of nominal edge."
   }
 ]

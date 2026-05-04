@@ -11,8 +11,8 @@
       "win_rate": 0.6,
       "brier_score": 0.1786716666666667,
       "open_count": 12,
-      "skipped_count": 64,
-      "generated_at": "2026-05-04T00:04:38.569674+00:00"
+      "skipped_count": 65,
+      "generated_at": "2026-05-04T12:34:35.710017+00:00"
     }
   },
   "pending_actions_summary": {
@@ -20,5 +20,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-05-04T00:04:38.785685+00:00"
+  "run_start": "2026-05-04T12:34:35.841382+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "state": "COMPLETED",
-  "run_start": "2026-05-04T00:08:56.799056+00:00",
-  "run_finish": "2026-05-04T00:08:59.084623+00:00",
+  "run_start": "2026-05-04T12:37:59.685460+00:00",
+  "run_finish": "2026-05-04T12:38:01.491756+00:00",
   "schema_valid": true,
   "predictions_processed": 2,
   "postmortems": {
@@ -21,7 +21,7 @@
   "exposure_pct": 32.03823062867699,
   "notifications": {
     "summary": "sent",
-    "daily": "sent"
+    "daily": "already_sent_today_or_failed"
   },
   "commit_allowlist_enforced": true
 }
