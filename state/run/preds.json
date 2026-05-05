@@ -1,90 +1,120 @@
 [
   {
-    "market_id": "p2zNEhRSOC",
-    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
-    "p_model": 0.56,
-    "p_market": 0.604,
-    "edge": 0.044,
+    "market_id": "IL5Igys99z",
+    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
+    "p_model": 0.57,
+    "p_market": 0.58,
+    "edge": 0.01,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Home leg favorites in 1-1 first-leg draws win regulation roughly 50-55% of the time (UCL knockouts, last decade). Arsenal at home is a slight favorite vs Atletico without prior advantage.",
+      "base_rate": "Home team in CL knockout 2nd leg wins the leg ~52-58% of the time; Bayern at home in CL slightly higher. Resolution explicitly excludes ET/penalties — only 90 minutes counts. PSG won leg 1 5-4 away, so PSG only needs a draw (or even a 1-goal loss) to advance on aggregate, which often invites a more cautious approach but does not change Bayern's likelihood of winning the 90-minute scoreline.",
       "key_evidence_for": [
-        "Arsenal hosts at Emirates after 1-1 draw at Metropolitano on Apr 29",
-        "Opta supercomputer: Arsenal 56% to win in regulation",
-        "DraftKings ML implies ~58% Arsenal regulation win (devig of -155/+425/+300)",
-        "Arsenal won 4-0 at home vs Atletico in October 2025 group stage",
-        "Simeone made 11 changes in LaLiga rotation but does not erase form gap"
+        "Bayern at home Allianz Arena where home form has been strong all season",
+        "PSG missing Achraf Hakimi (key right-back) due to first-leg thigh injury, plus Chevalier and Ndjantou",
+        "Bayern attacking core intact: Kane, Musiala, Olise, Luis Diaz",
+        "Bayern is desperate (must win to advance), PSG only needs a draw — Bayern will likely commit numbers forward",
+        "Bayern home in CL knockouts has historically been a fortress"
       ],
       "key_evidence_against": [
-        "Four Arsenal stars absent from training pre-match (Football London, May 4)",
-        "Atletico kept it level at home with Alvarez penalty equalizer; defensive shape held",
-        "Knockout single-leg variance is high; one early goal flips momentum",
-        "Manifold pool is thin (2.8k volume, 29 bettors) — not a deep liquidity signal"
+        "PSG's attacking trio (Dembele, Kvaratskhelia, Doue/Olise) was clinical in leg 1, scoring 5",
+        "Bayern's defense leaked 5 goals at PSG; keeping a clean sheet looks unlikely",
+        "PSG can play counter-attacking style with their lead, which suits Dembele's pace perfectly",
+        "Knockout-leg soccer variance is enormous; one early goal can flip the entire game-state"
       ],
-      "crowd_signal": "Manifold 60.4% YES is ~4pp above devigged Vegas (~56%) and matches Opta exactly. No pricing anomaly to fade.",
-      "bias_check": "Failure log Apr 30 entry: previous Atletico vs Arsenal Leg 1 bet at similar 14pp gap lost. Lesson: soccer matches need ≥15pp edge AND a concrete fundamental Vegas hasn't priced. Neither condition met here.",
-      "final_reasoning": "Skip — 4pp NO edge is well below the 15pp soccer threshold from the failure log; Vegas/Opta/Manifold all clustered at 56-60%."
+      "crowd_signal": "Polymarket trader consensus 56.5% Bayern win, Manifold 58% YES — both books pricing Bayern as a slim home favorite. Convergence across two independent liquid books is a strong signal that the true probability is in this 56-58% band.",
+      "bias_check": "Failure log explicitly warns: for individual soccer matches — especially knockout legs — a 14pp edge is not enough margin; require ≥15pp AND a concrete fundamental Vegas hasn't priced. Current absolute gap to consensus is 1.5pp, well inside noise. Tempting to anchor on 'home team in must-win' narrative but Polymarket already prices that.",
+      "final_reasoning": "Manifold 58% essentially matches Polymarket 56.5% — no exploitable edge on a high-variance knockout leg per failure-log lesson; skip."
     },
     "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge ~4pp on NO side is below the failure log's required ≥15pp threshold for individual soccer matches; Vegas, Opta, and Manifold all clustered within 4pp of each other"
+    "skip_reason": "Manifold 58% aligns with Polymarket 56.5% within 1.5pp; edge well below 4pp execute floor and far below 15pp threshold the failure log requires for single soccer matches. PSG missing Hakimi and Bayern home advantage are already priced in by both liquid books."
+  },
+  {
+    "market_id": "p2zNEhRSOC",
+    "question": "Arsenal vs Atletico, Champions League Semi Final Leg 2, May 5th",
+    "p_model": 0.60,
+    "p_market": 0.60,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Home team in CL knockout 2nd leg with aggregate tied wins the leg roughly 55-60%; Arsenal home in CL this season has been excellent. Resolution excludes ET/penalties. Aggregate is 1-1 from leg 1, so Arsenal advances with any win or 0-0; Atletico needs to win or score-and-draw with more away goals (away goals abolished — so Atletico simply needs a win or any score-draw).",
+      "key_evidence_for": [
+        "Home at Emirates Stadium where Arsenal has been dominant in Europe this campaign",
+        "Atletico missing Jose Maria Gimenez (centre-back) and Pablo Barrios — weakening defensive core",
+        "Arsenal had territorial momentum at end of leg 1 (overturned penalty in the 78th)",
+        "Arsenal needs only a draw to advance, removing pressure to chase",
+        "Strong Arsenal XI: Saka, Gyokeres, Eze, Martinelli, Rice, Zubimendi all expected to start"
+      ],
+      "key_evidence_against": [
+        "Arsenal injuries: Havertz (groin), Timber (groin), Merino post-foot-surgery — narrows squad depth",
+        "Atletico defensively organized under Simeone; built to grind out one-goal wins",
+        "Julian Alvarez confirmed fit and was clinical in leg 1 — single moment of quality could decide the tie",
+        "Knockout variance huge; aggregate scoreline of 1-1 means one goal flips everything"
+      ],
+      "crowd_signal": "Polymarket consensus 59.5% Arsenal win, Manifold 60% YES — essentially identical pricing across two liquid books. Both reflect Arsenal as moderate home favorite given the 1-1 leg-1 result, neither dramatic.",
+      "bias_check": "Failure log row 2026-04-30 (Atletico vs Arsenal leg 1): took YES at 0.50 with only 11pp edge against market on this exact fixture and lost. Lesson explicitly mandates ≥15pp edge AND a concrete fundamental for knockout legs. Current edge is essentially zero; the temptation to back Arsenal's home form is exactly what the lesson warns against.",
+      "final_reasoning": "Manifold 60% matches Polymarket 59.5% within 0.5pp on a high-variance knockout leg; zero actionable edge — skip per the explicit lesson from the prior leg of this same tie."
+    },
+    "sources_used": 13,
+    "skip_trade": true,
+    "skip_reason": "Manifold 60% matches Polymarket 59.5% within 0.5pp; effectively zero edge on a high-variance knockout leg. Failure log entry 2026-04-30 on this exact fixture explicitly warns against this scenario."
   },
   {
     "market_id": "rz8yvGTC9K",
     "question": "Do you like 96% odds?",
     "p_model": 0.96,
-    "p_market": 0.96,
-    "edge": 0.0,
+    "p_market": 0.955,
+    "edge": 0.005,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Market resolves via FairlyRandom RNG calling 1-100; YES if number is 1-96, NO otherwise. Fair value is mechanically exactly 0.96.",
+      "base_rate": "Resolution criteria explicitly state the creator will use a random number generator (1-100) and resolve YES if the number falls 1-96. True probability is therefore exactly 0.96 by construction — no further research can refine this.",
       "key_evidence_for": [
-        "Market description specifies @FairlyRandom RNG resolution at 1-96 = YES"
+        "Resolution mechanism is mathematically defined: P(YES) = 96/100 = 0.96 exactly"
       ],
       "key_evidence_against": [
-        "No information asymmetry or edge possible by construction"
+        "Tiny tail risk that creator botches RNG procedure or resolves N/A — but no specific signal of this"
       ],
-      "crowd_signal": "Market priced at 96% — exactly matches the stated RNG odds. Crowd has correctly identified the fair value.",
-      "bias_check": "No bias risk — resolution is deterministic from a published random number generator. Trading provides no edge.",
-      "final_reasoning": "Skip — fair value equals market price exactly (96% by RNG construction); zero edge available."
+      "crowd_signal": "Manifold at 95.5% YES with 11 bettors — market is well-calibrated to within 0.5pp of the explicitly stated true probability. The slight underpricing likely reflects normal market-maker spread or risk aversion to high-probability bets.",
+      "bias_check": "Easy to want to bet this for the 'free' 0.5pp; but per-position cap and edge floor are designed exactly to filter out trades like this where the noise floor exceeds the apparent edge.",
+      "final_reasoning": "Self-defined RNG resolution at p_true=0.96; Manifold 95.5% is fair pricing with edge 0.5pp far below the 4pp execute floor — skip."
     },
-    "sources_used": 1,
+    "sources_used": 2,
     "skip_trade": true,
-    "skip_reason": "RNG-based resolution at 96% per market description; market price equals fair value exactly, zero edge available. Sources < 8."
+    "skip_reason": "RNG-defined market with true probability exactly 0.96 vs Manifold 0.955; edge 0.5pp far below 4pp execute floor. Single-source meta market (sources < 8 threshold also requires skip)."
   },
   {
-    "market_id": "APzUZNUS8I",
-    "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.85,
-    "p_market": 0.772,
-    "edge": 0.078,
+    "market_id": "NgdyhOIqyC",
+    "question": "Will Jannik Sinner play in Rome M1000 2026",
+    "p_model": 0.97,
+    "p_market": 0.965,
+    "edge": 0.005,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "WTI spot has held >$100 every business day since the Iran war began Feb 28 and the Strait of Hormuz blockade. Conditional on current war/blockade, ~85-90% of one-week-out days print >$100.",
+      "base_rate": "ATP top-10 player on confirmed entry list of a home Masters 1000 with no acute injury → typically plays >95% of the time. Withdrawals do occur (illness, family, late niggle, equipment) at low single-digit rates even for healthy entries, especially right after a deep run at the prior tournament.",
       "key_evidence_for": [
-        "WTI spot ~$101.62 on May 4 (Fortune); some sources show $105.46",
-        "Strait of Hormuz blockade ongoing since Feb 28 (~20% of world oil trade disrupted)",
-        "US 'Project Freedom' operation underway but tanker incidents continued May 4",
-        "Iran-fired projectile struck container ship and tanker near UAE on May 4",
-        "Kalshi traders see oil rising to $125 if conflict drags",
-        "WTI futures in backwardation per CME — tight near-term supply"
+        "Sinner is on the ATP Italian Open 2026 official entry list",
+        "Already physically present in Rome — arrival photos shared May 4, 2026",
+        "Just won the Madrid Masters May 4 final over Zverev; in form, no reported injury",
+        "Rome draw has been made and Sinner placed in the bracket (vs Djokovic in same half)",
+        "Career Golden Masters at stake — winning Rome would complete all 9 M1000 titles",
+        "Italian playing in Italy — sponsor, federation, and crowd pressure to appear",
+        "Multiple independent reports (puntodebreak May 4, ATP Tour scouting report) confirm he is healthy and preparing"
       ],
       "key_evidence_against": [
-        "Oil futures pulled back from earlier highs on May 4 (WSJ) — single-day moves can be sharp",
-        "If Project Freedom succeeds rapidly and Iran-US ceasefire announces in 7 days, prices could crash through $100 in one session",
-        "Strike resolves on a single calendar day — path matters, not aggregate level",
-        "Description has resolution-date discrepancy: title says May 11, body mentions April 30 — creator-judgment risk on resolution",
-        "Bot positioned NO at 71% argues 20pp Black-Scholes overprice given vol"
+        "Tournament starts May 6-7; 1-2 day window for emergency injury or illness withdrawal",
+        "Played a hard 3-set Madrid final less than 48 hours before potential first match — fatigue/niggle risk",
+        "tennis365 article flagged 'big injury risk heading into Italian Open' headline (though body content suggested workload, not acute)"
       ],
-      "crowd_signal": "Manifold 77% YES is below conditional fair value but consistent with crowd discounting for tail-risk ceasefire and the resolution-date ambiguity. Thin pool (25 bettors, 1k liquidity).",
-      "bias_check": "Failure log May 1 entry: gas $4.30 strike — short-window (<60d) commodity strikes default to VERY_LOW + skip_trade unless model can name specific calendar catalyst AND concrete supply/demand mechanic. Both clauses are satisfied here (Project Freedom + Hormuz blockade), but the gas loss (-M$55) was on similar conviction.",
-      "final_reasoning": "Skip — short-window commodity strike per failure log; resolution-date ambiguity (April 30 vs May 11 in description) compounds path risk; 7.8pp edge insufficient to override commodity-strike caution."
+      "crowd_signal": "Manifold at 96.5% YES with 14 bettors; thin liquidity (M$1k pool) but pricing matches the 'confirmed-and-fit' baseline. No comparable liquid book for cross-reference; market is essentially priced at the late-withdrawal tail.",
+      "bias_check": "Tempting to push p_model higher given the convergent positive signals (entry list + in Rome + Career Golden Masters), but tennis withdrawals at Masters happen 3-5% even for healthy entries; capping at 0.97 keeps appropriate humility about the 1-2 day late-withdrawal risk.",
+      "final_reasoning": "Sinner confirmed in Rome and motivated by Career Golden Masters; p~0.97 vs Manifold 0.965 yields ~0.5pp edge — well below 4pp execute floor; skip."
     },
-    "sources_used": 13,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike — failure log default is VERY_LOW + skip. Resolution-date ambiguity in description (April 30 vs May 11) plus single-day path risk during active Iran war and Hormuz blockade make 7.8pp YES edge insufficient."
+    "skip_reason": "Sinner is confirmed on entry list, physically present in Rome, healthy after winning Madrid, and motivated by Career Golden Masters; estimated p~0.97 vs Manifold 0.965 yields ~0.5pp edge, well below 4pp execute floor."
   }
 ]
