@@ -19,16 +19,6 @@
     "entered_at": "2026-04-20T12:13:58.766380+00:00",
     "expires_at": ""
   },
-  "OI2E5Cl0Pt": {
-    "market_id": "OI2E5Cl0Pt",
-    "question": "Bab el-Mandeb strait closed by April 30?",
-    "side": "NO",
-    "entry_price": 0.11770138714034985,
-    "size": 51.21,
-    "p_model_at_entry": 0.03,
-    "entered_at": "2026-04-28T12:20:44.222035+00:00",
-    "expires_at": ""
-  },
   "qZZ6gnuPRg": {
     "market_id": "qZZ6gnuPRg",
     "question": "Will Trump replace Iran with Italy in the World Cup?",

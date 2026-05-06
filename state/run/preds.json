@@ -1,35 +1,121 @@
 [
   {
+    "market_id": "MnjSi19wbJ8OQ74ykfVi",
+    "question": "Will Sir David Attenborough (British broadcaster, biologist, historian and author) live to 100 years old?",
+    "p_model": 0.995,
+    "p_market": 0.99,
+    "edge": 0.005,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Annual mortality at age 99 is ~35-40% for healthy centenarians, implying ~0.001/day. Window to resolution is only 2 days (he turns 100 on May 8 2026, market close date), so survival probability ~99.7%.",
+      "key_evidence_for": [
+        "BBC announced largest birthday celebration in British broadcasting history with full week of new programming and live Royal Albert Hall event May 8 2026",
+        "Multiple May 5-6 2026 news headlines (BBC, Guardian, Independent, ScienceAlert, Londonist) confirm he is alive and actively involved in birthday programming",
+        "Mongabay published a May 2026 100th-birthday profile interviewing him on his ongoing message",
+        "April 2026 death hoaxes were explicitly debunked by Mediamass and other outlets",
+        "He continues at the vanguard of conservation efforts with recent productions"
+      ],
+      "key_evidence_against": [
+        "Centenarian baseline mortality is non-trivial (~0.001/day) so any 2-day window carries irreducible tail risk",
+        "Question hinges on close-date alive status; an unforeseen acute event could flip it"
+      ],
+      "crowd_signal": "Manifold market sits at 99.0% YES with 68 unique bettors and M$12.5k volume — tight consensus that resolution is near-certain.",
+      "bias_check": "Risk of overconfidence on celebrity longevity. But the market and my model agree closely; no discriminating evidence to override the crowd. Edge is below trading floor regardless.",
+      "final_reasoning": "Attenborough confirmed alive May 5-6 2026 ahead of his May 8 100th birthday; market correctly priced at 99%, edge too thin to trade."
+    },
+    "sources_used": 14,
+    "skip_trade": true,
+    "skip_reason": "Edge 0.5pp below 4% floor — market correctly priced and my model agrees."
+  },
+  {
+    "market_id": "NgdyhOIqyC",
+    "question": "Will Jannik Sinner play in Rome M1000 2026",
+    "p_model": 0.99,
+    "p_market": 0.988,
+    "edge": 0.002,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Top-seeded players in entry list with bye to R2 at home Masters 1000 effectively always play (~98-99%); only late-tournament injury withdrawals before any match would resolve NO.",
+      "key_evidence_for": [
+        "ATP Tour confirms Sinner returned to home soil this week aiming for Career Golden Masters at Rome 2026",
+        "2026 Italian Open scheduled May 6-17 at Foro Italico; Sinner is in the official draw, opening vs Michelsen or Ofner",
+        "Just won Madrid Open Sunday May 3 2026 beating Zverev — fit and active, fifth consecutive M1000 title",
+        "Unbeaten since Feb 19 2026; ATP No.1; PR pressure to play home Slam-tier event",
+        "Olympics.com, ATP Tour, Tennisnerd, Yahoo all preview him as headline competitor"
+      ],
+      "key_evidence_against": [
+        "Tennis365 article noted fatigue after Madrid would likely lead to a skip if not Rome — non-zero late-pullout risk",
+        "Alcaraz, Draper, Fritz, Rune all withdrew with injuries — clay swing injury rate is real"
+      ],
+      "crowd_signal": "Manifold at 98.8% YES with 17 bettors; M$5.6k 24h volume signals freshly priced consensus he is playing.",
+      "bias_check": "Question resolution unclear if he plays only doubles or pulls out mid-tournament — but standard reading is 'enters main-draw singles match', which is overwhelmingly likely.",
+      "final_reasoning": "Sinner confirmed in Rome 2026 draw fresh off Madrid title; market correctly at 98.8% — edge too small to trade."
+    },
+    "sources_used": 12,
+    "skip_trade": true,
+    "skip_reason": "Edge 0.2pp below 4% floor — market correctly priced and my model agrees."
+  },
+  {
+    "market_id": "uWDhvR4RjLSXTIWzkwSY",
+    "question": "Will Costa Rica legalize recreational marijuana by 2026?",
+    "p_model": 0.005,
+    "p_market": 0.012,
+    "edge": 0.007,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Cannabis legalization in any LATAM country requires multi-step legislative process taking months-to-years; from non-legal status to legal in 2 days has effectively zero base rate.",
+      "key_evidence_for": [
+        "Costa Rica's Constitutional Chamber blocked the recreational cannabis referendum (Nov 2024) citing conflicts with 1961 and 1988 UN drug conventions",
+        "Only Law 10113 (Jan 2022) is in force, covering medical cannabis and hemp — no recreational framework",
+        "Industry trackers (Cannigma, AG Legal, Vacationscostarica, Centralamerica.com) all confirm as of May 2026 recreational remains prohibited",
+        "Wikipedia 'Cannabis in Costa Rica' confirms current status as illegal for recreational use",
+        "Earlier president Chaves proposal stalled; no active bill on track to pass in 2 days",
+        "Question close date is May 8 2026 — 2 days insufficient for any legislative path"
+      ],
+      "key_evidence_against": [
+        "Some industry watchers predict legalization in 2026-2027 window — non-zero remote chance of a surprise vote"
+      ],
+      "crowd_signal": "Manifold at 1.18% YES (98.8% NO) with M$4.4k volume and 20 bettors — strong consensus matches reality.",
+      "bias_check": "No model overconfidence risk — both model and crowd agree it's a near-certain NO. Tail risk is only via creator interpretation drift.",
+      "final_reasoning": "Costa Rica recreational cannabis still illegal May 2026 with referendum struck down; market correctly NO at 1.2% — edge too thin to trade."
+    },
+    "sources_used": 11,
+    "skip_trade": true,
+    "skip_reason": "Edge 0.7pp on NO side below 4% floor — market correctly priced near zero."
+  },
+  {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
     "p_model": 0.55,
-    "p_market": 0.7034,
-    "edge": 0.1534,
+    "p_market": 0.713,
+    "edge": 0.163,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "WTI spot has traded in a wide $90-$120 range over the past 60 days, driven by the Iran/Strait-of-Hormuz crisis. The April peak was ~$117 (April 7); current prints today (May 6) span $99.78 (oilprice.com) to $100.20 (tradingeconomics) to $104.33 (LiteFinance), reflecting intraday volatility right at the $100 strike. With a 5-day window to May 11, this is a short-window commodity-strike that is dominated by path-dependent geopolitical shocks rather than a stable mean reversion.",
+      "base_rate": "Short-window (<60 day) commodity-strike markets are dominated by path-dependent shocks (OPEC moves, geopolitical flares, supply disruptions) the model cannot enumerate. Failure log May-1 lesson on US gas $4.30 explicitly mandates skip on this exact pattern.",
       "key_evidence_for": [
-        "Goldman Sachs notes global oil inventories at 8-year low (structural support)",
-        "Strait of Hormuz blockade still active despite US 'guiding ships' through",
-        "LongForecast May avg $108.34; CoinCodex $146.20 high; LiteFinance range $74.51-$138.97",
-        "EIA Brent Q2 2026 forecast peaks at $115/b before easing",
-        "Polymarket 'WTI hits $105 in May 2026' priced at 100%",
-        "12-month forward forecast $119.76 (tradingeconomics)"
+        "WTI spot is currently $100.28-$100.74 — sitting RIGHT on the strike with intraday range $99.19-$102.67",
+        "Trend is downward: $105 May-1 → $102.27 May-4 → $100.50 May-5/6 as Iran ceasefire holds despite UAE attacks",
+        "If ceasefire deal holds, FX Empire forecast says crude trades $80-$100 range — directly below strike",
+        "Hegseth confirmed ceasefire intact May 4 — easing geopolitical premium",
+        "UAE leaving OPEC+ May 1 puts mild downward pressure on cohesive cuts"
       ],
       "key_evidence_against": [
-        "WTI down 6.09% from previous day, down 11.29% on month — strong recent bearish momentum",
-        "Sec. Rubio announced 'Operation Epic Fury concluded' — military operations easing",
-        "Ceasefire in Middle East 'appears to be holding' (Barchart May 5 settlement note)",
-        "Current spot ~$99.78-$100.20 sits right at the strike — coin-flip in either direction",
-        "June futures (CLM26) closed down -3.90% May 5 on ceasefire news"
+        "Iran-UAE missile exchange May 4 shows ceasefire is fragile; renewed escalation projects WTI to $120-130",
+        "Strait of Hormuz tightening risk is binary and could spike WTI overnight",
+        "Brent EIA forecast peaks Q2 2026 at $115/b — implies WTI sustained near or above $100",
+        "Kalshi markets price >50% chance of $127 this year — cumulative geopolitical risk premium",
+        "Manifold market at 71.3% reflects integrated information about OPEC, hidden inventory data, and futures curve I cannot fully see"
       ],
-      "crowd_signal": "Manifold market at 70.3% YES with 40 unique bettors and a 4.8x volume spike — moderately liquid and recently active. The crowd is leaning YES but is far from a consensus, which is consistent with a price genuinely sitting at the strike with bidirectional catalysts. The 70% level integrates real-time futures pricing the model cannot fully see.",
-      "bias_check": "The May 1 failure_log entry on 'US average gas price reach $4.300 in April 2026' is the directly relevant warning: model went NO at 2.5% against an 8.16% market on a short-window commodity strike and lost M$55 when the strike hit. That lesson explicitly says: 'short-window (<60d) commodity-strike markets default to confidence VERY_LOW + skip_trade unless the model can name (a) the specific calendar catalyst within the resolution window AND (b) a concrete supply/demand mechanic.' Here I have catalysts pointing in BOTH directions (Hormuz vs ceasefire) — meaning I cannot name a single decisive mechanic. Conflicting same-day price prints across sources ($99.78 vs $104.33) further confirm I do not have ground truth resolution-grade data. Skipping is the calibrated action.",
-      "final_reasoning": "Spot is balanced right at $100 with conflicting catalysts and a 5-day resolution window — classic short-window commodity strike that the failure_log explicitly says to skip with VERY_LOW confidence."
+      "crowd_signal": "Manifold at 71.3% YES with 43 bettors and M$3.6k 24h volume on a vol_spike=5.3x — actively priced market integrating live geopolitical news.",
+      "bias_check": "Heavy temptation to fade 71.3% on a current price barely $0.50 above strike. But this is precisely the short-window commodity-strike + active-conflict pattern the failure log flagged on April 30 (Yemen) and May 1 (gas $4.30) — both lost M$5 from overconfident fades against integrated crowd signal. Default to VERY_LOW + skip.",
+      "final_reasoning": "WTI sitting on $100 strike with extreme geopolitical volatility; failure log mandates skip on short-window commodity strikes regardless of apparent edge."
     },
-    "sources_used": 13,
+    "sources_used": 14,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity-strike at the strike price with bidirectional catalysts. Failure-log lesson 2026-05-01 (gas-strike loss M$55) explicitly mandates VERY_LOW + skip on this exact pattern absent a single decisive supply/demand mechanic — present catalysts (Hormuz blockade vs Middle East ceasefire) point both ways."
+    "skip_reason": "Short-window commodity-strike with active Iran-UAE conflict; failure log May-1 gas lesson mandates VERY_LOW + skip."
   }
 ]
