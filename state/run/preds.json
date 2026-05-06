@@ -1,5 +1,34 @@
 [
   {
+    "market_id": "OU2hqNZPu0",
+    "question": "Trump visits China by May 15?",
+    "p_model": 0.94,
+    "p_market": 0.897,
+    "edge": 0.043,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Officially-announced US presidential state visits to a major partner go ahead ~95% of the time once dates are publicly confirmed by the White House and counterpart government.",
+      "key_evidence_for": [
+        "White House press secretary Karoline Leavitt has publicly confirmed May 14-15 dates for Trump's visit to China",
+        "Trump himself has reaffirmed intent ('it is going to be amazing') after one prior delay (originally March 31-Apr 2)",
+        "Reciprocal Xi/Peng visit to White House already being arranged later in 2026, indicating mutual commitment",
+        "South China Morning Post, Al Jazeera, Brookings, The Diplomat all reporting trip as on-track as of early May"
+      ],
+      "key_evidence_against": [
+        "US-China relationship described as 'fragile' with active tensions over IP theft accusations and rare-earth export controls",
+        "Visit already postponed once (Iran war) — proves cancellation is feasible",
+        "Iran de-escalation talks ongoing; new geopolitical shock in 8 days could force second delay"
+      ],
+      "crowd_signal": "Manifold 89.7% YES is consistent with a confirmed-but-not-yet-occurred state visit; volume spike 66x suggests informed flow tracking the announcement.",
+      "bias_check": "Failure-log lesson on >80% political markets: do not fade absent strong contrary mechanical evidence. I am not fading — agreeing with crowd direction. Edge is small (~4pp).",
+      "final_reasoning": "Trump's China visit is officially scheduled for May 14-15 and reaffirmed after one prior delay; agree with market direction but edge under 5pp is below trading threshold."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "edge_below_4pct_floor"
+  },
+  {
     "market_id": "MnjSi19wbJ8OQ74ykfVi",
     "question": "Will Sir David Attenborough (British broadcaster, biologist, historian and author) live to 100 years old?",
     "p_model": 0.995,
@@ -8,54 +37,78 @@
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Annual mortality at age 99 is ~35-40% for healthy centenarians, implying ~0.001/day. Window to resolution is only 2 days (he turns 100 on May 8 2026, market close date), so survival probability ~99.7%.",
+      "base_rate": "Conditional on a person being alive, mobile, and in non-acute health 2 days before a fixed date, probability of reaching that date is >99%.",
       "key_evidence_for": [
-        "BBC announced largest birthday celebration in British broadcasting history with full week of new programming and live Royal Albert Hall event May 8 2026",
-        "Multiple May 5-6 2026 news headlines (BBC, Guardian, Independent, ScienceAlert, Londonist) confirm he is alive and actively involved in birthday programming",
-        "Mongabay published a May 2026 100th-birthday profile interviewing him on his ongoing message",
-        "April 2026 death hoaxes were explicitly debunked by Mediamass and other outlets",
-        "He continues at the vanguard of conservation efforts with recent productions"
+        "Attenborough photographed alive in central London on May 5, 2026 — one day before today, two days before resolution",
+        "Reported 'in good spirits' with no visible health concerns",
+        "BBC has a 90-minute Royal Albert Hall tribute scheduled for May 8 with Kirsty Young — production planning consistent with him being expected to attend",
+        "No credible health-crisis reporting in April-May 2026; April death hoax confirmed as fabrication"
       ],
       "key_evidence_against": [
-        "Centenarian baseline mortality is non-trivial (~0.001/day) so any 2-day window carries irreducible tail risk",
-        "Question hinges on close-date alive status; an unforeseen acute event could flip it"
+        "Age 99 baseline daily mortality is non-trivial (~0.1-0.2% per day) but two-day cumulative remains <1%"
       ],
-      "crowd_signal": "Manifold market sits at 99.0% YES with 68 unique bettors and M$12.5k volume — tight consensus that resolution is near-certain.",
-      "bias_check": "Risk of overconfidence on celebrity longevity. But the market and my model agree closely; no discriminating evidence to override the crowd. Edge is below trading floor regardless.",
-      "final_reasoning": "Attenborough confirmed alive May 5-6 2026 ahead of his May 8 100th birthday; market correctly priced at 99%, edge too thin to trade."
+      "crowd_signal": "Manifold 99% YES is appropriately near the ceiling given near-resolution timing.",
+      "bias_check": "Question is unambiguous and verifiable; no resolution-criterion ambiguity. No contrarian fade temptation.",
+      "final_reasoning": "Attenborough is alive 2 days before his 100th birthday with no acute health concerns; market and model both ~99%, no actionable edge."
     },
-    "sources_used": 14,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge 0.5pp below 4% floor — market correctly priced and my model agrees."
+    "skip_reason": "edge_below_4pct_floor_and_market_near_resolution"
+  },
+  {
+    "market_id": "gAVoYpX2UXQSeiSdkXKn",
+    "question": "Will spy be worth more than $436 on May 12 2026?",
+    "p_model": 0.998,
+    "p_market": 0.99,
+    "edge": 0.008,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Probability of S&P 500 ETF declining 40%+ in 6 trading days is essentially zero outside Lehman/COVID-style systemic events.",
+      "key_evidence_for": [
+        "SPY closed ~$723.77 on May 5, 2026 — 66% above the $436 strike",
+        "52-week low is $556 (still 27% above strike); even crash-level drawdowns leave SPY above $436",
+        "YTD 2026 +5.6%, 1-year +28.1%; trajectory and momentum strongly bullish",
+        "$436 strike was set when market was authored years ago at lower index levels"
+      ],
+      "key_evidence_against": [
+        "Tail risk of black-swan event (banking crisis, major war escalation, sovereign default cascade) is non-zero but historically <0.5% over a 6-day window"
+      ],
+      "crowd_signal": "Manifold 99% reflects appropriate certainty for a deeply in-the-money equity strike.",
+      "bias_check": "Not fading; agreeing with consensus. Edge sub-1pp.",
+      "final_reasoning": "SPY at $723 vs $436 strike — would require historic crash; market 99% is correct, no actionable edge."
+    },
+    "sources_used": 3,
+    "skip_trade": true,
+    "skip_reason": "edge_below_4pct_floor_strike_deep_itm"
   },
   {
     "market_id": "NgdyhOIqyC",
     "question": "Will Jannik Sinner play in Rome M1000 2026",
     "p_model": 0.99,
-    "p_market": 0.988,
-    "edge": 0.002,
+    "p_market": 0.99,
+    "edge": 0.0,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Top-seeded players in entry list with bye to R2 at home Masters 1000 effectively always play (~98-99%); only late-tournament injury withdrawals before any match would resolve NO.",
+      "base_rate": "World #1 entered into a home-country Masters 1000 with confirmed scheduled matches almost always plays at least one match (>99%).",
       "key_evidence_for": [
-        "ATP Tour confirms Sinner returned to home soil this week aiming for Career Golden Masters at Rome 2026",
-        "2026 Italian Open scheduled May 6-17 at Foro Italico; Sinner is in the official draw, opening vs Michelsen or Ofner",
-        "Just won Madrid Open Sunday May 3 2026 beating Zverev — fit and active, fifth consecutive M1000 title",
-        "Unbeaten since Feb 19 2026; ATP No.1; PR pressure to play home Slam-tier event",
-        "Olympics.com, ATP Tour, Tennisnerd, Yahoo all preview him as headline competitor"
+        "Sinner is officially entered, headlining the field as World No. 1",
+        "Tournament runs May 6-17; matches scheduled and broadcast on Sky Sports",
+        "Coming off Madrid Masters 1000 title — 28-match Masters winning streak, peak form, no injury",
+        "Pursuing Career Golden Masters — strong personal incentive to play",
+        "Major withdrawals reported (Alcaraz, Fritz, Draper, Rune); Sinner not among them"
       ],
       "key_evidence_against": [
-        "Tennis365 article noted fatigue after Madrid would likely lead to a skip if not Rome — non-zero late-pullout risk",
-        "Alcaraz, Draper, Fritz, Rune all withdrew with injuries — clay swing injury rate is real"
+        "Tail risk of in-tournament injury before completing first match exists but is negligible given current form"
       ],
-      "crowd_signal": "Manifold at 98.8% YES with 17 bettors; M$5.6k 24h volume signals freshly priced consensus he is playing.",
-      "bias_check": "Question resolution unclear if he plays only doubles or pulls out mid-tournament — but standard reading is 'enters main-draw singles match', which is overwhelmingly likely.",
-      "final_reasoning": "Sinner confirmed in Rome 2026 draw fresh off Madrid title; market correctly at 98.8% — edge too small to trade."
+      "crowd_signal": "Market 99% YES with vol_spike 10.7x reflects bettors pricing the confirmed entry.",
+      "bias_check": "No fade. Question may even be already resolved if first match has been played within market window.",
+      "final_reasoning": "Sinner is confirmed in the Rome 2026 draw and actively playing; market and model both 99%, zero actionable edge."
     },
-    "sources_used": 12,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Edge 0.2pp below 4% floor — market correctly priced and my model agrees."
+    "skip_reason": "edge_zero_market_at_consensus"
   },
   {
     "market_id": "uWDhvR4RjLSXTIWzkwSY",
@@ -66,56 +119,108 @@
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Cannabis legalization in any LATAM country requires multi-step legislative process taking months-to-years; from non-legal status to legal in 2 days has effectively zero base rate.",
+      "base_rate": "Bills legalizing recreational cannabis in jurisdictions bound by 1961/1988 UN drug treaties have a near-zero passage rate within a 2-day window.",
       "key_evidence_for": [
-        "Costa Rica's Constitutional Chamber blocked the recreational cannabis referendum (Nov 2024) citing conflicts with 1961 and 1988 UN drug conventions",
-        "Only Law 10113 (Jan 2022) is in force, covering medical cannabis and hemp — no recreational framework",
-        "Industry trackers (Cannigma, AG Legal, Vacationscostarica, Centralamerica.com) all confirm as of May 2026 recreational remains prohibited",
-        "Wikipedia 'Cannabis in Costa Rica' confirms current status as illegal for recreational use",
-        "Earlier president Chaves proposal stalled; no active bill on track to pass in 2 days",
-        "Question close date is May 8 2026 — 2 days insufficient for any legislative path"
+        "Costa Rica's Constitutional Chamber declared Bill Expedient 23.383 unconstitutional on December 19, 2024, citing UN drug treaty conflicts — primary legalization path is dead",
+        "Public polling shows 74.9% of Costa Ricans oppose recreational legalization",
+        "No alternative bill currently advancing in the National Assembly per April 2026 reporting",
+        "Only medical cannabis (Law 10113, 2022) is legal"
       ],
       "key_evidence_against": [
-        "Some industry watchers predict legalization in 2026-2027 window — non-zero remote chance of a surprise vote"
+        "President Chaves was the original sponsor; theoretically could re-introduce a constitutionally compliant version, but not in the 2-day window"
       ],
-      "crowd_signal": "Manifold at 1.18% YES (98.8% NO) with M$4.4k volume and 20 bettors — strong consensus matches reality.",
-      "bias_check": "No model overconfidence risk — both model and crowd agree it's a near-certain NO. Tail risk is only via creator interpretation drift.",
-      "final_reasoning": "Costa Rica recreational cannabis still illegal May 2026 with referendum struck down; market correctly NO at 1.2% — edge too thin to trade."
+      "crowd_signal": "Manifold 1.2% YES correctly prices structural impossibility.",
+      "bias_check": "Edge sub-1pp; not actionable. Slippage gate would block anyway.",
+      "final_reasoning": "Constitutional Court has blocked the legalization bill on treaty grounds; 1.2% market and 0.5% model both reflect near-zero probability with no tradeable edge."
     },
-    "sources_used": 11,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge 0.7pp on NO side below 4% floor — market correctly priced near zero."
+    "skip_reason": "edge_below_4pct_floor"
   },
   {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.55,
-    "p_market": 0.713,
-    "edge": 0.163,
+    "p_model": 0.18,
+    "p_market": 0.524,
+    "edge": 0.344,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window (<60 day) commodity-strike markets are dominated by path-dependent shocks (OPEC moves, geopolitical flares, supply disruptions) the model cannot enumerate. Failure log May-1 lesson on US gas $4.30 explicitly mandates skip on this exact pattern.",
+      "base_rate": "Short-window (<7 day) commodity strike crossings of an 8-9% threshold are <15% under normal conditions but can spike to >50% during active geopolitical conflict periods.",
       "key_evidence_for": [
-        "WTI spot is currently $100.28-$100.74 — sitting RIGHT on the strike with intraday range $99.19-$102.67",
-        "Trend is downward: $105 May-1 → $102.27 May-4 → $100.50 May-5/6 as Iran ceasefire holds despite UAE attacks",
-        "If ceasefire deal holds, FX Empire forecast says crude trades $80-$100 range — directly below strike",
-        "Hegseth confirmed ceasefire intact May 4 — easing geopolitical premium",
-        "UAE leaving OPEC+ May 1 puts mild downward pressure on cohesive cuts"
+        "WTI closed ~$92-93 on May 5-6, 2026 — 8% below the $100 strike",
+        "Iran submitted updated peace proposal via Pakistani mediators; markets dropped 9-12% on May 5-6 on de-escalation signal",
+        "No OPEC+ emergency cuts announced; no Atlantic hurricane in window; no named US strike package",
+        "$100 was already breached in late April but has since pulled back below"
       ],
       "key_evidence_against": [
-        "Iran-UAE missile exchange May 4 shows ceasefire is fragile; renewed escalation projects WTI to $120-130",
-        "Strait of Hormuz tightening risk is binary and could spike WTI overnight",
-        "Brent EIA forecast peaks Q2 2026 at $115/b — implies WTI sustained near or above $100",
-        "Kalshi markets price >50% chance of $127 this year — cumulative geopolitical risk premium",
-        "Manifold market at 71.3% reflects integrated information about OPEC, hidden inventory data, and futures curve I cannot fully see"
+        "Oil reached $113 on April 7 and $101.62 on April 29 — recent volatility means $7-8 reversals are not rare",
+        "US-Iran peace memorandum is not signed; talks could collapse and re-spike prices",
+        "Trading Economics 12-month forecast is $119; consensus medium-term bullish",
+        "Trump's stated blockade threats and rhetorical reversals add path-dependent risk"
       ],
-      "crowd_signal": "Manifold at 71.3% YES with 43 bettors and M$3.6k 24h volume on a vol_spike=5.3x — actively priced market integrating live geopolitical news.",
-      "bias_check": "Heavy temptation to fade 71.3% on a current price barely $0.50 above strike. But this is precisely the short-window commodity-strike + active-conflict pattern the failure log flagged on April 30 (Yemen) and May 1 (gas $4.30) — both lost M$5 from overconfident fades against integrated crowd signal. Default to VERY_LOW + skip.",
-      "final_reasoning": "WTI sitting on $100 strike with extreme geopolitical volatility; failure log mandates skip on short-window commodity strikes regardless of apparent edge."
+      "crowd_signal": "Manifold 52.4% YES with vol_spike 7x and 54 unique bettors is unusually high vs current price; either crowd is integrating reversion / talk-failure risk the model cannot quantify, or it is mispriced legacy positioning.",
+      "bias_check": "Failure-log lesson #8 (gas-price strike incident, M$55 loss): on short-window commodity strikes, default to VERY_LOW + skip_trade unless model can name (a) specific catalyst inside window AND (b) concrete supply-demand mechanic. I have neither — peace talks are a vague directional signal, not a calendar event, and Iran/US dynamics have flipped 3 times in 2 weeks. Crowd at 52% may be seeing reversion signal I cannot.",
+      "final_reasoning": "Massive 34pp gap on NO side is exactly the pattern the failure log warns against on short-window commodity strikes — skipping per VERY_LOW protocol despite apparent edge."
     },
-    "sources_used": 14,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity-strike with active Iran-UAE conflict; failure log May-1 gas lesson mandates VERY_LOW + skip."
+    "skip_reason": "short_window_commodity_strike_failure_log_lesson_8"
+  },
+  {
+    "market_id": "QsUCEn5hSE",
+    "question": "Will SpaceX launch a rocket in the next 24h?",
+    "p_model": 0.999,
+    "p_market": 0.99,
+    "edge": 0.009,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Conditional on a SpaceX launch having already occurred within the market's 24h window, resolution is YES with probability ~1.",
+      "key_evidence_for": [
+        "Falcon 9 Starlink 17-29 launched successfully from Vandenberg SLC-4E at 03:59 UTC on May 6, 2026 — well within the market's 24-hour window from creation",
+        "All 24 Starlink V2 Mini Optimized satellites deployed; booster B1081 landed on OCISLY drone ship at 04:34 UTC",
+        "Multiple launch trackers (Spaceflight Now, NextSpaceFlight, KeepTrack, CBS) confirm successful launch"
+      ],
+      "key_evidence_against": [
+        "Resolution criterion ambiguity (does Manifold count Vandenberg/Starlink as 'a rocket launch'? Effectively yes — Falcon 9 is unambiguously a rocket)"
+      ],
+      "crowd_signal": "Manifold 99% YES already reflects post-launch confirmation.",
+      "bias_check": "Market is essentially already resolved; not actionable.",
+      "final_reasoning": "Falcon 9 already launched within the window — market 99% prices the resolved outcome, sub-1pp edge."
+    },
+    "sources_used": 6,
+    "skip_trade": true,
+    "skip_reason": "market_already_resolved_no_edge"
+  },
+  {
+    "market_id": "LyA6dyPtz9",
+    "question": "Lakers vs. Thunder Series Length (>5 Games)",
+    "p_model": 0.18,
+    "p_market": 0.163,
+    "edge": 0.017,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "First-round NBA series between #1 and #4 seeds historically end in 4-5 games ~75% of the time when the #1 wins Game 1 by double digits.",
+      "key_evidence_for": [
+        "Lakers have LeBron James who delivered 27/6 in Game 1 — capable of single-handedly stealing 2 games and forcing a Game 6",
+        "Series has 6 games left; one Lakers home win is enough variance to extend it",
+        "Austin Reaves was 3-of-16 in Game 1 — regression to mean would help Lakers in Game 2"
+      ],
+      "key_evidence_against": [
+        "Thunder won Game 1 by 18 (108-90), seeded #1 (64-18) vs Lakers #4 (53-29)",
+        "Thunder favored by 15.5 points spread heading into Game 2 — implies expected sweep or 5-game close-out",
+        "Thunder's frontcourt depth (Holmgren 24/12/3blk) creates ongoing matchup problems for Lakers",
+        "Lakers 1-of-last-4 vs OKC in regular season (or 0-4 per source)",
+        "Jarred Vanderbilt (Lakers) injured (dislocated pinky)"
+      ],
+      "crowd_signal": "Manifold 16.3% YES with vol_spike 6.1x suggests a market that has fully priced the Thunder dominance after Game 1.",
+      "bias_check": "Failure-log lesson #3 (Lakers vs Rockets): single-game and individual-series sports markets need >=8pp edge AND a concrete fundamental Vegas hasn't priced. I have neither — 1.7pp delta is below noise floor for an NBA playoff series.",
+      "final_reasoning": "Series price 16.3% is consistent with #1 seed dominance after a 18-point Game 1 win; tiny YES edge below sports-market trading threshold."
+    },
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "edge_below_8pct_sports_market_floor"
   }
 ]
