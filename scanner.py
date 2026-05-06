@@ -37,8 +37,9 @@ CONFIG = {
     # Kept in sync with execute.py MAX_DAYS_TO_RESOLUTION — exec acts as a
     # backstop. Set 2026-04-21 to 7 after 4d window produced 0 candidates
     # on first post-lockdown run (13 slots held, no near-term markets
-    # matched). Widens eligible pool without giving up fast-turnover goal.
-    "max_days_to_close": 7,
+    # matched). Bumped 2026-05-05 to 10 after 6 consecutive runs returned
+    # 1-4 candidates with 0 PLACED — wider pool gives Claude more options.
+    "max_days_to_close": 10,
 
     # Markets closing in less than this many hours are too close — skip
     "min_hours_to_close": 6,
@@ -47,7 +48,7 @@ CONFIG = {
     "anomaly_price_move_pct": 0.10,   # 10%
 
     # How many markets to pull per API page
-    "fetch_limit": 200,
+    "fetch_limit": 750,
 
     # Output log file (CSV)
     "log_file": "logs/scan_results.csv",
