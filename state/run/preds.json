@@ -1,91 +1,35 @@
 [
   {
-    "market_id": "IL5Igys99z",
-    "question": "Bayern vs PSG, Champions League Semi Final Leg 2, May 6th",
-    "p_model": 0.58,
-    "p_market": 0.59,
-    "edge": -0.01,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Knockout-stage home favourites in CL with the same season's xG/possession edge win in regulation roughly 50-60% of the time once draws are stripped (since draws ~18-25% of soccer outcomes).",
-      "key_evidence_for": [
-        "Bayern 6-0 home record in this CL campaign",
-        "Bayern won last 2 H2H meetings vs PSG at Allianz Arena",
-        "PSG missing RB Hakimi (hamstring) and GK Chevalier",
-        "Bayern must-win to advance on aggregate (PSG up 5-4 after leg 1)",
-        "Devigged Vegas Bayern-win-in-regulation ~58%"
-      ],
-      "key_evidence_against": [
-        "PSG won leg 1 5-4 with Kvaratskhelia and Dembele scoring twice each — attack is in elite form",
-        "PSG only needs to draw or lose by <2 to advance, can sit deeper",
-        "Bayern also has injury list (Guerreiro, Gnabry)",
-        "Manifold market (59%) almost identical to devigged Vegas (~58%) — no information edge"
-      ],
-      "crowd_signal": "Manifold 59% YES sits within 1pp of devigged Vegas 1x2 implied (Bayern -159, draw +425, PSG +300 → ~58%). Sportsgambler analysts mention 70% as their own estimate but the cross-book consensus is ~58%, so the market is fairly priced.",
-      "bias_check": "Failure log: 2026-04-30 Atletico/Arsenal taught us that knockout-leg soccer with <15pp edge against a two-way-priced market is below noise floor; cup-final/recent-loss bias_check is a soft veto.",
-      "final_reasoning": "Skip — soccer match with ~1pp edge vs Vegas-aligned market; failure log requires ≥15pp edge AND a fundamental the market hasn't priced. Hakimi/Chevalier already in line."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Soccer match: edge vs devigged Vegas is ~1pp; failure-log rule requires ≥15pp edge AND a fundamental the market hasn't absorbed. Sources < 8."
-  },
-  {
-    "market_id": "MnjSi19wbJ8OQ74ykfVi",
-    "question": "Will Sir David Attenborough (British broadcaster, biologist, historian and author) live to 100 years old?",
-    "p_model": 0.997,
-    "p_market": 0.99,
-    "edge": 0.007,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "UK actuarial daily mortality at age 99 ≈ 0.1% (annual ~30-35%). Conditional on being alive and active today, probability of surviving 3 more days ≈ 99.7%.",
-      "key_evidence_for": [
-        "Confirmed alive 2026-05-05 with active media coverage of upcoming centenary",
-        "BBC planned week of broadcasts, Royal Albert Hall concert and museum events for May 8 — all premised on him being there",
-        "He released a new documentary on his 99th birthday last year; recent interviews describe him as cognitively and physically active",
-        "Market closes 2026-05-08 22:59 UTC, exactly his 100th birthday — only 3 days of mortality risk"
-      ],
-      "key_evidence_against": [
-        "Age 99 carries ~0.1%/day baseline mortality — non-zero",
-        "No public health update in last 24h means stale information"
-      ],
-      "crowd_signal": "Manifold 99% YES is consistent with the 99.7% true probability; the crowd is essentially right.",
-      "bias_check": "No conflicting evidence; risk is news lag (could die between now and resolution and market not yet updated).",
-      "final_reasoning": "Skip — Attenborough confirmed alive and active for centenary on May 8; edge over 99% market is <1pp, Kelly stake near zero."
-    },
-    "sources_used": 2,
-    "skip_trade": true,
-    "skip_reason": "Edge over 99% market is <1pp; Kelly stake effectively zero. Sources < 8."
-  },
-  {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.62,
-    "p_market": 0.77,
-    "edge": -0.15,
+    "p_model": 0.55,
+    "p_market": 0.7034,
+    "edge": 0.1534,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Daily WTI vol ~2% in current regime; 6-day std-dev ~5%. From a spot near the strike, probability of finishing above the strike on a specific day is ~50-65% depending on drift.",
+      "base_rate": "WTI spot has traded in a wide $90-$120 range over the past 60 days, driven by the Iran/Strait-of-Hormuz crisis. The April peak was ~$117 (April 7); current prints today (May 6) span $99.78 (oilprice.com) to $100.20 (tradingeconomics) to $104.33 (LiteFinance), reflecting intraday volatility right at the $100 strike. With a 5-day window to May 11, this is a short-window commodity-strike that is dominated by path-dependent geopolitical shocks rather than a stable mean reversion.",
       "key_evidence_for": [
-        "WTI opened week ~$104.82 (above $100)",
-        "Goldman: global oil inventories at 8-year low (bullish supply)",
-        "US Project Freedom military operation in Strait of Hormuz keeps geopolitical premium in price",
-        "Iran/Houthi escalation, Ukraine attacks on Russian refineries — multiple kinetic supply-risk catalysts active"
+        "Goldman Sachs notes global oil inventories at 8-year low (structural support)",
+        "Strait of Hormuz blockade still active despite US 'guiding ships' through",
+        "LongForecast May avg $108.34; CoinCodex $146.20 high; LiteFinance range $74.51-$138.97",
+        "EIA Brent Q2 2026 forecast peaks at $115/b before easing",
+        "Polymarket 'WTI hits $105 in May 2026' priced at 100%",
+        "12-month forward forecast $119.76 (tradingeconomics)"
       ],
       "key_evidence_against": [
-        "WTI spot dropped 4.4% intraday to $101.70 — only ~1.7% above strike with 6 days left",
-        "UAE OPEC withdrawal + Venezuela rising exports = supply-side bearish reshape",
-        "A single de-escalation headline (Hormuz transit deal, OPEC+ agreement) could drop oil 5-10% in a session",
-        "Path-dependent shocks dominate short-window commodity strikes (failure log 2026-05-01)"
+        "WTI down 6.09% from previous day, down 11.29% on month — strong recent bearish momentum",
+        "Sec. Rubio announced 'Operation Epic Fury concluded' — military operations easing",
+        "Ceasefire in Middle East 'appears to be holding' (Barchart May 5 settlement note)",
+        "Current spot ~$99.78-$100.20 sits right at the strike — coin-flip in either direction",
+        "June futures (CLM26) closed down -3.90% May 5 on ceasefire news"
       ],
-      "crowd_signal": "Manifold 77% YES looks high vs naive vol-cone estimate (~62% YES at $101.70 with 6-day 5% sigma). Either crowd has news I don't (fresh bullish catalyst) or is anchoring on earlier $104+ price.",
-      "bias_check": "Failure log explicit: short-window (<60d) commodity strikes default to VERY_LOW + skip unless model can name a specific calendar catalyst within the window AND concrete supply/demand mechanic. I have geopolitical context but no dated catalyst (e.g. specific OPEC meeting, sanctions deadline) in the May 5-11 window.",
-      "final_reasoning": "Skip — short-window commodity strike with strike now only 1.7% away after a 4.4% intraday drop; failure-log rule defaults to skip on commodity strikes absent a dated catalyst, and tail risk runs both directions."
+      "crowd_signal": "Manifold market at 70.3% YES with 40 unique bettors and a 4.8x volume spike — moderately liquid and recently active. The crowd is leaning YES but is far from a consensus, which is consistent with a price genuinely sitting at the strike with bidirectional catalysts. The 70% level integrates real-time futures pricing the model cannot fully see.",
+      "bias_check": "The May 1 failure_log entry on 'US average gas price reach $4.300 in April 2026' is the directly relevant warning: model went NO at 2.5% against an 8.16% market on a short-window commodity strike and lost M$55 when the strike hit. That lesson explicitly says: 'short-window (<60d) commodity-strike markets default to confidence VERY_LOW + skip_trade unless the model can name (a) the specific calendar catalyst within the resolution window AND (b) a concrete supply/demand mechanic.' Here I have catalysts pointing in BOTH directions (Hormuz vs ceasefire) — meaning I cannot name a single decisive mechanic. Conflicting same-day price prints across sources ($99.78 vs $104.33) further confirm I do not have ground truth resolution-grade data. Skipping is the calibrated action.",
+      "final_reasoning": "Spot is balanced right at $100 with conflicting catalysts and a 5-day resolution window — classic short-window commodity strike that the failure_log explicitly says to skip with VERY_LOW confidence."
     },
-    "sources_used": 3,
+    "sources_used": 13,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike — failure log defaults to VERY_LOW + skip on <60d commodity strikes absent a dated calendar catalyst. Sources < 8."
+    "skip_reason": "Short-window (<60d) commodity-strike at the strike price with bidirectional catalysts. Failure-log lesson 2026-05-01 (gas-strike loss M$55) explicitly mandates VERY_LOW + skip on this exact pattern absent a single decisive supply/demand mechanic — present catalysts (Hormuz blockade vs Middle East ceasefire) point both ways."
   }
 ]

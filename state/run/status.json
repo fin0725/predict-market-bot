@@ -1,18 +1,18 @@
 {
   "state": "READY",
-  "markets_count": 3,
+  "markets_count": 1,
   "postmortems_count": 0,
   "resolve_summary": {
-    "newly_resolved": 0,
-    "still_open": 12,
+    "newly_resolved": 1,
+    "still_open": 11,
     "skipped": 0,
     "metrics": {
-      "resolved_count": 32,
-      "win_rate": 0.625,
-      "brier_score": 0.17136093750000003,
-      "open_count": 11,
+      "resolved_count": 33,
+      "win_rate": 0.6363636363636364,
+      "brier_score": 0.16618030303030307,
+      "open_count": 10,
       "skipped_count": 67,
-      "generated_at": "2026-05-05T18:01:46.932393+00:00"
+      "generated_at": "2026-05-06T00:13:09.400719+00:00"
     }
   },
   "pending_actions_summary": {
@@ -20,5 +20,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-05-05T18:01:47.145125+00:00"
+  "run_start": "2026-05-06T00:13:09.580699+00:00"
 }
