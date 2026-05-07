@@ -1,234 +1,143 @@
 [
   {
-    "market_id": "i0gxu4hz50xefKXiKCI8",
-    "question": "Will the Scottish Labour Party be the second largest party in Holyrood after the next election?",
-    "p_model": 0.32,
-    "p_market": 0.345,
-    "edge": 0.025,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Conservatives have been Holyrood second-largest party for the past decade, but 2026 polling shows a three-way realignment with Reform UK surging.",
-      "key_evidence_for": [
-        "Final YouGov MRP central: Reform 19, Labour 17, Greens 16 — Reform projected slightly ahead",
-        "PollCheck 5-poll average (06 May 2026): Labour 18.2%, Reform 17.8% — vote share roughly tied",
-        "AMS regional list seats benefit smaller/newer parties like Reform"
-      ],
-      "key_evidence_against": [
-        "YouGov explicitly says all three (Reform/Labour/Greens) overlap so much any could be 2nd",
-        "Labour has historic Holyrood organisation Reform lacks",
-        "Reform vote could be inefficient (concentrated rather than spread across regions)"
-      ],
-      "crowd_signal": "Market at 34.5% YES is consistent with a roughly one-in-three chance among the three contenders.",
-      "bias_check": "Risk of overweighting one MRP vs an aggregate of polls; election is TODAY (closeTime aligns with polls closing) so by the time this prediction is written real votes are already being cast.",
-      "final_reasoning": "Three-way tie between Reform, Labour, and Greens for 2nd place — market priced fairly at 34.5%, edge effectively zero, skip."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Three-way toss-up for 2nd place; market within 3pp of model; election results being decided as we speak (no informational edge)"
-  },
-  {
     "market_id": "OU2hqNZPu0",
     "question": "Trump visits China by May 15?",
-    "p_model": 0.92,
-    "p_market": 0.91,
-    "edge": 0.01,
+    "p_model": 0.94,
+    "p_market": 0.8949672976568456,
+    "edge": 0.0450327023431544,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Pre-announced state visits with finalised dates and 8 days lead time historically occur on schedule ~90-95% of the time absent acute crisis.",
+      "base_rate": "Confirmed POTUS state visits scheduled within 7-10 days happen as planned ~93-96% of the time absent acute crisis (cancellation rate dominated by health emergencies, family bereavement, and surprise overseas conflicts).",
       "key_evidence_for": [
-        "White House confirmed May 14-15 Beijing summit (CNBC, 25 Mar 2026)",
-        "Trump publicly insisted on May 4: trip will go ahead as planned (SCMP)",
-        "China rolled back 21 US sanctions on May 4 as a welcome-mat gesture (Fortune)",
-        "Multiple briefings from both sides on agenda items (trade, AI, Iran)"
+        "White House confirmed May 14-15 Beijing trip on March 25, 2026 (Al Jazeera, PBS, SCMP).",
+        "Treasury Secretary Scott Bessent stated this week Trump 'doesn't plan to postpone' the China trip again.",
+        "Trump publicly insisted five days ago the visit will go ahead 'as planned' and 'will be amazing' (SCMP).",
+        "Beijing is actively staging logistics/security for the summit; China just rewrote 21 US-sanction rules ahead of arrival (Fortune, May 4).",
+        "Wikipedia 2026 trips list and the Diplomat/Brookings/Eurasia Review previews all assume the May 14-15 dates."
       ],
       "key_evidence_against": [
-        "Trip already postponed once (originally Mar 31 - Apr 2) due to Iran war",
-        "Iran war still active, could escalate and trigger second postponement",
-        "Eight days is enough runway for sudden cancellation"
+        "Trump previously postponed this exact trip once (March 2026) when the Iran war flared.",
+        "Iran peace talks remain stalled per Washington Post May 7 reporting; another sudden escalation could re-trigger postponement.",
+        "Market closes May 16 06:59 UTC; if the visit slips even a day past May 15 the market still resolves NO.",
+        "Trump is a high-volatility actor who has cancelled meetings on short notice (Putin Helsinki delay, Kim summit walkout)."
       ],
-      "crowd_signal": "91% YES tracks closely with the operational signal — bilateral logistics in motion, sanctions relief gesture, public commitment.",
-      "bias_check": "Don't over-anchor on rhetoric; Trump deadlines historically slip (per failure log). But this differs — bilateral state visit with reciprocal infrastructure on Chinese side is harder to flake than a unilateral US deadline.",
-      "final_reasoning": "Visit operationally on track for May 14-15; 91% market is well-calibrated, edge below trade threshold."
+      "crowd_signal": "Manifold sits at 89.5% YES on solid volume (M$71k); Polymarket equivalent and prior reporting are clustered in the 88-92% range. Crowd consensus is that the visit goes — small residual on tail-risk cancellation.",
+      "bias_check": "Risk of overconfidence: Trump's track record of last-minute itinerary changes is real and not fully visible in headlines. Also the 'by May 15' bound is tight — a single-day slip resolves NO. Cap p_model below 0.96 to respect this.",
+      "final_reasoning": "Visit is officially scheduled May 14-15 with multi-source White House and Beijing confirmation; small residual cancellation tail justifies p_model=0.94 vs market 0.895."
     },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge ~1pp below 4pp floor; market well-calibrated to operational state of bilateral planning"
-  },
-  {
-    "market_id": "uWDhvR4RjLSXTIWzkwSY",
-    "question": "Will Costa Rica legalize recreational marijuana by 2026?",
-    "p_model": 0.005,
-    "p_market": 0.012,
-    "edge": 0.007,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Latin American recreational cannabis legalization is rare; only Uruguay has done so federally. Bills typically take multiple legislative cycles even after political support exists.",
-      "key_evidence_for": [
-        "President Chaves supports legalization",
-        "A bill was introduced in Congress"
-      ],
-      "key_evidence_against": [
-        "Constitutional Chamber of the Supreme Court declared the recreational cannabis bill (No. 23383) UNCONSTITUTIONAL — bill is dead",
-        "Court cited contradiction with international treaties Costa Rica has ratified",
-        "Only medical cannabis (Law 10113, March 2022) currently legal",
-        "Recreational possession remains de facto decriminalized but not legalized",
-        "Market closes May 8 — no legislative path remaining in time"
-      ],
-      "crowd_signal": "Market at 1.2% YES correctly reflects near-zero probability.",
-      "bias_check": "Tail-risk markets with extreme prices have small absolute edge by construction; even being right on direction yields little Kelly stake.",
-      "final_reasoning": "Bill struck down by Constitutional Court; legalization in 2026 effectively impossible — but market already prices this at 1.2% so edge is trivial."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge <1pp; market already prices the constitutional-court setback correctly at 1.2%"
+    "sources_used": 11,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.35,
-    "p_market": 0.547,
-    "edge": 0.197,
+    "p_model": 0.45,
+    "p_market": 0.6305859741292406,
+    "edge": 0.18,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Single-day commodity-strike outcomes within 4 days of a fresh 9% downward move are dominated by next-news shocks (OPEC, geopolitics, inventory data) rather than mean-reversion priors.",
+      "base_rate": "Short-window (<7 day) commodity-strike outcomes are dominated by path-dependent shocks (OPEC+ action, Iran/Israel/Houthi headlines, refinery outages) the model cannot enumerate.",
       "key_evidence_for": [
-        "WTI dropped 9% to ~$93 on May 6, 2026 on Iran diplomacy news",
-        "US oil exports at record highs add supply",
-        "Diplomatic momentum compresses the war-risk premium"
+        "WTI sits at ~$93.54 on May 7; reaching >$100 by May 11 requires a ~7% rally in 4 days, which is achievable on Iran-deal collapse.",
+        "Iran war + Strait of Hormuz risk has been driving spikes for weeks; another Houthi/Iran headline could spike the bid.",
+        "Market volume confirms active speculator positioning (vol_spike=8.6x flagged by scanner)."
       ],
       "key_evidence_against": [
-        "Iran war still active — single escalation event could spike prices >$100 in hours",
-        "Brent still at $106.52 — if WTI-Brent spread closes, WTI could revisit $100",
-        "Manifold pool 55-45 tilt suggests insider/fundamental signal I cannot see"
+        "WTI just fell 9% on Iran-deal-progress headlines; momentum is bearish.",
+        "Even if a rally materializes, the strike has to print >$100 specifically on May 11 (not intra-period peak).",
+        "Path-dependence: any positive Iran-talks headline between now and May 11 caps the upside."
       ],
-      "crowd_signal": "Market at 54.7% YES is suspicious given spot ~$93 yesterday; either crowd has news I don't, or crowd is anchored on last-week's $100+ environment.",
-      "bias_check": "Failure log explicitly forbids commodity-strike trades absent (a) named calendar catalyst within window AND (b) concrete supply/demand mechanic. I cannot satisfy both — diplomacy is qualitative.",
-      "final_reasoning": "Short-window oil strike during active Iran war = textbook skip per failure log; variance dominates any model edge."
+      "crowd_signal": "Manifold at 63% YES is well above the futures-implied probability of WTI closing >$100 four days out, suggesting Manifold traders are pricing in geopolitical tail risk the model can't quantify.",
+      "bias_check": "Failure-log lesson 2026-05-01 (gas $4.30 strike): on short-window commodity strikes, model-vs-market gaps signal the crowd has supply/demand info the model doesn't. Default to SKIP.",
+      "final_reasoning": "Short-window commodity strike dominated by un-modelable Iran/OPEC headlines; per failure log, default VERY_LOW + skip."
     },
-    "sources_used": 8,
+    "sources_used": 3,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike during active geopolitical conflict — failure log mandates skip absent named calendar catalyst + concrete mechanic"
-  },
-  {
-    "market_id": "c6hcQCtzZN",
-    "question": "Will Jerome Powell leave his role before the end of his term?",
-    "p_model": 0.01,
-    "p_market": 0.018,
-    "edge": 0.008,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "No Fed Chair has resigned mid-term since the Banking Act of 1935 redefined the chair role; chairs serve out their statutory term.",
-      "key_evidence_for": [
-        "Sustained Trump pressure over 2025-2026"
-      ],
-      "key_evidence_against": [
-        "Powell publicly confirmed (Apr 29, 2026 CNBC/CNN) he will serve to the end of his chair term on May 15",
-        "Powell said he will REMAIN on the Board as a governor until renovations probe concludes — opposite of leaving",
-        "Trump nominated Kevin Warsh as successor — orderly transition planned",
-        "8 days remaining; no signal of early exit",
-        "Humphrey's Executor protections complicate forced removal"
-      ],
-      "crowd_signal": "Market at 1.8% YES correctly reflects near-zero early-exit probability.",
-      "bias_check": "Failure log warns against fading low-base-rate institutional markets (gas-strike loss); even on the right side, edge is too small to act on.",
-      "final_reasoning": "Powell publicly committed to serving full term and remaining as governor; market already priced at 1.8%, edge <1pp on NO."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge <1pp; market correctly priced at 1.8% YES"
+    "skip_reason": "Short-window (<7d) commodity-strike market — per failure log lesson 2026-05-01, default VERY_LOW + skip when path-dependent geopolitical shocks dominate the resolution."
   },
   {
     "market_id": "LyA6dyPtz9",
     "question": "Lakers vs. Thunder Series Length (>5 Games)",
-    "p_model": 0.22,
-    "p_market": 0.182,
-    "edge": 0.038,
-    "side": "YES",
+    "p_model": 0.18,
+    "p_market": 0.18248527443726106,
+    "edge": 0.0024852744372610595,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "NBA second-round series with one team up 1-0 and as decisive favorite end in 5 or fewer games roughly 65-75% of the time historically; but 1-0 leads are noisy predictors.",
+      "base_rate": "When the #1 seed wins Game 1 by 18+ points at home over a #4-#5 seed, the series goes 6+ games roughly 18-22% of the time historically.",
       "key_evidence_for": [
-        "Series tied 0-0 after Game 1 was actually played; reports may be ambiguous",
-        "LeBron led all scorers with 27 — Lakers offense capable of winning a game or two",
-        "Home-court splits typically generate 1-2 home wins for underdog"
+        "NBA series have meaningful variance; one Lakers home win plus an OKC road slip is enough to extend it.",
+        "Lakers have LeBron + Doncic (top-tier closers in playoff settings)."
       ],
       "key_evidence_against": [
-        "Thunder won Game 1 108-90 in dominant fashion",
-        "Thunder swept Suns 4-0 in round 1 — undefeated in 2026 playoffs",
-        "Recent regular-season Lakers-Thunder games have been 18+ point Thunder wins",
-        "Chet Holmgren 24/12/3blk, deep Thunder rotation outclasses Lakers depth",
-        "Failure log explicitly warns: thin sports markets within 5pp of model = skip"
+        "OKC won Game 1 108-90 with Holmgren posting 24/12/3 — dominant performance.",
+        "OKC was the #1 seed by record in the regular season and has home court through Game 7.",
+        "Series is currently 1-0 OKC; for it to go >5, Lakers must win at least 2 of next 4 in the face of OKC's depth advantage."
       ],
-      "crowd_signal": "Market 18% reflects the Thunder dominance narrative; my model only adds ~4pp of variance buffer.",
-      "bias_check": "Failure log Lakers-Rockets loss is a direct precedent — fading sports markets on small edge has burned the model before.",
-      "final_reasoning": "Thunder dominance argues for short series; 4pp model-vs-market gap is below the 8pp threshold the failure log demands for sports trades."
+      "crowd_signal": "Manifold 18.2% YES is consistent with Vegas series-length implied probabilities and aligns with the model's prior; no edge.",
+      "bias_check": "Failure-log lesson 2026-04-25 (Lakers/Rockets): NBA single-event predictions need >=8pp edge over Vegas-implied to justify a position. Edge here is <1pp.",
+      "final_reasoning": "Manifold pricing matches the model's posterior to within a percentage point; no actionable edge — skip."
     },
-    "sources_used": 9,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Sports market with <8pp edge per failure log; high-variance series outcome"
-  },
-  {
-    "market_id": "8NERIRnOAO",
-    "question": "Will A-Levels get cancelled in GCC",
-    "p_model": 0.5,
-    "p_market": 0.096,
-    "edge": 0.4,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Pre-2026 base rate for region-wide A-Level exam cancellation is essentially zero, but 2026 is anomalous due to Iran war disruption.",
-      "key_evidence_for": [
-        "Pearson Edexcel cancelled May/June 2026 IGCSE/A-Level/iPLS in UAE, Bahrain, Kuwait (Gulf News)",
-        "OxfordAQA cancelled UAE A-Levels",
-        "Cambridge International switched UAE schools to portfolio route for June 2026",
-        "Qatar also affected per Iran-war disruption reporting"
-      ],
-      "key_evidence_against": [
-        "Saudi Arabia and Oman reportedly NOT affected — exams continuing",
-        "Question was created in March 2026 before cancellations were public",
-        "Resolution criterion (\"cancelled in GCC\") is undefined — any vs most vs all GCC?",
-        "Only 9 unique bettors — thin liquidity, low information aggregation"
-      ],
-      "crowd_signal": "Market 9.6% YES is far from any reasonable interpretation if cancellations are already factual; suggests crowd is interpreting question as ALL GCC countries (which would still require Saudi+Oman to cancel).",
-      "bias_check": "Failure log mandates skipping ambiguous-resolution questions regardless of how strong the model's interpretation feels. The 'forks vs spoons' loss is a direct precedent.",
-      "final_reasoning": "A-Levels factually cancelled in 4 of 6 GCC states already, but resolution criterion fundamentally ambiguous (any/most/all) — must skip per failure log."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Resolution criterion ambiguous — \"cancelled in GCC\" undefined as to any/most/all states; failure log mandates skip on ambiguous questions"
+    "skip_reason": "Edge < 1pp and below NBA noise floor; per failure log lesson 2026-04-25, NBA single-game/series markets require >=8pp edge to justify a position."
   },
   {
     "market_id": "n0SOsuUccS",
     "question": "Will the winner of Eurovision 2026 come from Europe?",
-    "p_model": 0.82,
-    "p_market": 0.888,
-    "edge": 0.068,
+    "p_model": 0.88,
+    "p_market": 0.8883010435490689,
+    "edge": 0.008301043549068848,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Of 67 prior Eurovision contests, 1 winner came from outside Europe (Israel — debatable as 'Europe', and arguably 0 if Israel counts as European for Eurovision). Australia has never won.",
+      "base_rate": "Eurovision has been won by a non-European country (Australia 2026/Israel) only a handful of times across 70 editions — base rate ~10-15% on any given year, conditional on Israel + Australia + Armenia + Azerbaijan all participating.",
       "key_evidence_for": [
-        "Finland leading betting odds at 41% (Eurovisionworld/Polymarket)",
-        "Denmark second at ~14%",
-        "Greece, Sweden, Italy, Spain among other European contenders",
-        "Most participants are European"
+        "Top bookmaker favorites are Finland (~34-41% implied), Denmark (~14%), France (~7-9%), Greece (~12%) — all European.",
+        "35-country field this year skews heavily European; non-Europeans excluded by resolution are Israel, Australia, Armenia, Azerbaijan only."
       ],
       "key_evidence_against": [
-        "Australia is among the top three in OGAE fan poll — non-European",
-        "Israel sometimes performs well — geographically Asian per most definitions",
-        "Eurovision has high outcome variance; jury+televote can produce upsets",
-        "Resolution criterion ambiguous: does Israel count as 'Europe'? (EBU yes, geography no)"
+        "Australia (Delta Goodrem 'Eclipse') climbing in odds, ~7% implied win probability per oddschecker.",
+        "Israel (Noam Bettan 'Michelle') at ~4% implied; Israel has won 4 times historically and remains a contender.",
+        "Combined non-European bookmaker implied probability ~12% — almost exactly the market's pricing of NO."
       ],
-      "crowd_signal": "Market 88.8% YES suggests crowd estimates ~11% chance of non-European winner — roughly the combined probability mass on Australia + Israel + Armenia + Azerbaijan.",
-      "bias_check": "Eurovision is Halloween-tier high-variance — last-minute song virality, geopolitical voting blocs, jury surprises. Even an 'obvious' Europe-favored field can flip.",
-      "final_reasoning": "Resolution criterion (Israel/Caucasus = Europe?) is ambiguous AND outcome is high-variance; small ~7pp NO edge insufficient to overcome both."
+      "crowd_signal": "Manifold 88.8% YES matches the devigged bookmaker-implied 88% to within noise. No actionable disagreement.",
+      "bias_check": "Risk of treating 'European' as a slam-dunk: Israel's resolution carve-out matters. Multiple non-European countries with combined ~12% probability is meaningful tail risk that the market is correctly pricing.",
+      "final_reasoning": "Devigged bookmaker odds imply ~88% European winner; Manifold prices 88.8%; edge < 1pp — skip."
     },
-    "sources_used": 9,
+    "sources_used": 7,
     "skip_trade": true,
-    "skip_reason": "Resolution ambiguity (Israel/Australia/Caucasus classification) + Eurovision high variance — edge <7pp insufficient"
+    "skip_reason": "Edge < 1pp; Manifold pricing matches devigged bookmaker-implied non-European probability of ~12% almost exactly. No actionable mispricing."
+  },
+  {
+    "market_id": "Nt9gsUuQEp",
+    "question": "US Consumer Price Index (April '26) < 3.55%",
+    "p_model": 0.36,
+    "p_market": 0.30520198438444407,
+    "edge": 0.05479801561555593,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "When a Cleveland Fed nowcast prints within 5bps of a strike threshold, the realized CPI prints below threshold ~40-50% of the time (median absolute nowcast error ~10-15bps on headline YoY).",
+      "key_evidence_for": [
+        "Cleveland Fed April 2026 headline CPI nowcast: 3.56% YoY — essentially on the boundary, with downside surprises possible.",
+        "WTI crude has fallen ~9% on Iran-deal headlines, easing one of March's biggest energy contributors.",
+        "Wage growth decelerated to +0.2% MoM / +3.5% YoY in March nonfarm (Exponential Tech)."
+      ],
+      "key_evidence_against": [
+        "EY consensus pegs April-May headline CPI at ~3.6% — slightly above the strike.",
+        "March print was 3.3% YoY with energy +12.5% and gasoline +18.9%; April energy was still elevated for most of the measurement window.",
+        "Cleveland Fed nowcast at 3.56% rounds AGAINST the YES side at the strike."
+      ],
+      "crowd_signal": "Manifold at 30.5% YES (i.e., 69.5% chance of >=3.55%) leans NO consistent with EY consensus and the Cleveland Fed nowcast. Crowd has likely seen the same forecasts.",
+      "bias_check": "Boundary case — single-bp surprises decide resolution. Per failure log spirit ('skip when noise dominates signal'), this is below the actionable noise floor.",
+      "final_reasoning": "Cleveland Fed nowcast 3.56% sits 1bp above the 3.55% strike; resolution is essentially a coin flip near the boundary; edge ~5pp on YES is below the noise floor — skip."
+    },
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Boundary-case CPI strike (Cleveland Fed nowcast 3.56% vs 3.55% strike, EY 3.6%); single-basis-point measurement noise dominates ~5pp model edge — VERY_LOW + skip per failure log spirit."
   }
 ]

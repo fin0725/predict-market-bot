@@ -55,13 +55,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-01T00:13:55.379883+00:00"
   },
-  "U6nscZ06I8": {
-    "reason": "unresolvable_criterion \u2014 niche Robonomics-mesh detection pathway with undefined threshold, unknown Cyprus sensor coverage, and only 7 unique bettors; per failure_log VERY_LOW + skip is the correct default for opaque-resolution questions",
-    "skip_type": "structural",
-    "until": "2026-05-07T12:26:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-02T18:05:13.660423+00:00"
-  },
   "rz8yvGTC9K": {
     "reason": "Unresolvable joke/meta market \u2014 'Do you like 96% odds?' is a subjective preference question with no objective resolution criterion. Per failure log 2026-04-24 (forks vs spoons): subjective/comparative claims without authoritative data sources must be classified unresolvable and skipped regardless of apparent edge.",
     "skip_type": "structural",
