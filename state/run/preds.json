@@ -3,89 +3,91 @@
     "market_id": "OU2hqNZPu0",
     "question": "Trump visits China by May 15?",
     "p_model": 0.93,
-    "p_market": 0.86,
-    "edge": 0.07,
+    "p_market": 0.88,
+    "edge": 0.05,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "State visits with both governments publicly confirmed and scheduled within 1 week of departure complete approximately 92-95% of the time, absent acute crisis (health, security, war).",
+      "base_rate": "Once a sitting US president officially announces a state visit within ~7 days of departure with travel dates publicly confirmed, the visit happens >95% of the time. Last-minute presidential cancellations are rare absent a major health or geopolitical crisis.",
       "key_evidence_for": [
-        "White House publicly confirmed visit on March 25, 2026 (CNBC, Al Jazeera)",
-        "Trump publicly reaffirmed on May 7: trip 'going ahead as planned' (SCMP)",
-        "China rewrote U.S. sanctions rules on 21 entities on May 4 specifically for the Beijing summit (Fortune)",
-        "Multiple May 2-7 analyses (Time, Eurasia Review, Brookings, Diplomat) treat the visit as scheduled May 14-15",
-        "Pravda EN May 2: 'MOVING FORWARD with state visit on May 14-15'"
+        "Trump-Xi summit officially scheduled for May 14-15, 2026 in Beijing — confirmed by Bloomberg, SCMP, Reuters, Brookings, Politico, FPRI, Crypto Briefing as of May 7-8",
+        "Trump publicly stated 'China trip will go ahead as planned' (SCMP)",
+        "First sitting US president to visit China in nearly a decade — high political capital invested, strong incentive on both sides",
+        "Multiple credentialed think-tank events (FPRI, Brookings, Atlantic Council) scheduled around the summit, signaling logistics are locked",
+        "Substantive deliverables in pipeline (Boeing/agriculture purchases, Board of Trade) — both sides preparing announcements"
       ],
       "key_evidence_against": [
-        "Iran conflict remains unresolved — escalation could force postponement (already postponed once)",
-        "Time May 7 frames trip as 'set up to fail' — but on outcome, not occurrence",
-        "Last-minute health/security incidents are tail risk for any 81-year-old president"
+        "Summit was already postponed once from March 2026 due to Iran/Hormuz situation — precedent for delay exists",
+        "Iran negotiations still active and could spike again before May 14",
+        "Market closes May 16; theoretical risk of last-minute cancellation in 6-day window"
       ],
-      "crowd_signal": "Manifold market 86% YES with 240 bettors and $72k volume — strong consensus the visit happens, but pricing leaves 14% tail.",
-      "bias_check": "Failure log warns 'cap edge at 3-5pp on YES side' for low-base-rate institutional actions absent operational receipts. Here we DO have multiple operational receipts (formal WH confirm, Trump quote, China sanctions waiver, fixed schedule). This is a scheduled diplomatic event, not a low-base-rate institutional action — different category. Yemen-strike and Powell-firing lessons do not apply.",
-      "final_reasoning": "Both governments publicly confirmed and prepared for May 14-15 summit; only acute-crisis tail risk in the next 7 days could prevent it. Fair value 0.93, market 0.86, modest 7pp edge YES."
+      "crowd_signal": "Manifold market at 88% YES with 241 unique bettors and M$73k volume — strong consensus the visit happens. Vol_spike 73x suggests fresh information pricing in.",
+      "bias_check": "Watching for confirmation bias from media saturation. The March postponement is the relevant counterexample, but conditions then (active Iran conflict, energy market disruption) were materially worse than current state (peace negotiations underway). 5pp upward adjustment over market is modest, not aggressive.",
+      "final_reasoning": "Summit officially scheduled May 14-15 by White House and confirmed by 10+ major outlets; resolution before May 16 close is near-certain barring black-swan event."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": null
   },
   {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.50,
+    "p_model": 0.5,
     "p_market": 0.62,
-    "edge": 0.12,
+    "edge": 0.0,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window (3-day) commodity strike requiring ~3.5% move from current $96.64 to >$100. Daily WTI realized vol ~3% in active geopolitical period; cumulative 3-day move clearing strike historically ~40-55% when current is within 1 sigma below.",
+      "base_rate": "Short-window (<60d) commodity-strike markets are dominated by path-dependent geopolitical shocks the model cannot enumerate. Per the 2026-05-01 gas-strike failure log lesson, default to VERY_LOW + skip_trade unless a specific calendar catalyst is identifiable in the resolution window.",
       "key_evidence_for": [
-        "WTI rallied to ~$96.64-96.93 on May 8 from $90.5 lows; momentum upward",
-        "IEA reports war disrupting ~14M bpd global supply",
-        "Strait of Hormuz still partially closed, awaiting Iran response on US MoU",
-        "TradingEconomics quarter-end forecast $104.69 — directional bias up",
-        "Trump-Xi summit May 14-15 may inject geopolitical headline risk into the window"
+        "WTI futures fell toward $90.5/bbl on May 7 on Middle East peace deal prospects (TradingEconomics)",
+        "Iran-US peace memo via Pakistani intermediaries reportedly aimed at reopening Strait of Hormuz, suppressing risk premium",
+        "TradingKey: WTI/Brent both fell below $100 — momentum clearly downward",
+        "$90 → $100 in 3 days requires ~10-11% upward move, highly unusual absent fresh shock"
       ],
       "key_evidence_against": [
-        "US-Iran de-escalation MoU in active back-channel via Pakistan",
-        "Strait reopening (even partial) would crater prices below strike",
-        "$3.36 of upside required in 3 days = ~3.5% move, not the modal short-window outcome"
+        "US-Iran exchanged fire in Strait of Hormuz on May 8 (Crypto Briefing) — kinetic escalation could spike prices fast",
+        "Oil already shown intraday volatility from $90.5 to $96 same day on May 7 — ±5-10% moves are happening daily",
+        "Market priced at 62% YES suggests informed traders see binary path-dependent catalyst risk the model cannot fully discount"
       ],
-      "crowd_signal": "Manifold 62% YES with thin 73 bettors, $805 24h vol; vol_spike=8.9x flag suggests recent positioning push, not stable consensus.",
-      "bias_check": "Failure log 2026-05-01 (gas $4.30 strike, M$55 loss) is the explicit precedent: 'short-window (<60d) commodity-strike markets default to confidence VERY_LOW + skip_trade unless the model can name (a) a specific calendar catalyst within the resolution window AND (b) a concrete supply/demand mechanic.' Both conditions are partially satisfied (Iran MoU response = catalyst, Hormuz = mechanic), but direction is genuinely path-dependent — Iran could accept (NO) or reject (YES) and I cannot enumerate which is more likely.",
-      "final_reasoning": "12pp NO edge looks attractive, but accumulated lesson on short-window commodity strikes mandates skip given path-dependent geopolitical shock distribution."
+      "crowd_signal": "Manifold 62% YES with 73 bettors, M$8.9k volume, vol_spike 8.9x. Crowd pricing high probability inconsistent with $90-96 spot — likely integrating Hormuz/Iran tail-risk specifics or a different settlement methodology that the model cannot verify.",
+      "bias_check": "The 2026-05-01 gas $4.30 strike loss is a direct precedent: a short-window commodity strike where the model went confidently against the market and the market was integrating supply/demand signal the model missed. Same trap here. The 12pp gap (62% vs 50%) is well below the 'trust your model' threshold for commodity strikes; with active US-Iran kinetic exchange, the upside tail is fat.",
+      "final_reasoning": "Skip per commodity-strike rule: short window, kinetic Iran/Hormuz path-dependence, model cannot enumerate the shock distribution that the market is pricing."
     },
-    "sources_used": 8,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Short-window (3-day) commodity strike. Failure log 2026-05-01 (gas $4.30) explicitly mandates VERY_LOW + skip_trade on this market shape; path-dependent on Iran MoU response which I cannot reliably enumerate either direction."
+    "skip_reason": "Short-window (<60d) commodity strike during active US-Iran Hormuz exchange — path-dependent shock distribution unmodelable per failure_log lesson. Crowd at 62% YES likely integrating geopolitical escalation tail-risk the model cannot verify."
   },
   {
     "market_id": "LyA6dyPtz9",
     "question": "Lakers vs. Thunder Series Length (>5 Games)",
-    "p_model": 0.30,
-    "p_market": 0.20,
-    "edge": 0.10,
+    "p_model": 0.27,
+    "p_market": 0.133,
+    "edge": 0.137,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "NBA second-round 1-vs-4 series go 6+ games ~40-50% of the time pre-series. Conditional on 1-0 favorite lead, that drops to ~30-45%. With Luka Doncic out for the Lakers, OKC's per-game win prob rises to ~70-80%, pushing P(>5 games | 1-0 OKC) to ~25-35%.",
+      "base_rate": "In NBA history, when a team is up 2-0 in a best-of-7 series, the leading team wins the series ~93% of the time. Conditional series-length distribution given a 2-0 lead historically: ~30% sweep (4 games), ~38% 5 games, ~22% 6 games, ~10% 7 games. So unconditional P(series >5 games | 2-0 lead) ≈ 28-35%.",
       "key_evidence_for": [
-        "Series only 1-0 OKC after G1; 5 more game opportunities to extend past 5",
-        "LAL has home-court advantage in G3 and G4 — likely to win at least one and push to 6",
-        "LeBron put up 27 in G1 despite the loss — Lakers still competitive at home"
+        "Thunder up 2-0 with two blowouts (Game 1: 108-90, Game 2: 125-107)",
+        "Even with dominance, historical base rate of 6+ game series from 2-0 leads is ~30-35%, well above 13%",
+        "Lakers play next 2 at home (Games 3-4 in LA per 2-2-1-1-1 format) — home court typically flips at least one game",
+        "Manifold market is thin (only 22 unique bettors, M$7.5k volume) — likely driven by recency-bias on the two blowouts rather than series-length math",
+        "LeBron/Lakers historically resilient when down 2-0 at home — typically force at least one win"
       ],
       "key_evidence_against": [
-        "OKC is #1 seed and defending champs; mechanically favored to close quickly",
-        "Luka Doncic injured/out — Lakers materially weaker than seeded",
-        "OKC dominated G1 by 18 points — pattern matches teams that close in 4-5",
-        "Thunder swept Phoenix 4-0 in round 1 by 18 ppg average — sweep capability proven"
+        "Thunder are defending NBA champions; Holmgren + Gilgeous-Alexander dominating both games",
+        "Two consecutive blowouts (18 and 18 point margins) suggest a wide skill gap, not normal series variance",
+        "LA Times reports 'Lakers again falter after halftime' — pattern of late-game collapse",
+        "If OKC dominance continues, sweep or 4-1 close becomes more likely than the historical base rate suggests",
+        "22-bettor liquidity means market may be illiquid-stale rather than informed-mispriced — failure_log warns against fading thin sports markets"
       ],
-      "crowd_signal": "Manifold 20% YES with very thin 22 bettors and $151 24h vol; vol_spike=7x flag — likely a one-sided push, not a stable price.",
-      "bias_check": "Failure log 2026-04-25 (Lakers/Rockets) and 2026-04-30 (Atletico/Arsenal): 'thin-liquidity sports markets that price within ~5pp of Vegas don't offer enough edge to justify a MEDIUM-confidence position.' I do NOT have independent Vegas series-length odds to anchor my 30% structural estimate; without that anchor, the 10pp gap is below reliable threshold on a 22-bettor market.",
-      "final_reasoning": "10pp edge on YES is below my reliability threshold for a thin sports market without an independent Vegas series-length reference. Skipping per accumulated sports-market discipline."
+      "crowd_signal": "Manifold 13.3% YES with thin 22-bettor pool. Vol_spike 7.5x. Likely a recency-effect mispricing reflecting the two blowouts rather than full historical series-length distribution. Vegas series-winner odds heavily favor OKC but I could not extract a series-length-specific Vegas line.",
+      "bias_check": "Failure_log lesson on NBA games (Lakers/Rockets 2026-04-25) flagged thin-liquidity Manifold sports markets within ~5pp of Vegas as not enough edge. This is a different setup — series length, not single game, and a 14pp gap to a thin market without a Vegas series-length anchor. Risk: my historical base rate may be over-weighted vs. the recency-strong dominance. Hedge: drop to LOW confidence (not MEDIUM) and let bot's risk gates and thin-edge thresholds make the call.",
+      "final_reasoning": "Historical 2-0 series go to 6+ games ~30% of the time; market at 13% on thin liquidity looks recency-biased on Thunder's two blowouts, but tagging LOW because thin pool may not be true mispricing."
     },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "Thin market (22 bettors, $151 24h vol, vol_spike=7x); no independent Vegas series-length odds to anchor structural fair value. Failure log warns thin sports markets without Vegas reference are unreliable."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": null
   }
 ]
