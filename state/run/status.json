@@ -1,24 +1,7 @@
 {
-  "state": "READY",
-  "markets_count": 4,
-  "postmortems_count": 0,
-  "resolve_summary": {
-    "newly_resolved": 0,
-    "still_open": 10,
-    "skipped": 0,
-    "metrics": {
-      "resolved_count": 34,
-      "win_rate": 0.6470588235294118,
-      "brier_score": 0.16131911764705884,
-      "open_count": 9,
-      "skipped_count": 76,
-      "generated_at": "2026-05-08T12:04:42.583890+00:00"
-    }
-  },
-  "pending_actions_summary": {
-    "processed": 0,
-    "skipped": 0,
-    "results": []
-  },
-  "run_start": "2026-05-08T12:04:42.866961+00:00"
+  "state": "DISABLED",
+  "reason": "lock race lost (push rejected)",
+  "push_returncode": 1,
+  "push_stderr": "send-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly\nEverything up-to-date",
+  "run_start": "2026-05-09T17:18:40.126150+00:00"
 }
