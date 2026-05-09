@@ -80,14 +80,21 @@ def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
         _drop_marker_commit()
         return {"acquired": True, "dry_run": True}
 
-    # 3. Push — success takes the lock; rejection = race lost
+    # 3. Push — success takes the lock; rejection = race lost (or other push
+    # failure — see push_stderr in the returned reason for diagnosis).
     push = _run_git("push", "origin", "HEAD:master", check=False)
     if push.returncode != 0:
         # Surgical undo: drop exactly the marker commit we just made.
         # DO NOT use "reset --hard origin/master" — on laptop invocations the
         # developer may have unpushed legitimate commits before ours.
         _drop_marker_commit()
-        return {"acquired": False, "reason": "lock race lost (push rejected)"}
+        stderr_tail = (push.stderr or "").strip().splitlines()[-3:]
+        return {
+            "acquired": False,
+            "reason": "lock race lost (push rejected)",
+            "push_returncode": push.returncode,
+            "push_stderr": "\n".join(stderr_tail),
+        }
 
     return {"acquired": True}
 
@@ -193,8 +200,11 @@ def main() -> int:
 
         lock = acquire_lock(dry_run=dry_run)
         if not lock["acquired"]:
-            write_status("DISABLED", reason=lock["reason"])
+            extras = {k: v for k, v in lock.items() if k not in ("acquired", "reason")}
+            write_status("DISABLED", reason=lock["reason"], **extras)
             print(f"[ROUTINE-START] DISABLED: {lock['reason']}")
+            if extras:
+                print(f"[ROUTINE-START] diagnostics: {extras}")
             return 0
 
         if dry_run:
