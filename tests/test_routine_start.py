@@ -138,7 +138,7 @@ def test_lock_race_loss_discards_only_marker_commit(tmp_path, monkeypatch):
     push_call_count = [0]
 
     def _inject_rival_on_push(*args, **kwargs):
-        if args and args[0] == "push":
+        if "push" in args:
             push_call_count[0] += 1
             if push_call_count[0] == 1:
                 # Race: rival wins origin just before us
@@ -195,7 +195,7 @@ def test_lock_race_loss_preserves_uncommitted_developer_edits(tmp_path, monkeypa
     push_call_count = [0]
 
     def _inject_rival_on_push(*args, **kwargs):
-        if args and args[0] == "push":
+        if "push" in args:
             push_call_count[0] += 1
             if push_call_count[0] == 1:
                 subprocess.run(
@@ -309,7 +309,7 @@ def test_main_race_loss_writes_disabled(tmp_path, monkeypatch):
     push_call_count = [0]
 
     def _inject_rival_on_push(*args, **kwargs):
-        if args and args[0] == "push":
+        if "push" in args:
             push_call_count[0] += 1
             if push_call_count[0] == 1:
                 subprocess.run(

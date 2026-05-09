@@ -16,6 +16,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 import traceback
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,6 +36,42 @@ def _run_git(*args: str, check: bool = True, cwd: str | None = None) -> subproce
     return subprocess.run(
         ["git", *args], check=check, capture_output=True, text=True, cwd=cwd
     )
+
+
+# Transient git-over-HTTP errors that warrant a retry. The cloud routine
+# environment occasionally drops the sideband mid-push (HTTP/2 multiplexing
+# bug) — surfaces as "send-pack: unexpected disconnect" / "the remote end
+# hung up unexpectedly". Forcing HTTP/1.1 + a larger postBuffer mitigates;
+# a small retry budget covers the rest.
+_TRANSIENT_PUSH_PATTERNS = (
+    "send-pack: unexpected disconnect",
+    "the remote end hung up unexpectedly",
+    "RPC failed",
+    "early EOF",
+)
+
+
+def _push_master_with_retry(max_attempts: int = 3) -> subprocess.CompletedProcess:
+    """`git push origin HEAD:master` with HTTP/1.1 forced and retry on
+    transient transport errors. Returns the final CompletedProcess."""
+    last: subprocess.CompletedProcess | None = None
+    for attempt in range(1, max_attempts + 1):
+        push = _run_git(
+            "-c", "http.version=HTTP/1.1",
+            "-c", "http.postBuffer=524288000",
+            "push", "origin", "HEAD:master",
+            check=False,
+        )
+        last = push
+        if push.returncode == 0:
+            return push
+        stderr = push.stderr or ""
+        if not any(p in stderr for p in _TRANSIENT_PUSH_PATTERNS):
+            return push  # non-transient → fail fast
+        if attempt < max_attempts:
+            time.sleep(2 * attempt)  # 2s, 4s
+    assert last is not None
+    return last
 
 
 def _marker_age_seconds(path: str) -> float | None:
@@ -82,7 +119,9 @@ def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
 
     # 3. Push — success takes the lock; rejection = race lost (or other push
     # failure — see push_stderr in the returned reason for diagnosis).
-    push = _run_git("push", "origin", "HEAD:master", check=False)
+    # Uses HTTP/1.1 + retry-on-transient to dodge sideband-disconnect bug
+    # in the cloud workspace's HTTP/2 push path.
+    push = _push_master_with_retry()
     if push.returncode != 0:
         # Surgical undo: drop exactly the marker commit we just made.
         # DO NOT use "reset --hard origin/master" — on laptop invocations the

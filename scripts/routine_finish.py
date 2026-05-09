@@ -16,6 +16,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import traceback
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,6 +41,38 @@ def _utc_iso() -> str:
 
 def _run_git(*args, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], check=check, capture_output=True, text=True)
+
+
+# See routine_start._push_master_with_retry — same transient-failure mitigation.
+_TRANSIENT_PUSH_PATTERNS = (
+    "send-pack: unexpected disconnect",
+    "the remote end hung up unexpectedly",
+    "RPC failed",
+    "early EOF",
+)
+
+
+def _push_master_with_retry(max_attempts: int = 3) -> subprocess.CompletedProcess:
+    """`git push origin HEAD:master` with HTTP/1.1 forced and retry on
+    transient transport errors. Non-transient failures (e.g. non-fast-forward)
+    return immediately so the caller's rebase-retry path can run."""
+    last: subprocess.CompletedProcess | None = None
+    for attempt in range(1, max_attempts + 1):
+        push = _run_git(
+            "-c", "http.version=HTTP/1.1",
+            "-c", "http.postBuffer=524288000",
+            "push", "origin", "HEAD:master",
+            check=False,
+        )
+        last = push
+        if push.returncode == 0:
+            return push
+        if not any(p in (push.stderr or "") for p in _TRANSIENT_PUSH_PATTERNS):
+            return push
+        if attempt < max_attempts:
+            time.sleep(2 * attempt)
+    assert last is not None
+    return last
 
 
 def _path_allowed(path: str, allowlist: List[str]) -> bool:
@@ -202,14 +235,14 @@ def commit_and_push(dry_run: bool = False) -> Dict[str, Any]:
 
     _run_git("commit", "-m", f"routine run {_utc_iso()}")
 
-    # Push with rebase-retry.
-    # --autostash ensures pull --rebase doesn't abort on any local dirty state
-    # (safe for both cloud and local runs).
-    push = _run_git("push", "origin", "HEAD:master", check=False)
+    # Push with HTTP/1.1 + transient-retry, then a single rebase-retry on
+    # non-fast-forward. --autostash ensures pull --rebase doesn't abort on
+    # any local dirty state (safe for both cloud and local runs).
+    push = _push_master_with_retry()
     retries = 0
     if push.returncode != 0:
         _run_git("pull", "--rebase", "--autostash", "origin", "master", check=False)
-        push = _run_git("push", "origin", "HEAD:master", check=False)
+        push = _push_master_with_retry()
         retries = 1
 
     return {
