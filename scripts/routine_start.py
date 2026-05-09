@@ -118,11 +118,12 @@ def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
         return {"acquired": True, "dry_run": True}
 
     # 3. Push — success takes the lock; rejection = race lost (or other push
-    # failure — see push_stderr in the returned reason for diagnosis).
+    # failure — see push_stderr / push_diagnostics in the returned reason).
     # Uses HTTP/1.1 + retry-on-transient to dodge sideband-disconnect bug
     # in the cloud workspace's HTTP/2 push path.
     push = _push_master_with_retry()
     if push.returncode != 0:
+        diagnostics = _gather_push_diagnostics()
         # Surgical undo: drop exactly the marker commit we just made.
         # DO NOT use "reset --hard origin/master" — on laptop invocations the
         # developer may have unpushed legitimate commits before ours.
@@ -133,9 +134,39 @@ def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
             "reason": "lock race lost (push rejected)",
             "push_returncode": push.returncode,
             "push_stderr": "\n".join(stderr_tail),
+            "push_diagnostics": diagnostics,
         }
 
     return {"acquired": True}
+
+
+def _gather_push_diagnostics() -> Dict[str, str]:
+    """Capture cloud-workspace git state on push-failure to diagnose
+    the persistent 'send-pack disconnect / Everything up-to-date'
+    sequence. Read-only; safe to call after any push attempt."""
+
+    def _safe(*args: str) -> str:
+        try:
+            r = _run_git(*args, check=False)
+            return ((r.stdout or "") + (r.stderr or "")).strip()
+        except Exception as e:  # noqa: BLE001
+            return f"<error: {e}>"
+
+    return {
+        "remote_v": _safe("remote", "-v"),
+        "config_remote_origin": _safe("config", "--get-regexp", r"^remote\.origin\."),
+        "config_push_default": _safe("config", "--get", "push.default"),
+        "config_branch": _safe("config", "--get-regexp", r"^branch\."),
+        "current_branch": _safe("rev-parse", "--abbrev-ref", "HEAD"),
+        "head_sha": _safe("rev-parse", "HEAD"),
+        "ls_remote_master": _safe("ls-remote", "origin", "refs/heads/master"),
+        "ls_remote_head_branch": _safe("ls-remote", "origin", "refs/heads/claude/*"),
+        "log_local_vs_remote": _safe("log", "--oneline", "-3", "origin/master..HEAD"),
+        "env_git": "\n".join(
+            f"{k}={v}" for k, v in sorted(os.environ.items())
+            if k.startswith("GIT") or k.startswith("GH_") or k in ("HOME", "USER")
+        ),
+    }
 
 
 def _drop_marker_commit() -> None:
