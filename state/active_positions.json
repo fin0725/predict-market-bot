@@ -9,16 +9,6 @@
     "entered_at": "2026-04-18T00:15:19.036990+00:00",
     "expires_at": ""
   },
-  "5lCp68nI9Q": {
-    "market_id": "5lCp68nI9Q",
-    "question": "Will the champions of Super Bowl LX visit the White House after their win?",
-    "side": "NO",
-    "entry_price": 0.4323250680304893,
-    "size": 55.25,
-    "p_model_at_entry": 0.15,
-    "entered_at": "2026-04-20T12:13:58.766380+00:00",
-    "expires_at": ""
-  },
   "qZZ6gnuPRg": {
     "market_id": "qZZ6gnuPRg",
     "question": "Will Trump replace Iran with Italy in the World Cup?",
@@ -27,16 +17,6 @@
     "size": 51.21,
     "p_model_at_entry": 0.02,
     "entered_at": "2026-04-29T06:40:37.857438+00:00",
-    "expires_at": ""
-  },
-  "yq9hpgsgsU": {
-    "market_id": "yq9hpgsgsU",
-    "question": "Will pro-independence parties win a majority of seats at the 2026 Welsh election?",
-    "side": "NO",
-    "entry_price": 0.7151460440180987,
-    "size": 51.21,
-    "p_model_at_entry": 0.32,
-    "entered_at": "2026-05-01T18:12:30.868029+00:00",
     "expires_at": ""
   }
 }
