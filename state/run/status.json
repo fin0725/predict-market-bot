@@ -1,24 +1,19 @@
 {
-  "state": "READY",
-  "markets_count": 4,
-  "postmortems_count": 0,
-  "resolve_summary": {
-    "newly_resolved": 0,
-    "still_open": 10,
-    "skipped": 0,
-    "metrics": {
-      "resolved_count": 34,
-      "win_rate": 0.6470588235294118,
-      "brier_score": 0.16131911764705884,
-      "open_count": 9,
-      "skipped_count": 76,
-      "generated_at": "2026-05-08T12:04:42.583890+00:00"
-    }
+  "state": "DISABLED",
+  "reason": "lock race lost (push rejected)",
+  "push_returncode": 1,
+  "push_stderr": "send-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly\nEverything up-to-date",
+  "push_diagnostics": {
+    "remote_v": "origin\thttp://local_proxy@127.0.0.1:44267/git/fin0725/predict-market-bot (fetch)\norigin\thttp://local_proxy@127.0.0.1:44267/git/fin0725/predict-market-bot (push)",
+    "config_remote_origin": "remote.origin.url http://local_proxy@127.0.0.1:44267/git/fin0725/predict-market-bot\nremote.origin.fetch +refs/heads/*:refs/remotes/origin/*",
+    "config_push_default": "",
+    "config_branch": "branch.master.remote origin\nbranch.master.merge refs/heads/master",
+    "current_branch": "claude/confident-brown-0WlDB",
+    "head_sha": "285128fcfd88c8a5f7e4cc0893217259a263d971",
+    "ls_remote_master": "bba4194ba0d3e15435146373ae8423a7491b87cd\trefs/heads/master",
+    "ls_remote_head_branch": "388059a2780d8b88c06a747f7c9999dc8bf0ef19\trefs/heads/claude/confident-brown-0aSSq\n152ddc5fc0429622d3443c9a62564e40fc0f0cfc\trefs/heads/claude/confident-brown-0eYq7\n9cbdd8ee71184777d1d60c09c93bd3cf9d648435\trefs/heads/claude/confident-brown-1C5gw\n27fc683a362029f36643fcc6aa21ff72a469b58d\trefs/heads/claude/confident-brown-31HFg\n0b405bef212362b3f9262d0bb67f30e6a25c1798\trefs/heads/claude/confident-brown-6c8cr\n0b8e004b2c509765358a806ffd126f210783abe9\trefs/heads/claude/confident-brown-84fE7\n22ef35d40367331ddf7cece8a7f642ec39045fef\trefs/heads/claude/confident-brown-8dwWB\n515100bd327725320c8f0e9e12f8e75763273de7\trefs/heads/claude/confident-brown-8x8wF\n85976010f2205ca55de58ed585b74caf57f85356\trefs/heads/claude/confident-brown-97AZZ\n2bb13441e2b20001473cbd20e82465a278c58a74\trefs/heads/claude/confident-brown-9DmuY\n95141ea0baf1e0d84b208a15104c0f2d12c85668\trefs/heads/claude/confident-brown-AfpvL\n489e577a23946c2250c22d7ef1b8b51216dec36c\trefs/heads/claude/confident-brown-BGFD2\n53cc233095f42a444122e42869ac8b158b584e4a\trefs/heads/claude/confident-brown-CWsdx\n5e49ff9d0ea0995420dc99877b7f3c0bc7b0a55c\trefs/heads/claude/confident-brown-D776D\n96c3cd15cbced63a86cc39e41678ee1fffe36816\trefs/heads/claude/confident-brown-DO7sC\n1a10df5c9c3c7e463bdede314c4b0f974330f425\trefs/heads/claude/confident-brown-DOo5K\n957a64a06737d449d52be5f114c0a46e7151c81d\trefs/heads/claude/confident-brown-G7qaO\n2c2f1bfc9c202903e0471bc04988ba2f737dc138\trefs/heads/claude/confident-brown-HAUsh\ndba160c020532a12d90f74b1e22334fedd28b830\trefs/heads/claude/confident-brown-HeOUn\n5a05d30fb142beca9156fccd131395d7d9b8c702\trefs/heads/claude/confident-brown-Hm2uG\n30985128e970927e9c10f7d523788c2f69c6b4af\trefs/heads/claude/confident-brown-IPuwc\nf2680919acc22a3807161aa6495a775a6bc693c1\trefs/heads/claude/confident-brown-IQbAZ\nf236d5ae260fefc9bc891551dab3a1ccce0fab96\trefs/heads/claude/confident-brown-IUzwf\n233fad6f03961b8b828aad79b129f3ee89f04177\trefs/heads/claude/confident-brown-JCXd2\n2a2306de9099174cb454d91ac443362350cde9a2\trefs/heads/claude/confident-brown-JUlYx\n8e88ff38dfdd4c7e34c69e88abf7257d7e03ce05\trefs/heads/claude/confident-brown-Kc5Wo\n76b96de3e2d6287cd50b5b862af479fefb606d82\trefs/heads/claude/confident-brown-Klw8s\na6727eac69341bbb221e688cf3bbccfe698c509d\trefs/heads/claude/confident-brown-LFeoH\nd72cc2f62230bd460df3d7a1acb6e42965596301\trefs/heads/claude/confident-brown-LZtRT\n3664d1919757ccfc0ebd59cd6c2e78c47e379b80\trefs/heads/claude/confident-brown-LcP4j\n61839eba11af511a8783c1cd36638b66d4e78100\trefs/heads/claude/confident-brown-MEOvy\ne66cab851f7927429c19ec7f8ac3eb9c8dfba9d4\trefs/heads/claude/confident-brown-NBUsD\n31ef0c608a7064bc29ae685b11a5f219e67f85d1\trefs/heads/claude/confident-brown-Qzaw7\ne210f796bd31e9f7de9d14027a7d8dece7055697\trefs/heads/claude/confident-brown-RzFH0\nfe014b9653e690c8bc6207ad90d4d59bf07c9798\trefs/heads/claude/confident-brown-SMv15\n7488378c457168078416eeda060435a6af8fa2ea\trefs/heads/claude/confident-brown-TxCwJ\ncbc6c19fd23d150d23823c8bcbb5cc079adc3c18\trefs/heads/claude/confident-brown-UhdA1\n415cb93685387bb0a5ab2cb53e8d8c5122e02c18\trefs/heads/claude/confident-brown-WFuTI\n792da726c36fc3c54fb2da123b55813df336d99c\trefs/heads/claude/confident-brown-WIWGq\nf23dc62bf29bc37df98b909307aba0ec6f1f2412\trefs/heads/claude/confident-brown-WezPh\n34bbdab3f7c0d0d1df0e85f47765a479963243c8\trefs/heads/claude/confident-brown-XTw50\ne556635fdbfc6c1b33beba73d16a1bcf9eeb554e\trefs/heads/claude/confident-brown-YD1qn\n82b2d42af29f778a150e9a88dcb146e4bc10eedb\trefs/heads/claude/confident-brown-Z1j9L\nec63c2a23bc868ace86f5d5330d1ab9249ed23a9\trefs/heads/claude/confident-brown-bbJQm\n3cc4eda6966523e497991243a38cc22f470d20ce\trefs/heads/claude/confident-brown-d0ElK\n85b34ddd1f74036047712675da382ebf6e08fed6\trefs/heads/claude/confident-brown-dMMan\n29307da0872990c79854f4384057dd5d5177889b\trefs/heads/claude/confident-brown-g8aBU\n1007271d5b75b6194a7bdaaa9b6d90ff01efa617\trefs/heads/claude/confident-brown-hEjkE\nb5025dae5e5cabc9d7ed8eb173f4412b579c7369\trefs/heads/claude/confident-brown-jqxRW\n9957220c2a79510fa8c955f278f49a8000c4d65c\trefs/heads/claude/confident-brown-lUs8u\n0e8fa9625c97b9dfef892108fd7a0dea293eccfb\trefs/heads/claude/confident-brown-nDhVk\nfb269294172cc9f6a47279a3c48ecbe5d0a34c62\trefs/heads/claude/confident-brown-nzs8l\n21019202b42315b25f72611f46f4ecf444e0f0c5\trefs/heads/claude/confident-brown-prBYr\n0a9854e58a0d7f7216492cf6923f04090d19ff11\trefs/heads/claude/confident-brown-qvMKM\nde766c32e4feb7885db7e0bebc3a141615526c5d\trefs/heads/claude/confident-brown-uGfhN\n00605f7b2164bd0d8d603c1f7fde0f4fe169f6c4\trefs/heads/claude/confident-brown-v3bv6\nf4d951f20d6228f85f13f2f2f8f14fe24876d55b\trefs/heads/claude/confident-brown-vrU3D\n1ac75e6c28ef7b984f5b229bd7626d43fb8133b4\trefs/heads/claude/confident-brown-w5aIN\nc438022eaaabb63edc15e674d7375eaaf7a4d0e8\trefs/heads/claude/confident-brown-wlKKf\n64d271f2d35a83b851d57f1c46d55aab7fe08a37\trefs/heads/claude/confident-brown-xLaQ0\n9ad89214680873bf34047e254a706cb18ae01638\trefs/heads/claude/confident-brown-y2CYq\n7e42efcde836ba04a98920438dae7aa7176052ae\trefs/heads/claude/confident-brown-yGGnb\n2e47865949b2a64b40b9c1f3bf85683f5b0da3d7\trefs/heads/claude/confident-brown-yoA4V\nb2e69d1ecbf774bdfb6f0bf3605d411eab8b419b\trefs/heads/claude/confident-brown-yzdsQ\n46e19c021cc0cb428fe9dc50f379566d0509050b\trefs/heads/claude/confident-brown-zLXgM\n9cf70923babb775cf2abedcb939b7c6fe03c28e2\trefs/heads/claude/kind-lamport-8tzVO\nb88a9ca9e9136e710c5d95dbd3c89227cbe377d3\trefs/heads/claude/kind-lamport-OrojF\n3b33a757bda2278113f4448872d14db54dee117d\trefs/heads/claude/kind-lamport-vxMc6\nc44994c6eed410c045ca412a19eba10f7203b4b2\trefs/heads/claude/kind-lamport-yeYjI\n38a43aa5b67edf34ee39871409ecb4d124987643\trefs/heads/claude/kind-lamport-zLwC4\n0f4be91837440b9990fabfad56cfd7cf49ee6e34\trefs/heads/claude/practical-davinci-7O5RF\nc6ce1c79d9ebce9c6b8cd0f74fc240e2016d00d9\trefs/heads/claude/practical-davinci-AHdEP\n6b0f196670c04cb358f6104a463a6c499fc6745c\trefs/heads/claude/practical-davinci-QTCF6\ne6e2b650088caf56a915f9e1a4c6811c95d85907\trefs/heads/claude/practical-davinci-gb50J\n353ba7d894d0bed6b0cf51457805f1b6d3680b23\trefs/heads/claude/practical-davinci-h8lme\n0af6aa41975429e41e46efbc0d60b14426cc7aff\trefs/heads/claude/wonderful-clarke-MpRm9\neb1e5f6489b05696174c12d4736ca18a8f5d74d5\trefs/heads/claude/wonderful-clarke-T7I9s",
+    "log_local_vs_remote": "285128f lock: run starting 2026-05-10T00:02:25.523791+00:00",
+    "env_git": "GIT_EDITOR=true\nHOME=/root"
   },
-  "pending_actions_summary": {
-    "processed": 0,
-    "skipped": 0,
-    "results": []
-  },
-  "run_start": "2026-05-08T12:04:42.866961+00:00"
+  "run_start": "2026-05-10T00:02:33.251725+00:00"
 }
