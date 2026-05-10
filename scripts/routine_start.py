@@ -81,63 +81,108 @@ def _marker_age_seconds(path: str) -> float | None:
         return None
 
 
+def is_cloud_workspace() -> bool:
+    """Detect whether we're running inside Anthropic's Claude Code Routines
+    cloud workspace, where origin is rewritten to a local proxy that denies
+    pushes to master. Laptop runs (origin pointing at github.com) push
+    normally.
+
+    The proxy URL pattern observed: http://local_proxy@127.0.0.1:<port>/git/...
+    """
+    r = _run_git("remote", "get-url", "origin", check=False)
+    url = (r.stdout or "").strip()
+    return "local_proxy" in url or "127.0.0.1" in url
+
+
 def acquire_lock(dry_run: bool = False) -> Dict[str, Any]:
-    """Attempt to acquire the git-committed run marker.
+    """Attempt to acquire the run marker.
 
     Returns {"acquired": True} on success.
-    On race loss or fresh-marker block returns
-    {"acquired": False, "reason": "..."} and leaves local branch = origin/master
-    (via HEAD~1 reset if we pushed a marker commit that got rejected).
+    Returns {"acquired": False, "reason": "..."} if a recent marker is
+    already present (another run is in flight or recently finished).
 
-    When dry_run=True: skips the push entirely after creating the marker
-    commit locally, then resets HEAD~1 to clean up."""
-    # 1. Pull-rebase so we see the latest marker + any concurrent commits.
+    Two modes, picked by `is_cloud_workspace()`:
+
+    LAPTOP MODE (origin = github.com): the classic git-push-race lock.
+    Pull-rebase, write+commit marker, push to master. Push success takes
+    the lock; rejection = race lost (rolled back via HEAD~1).
+
+    CLOUD MODE (origin = local_proxy@127.0.0.1): the platform proxy refuses
+    pushes to master, so the push-race mechanism is unusable. Instead we
+    rely on the marker file's embedded timestamp (read via
+    `_marker_age_seconds_from_content`) — the marker is auto-pushed by the
+    platform on its session branch, then synced to master via GitHub
+    Actions (.github/workflows/sync-master.yml). If two cloud sessions
+    fire within the TTL window the lock cannot prevent both from running;
+    accepted risk given 6h cron cadence and rare manual triggers.
+
+    When dry_run=True: never pushes, never commits."""
+    # Pull-rebase so we see the latest marker + any concurrent commits.
     # --autostash tucks away any local modifications so pull --rebase never
     # aborts on a dirty working tree (safe for both cloud and local runs).
     _run_git("pull", "--rebase", "--autostash", "origin", "master", check=False)
 
-    age = _marker_age_seconds(MARKER_PATH)
+    cloud = is_cloud_workspace()
+
+    # Marker age check. In CLOUD mode the file's mtime reflects checkout
+    # time (not commit time), so we read the embedded ISO timestamp from
+    # the marker file content. In LAPTOP mode we keep the legacy mtime
+    # check for backward compatibility with existing tests.
+    age = (
+        _marker_age_seconds_from_content(MARKER_PATH)
+        if cloud
+        else _marker_age_seconds(MARKER_PATH)
+    )
     if age is not None and age < MARKER_TTL_SECONDS:
         return {
             "acquired": False,
             "reason": f"another run active (marker {int(age)}s old, < {MARKER_TTL_SECONDS}s TTL)",
         }
 
-    # 2. Write fresh marker and commit it.
-    # Use pathspec-scoped commit so only MARKER_PATH is included, regardless
-    # of what else the developer may have staged in the index.
+    # Write fresh marker.
     os.makedirs("state", exist_ok=True)
     with open(MARKER_PATH, "w", encoding="utf-8") as f:
         f.write(_utc_iso() + "\n")
+
+    if cloud:
+        # No commit, no push — platform auto-commits + auto-pushes the
+        # session branch at end-of-run, then GH Action syncs master.
+        if dry_run:
+            try:
+                os.remove(MARKER_PATH)
+            except FileNotFoundError:
+                pass
+            return {"acquired": True, "dry_run": True}
+        return {"acquired": True}
+
+    # LAPTOP MODE: classic git-push race.
     _run_git("add", MARKER_PATH)
     _run_git("commit", "-m", f"lock: run starting {_utc_iso()}", "--", MARKER_PATH)
 
     if dry_run:
-        # Clean up the local-only marker commit so the branch matches origin.
         _drop_marker_commit()
         return {"acquired": True, "dry_run": True}
 
-    # 3. Push — success takes the lock; rejection = race lost (or other push
-    # failure — see push_stderr / push_diagnostics in the returned reason).
-    # Uses HTTP/1.1 + retry-on-transient to dodge sideband-disconnect bug
-    # in the cloud workspace's HTTP/2 push path.
-    push = _push_master_with_retry()
+    push = _run_git("push", "origin", "HEAD:master", check=False)
     if push.returncode != 0:
-        diagnostics = _gather_push_diagnostics()
-        # Surgical undo: drop exactly the marker commit we just made.
-        # DO NOT use "reset --hard origin/master" — on laptop invocations the
-        # developer may have unpushed legitimate commits before ours.
         _drop_marker_commit()
-        stderr_tail = (push.stderr or "").strip().splitlines()[-3:]
-        return {
-            "acquired": False,
-            "reason": "lock race lost (push rejected)",
-            "push_returncode": push.returncode,
-            "push_stderr": "\n".join(stderr_tail),
-            "push_diagnostics": diagnostics,
-        }
+        return {"acquired": False, "reason": "lock race lost (push rejected)"}
 
     return {"acquired": True}
+
+
+def _marker_age_seconds_from_content(path: str) -> float | None:
+    """Read the marker file's embedded ISO timestamp and compute age.
+    Used in cloud mode where file mtime reflects checkout time, not
+    commit time. Returns None if file missing or content invalid (caller
+    treats as "no marker present")."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            ts_str = f.read().strip()
+        ts = datetime.fromisoformat(ts_str)
+        return (datetime.now(timezone.utc) - ts).total_seconds()
+    except (FileNotFoundError, ValueError):
+        return None
 
 
 def _gather_push_diagnostics() -> Dict[str, str]:

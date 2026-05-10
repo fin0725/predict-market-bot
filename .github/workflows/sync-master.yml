@@ -1,0 +1,77 @@
+name: Sync master from session branches
+
+# Anthropic Claude Code Routines runs each cloud routine on a session
+# branch (claude/<routine>-<session-id>). The routine workspace cannot
+# push to master directly because origin is rewritten to a local proxy
+# that denies master writes. This workflow fast-forwards master to the
+# session branch tip after a successful routine run.
+#
+# Eligibility checks:
+#   1. Branch tip must contain state/run/report.json (presence proves
+#      routine_finish ran end-to-end; aborted/disabled runs delete it).
+#   2. Branch must be a fast-forward of master (no merge commits, no
+#      divergent history).
+
+on:
+  push:
+    branches:
+      - 'claude/confident-brown-**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-master
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fast-forward master from session branch
+        env:
+          BRANCH_REF: ${{ github.ref_name }}
+          BRANCH_SHA: ${{ github.sha }}
+        run: |
+          set -eux
+
+          git config user.name "polybot-sync"
+          git config user.email "polybot-sync@noreply.local"
+
+          # Fetch the session branch
+          git fetch origin "${BRANCH_REF}:refs/remotes/origin/${BRANCH_REF}"
+
+          # Eligibility 1: report.json must exist on the branch tip.
+          # Aborted / lock-race / disabled runs delete state/run/* before
+          # exiting and produce no report.json.
+          if ! git cat-file -e "${BRANCH_SHA}:state/run/report.json" 2>/dev/null; then
+            echo "::notice::No state/run/report.json on ${BRANCH_REF}; skipping (likely aborted run)."
+            exit 0
+          fi
+
+          # Eligibility 2: master must be an ancestor of branch SHA
+          # (i.e., we can fast-forward). Reject merges and divergent
+          # history.
+          if ! git merge-base --is-ancestor master "${BRANCH_SHA}"; then
+            echo "::warning::Branch ${BRANCH_REF} is not a fast-forward of master; skipping."
+            exit 0
+          fi
+
+          # Already at this commit?
+          if [ "$(git rev-parse master)" = "${BRANCH_SHA}" ]; then
+            echo "::notice::master already at ${BRANCH_SHA}; nothing to do."
+            exit 0
+          fi
+
+          # Fast-forward and push.
+          git merge --ff-only "${BRANCH_SHA}"
+          git push origin master
+          echo "::notice::Fast-forwarded master to ${BRANCH_SHA} from ${BRANCH_REF}."

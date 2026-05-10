@@ -235,9 +235,24 @@ def commit_and_push(dry_run: bool = False) -> Dict[str, Any]:
 
     _run_git("commit", "-m", f"routine run {_utc_iso()}")
 
-    # Push with HTTP/1.1 + transient-retry, then a single rebase-retry on
-    # non-fast-forward. --autostash ensures pull --rebase doesn't abort on
-    # any local dirty state (safe for both cloud and local runs).
+    # In CLOUD mode (Claude Code Routines workspace), origin is rewritten
+    # to a local proxy that denies pushes to master. The platform itself
+    # auto-pushes the session branch at end-of-run; .github/workflows/
+    # sync-master.yml then fast-forwards master from that branch. So we
+    # don't even attempt the master push in cloud mode.
+    cloud = _is_cloud_workspace()
+    if cloud:
+        return {
+            "committed": True,
+            "pushed": False,
+            "retries": 0,
+            "scrub": scrub_summary,
+            "cloud_mode": True,
+        }
+
+    # LAPTOP MODE: classic master push with one rebase-retry on
+    # non-fast-forward. --autostash ensures pull --rebase doesn't abort
+    # on any local dirty state.
     push = _push_master_with_retry()
     retries = 0
     if push.returncode != 0:
@@ -251,6 +266,14 @@ def commit_and_push(dry_run: bool = False) -> Dict[str, Any]:
         "retries": retries,
         "scrub": scrub_summary,
     }
+
+
+def _is_cloud_workspace() -> bool:
+    """Same detection logic as routine_start.is_cloud_workspace —
+    duplicated here to avoid a cross-module import in this script."""
+    r = _run_git("remote", "get-url", "origin", check=False)
+    url = (r.stdout or "").strip()
+    return "local_proxy" in url or "127.0.0.1" in url
 
 
 def _atomic_write_json(path: str, obj: Any) -> None:

@@ -710,3 +710,65 @@ def test_dry_run_does_not_fire_real_notifications(tmp_path, monkeypatch):
         report = json.load(f)
     assert report["notifications"]["summary"] == "skipped_dry_run"
     assert report["notifications"]["daily"] == "skipped_dry_run"
+
+
+# ─────────────────────────────────────────────────────────────────────
+# Cloud-mode tests: in Anthropic Claude Code Routines workspace, origin
+# is rewritten to a local proxy that denies pushes to master. commit_and_push
+# must commit locally but skip the push — platform auto-pushes the session
+# branch and a GH Action syncs master from there.
+# ─────────────────────────────────────────────────────────────────────
+
+
+def test_cloud_mode_commit_and_push_skips_push_returns_committed_flag(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setattr(rf, "_is_cloud_workspace", lambda: True)
+
+    # Stage an allowlisted change so there's something to commit
+    (work / "state").mkdir(exist_ok=True)
+    (work / "state" / "bankroll.json").write_text('{"net":1234}')
+
+    # Capture origin's master ref before commit_and_push runs
+    origin_before = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=remote, check=True,
+        capture_output=True, text=True,
+    ).stdout.strip()
+
+    result = rf.commit_and_push()
+
+    assert result["committed"] is True
+    assert result["pushed"] is False
+    assert result.get("cloud_mode") is True
+
+    # A real local commit was made
+    log = subprocess.run(
+        ["git", "log", "--oneline", "-2"], cwd=work, check=True,
+        capture_output=True, text=True,
+    ).stdout
+    assert "routine run" in log
+
+    # Origin master did NOT advance (push was skipped in cloud mode)
+    origin_after = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=remote, check=True,
+        capture_output=True, text=True,
+    ).stdout.strip()
+    assert origin_after == origin_before
+
+
+def test_cloud_mode_commit_and_push_empty_diff_returns_noop(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setattr(rf, "_is_cloud_workspace", lambda: True)
+
+    # No allowlisted changes → nothing to commit
+    result = rf.commit_and_push()
+
+    assert result["committed"] is False
+    assert result["pushed"] is False

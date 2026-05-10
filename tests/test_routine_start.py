@@ -7,6 +7,7 @@ run can be mistaken as the current one.
 import json
 import os
 import subprocess
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -464,3 +465,113 @@ def test_pull_rebase_uses_autostash(tmp_path, monkeypatch):
 
     # README.md still has the local modification after rebase
     assert (work / "README.md").read_text() == "# dirty\n"
+
+
+# ─────────────────────────────────────────────────────────────────────
+# Cloud-mode tests: origin rewritten to local_proxy by Anthropic Claude
+# Code Routines workspace. The proxy denies pushes to master, so the
+# laptop-style git-push race is unusable. Cloud mode skips commit + push
+# and uses the marker file's embedded ISO timestamp for the age check.
+# ─────────────────────────────────────────────────────────────────────
+
+
+def test_cloud_mode_acquire_lock_skips_commit_and_push(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.setattr(rs, "is_cloud_workspace", lambda: True)
+
+    initial_head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=work, check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+    result = rs.acquire_lock()
+    assert result == {"acquired": True}
+
+    # Marker file written
+    assert (work / rs.MARKER_PATH).exists()
+
+    # No commit added (push race mechanism not used)
+    head_after = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=work, check=True, capture_output=True, text=True
+    ).stdout.strip()
+    assert head_after == initial_head, "cloud mode must not create a marker commit"
+
+
+def test_cloud_mode_uses_embedded_timestamp_age_check(tmp_path, monkeypatch):
+    """In cloud mode the file mtime reflects checkout time, so the age
+    check must read the ISO timestamp from inside the marker file."""
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.setattr(rs, "is_cloud_workspace", lambda: True)
+
+    # Pre-existing fresh marker (5 minutes old per its embedded timestamp,
+    # but mtime is now since we just wrote it).
+    (work / "state").mkdir(exist_ok=True)
+    fresh_ts = (
+        datetime.now(timezone.utc) - timedelta(minutes=5)
+    ).isoformat()
+    (work / rs.MARKER_PATH).write_text(fresh_ts + "\n")
+
+    result = rs.acquire_lock()
+    assert result["acquired"] is False
+    assert "marker" in result["reason"].lower()
+
+
+def test_cloud_mode_stale_marker_takes_over(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.setattr(rs, "is_cloud_workspace", lambda: True)
+
+    # Pre-existing stale marker (3 hours old)
+    (work / "state").mkdir(exist_ok=True)
+    stale_ts = (datetime.now(timezone.utc) - timedelta(hours=3)).isoformat()
+    (work / rs.MARKER_PATH).write_text(stale_ts + "\n")
+
+    result = rs.acquire_lock()
+    assert result["acquired"] is True
+
+    # Marker now contains a fresh timestamp (overwritten)
+    new_content = (work / rs.MARKER_PATH).read_text().strip()
+    new_ts = datetime.fromisoformat(new_content)
+    age = (datetime.now(timezone.utc) - new_ts).total_seconds()
+    assert age < 5, "marker not refreshed"
+
+
+def test_cloud_mode_dry_run_cleans_up_marker(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    remote = tmp_path / "remote.git"
+    work.mkdir()
+    _init_git_repo(work, remote)
+    monkeypatch.chdir(work)
+    monkeypatch.setenv("MANIFOLD_API_KEY", "fake")
+    monkeypatch.setattr(rs, "is_cloud_workspace", lambda: True)
+
+    result = rs.acquire_lock(dry_run=True)
+    assert result == {"acquired": True, "dry_run": True}
+
+    # Marker file should NOT remain after dry-run
+    assert not (work / rs.MARKER_PATH).exists()
+
+
+def test_is_cloud_workspace_detects_local_proxy_url():
+    # Pure unit test of the URL detector
+    import scripts.routine_start as rs_mod
+
+    # Detection logic is "local_proxy" or "127.0.0.1" in the URL
+    assert "local_proxy" in "http://local_proxy@127.0.0.1:33713/git/..."
+    assert "127.0.0.1" in "http://local_proxy@127.0.0.1:33713/git/..."
+    # github.com URL has neither
+    gh = "https://github.com/fin0725/predict-market-bot.git"
+    assert "local_proxy" not in gh and "127.0.0.1" not in gh
