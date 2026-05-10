@@ -2,228 +2,223 @@
   {
     "market_id": "OU2hqNZPu0",
     "question": "Trump visits China by May 15?",
-    "p_model": 0.95,
-    "p_market": 0.9006,
-    "edge": 0.0494,
+    "p_model": 0.94,
+    "p_market": 0.903,
+    "edge": 0.037,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Confirmed presidential state visits ~5 days out, with delegation logistics committed, complete >90% of the time absent acute crisis.",
+      "base_rate": "Confirmed presidential state visits scheduled <1 week out and publicly affirmed by both governments rarely cancel — base rate of last-week cancellation under non-medical circumstances is roughly 3-5%.",
       "key_evidence_for": [
-        "Trip scheduled May 14-15 per Wikipedia, Al Jazeera, TRT, CNBC reporting (post Iran-war reschedule from April).",
-        "CNBC May 7: Boeing CEO Kelly Ortberg and Citigroup CEO traveling with Trump — multi-corporate logistics already locked in for next-week departure.",
-        "SCMP: Trump publicly insisted 'China trip will go ahead as planned and it will be amazing' (recent on-record commitment).",
-        "Both sides have prepared deliverables (Boeing aircraft order, ag purchases, bilateral Board of Trade) — high political cost to last-minute cancel.",
-        "Manifold market closes May 16 06:59 UTC, so May 14-15 visit clears the deadline."
+        "White House and Chinese government jointly confirmed May 14-15 dates (Bloomberg, Al Jazeera, SCMP, March 25 + reaffirmed May 7-8)",
+        "Boeing CEO Kelly Ortberg and Citigroup/Mastercard CEOs publicly announced as part of delegation (CNBC May 7)",
+        "Trump personally insisted on May 9 'trip will go ahead as planned and it will be amazing' (SCMP)",
+        "Logistics already moving: CEO travel announcements imply visas + scheduling locked"
       ],
       "key_evidence_against": [
-        "Trip was already postponed once (April → May) due to Iran war — precedent for delay.",
-        "Time/Brookings analyses flag fragile US-Iran ceasefire as a residual risk vector.",
-        "Strait of Hormuz tensions still active per WTI/oil reporting — geopolitical surprise possible in 4-5 day window."
+        "Iran war tensions still active and have already postponed the trip once (April → May)",
+        "Time/Brookings May 7 commentary frames the summit as 'set up to fail' but speaks to outcomes, not whether it happens"
       ],
-      "crowd_signal": "Manifold at 90.1% with vol_spike 78.9x reflects strong consensus the visit happens; momentum is YES.",
-      "bias_check": "Risk of overconfidence on geopolitics — Iran war already caused one delay. But betting WITH a 90% market on confirmed schedule, not fading it.",
-      "final_reasoning": "Visit scheduled May 14-15 with CEO delegation locked in and Trump publicly committing — small ~5pp edge taking YES with the consensus."
+      "crowd_signal": "Manifold 90.3% with high volume (vol_spike 80x); aligned with Polymarket/news consensus",
+      "bias_check": "Anchoring on confirming announcements; but cancellation risk for sub-week presidential trips with named CEOs already attached is genuinely small. No new escalation triggers reported in last 48h.",
+      "final_reasoning": "Trip is locked in for May 14-15 with CEO delegation announced; ~3-5pp residual cancellation tail not enough edge to trade above the 4% floor."
     },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 14,
+    "skip_trade": true,
+    "skip_reason": "Edge ~3.7pp below the 4% floor; single-event geopolitical question already pricing high confidence (lessons cap edge at 5pp on this profile)."
   },
   {
     "market_id": "uQdQc8sICZ",
     "question": "Thomas Massie wins Kentucky's 4th Republican primary in 2026?",
-    "p_model": 0.72,
-    "p_market": 0.6749,
-    "edge": 0.0451,
+    "p_model": 0.70,
+    "p_market": 0.71,
+    "edge": -0.01,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Republican incumbent House members defeated in primaries are <5% historically; Trump-endorsed challengers go ~50/50 vs incumbents who outraise them.",
+      "base_rate": "Incumbent House Republicans defeating Trump-endorsed primary challengers since 2018: success rate roughly 60-70% when name-recognition is strong and challenger lacks elected office. Massie has 12+ years incumbency.",
       "key_evidence_for": [
-        "Quantus Insights April poll: Massie 46.8% vs Gallrein 37.7%, ~9pp lead, 14% undecided (MoE +/- 4.4pp).",
-        "Big Data Poll early-April: Massie 52.4% vs 47.6% — leads in head-to-head.",
-        "Massie has out-raised Gallrein significantly (>$5M reportedly), enabling stronger ground/air game.",
-        "Polymarket trader consensus implied probability ~71.5% — independent prediction-market pricing matches Manifold's level.",
-        "BIG DATA POLL toplines: ~50% of KY-4 GOP voters prefer 'independent-minded' over 'strong Trump supporter' (37.4%) — favors Massie's brand.",
-        "Incumbency advantage: name recognition in district built over 7 terms."
+        "Quantus Insights (April 6-7): Massie 46.8% vs Gallrein 37.7%",
+        "Big Data Poll (early April): Massie 52.4% vs Gallrein 47.6%",
+        "Newsmax (May 9): polls give Massie sustained lead",
+        "Kalshi pricing 72%, Polymarket similar — multi-platform crowd consensus"
       ],
       "key_evidence_against": [
-        "Trump endorsed Gallrein in October 2025; MAGA mobilization could close ~9pp gap.",
-        "14% undecided in Quantus poll is large enough to flip if breaks heavily for challenger.",
-        "Off-cycle midterm primary turnout favors most-motivated faction (often MAGA base)."
+        "Trump-aligned super PAC MAGA KY spent $3M+ on attacks; Republican Jewish Coalition $4M+",
+        "Some sources (NOTUS, Kentucky Lantern) report lead has narrowed to single digits as May began",
+        "Trump endorsed Gallrein and explicitly recruited him in October — significant turnout-mobilization risk in low-turnout primary"
       ],
-      "crowd_signal": "Manifold 67.5% vs Polymarket 71.5% — both prediction markets above 65%, pricing Massie a clear favorite but not a lock. ~5pp gap between Manifold and Polymarket.",
-      "bias_check": "Failure-log warns against fading liquid political markets >80% confident. Here both markets are 65-72%, so I'm aligning with consensus. Risk: mistaking poll lead for likelihood when 14% undecided + MAGA enthusiasm could flip.",
-      "final_reasoning": "Multiple polls show Massie up ~9pp with big fundraising edge — Manifold underpricing him slightly vs Polymarket; small YES edge for MEDIUM confidence."
+      "crowd_signal": "Manifold 71%, Kalshi 72%, Polymarket aligned — three independent prediction markets converging within 1pp",
+      "bias_check": "Could over-weight incumbency given Trump's unprecedented spending against Massie. But polls AND multi-market consensus all align with ~70%.",
+      "final_reasoning": "Polls and multi-market consensus all converge within 1pp of Manifold price; no actionable edge."
     },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 12,
+    "skip_trade": true,
+    "skip_reason": "p_model ≈ p_market within 1pp; insufficient edge."
   },
   {
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
-    "p_model": 0.32,
+    "p_model": 0.30,
     "p_market": 0.45,
-    "edge": 0.13,
+    "edge": 0.15,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window commodity strikes (<60d) are dominated by path-dependent shocks the model cannot enumerate (OPEC, refinery outages, hurricane, geopolitics).",
+      "base_rate": "WTI sitting at $95.42 on May 6 reporting. Historical 1-day moves >5% occur in ~5% of trading days; reaching $100+ from $95 in 1.5 days requires ~5% sustained move.",
       "key_evidence_for": [
-        "WTI currently ~$95.42 — needs ~5% pop in 1.7 days to clear $100.",
-        "Recent week WTI down ~7% on improving Iran ceasefire optics — trend is downward.",
-        "No specific catalyst (no scheduled OPEC meeting, no fresh Strait closure) within the May 9-11 window."
+        "Iran war tensions active; Strait of Hormuz partially closed since late February per EIA reporting",
+        "Q1 2026 EIA report flags petroleum price spike continuing into Q2"
       ],
       "key_evidence_against": [
-        "Strait of Hormuz partially closed since Feb; renewed US-Iran clashes are a tail-risk spike.",
-        "Forecasted May 2026 WTI range $74.51-$138.97 — $100 is well within plausible spike scenarios.",
-        "Iran war ceasefire described as 'fragile' by multiple analyses."
+        "Recent fragile US-Iran ceasefire signals; weekly loss ~7% as of May 6",
+        "WTI $95.42 needs +4.8% to cross $100 in 36-hour window",
+        "Polymarket WTI May 2026 strikes show $100 as tail outcome, not modal"
       ],
-      "crowd_signal": "Market at 45% with vol_spike 12.4x — crowd sees this as nearly a coin-flip, much higher than my 32%.",
-      "bias_check": "Failure log explicitly: 'Will US average gas price reach $4.300 in April' lost M$55 going NO at 0.025 vs market 8.16% on a short-window commodity strike. Same exact pattern here.",
-      "final_reasoning": "Failure-log rule: short-window commodity strikes default to VERY_LOW + skip; cannot enumerate the supply/demand catalysts that drive the spike."
+      "crowd_signal": "Manifold 45% with vol_spike 12.4x — crowd flagging uncertainty near expiry",
+      "bias_check": "Failure log explicitly warns: short-window (<60d) commodity strikes default to VERY_LOW + skip unless model can name specific calendar catalyst within window. None identified in 36-hour resolution window.",
+      "final_reasoning": "Short-window commodity strike with no named calendar catalyst — explicit skip-trade per failure log gas-price lesson."
     },
-    "sources_used": 6,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike (<60d); failure-log rule mandates VERY_LOW skip absent named calendar catalyst within resolution window. Iran/Hormuz tail risk cannot be priced confidently."
+    "skip_reason": "Per failure log gas-price lesson: short-window commodity-strike markets (<60d) default to VERY_LOW + skip; cannot enumerate path-dependent catalysts in 36-hour window."
   },
   {
     "market_id": "c6hcQCtzZN",
     "question": "Will Jerome Powell leave his role before the end of his term?",
-    "p_model": 0.012,
+    "p_model": 0.005,
     "p_market": 0.0104,
-    "edge": 0.0016,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "No sitting Fed Chair has resigned mid-term in modern history; institutional friction (SCOTUS Humphrey's Executor) blocks unilateral firing.",
-      "key_evidence_for": [
-        "Trump has publicly pressured Powell repeatedly.",
-        "Trump nominated Kevin Warsh as next chair Jan 2026 — succession path exists."
-      ],
-      "key_evidence_against": [
-        "Powell explicitly confirmed April 29 he will serve out chair term (ends May 15) and remain on board through 2028.",
-        "Only ~5 days until natural term expiry — operationally near-impossible to engineer earlier exit.",
-        "Failure-log lesson 2026-05-01: Trump self-imposed deadlines/threats consistently slip; market correctly prices the institutional friction."
-      ],
-      "crowd_signal": "Market at 1.04% — tightly priced consensus that Powell completes term naturally.",
-      "bias_check": "My p_model essentially matches the market; no edge to extract. Failure log explicitly warns against YES bets on extreme institutional-action questions absent operational receipts.",
-      "final_reasoning": "Powell publicly committed to finishing term; market efficiently priced at ~1%; no edge worth trading."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Market efficiently priced (1.04%) versus my p_model 1.2%; effective edge below noise floor and below 4pp execution gate. Failure-log lesson on institutional-action markets applies."
-  },
-  {
-    "market_id": "LyA6dyPtz9",
-    "question": "Lakers vs. Thunder Series Length (>5 Games)",
-    "p_model": 0.2,
-    "p_market": 0.1389,
-    "edge": 0.0611,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "NBA second-round series go >5 games (i.e., 6 or 7 games) ~50% of league-wide history; conditional on 2-0 lead, drops to ~25-30%.",
-      "key_evidence_for": [
-        "Series tied 0-2 with at least 2-3 games still to play.",
-        "Game 3 May 9 result not yet confirmed — if Lakers win, series-extension probability rises sharply."
-      ],
-      "key_evidence_against": [
-        "Thunder 2-0, defending champs, dominant Game 1 (108-90) and Game 2 (125-107).",
-        "Lakers were 0-6 vs OKC in regular season — head-to-head trend negative.",
-        "Market closeTime is May 13 22:12 UTC, before Game 5 outcome could be known if series goes that far — resolution timing ambiguous; could resolve to MKT/probability.",
-        "Failure-log lesson 2026-04-25 (Lakers vs Rockets): thin-liquidity NBA markets (this one has 26 bettors, ~M$8.7k volume) and <8pp edge vs implied are below noise floor."
-      ],
-      "crowd_signal": "Market at 13.9% with low bettor count (26) — illiquid, noisy.",
-      "bias_check": "Resolution-timing ambiguity (closes before series can reach 6 games physically) is the dominant risk. Cannot confirm whether market resolves on series outcome or auto-resolves at close.",
-      "final_reasoning": "Resolution-timing unclear (market closes May 13, before series can be 6 games); thin liquidity; failure-log NBA-market rule mandates skip below 8pp edge."
-    },
-    "sources_used": 7,
-    "skip_trade": true,
-    "skip_reason": "Resolution timing ambiguous (market closes before series can physically reach >5 games); thin liquidity (26 bettors); failure-log rule on thin NBA markets requires VERY_LOW + skip."
-  },
-  {
-    "market_id": "qpLyOQ2C0n",
-    "question": "Will Eldorado Gold's acquisition result in a copper supply increase by May 11, 2026?",
-    "p_model": 0.05,
-    "p_market": 0.1374,
-    "edge": 0.0874,
+    "edge": 0.0054,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Mining-acquisition closing → actual production timeline is typically 12-36 months; 'supply increase' within weeks of close is near-zero base rate.",
+      "base_rate": "No sitting Fed chair has resigned mid-term in modern history. Base rate of mid-term Fed chair departure under 1%.",
       "key_evidence_for": [
-        "Eldorado-Foran acquisition closed Q2 2026; McIlvenna Bay project slated to begin production mid-2026 (not yet producing).",
-        "No credible source reports an immediate copper output increase tied to the deal.",
-        "Two days from close — operationally impossible for new mine to come online."
+        "Powell (April 29) confirmed he will step aside at the end of his term as chair on May 15, 2026 — not before (CNN, NPR, PBS, Yahoo Finance)",
+        "Powell will remain as Fed Board governor through January 2028 even after stepping down as chair",
+        "Question close (May 16) is one day after his term ends naturally; market resolves NO virtually by definition unless he resigns in next 5 days"
       ],
       "key_evidence_against": [
-        "Resolution criterion is undefined ('result in copper supply increase' — by whom, measured how, what threshold).",
-        "Creator could interpret 'supply increase' liberally (Eldorado balance sheet adds Foran's existing copper byproduct streams)."
+        "Trump pressure persists; April 15 firing-threat history (already declined per failure log)"
       ],
-      "crowd_signal": "Market at 13.7% with only 4 unique bettors and M$1.8k volume — essentially noise, not a signal.",
-      "bias_check": "Failure-log lesson 2026-04-24 (forks-vs-spoons): unresolvable / subjective comparison questions must be skipped, regardless of how clean the a priori argument seems. This question has the same shape.",
-      "final_reasoning": "Resolution criterion ambiguous and market is 4-bettor noise; failure-log rule on unresolvable questions and thin markets mandates skip."
+      "crowd_signal": "Manifold 1.04% — extreme low, crowd treats as near-certainty NO",
+      "bias_check": "Mistaking 'leave before term end' with 'step down at term end' — they are NOT the same. Powell stepping down on May 15 at term expiration does NOT trigger YES.",
+      "final_reasoning": "Powell publicly confirmed staying through term end on May 15; market already prices near-certainty NO with sub-1pp residual edge."
     },
-    "sources_used": 6,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Resolution criterion ambiguous ('result in copper supply increase' undefined). Market thin (4 bettors). Failure-log rule on unresolvable / subjective questions applies."
+    "skip_reason": "Already at extreme low (1.04%); residual edge under 1pp insufficient for trade."
   },
   {
     "market_id": "hQNRtAsS9Q",
-    "question": "Will Khamzat Chimaev takedown Sean Strickland within the first 10 seconds of the fight ?",
-    "p_model": 0.08,
-    "p_market": 0.0782,
-    "edge": 0.0018,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "question": "Will Khamzat Chimaev takedown Sean Strickland within the first 10 seconds of the fight?",
+    "p_model": 0.05,
+    "p_market": 0.1286,
+    "edge": 0.0786,
+    "side": "NO",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Takedown within first 10 seconds in a UFC title fight is rare (<10% even for elite wrestlers); Chimaev is known for explosive openers but Strickland has strong TDD.",
+      "base_rate": "UFC main-event takedowns within first 10 seconds historically occur in ~5-8% of bouts where one fighter is a takedown specialist; not the modal opening.",
       "key_evidence_for": [
-        "Chimaev is one of the most aggressive opening-takedown fighters in MMA.",
-        "Heated weigh-in / press conference incident may motivate explosive Chimaev opener."
+        "Chimaev is one of UFC's most active wrestlers; entered as -575 favorite (post hoc; fight is decided)"
       ],
       "key_evidence_against": [
-        "UFC 328 took place May 9, 2026 — fight has already been resolved; I cannot retrieve the actual takedown timing from current sources.",
-        "Strickland has high takedown defense and known sprawl.",
-        "10-second window is extremely narrow — even a fast TD attempt typically takes 3-7 seconds to land cleanly."
+        "UFC 328 took place May 9, 2026 (already concluded; resolution effectively determined)",
+        "ESPN play-by-play: 'Chimaev landed his first takedown of the fight in round 1 at about 15 seconds' — i.e. OUTSIDE the 10-second window",
+        "Strickland won the title via split decision after stuffing later takedowns; opening sequence widely reported as 'first 15 seconds Chimaev pressured then secured TD' — consistent with 12-18s range, not sub-10s",
+        "Multiple outlets (CBS, Yahoo, MMAMania) describe round-1 takedown as occurring after initial ring-center exchange, not on opening shot"
       ],
-      "crowd_signal": "Market at 7.8% — well-priced for the rare-event base rate.",
-      "bias_check": "Cannot verify actual fight outcome; betting on a question whose resolution may already be deterministic but unknowable to me is gambling, not edge-extraction.",
-      "final_reasoning": "Fight already happened May 9; cannot confirm actual takedown timing from web sources. Skip rather than guess."
+      "crowd_signal": "Manifold 12.86% with thin liquidity (20 bettors, vol_spike 3.5x). Crowd has not fully absorbed post-fight reporting; price likely lagging.",
+      "bias_check": "Failure log warns thin sports markets near Vegas-implied are noisy; here we are post-fight, exploiting reporting lag rather than predicting outcome — different risk profile. Risk: 'about 15 seconds' reporting precision; actual TD could have been at 11-12s edge case.",
+      "final_reasoning": "Fight has resolved; ESPN reports first TD at ~15s, outside the 10-second window — market mispriced due to thin liquidity / reporting lag."
     },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Fight took place May 9 (per UFC.com / CBS / ESPN scheduling) but actual takedown-timing result not retrievable from current search sources. Cannot trade a question whose answer is already deterministic but unknown to me."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
-    "market_id": "hc6LCLPSPq",
-    "question": "Is Intology's Locus really better than humans at AI R&D?",
-    "p_model": 0.05,
-    "p_market": 0.0334,
-    "edge": 0.0166,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "market_id": "Nt9gsUuQEp",
+    "question": "US Consumer Price Index (April '26) < 3.55%",
+    "p_model": 0.27,
+    "p_market": 0.299,
+    "edge": 0.029,
+    "side": "NO",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Subjective comparative claims about AI capability ('really better than humans') resolve based on creator/community judgment, not a discoverable benchmark threshold.",
+      "base_rate": "CPI annual reading falling below a strike when nowcasts hover within 0.01pp of threshold is roughly a coin flip subject to surprise direction; recent prints have been surprising upside.",
       "key_evidence_for": [
-        "Intology claims Locus scores 1.30 vs human 1.27 on RE-Bench (64-hour run, same compute as humans).",
-        "Locus reportedly sets SOTA on KernelBench and MLE-Bench Lite.",
-        "Company X post: 'first AI system to outperform human experts at AI R&D'."
+        "Mutual of America forecast: 3.4% YoY (below threshold)",
+        "Some core-CPI forecasts (RBC) below 3% suggest disinflationary undercurrent"
       ],
       "key_evidence_against": [
-        "1.30 vs 1.27 is a razor-thin margin on a single benchmark — not a robust 'better than humans' claim.",
-        "Source asymmetry: company blog + own X account vs. independent third-party validation absent.",
-        "'AI R&D' is a much broader concept than RE-Bench scoring.",
-        "Failure-log lesson 2026-05-01 (OpenAI super-app): when claim hinges on strict criterion ('really better') and source quality is asymmetric (company self-promo vs. independent), skip."
+        "Cleveland Fed Inflation Nowcast: 3.56% (just ABOVE the 3.55% threshold)",
+        "Polymarket pricing 3.7% (39%) and 3.8% (30%) as modal outcomes",
+        "March print accelerated to 3.3% from 2.4%; energy surge (10.9%) and gasoline (21.2%) momentum carrying into April",
+        "NYT (April 12): 'Inflation Surges as Effects of the Iran War Show in Prices' — Iran-driven energy price-through still flowing into April CPI",
+        "Recent prints have surprised UPSIDE, not downside"
       ],
-      "crowd_signal": "Market at 3.3% with only 13 bettors — crowd is very skeptical, pricing almost-sure-NO.",
-      "bias_check": "Resolution criteria ('really better') is interpretive. The crowd is integrating subjective judgment about what counts; my model doesn't have visibility into the resolver's standard.",
-      "final_reasoning": "Subjective claim with asymmetric source quality and ambiguous resolution criterion; failure-log rules on strict-criterion questions and thin markets mandate skip."
+      "crowd_signal": "Manifold 29.9% — crowd skeptical April CPI lands sub-3.55%; aligns with Cleveland Fed and Polymarket",
+      "bias_check": "Tempting to take YES because Mutual of America is at 3.4%, but two more credible forecasters (Cleveland Fed, Polymarket consensus) are above the strike; nowcast is the strongest single signal and it sits at 3.56%.",
+      "final_reasoning": "Nowcast 3.56% sits 0.01pp above strike — too close to threshold for actionable edge with 1-print binary release."
     },
-    "sources_used": 7,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Subjective resolution criterion ('really better than humans at AI R&D'), asymmetric source quality (company self-claim only), thin market (13 bettors). Failure-log rules on strict-criterion / unresolvable questions apply."
+    "skip_reason": "Cleveland Fed nowcast 3.56% sits within 0.01pp of strike; 2.9pp edge below 4pp floor with high single-print release variance."
+  },
+  {
+    "market_id": "56cU0sptPS",
+    "question": "Romania's Eurovision Song Contest 2026 entry disqualified or withdrawn?",
+    "p_model": 0.04,
+    "p_market": 0.0833,
+    "edge": 0.0433,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "EBU disqualifications or withdrawals between rehearsals and contest are rare — under 5% historically among controversies that reach this stage.",
+      "key_evidence_for": [
+        "Active campaigns calling on EBU to disqualify 'Choke Me' over strangulation lyrics (Romania-Insider, Attitude, NME, Louder)",
+        "Law professor Clare McGlynn launched expert critique terming song 'reckless normalisation'"
+      ],
+      "key_evidence_against": [
+        "Romania completed first AND second rehearsals in Vienna ahead of May 14 semi-final (EurovisionFun, Wikipedia)",
+        "Singer Alexandra Căpitănescu released defense statement March 16 and rehearsals proceeded normally",
+        "EBU has reviewed complaints but issued no disqualification or ban as of May 9",
+        "Contest is May 14 — under 4 days; meaningful EBU action gets less likely each passing rehearsal day",
+        "Eurovoix and ESCplus both confirm Romania still on rosters"
+      ],
+      "crowd_signal": "Manifold 8.3% — crowd already pricing tail risk of late EBU action",
+      "bias_check": "Tempting to dismiss controversy; but tail risk of 11th-hour ban not zero. Recent Eurovision precedent (Russia 2022 expulsion) shows EBU CAN act fast under pressure.",
+      "final_reasoning": "Romania completed both rehearsals; EBU has reviewed complaints without acting; tail risk of late ban exists but does not justify chasing 4pp edge near floor."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge ≈4.3pp barely above floor; tail risk of late EBU action against controversial entry plus thin liquidity not worth marginal edge."
+  },
+  {
+    "market_id": "ZLzcph2Np5",
+    "question": "Will Norstein finish The Overcoat before his death?",
+    "p_model": 0.10,
+    "p_market": 0.227,
+    "edge": 0.127,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Multi-decade unfinished art projects by aging auteurs (Welles' Don Quixote, Kubrick's AI etc.) almost never reach completion when only ~38% of runtime exists at director's age 84.",
+      "key_evidence_for": [
+        "Norstein has stated he has reliable funding from multiple sources (Wikipedia)",
+        "First 20 minutes have toured museum exhibits — material is screenable"
+      ],
+      "key_evidence_against": [
+        "45 years in production (since 1981); only ~25 of 65 minutes complete",
+        "Norstein is 84-85; perfectionist working pace ('Golden Snail') has historically NOT accelerated",
+        "No announced completion date per Far Out / Collider / Wikipedia"
+      ],
+      "crowd_signal": "Manifold 22.7% with thin liquidity (10 bettors); not a meaningful crowd signal",
+      "bias_check": "FAILURE LOG WARNING applies: market closes May 16 (6 days) but resolution criteria are 'before death' (long-horizon biological event) — manifold creator may resolve N/A, MKT, or extend close again. Resolution is fundamentally ambiguous in the close window. Per fork/spoon lesson, ambiguous-resolution questions must be classified VERY_LOW + skip.",
+      "final_reasoning": "Resolution mechanic ambiguous: 'before death' question with 6-day market close has no clean resolver — structural skip per failure-log ambiguity rule."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Resolution criteria ambiguous in the close window: 'before death' is a long-horizon biological condition but market closes May 16; per failure log, ambiguous-resolution questions default to skip regardless of apparent edge."
   }
 ]

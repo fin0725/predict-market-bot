@@ -75,5 +75,12 @@
     "until": "2026-05-20T00:50:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-10T02:16:25.873235+00:00"
+  },
+  "ZLzcph2Np5": {
+    "reason": "Resolution criteria ambiguous in the close window: 'before death' is a long-horizon biological condition but market closes May 16; per failure log, ambiguous-resolution questions default to skip regardless of apparent edge.",
+    "skip_type": "structural",
+    "until": "2026-05-16T04:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-10T06:14:08.670231+00:00"
   }
 }
