@@ -2,29 +2,26 @@
   {
     "market_id": "OU2hqNZPu0",
     "question": "Trump visits China by May 15?",
-    "p_model": 0.96,
-    "p_market": 0.90,
-    "edge": 0.06,
+    "p_model": 0.98,
+    "p_market": 0.9794,
+    "edge": 0.0006,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "US-China presidential state visits announced and dated by both governments within a week of execution have a near-100% completion rate absent a black-swan disruption.",
+      "base_rate": "Officially-announced state visits with both governments confirming dates almost always proceed; cancellation rate <3% absent acute crisis.",
       "key_evidence_for": [
-        "Al Jazeera (2026-05-10): 'Trump to discuss Iran with Xi Jinping during China visit' confirms trip is on for this week",
-        "Wikipedia '2026 state visit by Donald Trump to China' page exists with May 14-15 dates",
-        "Al Jazeera (2026-03-25): trip officially scheduled for May 14 and 15 after earlier Iran-war delay",
-        "Brookings, CSIS, CFR, Fortune all publishing pre-summit analysis dated within last week",
-        "Delegation of US CEOs (Boeing, Mastercard) confirmed traveling with Trump",
-        "Melania Trump confirmed accompanying as part of state visit"
+        "Chinese MFA spokesperson confirmed Trump state visit May 13-15 on May 11, 2026",
+        "White House Principal Deputy Press Secretary Anna Kelly confirmed May 14-15 opening ceremony and meeting",
+        "CGTN, Bloomberg, Al Jazeera reporting the visit dates as confirmed today",
+        "Trump's plane is already scheduled; visit follows postponement from April due to Iran war, now firmly on calendar"
       ],
       "key_evidence_against": [
-        "Iran war already caused one delay; further escalation in next 4 days is a tail risk",
-        "Trump has historically cancelled trips on short notice",
-        "Market at 90% leaves only modest 6pp upside"
+        "Tail risk of acute geopolitical disruption in the 48-72h before departure (Iran war escalation, health event)",
+        "Resolution criterion exact wording 'by May 15' could be interpreted as 'arrival before May 15' rather than 'arrival on/before May 15' — visit starts May 13-14, well before May 15 cutoff anyway"
       ],
-      "crowd_signal": "Market at 90% YES with 83.5x volume spike indicates crowd has integrated the confirmed-visit news; vol_spike alone signals fresh information flow.",
-      "bias_check": "Risk of overconfidence on a high-prob political event; failure log (Virginia referendum) warned about 50pp fades but here we agree with market direction with only 6pp extension. Cap risk via MEDIUM (not HIGH) confidence.",
-      "final_reasoning": "Trump-Xi summit confirmed for May 14-15 by multiple credible outlets within 24h; visit completes before market close on May 16 06:59 UTC; 6pp YES edge above already-90% market is small but directionally correct."
+      "crowd_signal": "Market at 97.94% with 282 bettors and M$89k volume; 9.5k volume24h spike on official announcement today. Crowd correctly pricing near-certainty.",
+      "bias_check": "Risk of complacency on tail-risk geopolitical disruption; but Trump landing in China May 13 effectively settles the question 48h before close.",
+      "final_reasoning": "Both governments officially confirmed Trump's May 13-15 state visit today; market correctly priced at ~98%, edge below floor — skip via gate."
     },
     "sources_used": 10,
     "skip_trade": false,
@@ -34,172 +31,174 @@
     "market_id": "APzUZNUS8I",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 11, 2026?",
     "p_model": 0.45,
-    "p_market": 0.57,
-    "edge": 0.12,
+    "p_market": 0.7253,
+    "edge": 0.2753,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window (<24h) commodity-strike markets resolve based on path-dependent intraday moves dominated by news shocks; base rate of model edge on such strikes is near zero.",
+      "base_rate": "Short-window (<24h) commodity strike resolution is dominated by intraday news and settlement-price interpretation ambiguity; historical hit-rate of model vs. market on <60d commodity strikes is poor.",
       "key_evidence_for": [
-        "Current WTI spot quoted in $95-99.62 range across data feeds (oilpriceapi $99.62, tradingeconomics ~$95)",
-        "Strait of Hormuz reportedly disrupted, IEA flagging ~14M bpd supply disruption — adds upside risk to YES",
-        "Question resolution ambiguity: spot reading could be EOD, intraday peak, or settlement"
+        "WTI currently trading at $99.79 per barrel, just $0.21 below $100 threshold",
+        "WTI up +4.58% today on Hormuz supply-shock momentum",
+        "Iran war + Hormuz closure since late February keeping upward pressure on oil",
+        "Question's 'on May 11' likely means daily settlement; intraday spikes above $100 may not count"
       ],
       "key_evidence_against": [
-        "Most public spot quotes sit below $100 right now",
-        "Friday futures closed near $95",
-        "No immediate catalyst beyond ongoing geopolitics"
+        "WTI today still printing in $93.82-$98.64 range earlier; high settlement uncertain",
+        "Resolution criterion for 'spot price on May 11' is ambiguous — could be settlement, daily average, or intraday high",
+        "Market at 72.5% suggests crowd has information on resolution mechanism that model lacks",
+        "Per failure log 2026-05-01 gas-price lesson: short-window commodity strikes default VERY_LOW + skip absent named calendar catalyst"
       ],
-      "crowd_signal": "Market at 57% with vol_spike=14.7x and uncertain_near_expiry tag — crowd treating it as ~coin flip with intraday news risk.",
-      "bias_check": "Failure log explicitly mandates VERY_LOW + skip on short-window commodity strikes (gas $4.30 incident, M$55 loss). Even though I lean NO, the strike is too close to spot for a confident call without intraday spot data.",
-      "final_reasoning": "WTI spot $95-99 right at the $100 strike with 19h to settle and active geopolitical supply risk; short-window commodity strikes are explicitly on the skip list per failure log."
+      "crowd_signal": "Market 72.5% YES with 97 bettors and 16x volume spike; vol_spike anomaly flagged. Crowd may be reading settlement mechanism (e.g., uses futures front-month at $99-101 range) the model can't verify.",
+      "bias_check": "Bias toward 'oil at $99.79 means NO' but I cannot confirm the resolution methodology (which spot/settlement series); could be CME front-month vs. EIA Cushing spot vs. close-of-day. Failure log explicitly forbids confident commodity-strike fades absent ground-truth resolution criterion.",
+      "final_reasoning": "WTI hovering at $99.79 with ambiguous resolution criterion — per failure-log policy on short-window commodity strikes, default VERY_LOW + skip rather than fade the 72% market."
     },
-    "sources_used": 8,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Short-window (<24h) commodity-price strike with WTI spot $95-99 sitting right at the $100 boundary; failure log mandates VERY_LOW + skip on short-window commodity strikes."
+    "skip_reason": "Short-window (<24h) commodity strike with WTI hovering $0.21 below threshold and ambiguous spot-price resolution criterion; per failure-log policy default VERY_LOW + skip on commodity strikes absent verified resolution mechanism."
   },
   {
-    "market_id": "uQdQc8sICZ",
-    "question": "Thomas Massie wins Kentucky's 4th Republican primary in 2026?",
-    "p_model": 0.78,
-    "p_market": 0.71,
-    "edge": 0.07,
-    "side": "YES",
-    "confidence": "MEDIUM",
+    "market_id": "hQNRtAsS9Q",
+    "question": "Will Khamzat Chimaev takedown Sean Strickland within the first 10 seconds of the fight ?",
+    "p_model": 0.01,
+    "p_market": 0.0101,
+    "edge": 0.0001,
+    "side": "NO",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "House incumbents in safe-district primaries win ~95% of contested primaries; Trump-backed challenges to sitting GOP incumbents have a mixed but mostly losing record (Massie himself defeated a Trump-backed challenger in 2020).",
+      "base_rate": "Sub-10-second takedowns in title fights are rare (~3-5% base rate even for elite wrestlers); resolution criterion is strict.",
       "key_evidence_for": [
-        "Quantus Insights poll: Massie 47%, Gallrein 38% (9pp lead)",
-        "Newsmax (2026-05-09): 'Polls Give Massie Lead Over MAGA Primary Challenger'",
-        "Massie is a 7-term incumbent with deep KY-4 brand and strong fundraising",
-        "Polymarket trader consensus also at ~71.5% YES",
-        "Only one challenger (Gallrein, farmer/Navy vet) — no vote-splitting threat to Massie"
+        "Chimaev is an elite wrestler with historic early-takedown record",
+        "He dominated round 1 of UFC 328 with wrestling per multiple reports"
       ],
       "key_evidence_against": [
-        "Trump endorsement of Gallrein is rare and motivates MAGA turnout",
-        "Closed primary with low turnout amplifies activist base influence",
-        "Quantus 47% leaves 15% undecided that could break against incumbent"
+        "UFC 328 already occurred May 9, 2026; Strickland won via split decision",
+        "Yahoo Sports round-by-round (Ben Fowlkes): 'Took Chimaev all of 15 seconds to take Strickland down' — explicit ~15s timing, outside the 10s window",
+        "Chimaev kicked to the body first before shooting for takedown — kick action consumed early seconds",
+        "Multiple recap sources confirm round 1 wrestling but none reference a sub-10-second takedown"
       ],
-      "crowd_signal": "Liquid market at 71% with M$101k volume and 144 bettors — well-priced consensus that Massie wins comfortably but Trump endorsement adds tail risk.",
-      "bias_check": "Failure log (Uar Bernard NFL draft) warns against fading >70% markets. Here I AGREE with market direction and only extend to 78% — a 7pp move not a fade. MEDIUM confidence respects the meaningful Trump-endorsement tail risk.",
-      "final_reasoning": "Multi-source polling shows Massie ~9pp ahead of Trump-backed Gallrein with one week to primary; agreeing with market direction at modest 7pp extension."
+      "crowd_signal": "Market at 1.01% with 28 bettors; crowd has correctly priced the post-fight reality. Volume24h spike reflects late-bettors confirming the NO outcome.",
+      "bias_check": "Risk of over-relying on a single Fowlkes timing quote; but no source contradicts the ~15s timing, and resolution criterion is strict.",
+      "final_reasoning": "Fight already happened May 9; Fowlkes round-by-round explicitly times Chimaev's first takedown at ~15s, outside the 10s window — market already correctly at 1%, no edge."
     },
     "sources_used": 10,
     "skip_trade": false,
     "skip_reason": ""
   },
   {
-    "market_id": "hQNRtAsS9Q",
-    "question": "Will Khamzat Chimaev takedown Sean Strickland within the first 10 seconds of the fight ?",
-    "p_model": 0.005,
-    "p_market": 0.0225,
-    "edge": 0.0175,
-    "side": "NO",
-    "confidence": "LOW",
+    "market_id": "uQdQc8sICZ",
+    "question": "Thomas Massie wins Kentucky's 4th Republican primary in 2026?",
+    "p_model": 0.75,
+    "p_market": 0.7062,
+    "edge": 0.0438,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "First-takedown-under-10-seconds props in MMA championship fights resolve YES roughly 5-10% of the time even with grappling-heavy favorites.",
+      "base_rate": "House incumbent reelection rate in primaries is ~95% historically; Massie has won 7 prior KY-04 primaries.",
       "key_evidence_for": [
-        "ESPN/CBS reporting: Chimaev's first takedown landed at ~15 seconds, NOT within 10",
-        "UFC 328 already concluded May 9, 2026 — outcome is known/observable",
-        "Strickland won split decision; takedown defense was a key factor"
+        "Quantus Insights poll: Massie 46.8%, Gallrein 37.7%, 14% undecided — ~9pp lead",
+        "Big Data Poll (early April): Massie 52.4% to Gallrein 47.6%",
+        "Kalshi prediction market at 72% Massie (up 7pp since March 12)",
+        "Newsmax headline confirms 'Polls Give Massie Lead Over MAGA Primary Challenger'",
+        "Massie 7-term incumbent advantage; deep local name recognition in rural KY-04"
       ],
       "key_evidence_against": [
-        "Some sources may classify the initial cage clinch as a 'takedown' attempt earlier than 15s",
-        "Manifold creator interpretation of 'within 10 seconds' could be liberal"
+        "Trump has formally endorsed Gallrein, a real headwind for a Republican primary challenger",
+        "14% undecided in latest Quantus poll could break heavily toward Gallrein on Trump endorsement weight",
+        "Failure-log policy: cap edge ~5pp against confident markets; my edge here is 4.4pp — borderline"
       ],
-      "crowd_signal": "Market at 2.3% YES with the fight already complete — crowd has integrated the result and priced near zero correctly.",
-      "bias_check": "Edge of 1.75pp on the NO side is below the noise floor; the failure log on the Lakers/Rockets miss explicitly says <8pp on individual sports outcomes is below noise.",
-      "final_reasoning": "Fight already happened, first takedown at ~15s per ESPN — NO is correct but market at 2.3% leaves only 1.75pp edge, well below the actionable threshold."
+      "crowd_signal": "Multiple prediction markets (Manifold 70.6%, Kalshi 72%) converging on ~71% Massie; polling consensus aligned. Crowd integrating Trump endorsement as priced-in negative.",
+      "bias_check": "Failure log 2026-04-22 (Virginia Redistricting): I fade-bet a high-confidence political market and lost. Same risk here — but market is at 70.6%, not 89%, so 'cap edge at 5pp' rule doesn't strongly apply; I'm only adding 4.4pp for incumbent base rate.",
+      "final_reasoning": "Massie up consistent 9pp in polling with 7-term incumbent advantage; small lean YES at 75% gives 4.4pp edge over the 70.6% market — borderline tradeable MEDIUM confidence."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.75pp is below the 4% floor; market already correctly priced near zero on a fight that has already concluded."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "c6hcQCtzZN",
     "question": "Will Jerome Powell leave his role before the end of his term?",
     "p_model": 0.01,
-    "p_market": 0.015,
-    "edge": 0.005,
+    "p_market": 0.0104,
+    "edge": 0.0004,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "No Fed Chair has ever been fired or resigned before completing their term in the modern era; base rate is sub-1%.",
+      "base_rate": "No sitting Fed Chair has ever resigned or been fired before term end; base rate <1%.",
       "key_evidence_for": [
-        "CNN (2026-04-29): 'Powell confirms he will step aside at the end of his term as chair'",
-        "Powell's term ends May 15, 2026 — only 4 days away",
-        "Trump nominated Kevin Warsh as successor; Powell publicly congratulated him in January",
-        "April 2026: DOJ dropped investigation; March 2026: court quashed grand jury subpoenas",
-        "WUSF retrospective (2026-05-10) treats Powell's 8-year term as completed"
+        "Trump's continued public pressure on Powell creates very small tail risk of dramatic last-week action"
       ],
       "key_evidence_against": [
-        "Trump has previously threatened to fire Powell",
-        "4 days is a non-zero window for surprise resignation"
+        "Powell publicly confirmed (April 29, 2026) he will step aside at end of term May 15 — NOT before",
+        "Powell will remain on Fed board as governor (term to Jan 2028) — actively planning continued role",
+        "Kevin Warsh nominated to succeed Powell; orderly transition underway",
+        "Only 4 days remain to close — virtually no time for resignation or firing process to complete",
+        "Failure log 2026-05-01 Powell-firing lesson: extreme-institutional-action questions at <15% are correctly priced; do not fade"
       ],
-      "crowd_signal": "Market at 1.5% YES correctly prices a near-zero institutional event with confirmed orderly transition.",
-      "bias_check": "Failure log (April Trump-fire-Powell incident, M$5 loss) explicitly warns against trading 'extreme institutional action' markets. Edge of 0.5pp is below any actionable threshold.",
-      "final_reasoning": "Powell publicly committed to serving out term ending May 15; market correctly prices near zero; edge 0.5pp is not actionable."
+      "crowd_signal": "Market 1.04% with 67 bettors and M$27.8k volume; crowd correctly pricing virtual impossibility. Volume24h spike reflects late confirmation as term-end approaches.",
+      "bias_check": "Failure log explicitly warns against fading institutional-action markets below 15% on the YES side; here I am pricing NO at 99% which matches the market — no overconfidence risk.",
+      "final_reasoning": "Powell publicly committed to serving full term, transition to Warsh underway; market correctly at 1%, no edge."
     },
     "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 0.5pp below floor; market correctly prices the orderly transition Powell publicly confirmed; failure log mandates skip on extreme-institutional-action markets."
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "Nt9gsUuQEp",
     "question": "US Consumer Price Index (April '26) < 3.55%",
-    "p_model": 0.42,
-    "p_market": 0.30,
-    "edge": 0.12,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "p_model": 0.25,
+    "p_market": 0.2988,
+    "edge": 0.0488,
+    "side": "NO",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Single-print CPI strikes have monthly std dev of ~0.15pp; pricing within 0.05pp of consensus is essentially a coin flip with strike risk.",
+      "base_rate": "CPI prints surprise vs. consensus by ~10bps median absolute; >15bps downside surprises occur ~25-30% of the time.",
       "key_evidence_for": [
-        "Cleveland Fed Nowcasting model projects April 2026 CPI YoY at 3.56% — basically AT the 3.55 threshold",
-        "Mutual of America projection: 3.4% YoY (would resolve YES)",
-        "Release scheduled May 12, 8:30 AM — well before market close"
+        "April '26 CPI release scheduled May 12 8:30 AM ET",
+        "Kiplinger and other forecasters consensus headline CPI YoY 3.7-3.8% (above 3.55% threshold)",
+        "Core CPI forecast 2.7% YoY (well-anchored)",
+        "Hormuz supply shock pushing energy prices higher — upside risk to headline"
       ],
       "key_evidence_against": [
-        "Energy prices spiked from US-Iran war (oil at 4-year high) — directly raises headline CPI",
-        "One forecaster sees 3.7% YoY (would resolve NO)",
-        "Market at 30% YES suggests crowd has integrated upside-inflation pressure from oil"
+        "Rent/OER one-off adjustments to make up for fall 2025 government-shutdown shortfall introduce downside uncertainty",
+        "Forecast band already spans 3.7-3.8% — 0.15pp downside miss to clear 3.55% threshold is plausible",
+        "Market at 29.9% YES is pricing meaningful downside-surprise probability"
       ],
-      "crowd_signal": "Thin market (9 bettors, M$647 vol) at 30% YES — likely under-priced YES probability but low liquidity reduces signal quality.",
-      "bias_check": "Failure log (gas $4.30 incident M$55 loss) and OpenAI super-app mandate VERY_LOW + skip on strict numerical threshold strikes where gap exceeds expert nowcast. Cleveland Fed at 3.56% is the gold-standard nowcast and sits 0.01pp above the threshold — that is a genuine coin flip.",
-      "final_reasoning": "April CPI prints in <36h with Cleveland Fed nowcast at 3.56% (basically at the 3.55 threshold) and oil-driven upside risk; too noisy and too close to the strike for an actionable call."
+      "crowd_signal": "Market 29.9% YES with only 9 bettors and 647 volume — thin liquidity but pricing reasonable surprise-probability.",
+      "bias_check": "Failure log 2026-05-01 gas-price lesson: short-window macro prints have wide error bars; thin edges are noise. My 4.88pp edge is borderline; confidence LOW reflects that.",
+      "final_reasoning": "Consensus CPI 3.7-3.8% above 3.55% threshold; energy-spike upside vs. rent-adjustment downside roughly cancel; thin 4.9pp edge LOW confidence on NO side."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Strict numerical CPI threshold with Cleveland Fed nowcast at 3.56% (right at the 3.55 line) and oil-spike upside risk; failure log mandates VERY_LOW + skip on commodity-affected inflation strikes."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "56cU0sptPS",
     "question": "Romania's Eurovision Song Contest 2026 entry disqualified or withdrawn?",
-    "p_model": 0.03,
-    "p_market": 0.082,
-    "edge": 0.052,
+    "p_model": 0.05,
+    "p_market": 0.0821,
+    "edge": 0.0321,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Eurovision DQ/withdrawal rates for entries that have completed first rehearsal are <3% historically; the DQ pathway is essentially exhausted by the time rehearsals begin.",
+      "base_rate": "EBU disqualification of confirmed entries is extremely rare (<2% historically); withdrawals at this stage are rarer still.",
       "key_evidence_for": [
-        "Romania has Alexandra Căpitănescu confirmed with 'Choke Me'",
-        "First rehearsal completed (eurovisionfun, en.euromix coverage)",
-        "Second rehearsal completed",
-        "Scheduled to perform as song 3 in second semi-final on May 14",
-        "Romania is ranked 8th in betting tables — strong qualification prospects",
-        "Wikipedia 'Romania in Eurovision 2026' page treats entry as live"
+        "Campaigns across Europe calling on EBU to remove 'Choke Me' over lyric content",
+        "Lyrics mention 'choke me' 30 times in 3 minutes — sustained controversy in run-up to contest"
       ],
       "key_evidence_against": [
-        "Question wording 'disqualified OR withdrawn' is broad; controversies have happened mid-contest before",
-        "Romania had financial issues that caused 2024-25 absences — small structural risk"
+        "Romania's first rehearsal already completed at Wiener Stadthalle per Eurovision-fun source",
+        "EBU has not announced any disqualification or song change despite weeks of campaigns",
+        "Romania's semi-final performance scheduled May 14 (before market close May 15)",
+        "Alexandra Căpitănescu publicly reframed lyrics as anxiety metaphor — standard EBU dispute-resolution path",
+        "If Romania performs in semi-final on May 14, the question resolves NO regardless of subsequent points/qualification outcome"
       ],
-      "crowd_signal": "Thin market (9 bettors, M$1.4k volume) at 8.2% YES — low-information pool likely over-weighting tail risk versus actual base rate.",
-      "bias_check": "Failure log (forks vs spoons) warns against extreme positions on weird markets, but here the resolution criterion is observable (DQ/withdraw is announced). 5pp edge is at the noise floor for trivia-style markets with thin liquidity.",
-      "final_reasoning": "Romania mid-rehearsal cycle 3 days before semi-final, no controversy reported; NO is correct but 5.2pp edge on thin-liquidity novelty market is at the floor — not worth a slot."
+      "crowd_signal": "Market 8.21% with only 9 bettors — thin liquidity; 8% likely reflects 'real but small' DQ risk that did not materialize through first rehearsal.",
+      "bias_check": "Failure log on thin-liquidity markets (Lakers/Rockets, IPP draft) warns against MEDIUM confidence at <5pp edge; my 3.2pp edge here is below 4% floor anyway — execute gate will skip.",
+      "final_reasoning": "Romania performed first rehearsal, EBU silent on disqualification campaigns; <5% true DQ/withdraw risk, market at 8.2% slightly high but my edge below the 4% floor."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge 5.2pp at the actionable floor on a thin-liquidity (9 bettors) novelty market; not worth occupying a position slot."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]

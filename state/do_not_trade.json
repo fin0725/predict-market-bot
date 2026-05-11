@@ -82,5 +82,12 @@
     "until": "2026-05-16T04:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-10T06:14:08.670231+00:00"
+  },
+  "APzUZNUS8I": {
+    "reason": "Short-window (<24h) commodity strike with WTI hovering $0.21 below threshold and ambiguous spot-price resolution criterion; per failure-log policy default VERY_LOW + skip on commodity strikes absent verified resolution mechanism.",
+    "skip_type": "structural",
+    "until": "2026-05-11T18:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-11T06:13:47.361149+00:00"
   }
 }
