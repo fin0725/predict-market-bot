@@ -1,87 +1,87 @@
 [
   {
-    "market_id": "OU2hqNZPu0",
-    "question": "Trump visits China by May 15?",
-    "p_model": 0.99,
-    "p_market": 0.989,
-    "edge": 0.001,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Confirmed state visits by sitting US presidents virtually never get cancelled within days of arrival; base rate of completion once formally scheduled is >98%.",
-      "key_evidence_for": [
-        "Chinese foreign ministry officially confirmed Trump state visit dates May 13-15, 2026 at Xi Jinping's invitation",
-        "Washington Post (May 11, 2026) reports Xi preparing to host Trump in Beijing",
-        "Bloomberg confirms summit dates after earlier delay linked to Iran war",
-        "CSIS, CNBC, Al Jazeera all reporting active summit logistics, welcome ceremony, bilateral meeting, state banquet scheduled",
-        "Trump publicly discussing visit agenda (Taiwan arms sales, Iran)"
-      ],
-      "key_evidence_against": [
-        "Visit was already pushed once from April to May because of Iran war; theoretical cancellation risk remains",
-        "Market close is May 16; if visit slips past May 15 by even a day it resolves NO"
-      ],
-      "crowd_signal": "Market at 98.9% with 297 bettors and M$98k volume — strong consensus aligned with public confirmation; vol_spike 98x reflects news-driven repricing toward certainty.",
-      "bias_check": "Confirmation bias risk on a high-anomaly market — but in this case the extreme price matches verifiable news from multiple top-tier outlets. No reason to fade.",
-      "final_reasoning": "Trump's state visit to China is officially scheduled and underway May 13-15 — market correctly near certainty, no edge available."
-    },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
     "market_id": "gAVoYpX2UXQSeiSdkXKn",
     "question": "Will spy be worth more than $436 on May 12 2026?",
     "p_model": 0.995,
-    "p_market": 0.99,
+    "p_market": 0.9899,
     "edge": 0.005,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Asking whether SPY clears a strike ~40% below spot resolves YES near-deterministically; only catastrophic same-day crash would invalidate.",
+      "base_rate": "SPY has been well above $436 continuously since early 2024; current price ~$739 (May 12, 2026) is ~70% above the strike. P(SPY <$436 in one day) requires a ~40% single-day crash, historically near-zero.",
       "key_evidence_for": [
-        "SPY closed at $738.40 on May 11, 2026 (per Yahoo Finance / Investing.com)",
-        "$436 strike sits roughly 41% below current SPY price",
-        "A drop of that magnitude in one day would be unprecedented outside circuit-breaker scenarios",
-        "Market close is May 13, 2026 — resolution effectively locked in by today's close"
+        "SPY closing price May 12, 2026 ~$739.28 per Yahoo/TradingView aggregates",
+        "Market essentially resolved YES, question references today's date and closes tomorrow",
+        "$436 strike is ~41% below current price"
       ],
       "key_evidence_against": [
-        "Theoretical tail risk: extreme geopolitical/financial shock causing >40% intraday crash (effectively zero probability)"
+        "Tiny tail risk of an unprecedented single-day crash",
+        "Resolution-criterion ambiguity (intraday vs close) is irrelevant given the magnitude of the buffer"
       ],
-      "crowd_signal": "Market at 99% with thin recent volume — pricing reflects obvious mispricing of the strike vs spot; just nobody bothering to push to 99.5%+.",
-      "bias_check": "Extreme-prob market in a fade pattern — but the underlying spot is publicly verifiable, no resolution ambiguity.",
-      "final_reasoning": "SPY at ~$738 is 40%+ above the $436 strike — essentially certain YES, no edge."
+      "crowd_signal": "Market at 98.99% YES reflects near-certain resolution; minimal disagreement.",
+      "bias_check": "Risk of paying near top of book for ~0.5pp edge means slippage eats any theoretical advantage.",
+      "final_reasoning": "SPY at $739 today vs $436 strike: market is effectively resolved YES; edge under 1pp does not justify a trade."
     },
-    "sources_used": 8,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge ~0.5pp below trading threshold; market is functionally resolved."
+  },
+  {
+    "market_id": "OU2hqNZPu0",
+    "question": "Trump visits China by May 15?",
+    "p_model": 0.98,
+    "p_market": 0.9713,
+    "edge": 0.0087,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Once a state visit is officially announced by both governments with confirmed dates within a week, historical cancellation rate is <2%.",
+      "key_evidence_for": [
+        "Chinese MFA confirmed state visit May 13-15 (SCMP, Bloomberg)",
+        "White House announced visit dates May 14-15",
+        "CSIS, WaPo, Al Jazeera all covering it as imminent on May 10-11",
+        "US CEO delegation (Boeing, Mastercard) reportedly traveling"
+      ],
+      "key_evidence_against": [
+        "Tail risk: sudden geopolitical incident (Iran war escalation, Taiwan flashpoint) could trigger last-minute cancellation",
+        "Trump's history of last-minute reversals on diplomatic events"
+      ],
+      "crowd_signal": "97.1% YES across 301 bettors with M$15,873 24h volume — strong, well-priced consensus.",
+      "bias_check": "Edge is razor-thin against an already-resolved-feeling market; AMM slippage on a 97% YES bet would erase the theoretical 0.8pp advantage.",
+      "final_reasoning": "Visit officially confirmed for May 13-15 with US CEO delegation; market correctly pricing near-certainty, no actionable edge."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge under 1pp; market correctly pricing officially-announced state visit."
   },
   {
     "market_id": "uQdQc8sICZ",
     "question": "Thomas Massie wins Kentucky's 4th Republican primary in 2026?",
-    "p_model": 0.73,
+    "p_model": 0.76,
     "p_market": 0.71,
-    "edge": 0.02,
+    "edge": 0.05,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "House incumbents in safe districts beat primary challengers ~95% of the time historically; even with hostile presidential endorsement, success rate stays ~70-80% for entrenched incumbents.",
+      "base_rate": "House incumbents win their primaries ~95% of the time historically; when Trump endorses a challenger, that drops to ~80% but Massie has $5M+ raised and a decade of district tenure.",
       "key_evidence_for": [
-        "Quantus Insights poll: Massie 47%, Gallrein 38%, 15% undecided — 9pp lead with one week to primary",
-        "Massie won 75% of vote in 2024 primary, deep incumbency familiarity in KY-4",
-        "Self-funded libertarian base loyal to Massie regardless of national GOP signals",
-        "Polymarket trader consensus 71.5% aligned with Manifold pricing"
+        "BIG DATA POLL (Apr 3-7): Massie 57.5% vs Gallrein 42.5%",
+        "April polling averages show Massie 47-52% vs Gallrein 29.9%",
+        "Newsmax May 9: 'Polls Give Massie Lead Over MAGA Primary Challenger'",
+        "Massie strong with under-65 voters (78/22 with 18-29; 65/35 with 30-44)",
+        "Polymarket also pricing ~70.5%, cross-platform consensus",
+        "Massie's $5M+ war chest and decade-plus district name recognition"
       ],
       "key_evidence_against": [
-        "Trump endorsed Gallrein in October and has campaigned in district (Hebron rally March 11)",
-        "Trump's primary endorsements have moved races by 10-20pp historically in tight contests",
-        "Undecided 15% could break disproportionately toward Trump-aligned challenger",
-        "Al Jazeera and NBC News framing as 'test of Trump's hold on GOP' implies real competitiveness"
+        "Trump personally rallied for Gallrein in Hebron March 11",
+        "Off-cycle primary turnout is volatile and can favor energized MAGA base",
+        "Trump-endorsed challengers have unseated incumbents in 2024-2025 cycles"
       ],
-      "crowd_signal": "Market at 71% with 146 bettors and steady volume — coheres with poll lead and incumbency advantage; market knows about Trump endorsement and has priced it in.",
-      "bias_check": "Per failure_log Massie-style political markets >70%: cap edge at ~5pp; my 2pp model-vs-market gap is well below that ceiling — no fade attempted.",
-      "final_reasoning": "Massie holds polling and incumbency edge, but Trump endorsement of Gallrein caps upside — market essentially right at 71%, no actionable gap."
+      "crowd_signal": "Manifold 71% / Polymarket 70.5% — tight cross-platform agreement at modest YES.",
+      "bias_check": "Polls could underestimate Trump-driven turnout surge among occasional primary voters; recent failure on Virginia referendum (overconfident fade against >80% market) is a cautionary tale, but here I am going WITH the market with small upside.",
+      "final_reasoning": "Multiple consistent polls show 5-15pp Massie lead with cross-platform 70-71% consensus; taking YES with modest 5pp edge and MEDIUM confidence given primary turnout variance."
     },
-    "sources_used": 9,
+    "sources_used": 10,
     "skip_trade": false,
     "skip_reason": ""
   },
@@ -89,57 +89,56 @@
     "market_id": "c6hcQCtzZN",
     "question": "Will Jerome Powell leave his role before the end of his term?",
     "p_model": 0.005,
-    "p_market": 0.011,
+    "p_market": 0.0113,
     "edge": 0.006,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "No Fed chair in modern history has resigned before term expiry under political pressure; Trump's April-15 firing threat already resolved NO in a separate market on May 1.",
+      "base_rate": "No Fed Chair has resigned mid-term in the modern era; Powell's term as Chair ends May 15, 2026 (3 days away from market close).",
       "key_evidence_for": [
-        "Theoretical chance Powell resigns abruptly in final days of term (essentially zero given current public stance)"
+        "Powell publicly confirmed Apr 29 he will serve out his term and remain on the board (CNN, NPR, PBS, Chase Insights)",
+        "Senate Banking Committee voted 13-11 to advance Kevin Warsh as replacement — successor process in motion",
+        "Powell's stated plan to stay on the BOARD does not constitute 'leaving his role' as Chair",
+        "Only 3 days remain until natural term expiry"
       ],
       "key_evidence_against": [
-        "Powell publicly confirmed (April 29, 2026 CNN) he will serve out term to May 15 and remain on Board of Governors after",
-        "Senate Banking Committee already advanced Kevin Warsh successor nomination April 29 — orderly transition in progress",
-        "Term ends May 15; market close May 16 — only 4 days for Powell to deviate from publicly-committed plan",
-        "PBS/NPR/CNN all confirm Powell staying through term end; no resignation rumors in trade press"
+        "Tiny tail risk of a sudden Trump firing attempt being completed before May 15, but legal/institutional friction would consume more than 3 days"
       ],
-      "crowd_signal": "Market at 1.1% YES with 69 bettors — already integrating Powell's confirmation. Vol_spike 28x reflects recent successor-nomination news, not departure speculation.",
-      "bias_check": "Per failure_log lesson on extreme-institutional-action markets: when liquid market is <15% on such questions, market integrates base rate + friction. Cap edge at 3-5pp on either side. My estimate sits below market — going NO at 0.6pp edge is well-disciplined.",
-      "final_reasoning": "Powell has publicly committed to serving full term and staying on Board — NO is essentially locked in, market correctly priced near floor."
+      "crowd_signal": "Market at 1.1% YES is correctly pricing near-zero early-departure probability.",
+      "bias_check": "Failure log entry 2026-05-01 specifically warns against fading low-probability extreme-institutional-action markets without operational receipts; here I am going WITH the market not against it, but edge is too small to matter.",
+      "final_reasoning": "Powell publicly committed to serving full term ending May 15; market correctly at 1.1%, no actionable edge on the NO side."
     },
     "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_trade": true,
+    "skip_reason": "Edge under 1pp; market correctly pricing Powell's confirmed full-term completion."
   },
   {
     "market_id": "Nt9gsUuQEp",
     "question": "US Consumer Price Index (April '26) < 3.55%",
-    "p_model": 0.18,
-    "p_market": 0.304,
-    "edge": 0.124,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.32,
+    "p_market": 0.3223,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Headline CPI movements of >0.2pp month-over-month from prior reading occur ~30% of the time; April CPI release is today (May 12, 2026 at 8:30 ET).",
+      "base_rate": "Single-month CPI YoY surprises have std dev ~0.10-0.15pp around consensus; consensus prints land within ±0.1pp of expectation roughly 50-60% of the time.",
       "key_evidence_for": [
-        "Headline CPI could surprise to the downside if energy prices retraced in April (no clear evidence of that)",
-        "Market at 30% suggests crowd allowing meaningful chance of soft print"
+        "Cleveland Fed nowcast (updated May 11) at 3.56% — within 0.01pp of the strike",
+        "Some forecasters at 3.55-3.7% range, partial overlap with strike"
       ],
       "key_evidence_against": [
-        "March 2026 headline CPI came in at 3.3% YoY — recent monthly trajectory rising sharply from 2.4% in Feb/Jan",
-        "Energy prices up 12.5% (gas +18.9%) in March due to Iran war disruption — same forces in April",
-        "Kiplinger forecast: April headline 3.7% YoY; another forecast at 3.8%",
-        "Core CPI projected to rise to 2.7-2.9% YoY — broad-based inflation pressure",
-        "Consensus point estimates cluster 3.7-3.8%, well above the 3.55% threshold"
+        "Consensus forecast 3.7-3.8% YoY (Kiplinger, CEPR, TradingKey, Morningstar)",
+        "Iran-war oil-price spike pushed energy prices up since March, lifting headline CPI",
+        "April 2026 rent/OER technical adjustment vs April-vs-October baseline adds upward bias",
+        "Headline expected 0.55-0.7% m/m which arithmetically lands at 3.7-3.8% YoY"
       ],
-      "crowd_signal": "Market at 30% with only 10 bettors and M$11 24h volume — thin liquidity, may not fully reflect economist consensus that points to 3.7%+.",
-      "bias_check": "Per failure_log gas-price lesson: commodity-adjacent short-window CPI prints can have one-tail surprise. Energy is dominant driver this month — supply shock asymmetry mostly to the upside, supports NO. But thin Manifold liquidity makes me wary of overweighting the gap; cap confidence at LOW.",
-      "final_reasoning": "Multiple economist forecasts cluster at 3.7-3.8% YoY for April CPI vs 3.55% threshold — strong NO signal, but commodity volatility and thin liquidity warrant LOW confidence."
+      "crowd_signal": "Market at 32.2% YES — roughly the implied probability of CPI landing below consensus by 0.15-0.20pp, broadly consistent with Cleveland Fed nowcast straddling the strike.",
+      "bias_check": "Failure log entry 2026-05-01 on $4.30 gas-price strike: short-window single-data-release strike markets default to VERY_LOW + skip unless there is a specific named catalyst. CPI is exactly that pattern. Nowcast sits within 0.01pp of strike — coin-flip territory.",
+      "final_reasoning": "Cleveland Fed nowcast 3.56% sits one basis point above the 3.55% strike; this is a coin-flip with no edge — skip per short-window data-release-strike policy."
     },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 21,
+    "skip_trade": true,
+    "skip_reason": "Cleveland Fed nowcast (3.56%) sits within 0.01pp of the 3.55% strike — coin-flip, no actionable edge. Short-window data-release strike per failure log default."
   },
   {
     "market_id": "56cU0sptPS",
@@ -148,86 +147,57 @@
     "p_market": 0.082,
     "edge": 0.032,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Eurovision entries are rarely disqualified after national selection finalizes — historical rate <2% per contest year for any single country.",
+      "base_rate": "EBU has rarely disqualified entries late-stage for content alone (Belarus 2021 a rare exception, and that involved an explicit rule-violation finding). Base rate for content-controversy DQs within 2-4 days of semi-finals is <5%.",
       "key_evidence_for": [
-        "Romania's 'Choke Me' lyrics faced criticism from anti-sexual-violence campaigners",
-        "Some calls for disqualification published by Louder magazine"
+        "Alexandra Căpitănescu is on the Semi-Final 2 running order for May 14 (Eurovision world, Eurovoix, ESCplus)",
+        "Despite calls to remove 'Choke Me' (Guardian, Romania Insider), EBU has not announced any DQ as of May 11-12",
+        "Eurovision 2026 Wikipedia article still lists Romania as competing",
+        "TVR (Romanian broadcaster) and Căpitănescu issued statements defending the entry, not withdrawing"
       ],
       "key_evidence_against": [
-        "Romania officially confirmed as participating with 'Choke Me' by Alexandra Căpitănescu (Eurovision official site)",
-        "Wikipedia 'Romania in the Eurovision Song Contest 2026' lists active participation with no disqualification flag",
-        "EBU/Eurovision have historically resisted disqualification calls based on lyrical content alone unless violating contest rules on politics or explicit profanity",
-        "Eurovoix 'Countries Not Competing 2026' list does not include Romania",
-        "Contest semi-finals are May 12-14, Grand Final May 16; market closes May 15 — Romania already performing in semi-finals window"
+        "Active EBU petition campaign with cross-European media coverage",
+        "Semi-Final 2 is May 14 — there are 2 days for last-minute EBU intervention",
+        "Market closes May 15, covering the semi-final result — could resolve YES if she fails to qualify and is interpreted as 'withdrawn'"
       ],
-      "crowd_signal": "Market at 8.2% with only 9 bettors — thin pricing slightly above structural base rate, reflecting media controversy but not pricing imminent disqualification.",
-      "bias_check": "Avoiding extreme-prob fade temptation: market at 8% is consistent with low base rate + small probability of last-minute scandal. Not enough edge to bet NO aggressively.",
-      "final_reasoning": "Romania confirmed in lineup with active controversy but no EBU disqualification — NO is correct but market priced fairly close to base rate, no meaningful trade."
+      "crowd_signal": "Market at 8.2% on thin volume (9 bettors, M$1462) — light interest, possibly slightly overpricing controversy-driven DQ risk.",
+      "bias_check": "Resolution criterion ambiguity is a concern: 'disqualified or withdrawn' is mostly objective but a non-qualification from semi-final could be conflated by some interpreters. Failure log warning on subjective-criterion markets nudges toward skip.",
+      "final_reasoning": "Romania confirmed in Semi-Final 2 running order with no DQ announced despite controversy; edge of 3.2pp on NO is below the 4pp trading threshold."
     },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "RE9uNLtn0u",
-    "question": "Will any NFL team(s) use significant amounts of AI generated content in their 2026 schedule release video?",
-    "p_model": 0.78,
-    "p_market": 0.67,
-    "edge": 0.11,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Across 2023-2025 NFL schedule release seasons, multiple teams (Bears, Browns, Saints, Bills) used significant AI-generated imagery in release videos. Trend has been monotonically increasing.",
-      "key_evidence_for": [
-        "NFL itself partnering with AWS for AI-driven schedule generation in 2026 — signals broader AI normalization in league marketing",
-        "2024 Bears AI schedule release video was widely-covered (some controversy) — establishes precedent that 'significant' bar has been cleared in prior years",
-        "Schedule release videos compete on creativity; AI image generation is the cheap viral tool of choice for 32 teams",
-        "Schedule release is May 14, 2026 — within 2 days, all 32 teams will have published videos giving 32 attempts at clearing the bar"
-      ],
-      "key_evidence_against": [
-        "Resolution criterion 'significant amounts' is subjective — creator may rule narrowly",
-        "Some teams have public-relations sensitivity around AI after writers' strike / SAG concerns and may avoid heavy AI use",
-        "If only one team uses light AI overlays, resolver might judge as not 'significant'"
-      ],
-      "crowd_signal": "Market at 67% with thin 6 bettors — pricing in the strong trend but not pegged at 80%+ because of resolution-criterion ambiguity.",
-      "bias_check": "Subjective resolution criterion is the main risk per failure_log lesson on undiscoverable / opinion-style questions. However, this isn't 'undiscoverable' — videos are publicly viewable. Capping confidence at LOW for resolver-judgment risk; not skipping because there's a clear empirical trend.",
-      "final_reasoning": "Strong precedent of teams using AI in schedule releases plus AWS-NFL AI partnership pushes my estimate ~10pp above market — taking YES at LOW confidence given subjective 'significant' threshold."
-    },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge 3.2pp on NO is below 4pp trading threshold; thin-liquidity market with mild resolution-criterion ambiguity."
   },
   {
     "market_id": "guqE9SUcOs",
     "question": "Will there be widespread gas rationing at the pump in Italy by noon May 21, 2026 (local time)?",
-    "p_model": 0.22,
-    "p_market": 0.28,
-    "edge": 0.06,
+    "p_model": 0.15,
+    "p_market": 0.2797,
+    "edge": 0.1297,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Western European democracies have rarely imposed widespread pump-level gas rationing in peacetime (1973 oil crisis was the prior precedent for Italy); base rate of such policy escalation within a 9-day window is <15%.",
+      "base_rate": "Major EU economy implementing nationwide pump-level petrol rationing within a 9-day window without prior implementation steps is rare; even during the 1970s oil shocks the rollout took weeks. Slovenia took ~30 days from declaration to enforcement.",
       "key_evidence_for": [
-        "Italy has already imposed jet fuel rationing at four northern airports (Milan, Bologna, Venice, Treviso)",
-        "Strait of Hormuz crisis continues to disrupt global energy supply",
-        "Italian government drafting contingency measures: alternate-day driving, AC limits, remote work",
-        "Time magazine reports cross-Europe wave of energy rationing measures",
-        "Situation escalating quickly — pump rationing not unthinkable within 9 days"
+        "Strait of Hormuz closed since early March 2026 (Day 72 as of May 11)",
+        "Brent crude ~$103.93 and rising 2.6% on May 11",
+        "Italian government has contingency plans (alternate-day driving, AC limits) drafted at Palazzo Chigi",
+        "Jet fuel rationing already active at 7 Italian airports since early April",
+        "Slovenia precedent: 50L/day private motorist limit already in force"
       ],
       "key_evidence_against": [
-        "As of May 2026 Italian press confirms pump-level gas rationing NOT yet imposed",
-        "Contingency measures still in proposal stage, not yet law",
-        "Jet fuel restrictions are airport-specific, not consumer-pump",
-        "'Widespread' is a high bar — would require national-scale implementation not piecemeal regional",
-        "Italian government has consistently preferred consumption measures (alternate driving, AC) over outright rationing"
+        "No pump rationing currently in Italy as of May 11-12 reporting",
+        "Italian government source: 'will certainly not be faced with empty petrol stations in April or May'",
+        "Italy retains ~7 months supply autonomy as of early April — substantial buffer remaining",
+        "Contingency measures explicitly described as 'reviewed' not enacted",
+        "Italy's emergency-response timelines historically lag German/French neighbors by weeks"
       ],
-      "crowd_signal": "Market at 28% with 10 bettors — modest crowd reflects real but bounded escalation risk; thin liquidity caveats apply.",
-      "bias_check": "Per failure_log lesson 8 (gas-price strikes): when model is below market on short-window commodity-adjacent questions, market may have geopolitical signal I'm not absorbing. Capping confidence at LOW and edge at 6pp NO. Not skipping because question is policy-action (verifiable), not pure commodity-price strike.",
-      "final_reasoning": "Italy preparing but has not implemented widespread pump rationing — NO favored, but Strait of Hormuz volatility caps confidence at LOW."
+      "crowd_signal": "Manifold market 27.97% with 10 bettors (M$667 volume) — thin liquidity, possibly overweighting headline-driven contagion risk from Slovenia/Hungary.",
+      "bias_check": "Resolution-criterion ambiguity around 'widespread' is the main risk: if creator counts odd-even-driving days or regional restrictions as widespread rationing, NO could lose. However, failure log warning on subjective markets pushes me toward MEDIUM not HIGH confidence and a smaller p_model gap. Iran war escalation in the next 9 days is a tail upside for YES that I am partially pricing in (15% not 5%).",
+      "final_reasoning": "No Italian pump rationing exists today, government has 7 months buffer and is delaying contingency activation; 13pp edge on NO with MEDIUM confidence given subjective 'widespread' criterion."
     },
-    "sources_used": 10,
+    "sources_used": 20,
     "skip_trade": false,
     "skip_reason": ""
   }
