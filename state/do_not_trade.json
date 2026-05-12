@@ -75,5 +75,12 @@
     "until": "2026-05-18T05:43:58.881000+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-12T12:15:58.785699+00:00"
+  },
+  "RE9uNLtn0u": {
+    "reason": "Subjective resolution criterion ('significant amounts'); thin market (9 bettors) \u2014 failure log mandates skip on unresolvable questions",
+    "skip_type": "structural",
+    "until": "2026-05-15T00:15:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-12T18:08:00.629449+00:00"
   }
 }
