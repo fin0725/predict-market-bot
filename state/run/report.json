@@ -1,9 +1,9 @@
 {
   "state": "COMPLETED",
-  "run_start": "2026-05-13T08:51:25.903568+00:00",
-  "run_finish": "2026-05-13T08:51:36.464925+00:00",
+  "run_start": "2026-05-13T12:08:19.298969+00:00",
+  "run_finish": "2026-05-13T12:08:28.207012+00:00",
   "schema_valid": true,
-  "predictions_processed": 8,
+  "predictions_processed": 5,
   "postmortems": {
     "stubs_pending_at_start": 0,
     "lessons_received": 0,
@@ -12,13 +12,13 @@
     "stubs_remaining_after": 0
   },
   "outcomes": {
-    "PLACED": 1,
+    "PLACED": 3,
     "BLOCKED": 0,
-    "SKIPPED": 7
+    "SKIPPED": 2
   },
-  "bankroll": 1159.0,
-  "open_positions": 3,
-  "exposure_pct": 16.475409836065573,
+  "bankroll": 1101.077134355135,
+  "open_positions": 6,
+  "exposure_pct": 32.24206451330204,
   "notifications": {
     "summary": "sent",
     "daily": "already_sent_today_or_failed"
