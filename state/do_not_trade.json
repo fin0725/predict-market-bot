@@ -89,5 +89,12 @@
     "until": "2026-05-17T00:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-13T00:16:37.698857+00:00"
+  },
+  "c6hcQCtzZN": {
+    "reason": "Market already at 1.2% YES \u2014 no room to extract edge on NO side; resolution criteria ambiguous as term-end approaches.",
+    "skip_type": "structural",
+    "until": "2026-05-16T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-13T08:51:29.237799+00:00"
   }
 }

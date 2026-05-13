@@ -18,5 +18,15 @@
     "p_model_at_entry": 0.02,
     "entered_at": "2026-04-29T06:40:37.857438+00:00",
     "expires_at": ""
+  },
+  "ss8SA5y85A": {
+    "market_id": "ss8SA5y85A",
+    "question": "US Treasury announces new capital controls before May 22, 2026",
+    "side": "NO",
+    "entry_price": 0.1157532192406341,
+    "size": 57.95,
+    "p_model_at_entry": 0.02,
+    "entered_at": "2026-05-13T08:51:33.536242+00:00",
+    "expires_at": ""
   }
 }
