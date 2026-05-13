@@ -96,5 +96,12 @@
     "until": "2026-05-16T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-13T08:51:29.237799+00:00"
+  },
+  "5zAE9ZAdnA": {
+    "reason": "VERY_LOW_CONFIDENCE: short-window (<60d) commodity-strike market with thin $2 buffer to strike AND a binary direction-ambiguous geopolitical catalyst (Trump-Xi Hormuz summit May 14-15) inside the resolution window. Per failure-log 2026-05-01 lesson, defaulting to skip. Edge -5pp is also below the 4% edge floor on the YES side.",
+    "skip_type": "structural",
+    "until": "2026-05-21T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-13T18:14:07.476219+00:00"
   }
 }

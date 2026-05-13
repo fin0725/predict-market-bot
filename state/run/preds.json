@@ -2,152 +2,65 @@
   {
     "market_id": "OU2hqNZPu0",
     "question": "Trump visits China by May 15?",
-    "p_model": 0.995,
-    "p_market": 0.986,
-    "edge": 0.009,
+    "p_model": 0.99,
+    "p_market": 0.99,
+    "edge": 0.0,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "State visits announced 2-4 weeks ahead complete on schedule >99% of the time barring health/security incidents.",
+      "base_rate": "Heads-of-state visits, once formally announced and underway, virtually always complete (>98%). Cancellation mid-trip requires medical emergency, coup, or sudden major-escalation event — none currently active for this trip.",
       "key_evidence_for": [
-        "China MFA confirmed Trump state visit dates as May 13-15 in official press statement",
-        "Wikipedia entry titled '2026 state visit by Donald Trump to China' is live with confirmed dates",
-        "Washington Post, CNBC, SCMP, Al Jazeera, CSIS all reporting active 3-day Beijing summit kicking off May 13",
-        "Yahoo News quotes Trump on the trip as imminent ('a wild one') -- president has departed",
-        "China Daily Asia: 'Trump to pay state visit to China from May 13 to 15' published May 11"
+        "CNN live-blog dated 2026-05-13: 'Trump arrives in China for summit with Xi Jinping' — Trump physically landed in Beijing aboard Air Force One ~7:50pm local on May 13",
+        "Washington Post, NBC, ABC News, Euronews, Al Jazeera, USNews all confirm arrival on May 13",
+        "Chinese Foreign Ministry pre-confirmed the state visit dates May 12-15 at Xi's invitation",
+        "Wikipedia article '2026 state visit by Donald Trump to China' already documents the visit as in progress",
+        "Delegation accompanying him includes Musk (Tesla), Huang (Nvidia) — heavy CEO entourage confirms commitment",
+        "Welcome ceremony with 300 Chinese children and greeting by Vice President Han Zheng already occurred",
+        "Market close is 2026-05-16 06:59 UTC — well past the May 15 end of visit"
       ],
       "key_evidence_against": [
-        "No credible cancellation, postponement, or security-incident reporting in last 24 hours"
+        "No credible signal of trip abort — would need an extraordinary mid-visit cancellation",
+        "Theoretical resolution edge case if creator interprets 'visits China' to require some sub-step (e.g. specific city, specific meeting); 320 bettors at 99% suggests this is not the case"
       ],
-      "crowd_signal": "Manifold 98.6% YES with 123x volume spike; crowd has fully priced the confirmed visit.",
-      "bias_check": "Zero meaningful disagreement between model and market; risk is overstating residual cancellation probability.",
-      "final_reasoning": "Trump's China state visit is officially confirmed and underway May 13-15; market is correctly priced near certainty -- edge under 1pp."
+      "crowd_signal": "Market at 99% YES with 320 unique bettors, vol_spike 127.9x — heavy late-window inflow, all converging toward YES as arrival was confirmed. The pool skew (9950 NO / 100 YES in CPMM terms reflecting buyer-side YES pressure) is the standard pattern for a market priced near certainty after the event has effectively occurred.",
+      "bias_check": "Could the model be over-anchoring on news-of-the-day? Negligible risk here: arrival is a physical fact reported by 10+ independent top-tier outlets. The remaining ~1% uncertainty is creator-interpretation risk, not event risk. Failure-log lesson from 2026-04-22 (Virginia redistricting) explicitly says: when market is >80% and the price reflects post-event integration, DO NOT fade — and there is no fade opportunity here, the model agrees with the crowd.",
+      "final_reasoning": "Trump landed in Beijing today (May 13). Market correctly prices at 99% — no edge to either side; skip."
     },
-    "sources_used": 10,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.9pp below 4pp execute floor; market is correctly priced and there is no meaningful informational arbitrage."
-  },
-  {
-    "market_id": "uQdQc8sICZ",
-    "question": "Thomas Massie wins Kentucky's 4th Republican primary in 2026?",
-    "p_model": 0.75,
-    "p_market": 0.69,
-    "edge": 0.06,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "House incumbents win contested primaries ~93% historically; ~80-85% even when well-funded outside money targets them, dropping to ~60% only with credible scandal or redistricting hostility.",
-      "key_evidence_for": [
-        "Quantus Insights poll (April 6-7): Massie 46.8% vs Gallrein 37.7% (9.1pp lead)",
-        "Big Data Poll (early April): Massie 52.4% vs Gallrein 47.6%",
-        "Polymarket KY-04 listed at ~77% Massie on ~$498K volume -- larger, more liquid sister market",
-        "Newsmax (May 9), Tribune (April 30), YourNews (May 9) all report Massie polling lead through May",
-        "Massie's grassroots/younger-voter strength offsetting $10M+ pro-Israel PAC spending against him",
-        "Incumbent name recognition plus 14-year service in a deep-red R+18 district"
-      ],
-      "key_evidence_against": [
-        "Trump endorsement of Gallrein normally moves 5-15pp in GOP primaries",
-        "$25.6M total ad spend (most expensive House primary in US history) -- saturation could shift late deciders",
-        "Big Data Poll margin is within MoE; race is closer than headline 9pp Quantus number"
-      ],
-      "crowd_signal": "Polymarket ~77%, Manifold 69% -- 8pp cross-platform spread suggests Manifold lagging the larger book.",
-      "bias_check": "Risk of overweighting polls that historically underpoll Trump-aligned challengers; risk of treating Polymarket as oracle when both books aggregate the same sparse data."
-    , "final_reasoning": "Massie holds consistent ~5-9pp poll lead and Polymarket prices him at 77%; Manifold at 69% looks 5-8pp underpriced -- modest YES edge."
-    },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "56cU0sptPS",
-    "question": "Romania's Eurovision Song Contest 2026 entry disqualified or withdrawn?",
-    "p_model": 0.04,
-    "p_market": 0.080,
-    "edge": 0.04,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "EBU disqualifications post-final-selection are rare (Belarus 2021, Russia 2022 are notable exceptions and both involved geopolitical/state-actor causes). Last-minute country-level withdrawals after song reveal historically <2%.",
-      "key_evidence_for": [
-        "'Choke Me' lyrics drew public criticism for allegedly glamorizing sexual strangulation -- some calls for the EBU to ban the entry",
-        "Romanian artist's defensive public statements indicate ongoing pressure"
-      ],
-      "key_evidence_against": [
-        "EBU has not signaled any intent to disqualify; song is on the official Eurovision schedule",
-        "Romania confirmed in second semi-final (May 14) running order with no contingency rumors",
-        "Capitanescu publicly defending the song May 12 -- artist remains active in promo cycle",
-        "Market closes May 15 23:59 UTC; if she performs without DQ on May 14, question resolves NO before close",
-        "Selectia Nationala completed March 4 with no challenge upheld since",
-        "Even controversial Eurovision songs (Hatari 2019, several others) overwhelmingly perform without DQ"
-      ],
-      "crowd_signal": "8% market price with low liquidity (10 bettors, M$1.6K vol) -- thin pool likely overweighting controversy headlines.",
-      "bias_check": "Risk: late-breaking EBU statement before May 14 performance; risk: model anchoring on base-rate without accounting for unique strangulation-glamorization angle that could trigger ad-hoc EBU action.",
-      "final_reasoning": "Romania set to perform in semi-2 on May 14 with no DQ signals; controversy did not move EBU -- market 8% looks ~4pp high but edge is right at the gate floor."
-    },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": "EDGE_TOO_THIN: market correctly priced on a confirmed in-progress event (Trump arrived in Beijing 2026-05-13). p_model 0.99 ~= p_market 0.99; no actionable edge on either side and failure-log forbids fading liquid >80% political-event markets."
   },
   {
     "market_id": "5zAE9ZAdnA",
     "question": "Will the WTI Crude Oil Spot Price be above $100 on May 21, 2026?",
-    "p_model": 0.78,
-    "p_market": 0.759,
-    "edge": 0.021,
+    "p_model": 0.72,
+    "p_market": 0.77,
+    "edge": -0.05,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Sub-10-day commodity-strike markets where spot is already 1-2% above strike resolve YES ~65-75% of the time absent identified de-escalation catalyst.",
+      "base_rate": "Short-window (<60d) commodity-strike markets with spot within 5% of the strike resolve YES roughly in line with the implied probability — but realized vs implied dispersion is large because day-to-day moves of 3-5% on geopolitical news are common during active conflict regimes.",
       "key_evidence_for": [
-        "WTI June futures settled $102.18 May 12 -- spot trading $101.63, already above the $100 strike",
-        "Oil up >45% since US/Israel-Iran war began Feb 28 -- structural war premium intact",
-        "Strait of Hormuz disruption risk continues to support prices",
-        "Polymarket May-2026 WTI strike markets pricing >50% probability of remaining elevated",
-        "No public OPEC+ production-increase decision scheduled in resolution window"
+        "WTI spot trading ~$102/bbl on 2026-05-13 — already 2% above the $100 strike at start of the 8-day window",
+        "EIA May STEO forecasts Brent ~$106 for May/June (implies WTI ~$102-103) and assumes Strait of Hormuz remains effectively closed until late May",
+        "Strait of Hormuz handles ~17M bpd / ~20% of seaborne oil; current de-facto closure removes ~100M bbl/week from global supply per analyst consensus",
+        "Saudi Aramco CEO (May 11): oil market won't normalize until 2027 if Hormuz disruption persists",
+        "Q2 2026 global oil inventories projected to fall 8.5M b/d — bullish for spot pricing",
+        "Trailing 3-day rally of 7.6% shows momentum and persistent geopolitical risk premium intact"
       ],
       "key_evidence_against": [
-        "Oil can move 5-10% in 8 days -- single de-escalation headline (Iran-talks breakthrough, ceasefire trial) could drop spot below $100",
-        "FX/USD strength move could shave a few % off WTI without fundamental shift",
-        "Gulf inventories building per recent EIA data add gradual downside pressure"
+        "Trump-Xi summit on 2026-05-14/15 explicitly focused on Trump asking Xi to help reopen the Strait of Hormuz — a deal announcement could trigger a 5-10% same-day drop, pushing WTI below $100 within the resolution window",
+        "Wall Street already pricing in 'NACHO trade' (Trump-backs-down) per CNBC 2026-05-08 — implies non-trivial probability of geopolitical de-escalation",
+        "Spot buffer is only ~$2 above strike; one news-driven 2% down-move clears it",
+        "Iranian export shipments have stalled and could resume if any ceasefire emerges, releasing inventory pressure",
+        "Failure-log lesson 2026-05-01 (gas $4.30 strike): on short-window commodity strikes with model-vs-market gaps, the crowd is integrating supply/demand signal the model cannot enumerate"
       ],
-      "crowd_signal": "Manifold 75.9% YES with thin pool (12 bettors); aligned with current spot.",
-      "bias_check": "Failure log 2026-05-01 explicitly warns: short-window commodity-strike markets default to skip; flagged here even though direction is WITH the market.",
-      "final_reasoning": "Spot is already above $100 with war premium intact, but commodity volatility plus failure-log rule say skip; edge under 3pp doesn't justify the variance."
+      "crowd_signal": "Market at 77% YES with only 16 bettors and M$1373 cumulative volume — very thin liquidity. Vol_spike 0; no anomaly flag. The 77% is a reasonable read of (current spot above strike) discounted by (Trump-Xi summit binary catalyst this week). Low bettor count means the price could move significantly on minimal flow, but also that the consensus is not deeply researched.",
+      "bias_check": "Failure-log lesson is unambiguous: short-window (<60d) commodity strikes default to VERY_LOW + skip_trade UNLESS the model can name (a) a specific calendar catalyst AND (b) a concrete supply/demand mechanic. Both technically present here — but the catalyst (Trump-Xi summit) is BINARY in direction (could push price either way depending on Hormuz deal). When the named catalyst is direction-ambiguous, the lesson still applies: skip. Additionally the 5pp model-vs-market gap is below the 4% edge floor anyway.",
+      "final_reasoning": "Skip — short-window commodity strike with $2 spot-to-strike buffer and a binary direction-ambiguous Trump-Xi Hormuz catalyst occurring inside the resolution window. Edge below floor."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Per failure log 2026-05-01 lesson: short-window commodity-strike markets default to skip; edge ~2pp below execute floor; high path-dependent variance from Iran/Hormuz news flow."
-  },
-  {
-    "market_id": "guqE9SUcOs",
-    "question": "Will there be widespread gas rationing at the pump in Italy by noon May 21, 2026 (local time)?",
-    "p_model": 0.22,
-    "p_market": 0.303,
-    "edge": 0.083,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "EU-country widespread pump rationing in any given 8-day window has occurred only once since 1979 (1973/74 oil shock equivalents); base rate <3% absent declared emergency.",
-      "key_evidence_for": [
-        "Italian Energy Minister Pichetto Fratin said government 'ready for rationing if necessary' -- contingency public",
-        "Four northern Italian airports (Bologna, Milan, Treviso, Venice) already imposed jet-fuel restrictions in April",
-        "Strait of Hormuz crisis ongoing post-Iran war; gas flows slowing per planet-today/IEA tracker",
-        "Italy's strategic reserves cover only ~30 days in worst-case scenario per government estimates"
-      ],
-      "key_evidence_against": [
-        "As of May 13, 2026 Italian press reports NO active widespread pump rationing -- only isolated logistical shortages at specific stations",
-        "Italy is a net exporter of refined gasoline/diesel -- domestic refining capacity intact",
-        "Pump prices May 13: gasoline EUR1.93/L (street) / EUR2.00/L (motorway) -- elevated but stable, no panic-buying signal",
-        "National strategic reserves cover 10-15 days fabbisogno per Sole24Ore data",
-        "Government still in 'preparing/contingency' posture, not 'declaring/implementing' -- 8-day window is short for emergency-decree rollout",
-        "Quattroruote May 7 reports first price ribassi (declines) at pumps, suggesting supply situation easing not worsening"
-      ],
-      "crowd_signal": "Manifold 30.3% YES on thin pool (12 bettors); seems to be pricing escalation tail risk rather than current state.",
-      "bias_check": "Per failure log 2026-05-01 (Powell firing) lesson: extreme-institutional-action questions, the market typically already integrates institutional friction; cap edge claim. But here direction is NO (against the action) which is the conservative side. Risk: rapid Hormuz escalation in next 8 days that triggers emergency decree.",
-      "final_reasoning": "No active widespread rationing as of today and the situation is not deteriorating week-over-week; market 30% looks 8-10pp high -- conservative NO edge."
-    },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": "VERY_LOW_CONFIDENCE: short-window (<60d) commodity-strike market with thin $2 buffer to strike AND a binary direction-ambiguous geopolitical catalyst (Trump-Xi Hormuz summit May 14-15) inside the resolution window. Per failure-log 2026-05-01 lesson, defaulting to skip. Edge -5pp is also below the 4% edge floor on the YES side."
   }
 ]
