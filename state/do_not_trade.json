@@ -82,5 +82,12 @@
     "until": "2026-05-15T00:15:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-12T18:08:00.629449+00:00"
+  },
+  "n0SOsuUccS": {
+    "reason": "AMBIGUOUS_RESOLUTION - 'come from Europe' interpretation depends on creator (geographic vs EBU-member); 2pp edge below floor.",
+    "skip_type": "structural",
+    "until": "2026-05-17T00:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-13T00:16:37.698857+00:00"
   }
 }
