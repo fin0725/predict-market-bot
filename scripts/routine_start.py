@@ -274,6 +274,23 @@ def _run_resolve() -> Dict[str, Any]:
     return run_resolve()
 
 
+def _sync_bankroll() -> Dict[str, Any]:
+    """Reconcile state/bankroll.json against Manifold's real balance.
+
+    Defence against silent drift: if resolve.py missed a Manifold-side
+    settlement, local cash undercounts and the drawdown gate can falsely
+    freeze trading (the 2026-04-29 → 2026-05-13 14-day freeze was this exact
+    failure mode). Fails soft — any API error leaves state untouched.
+    """
+    from bankroll import sync_bankroll_from_manifold
+    from clients.factory import get_client
+    try:
+        client = get_client()
+        return sync_bankroll_from_manifold(client)
+    except Exception as exc:
+        return {"synced": False, "error": f"client init failed: {exc}"}
+
+
 def _run_pending_actions() -> Dict[str, Any]:
     from scripts.process_pending_actions import run
     return run()
@@ -339,6 +356,7 @@ def main() -> int:
             return 0
 
         resolve_summary = _run_resolve()
+        bankroll_sync = _sync_bankroll()
         pending_summary = _run_pending_actions()
         markets = _run_scan()
         postmortems = _load_postmortems()
@@ -346,11 +364,20 @@ def main() -> int:
         _atomic_write_json("state/run/markets.json", markets)
         _atomic_write_json("state/run/pending_postmortems.json", postmortems)
 
+        if bankroll_sync.get("synced") and abs(bankroll_sync.get("delta", 0)) > 0.01:
+            print(
+                f"[ROUTINE-START] bankroll synced: {bankroll_sync['previous_bankroll']:.2f} "
+                f"→ {bankroll_sync['new_bankroll']:.2f} (Δ {bankroll_sync['delta']:+.2f})"
+            )
+        elif not bankroll_sync.get("synced"):
+            print(f"[ROUTINE-START] bankroll sync skipped: {bankroll_sync.get('error', 'unknown')}")
+
         write_status(
             "READY",
             markets_count=len(markets),
             postmortems_count=len(postmortems),
             resolve_summary=resolve_summary,
+            bankroll_sync=bankroll_sync,
             pending_actions_summary=pending_summary,
         )
         print(f"[ROUTINE-START] READY — {len(markets)} markets, {len(postmortems)} postmortems")

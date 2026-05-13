@@ -61,3 +61,56 @@ def record_win(state: Dict, profit: float) -> Dict:
         state["peak_bankroll"] = state["bankroll"]
     save_state(state)
     return state
+
+
+def sync_bankroll_from_manifold(client) -> Dict:
+    """Reconcile local bankroll cash against Manifold's reported balance.
+
+    Drift can accumulate when resolve.py misses a settlement (Manifold redeemed
+    a position but local state didn't pick it up). This was the cause of the
+    2026-04-29 → 2026-05-13 drawdown-gate freeze: local cash showed M$996 while
+    Manifold held M$1159, falsely tripping the 8% drawdown cap and blocking
+    every trade for 14 days.
+
+    Updates only the `bankroll` (cash) field. `peak_bankroll` is bumped if
+    the new balance exceeds it; never lowered (peak is monotonic for drawdown).
+    `current_exposure` is left alone — it's maintained by execute.py + remove_position.
+
+    On any API failure or implausible balance (<= 0), state is untouched and
+    the caller receives an error string in the returned dict.
+    """
+    prev = load_state()
+    prev_cash = prev.get("bankroll", 0.0)
+    prev_peak = prev.get("peak_bankroll", prev_cash)
+
+    try:
+        balance = float(client.get_balance())
+    except Exception as exc:  # network, auth, schema — all treated equally
+        return {
+            "synced": False,
+            "error": f"get_balance failed: {exc}",
+            "previous_bankroll": prev_cash,
+        }
+
+    if balance <= 0.0:
+        return {
+            "synced": False,
+            "error": f"get_balance returned implausible value: {balance}",
+            "previous_bankroll": prev_cash,
+        }
+
+    state = dict(prev)
+    state["bankroll"] = balance
+    peak_bumped = balance > prev_peak
+    if peak_bumped:
+        state["peak_bankroll"] = balance
+    save_state(state)
+
+    return {
+        "synced": True,
+        "previous_bankroll": prev_cash,
+        "new_bankroll": balance,
+        "delta": round(balance - prev_cash, 4),
+        "peak_bumped": peak_bumped,
+        "new_peak": state["peak_bankroll"],
+    }
