@@ -1,32 +1,93 @@
 [
   {
+    "market_id": "E6qgP9RU2c",
+    "question": "Will Dogecoin reach 106% of its current price in the next 24 hours?",
+    "p_model": 0.20,
+    "p_market": 0.10,
+    "edge": 0.10,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "DOGE 24h moves of >=6% occur on a non-trivial fraction of trading days given its historical volatility regime; market-implied 10% is plausibly low on a pure base-rate basis, but the residual distance from current ~$0.115 to estimated strike ~$0.117 (106% of ~$0.110 reference price at market creation) is only ~1.5-2.5pp.",
+      "key_evidence_for": [
+        "DOGE +2.7% in last 24h to ~$0.115 with whale holdings at record $11.6B",
+        "Derivatives open interest at $1.67B and futures volume outperforming BTC and XRP",
+        "CoinGecko community sentiment 86% bullish",
+        "Technical support holding through recent bearish warnings"
+      ],
+      "key_evidence_against": [
+        "No specific calendar catalyst in the 21h resolution window (no ETF decision, no Musk event, no Fed print)",
+        "Manifold market is thin: 2 unique bettors, M$1000 liquidity, M$200 volume",
+        "Slippage gates would clip any meaningful position size on this pool",
+        "Failure log explicitly warns: short-window commodity/crypto strikes default to skip absent named catalyst (see 2026-04 gas-$4.30 incident: 33pp model-vs-market gap was the wrong direction)"
+      ],
+      "crowd_signal": "Manifold 10% YES with only 2 bettors is noise, not consensus; no extractable signal in either direction.",
+      "bias_check": "The base-rate argument tempts a YES fade of the 10% market, but this is exactly the trade the gas-strike post-mortem warns against — a short-window commodity/crypto strike without a named catalyst. Defaulting to skip.",
+      "final_reasoning": "Short-window crypto strike on a 2-bettor market with no specific catalyst — per failure log, default to VERY_LOW + skip."
+    },
+    "sources_used": 4,
+    "skip_trade": true,
+    "skip_reason": "Short-window (<24h) crypto strike with no named calendar catalyst. Per failure log gas-$4.30 lesson, default-skip on commodity/crypto strikes absent (a) specific calendar event in window AND (b) concrete supply/demand mechanic. Also thin market: 2 unique bettors, M$1000 liquidity."
+  },
+  {
     "market_id": "hEZcA8l59I",
     "question": "Will Musk pay the salaries of TSA agents during shutdown?",
     "p_model": 0.01,
     "p_market": 0.0199,
-    "edge": 0.0099,
+    "edge": -0.0099,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Private billionaire funding of US federal agency payroll has zero modern precedent; 18 U.S.C. 209 prohibits federal employees from being paid by any non-federal entity, making the literal mechanism near-impossible.",
+      "base_rate": "Private billionaire directly paying federal employees during a shutdown has zero historical precedent in the US; 18 USC 209 is a hard statutory barrier to direct payment.",
       "key_evidence_for": [
-        "Musk publicly offered ~$250M to cover TSA salaries on X in late March 2026",
-        "Trump initially expressed verbal support ('I'd love it')"
+        "Musk publicly offered to cover TSA salaries (~$23.6M/day) in late March 2026 during the DHS shutdown"
       ],
       "key_evidence_against": [
-        "White House (spokeswoman Abigail Jackson) formally rejected the offer citing 18 USC 209 and Musk's federal contracts",
-        "Trump signed DHS appropriations bill on 2026-04-30 funding TSA through Sept 30 — the funding need has ended",
-        "Earlier executive workaround used 'One Big Beautiful Bill' funds, not Musk's money",
-        "Treasury 'Gifts to US Government' route does not legally direct funds to TSA",
-        "No reporting of any Musk-funded TSA payments before, during, or after the rejection",
-        "Market closes 2026-05-22 with shutdown already over for 14 days"
+        "White House officially rejected Musk's offer on March 26 2026, citing legal challenges tied to his federal-contractor status",
+        "DHS shutdown ended April 30 2026 — Trump signed funding bill restoring TSA pay through Sept 30 2026",
+        "No shutdown window remains between today (2026-05-14) and market close (2026-05-22)",
+        "18 USC 209 prohibits federal employees being paid by private entities",
+        "Even via the 'gift to US government' route, DHS has no obligation to direct those funds to TSA",
+        "Market vol_spike 9.4x with 55 bettors reflects late catch-up trading toward NO as the shutdown resolved"
       ],
-      "crowd_signal": "Market sits at 1.99% YES with 55 bettors and 9.4k lifetime volume — strong consensus NO; vol24h=1 means the price is settled.",
-      "bias_check": "Could the resolver interpret 'pay' loosely (e.g., a Musk PAC ad campaign or a charitable bonus)? Creator is Zvi Mowshowitz, who tends to resolve strictly on the literal question. No reports of any indirect Musk payment exist either.",
-      "final_reasoning": "Musk's offer was rejected, shutdown already ended via congressional appropriation, no payments occurred — market correctly near zero; 1pp NO edge is below 4% floor and well below noise on a thin-liquidity (vol24h=1) market."
+      "crowd_signal": "Manifold at 2.0% YES with 55 unique bettors is a strong NO consensus that has fully absorbed the shutdown ending and the offer's rejection.",
+      "bias_check": "No realistic YES path exists: shutdown is over, the offer was formally declined on legal grounds, and no new shutdown can plausibly reopen and trigger Musk payment in the 8 days before close. The 2% residual is the standard 'weird resolution / creator-judgment' premium.",
+      "final_reasoning": "Shutdown ended Apr 30; WH rejected Musk's offer; 2% market is correctly priced — edge below 4% floor, skipping execution but logging the correct directional view (NO)."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge |p_model - p_market| = 0.0099 is below the 4% min-edge floor. Market at 2% is already correctly priced after DHS shutdown ended Apr 30 2026 and WH rejected Musk's offer on legal grounds — no actionable trade."
+  },
+  {
+    "market_id": "ItnZUhqyUZ",
+    "question": "Will Ukraine gain more territory than it loses this week, according to pro-Ukraine mappers?",
+    "p_model": 0.55,
+    "p_market": 0.5724,
+    "edge": -0.0224,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Past 4 weeks (Apr 14 - May 12 2026) per ISW: Russia net-lost 45 sq mi of Ukrainian territory — first sustained net-loss stretch since the Aug 2024 Kursk incursion. Base rate for 'Ukraine net-gains in a given week' over the last month is ~4/4 if you use ISW, but ~2/4 if you use DeepState.",
+      "key_evidence_for": [
+        "ISW: Russia net-lost 12 sq mi in week May 5-12 and 21 sq mi in week Apr 28-May 5",
+        "April 2026 was Russia's first net-loss month since Aug 2024 (~116 sq km)",
+        "Russia's spring 2026 offensive failed: ~100K casualties for ~300 sq km",
+        "Ukrainian forces recently advanced in Slovyansk, Hulyaipole, and Kostyantynivka-Druzhkivka directions",
+        "Russia unable to expand around Pokrovsk-Myrnohrad since December 2025"
+      ],
+      "key_evidence_against": [
+        "DeepState (canonical Ukrainian volunteer OSINT mapper, 'pro-Ukraine') reported ZERO Ukrainian advances for May 5-12 — directly contradicts ISW",
+        "Russia still launching 57+ attacks/day on Pokrovsk/Kostiantynivka axes",
+        "Russian advance in Verkhnya Tersa reported in latest ISW assessment (May 13)",
+        "Kyiv Independent: Ukraine front line getting 'harder and more political' to map — methodology gap is widening",
+        "Resolution criterion 'pro-Ukraine mappers' is fuzzy — direction depends on which mapper the creator anchors on"
+      ],
+      "crowd_signal": "Manifold 57.2% YES with 7 bettors and M$161 24h-volume is a thin signal; mild crowd lean toward Ukraine net-gain consistent with the macro ISW trend but well short of strong conviction.",
+      "bias_check": "Strong temptation to lean YES on the four-week ISW trend, but the DeepState 'no advances' reading last week is a flashing flag — if the creator resolves on DeepState rather than ISW, last week resolved NO. Per the forks-vs-spoons lesson, ambiguous resolution criteria force a skip even when the macro signal looks favorable.",
+      "final_reasoning": "Ambiguous 'pro-Ukraine mapper' criterion (ISW vs DeepState disagree on last week's direction) plus edge well below 4% floor — skip."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "EDGE_TOO_THIN: 1pp NO edge below 4% floor; market correctly priced near terminal NO with 8 days to close and shutdown already resolved without Musk payment."
+    "skip_reason": "Edge |p_model - p_market| = 0.0224 is below the 4% min-edge floor. Resolution criterion 'pro-Ukraine mappers' is ambiguous: ISW and DeepState disagreed on direction last week. Thin market (7 bettors). Per forks-vs-spoons lesson, skip ambiguous-resolution questions regardless of macro signal."
   }
 ]
