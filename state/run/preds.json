@@ -1,62 +1,32 @@
 [
   {
-    "market_id": "OU2hqNZPu0",
-    "question": "Trump visits China by May 15?",
-    "p_model": 0.995,
-    "p_market": 0.99,
-    "edge": 0.005,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "State visits announced by both governments and tracked by major outlets resolve as announced ~98-99% of the time barring catastrophic disruption. Once the visiting head of state has physically landed, resolution probability approaches 1.",
-      "key_evidence_for": [
-        "Trump landed in Beijing aboard Air Force One ~7:50pm local on May 13, 2026 (CNN, CBS, ABC, WaPo, CNBC live coverage)",
-        "Chinese Foreign Ministry confirmed state visit dates May 12-15 in an official May 11 statement",
-        "Trump greeted by VP Han Zheng at airport; 300 children waving US/Chinese flags — formal arrival ceremony completed",
-        "Bilateral meetings with Xi scheduled Thursday May 14 and Friday May 15; state banquet and Temple of Heaven tour on agenda",
-        "Wikipedia 2026 state visit page documents the visit as in-progress",
-        "Major delegation in country: Musk, Cook, Huang, Rubio, Hegseth — physical presence on Chinese soil"
-      ],
-      "key_evidence_against": [
-        "Market closes May 16 06:59 UTC; if 'by May 15' is read as 'arrival by end of May 15 UTC' rather than '...by close', there's a tiny ambiguity, but he landed May 13 so this is moot",
-        "Theoretical early-departure scenario (medical, security incident) before any formal meeting — extremely low base rate after landing"
-      ],
-      "crowd_signal": "Market at 99% YES, volume $127K, 320 bettors, 24h volume $13.6K — liquid market that has fully absorbed the May 11 MFA announcement and May 13 arrival news. Pricing is calibrated.",
-      "bias_check": "Anomaly flag (extreme_prob=99%, vol_spike=127.9x) is a structural marker of a near-resolution event, not mispricing. Failure log: liquid markets >80% on political/diplomatic events with concrete confirming evidence should not be faded — cap edge at ~5pp and require operational receipts the market hasn't seen (none exist here on the NO side).",
-      "final_reasoning": "Trump arrived in Beijing May 13; visit is mid-flight and resolution is essentially decided. Edge of 0.5pp is below the 4pp floor — skip."
-    },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "EDGE_TOO_THIN: market at 99%, p_model 99.5%, edge ~0.5pp on YES — well below the 4pp edge floor. Trump physically arrived in Beijing May 13, 2026; market is correctly pricing a near-certain resolution."
-  },
-  {
     "market_id": "hEZcA8l59I",
     "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.02,
-    "p_market": 0.02,
-    "edge": 0.0,
+    "p_model": 0.01,
+    "p_market": 0.0199,
+    "edge": 0.0099,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Private-individual supplementation of federal employee salaries is essentially without precedent in modern US history. Base rate well under 1%.",
+      "base_rate": "Private billionaire funding of US federal agency payroll has zero modern precedent; 18 U.S.C. 209 prohibits federal employees from being paid by any non-federal entity, making the literal mechanism near-impossible.",
       "key_evidence_for": [
-        "No public reporting that Musk has paid (or is about to pay) any TSA salary as of May 14, 2026",
-        "Federal law 18 U.S.C. § 209 prohibits federal employees from receiving outside compensation for their official duties — explicitly cited by the White House as the reason for rejection"
+        "Musk publicly offered ~$250M to cover TSA salaries on X in late March 2026",
+        "Trump initially expressed verbal support ('I'd love it')"
       ],
       "key_evidence_against": [
-        "Musk offered ~$250M to cover TSA salaries via X post (March 21, 2026)",
-        "White House formally rejected the offer on March 28, 2026 citing legal challenges tied to Musk's federal contracts (CBS, Fortune, The Hill, AA, BTimes, multiple other outlets)",
-        "Trump subsequently issued an executive order ordering TSA payment via other mechanisms, discarding Musk's offer (Colombia One reporting)",
-        "Northeastern University legal analysis confirms § 209 makes direct payment legally impractical",
-        "Shutdown reporting characterized 'partial shutdown likely to end soon' per White House officials — most likely the shutdown ended without Musk paying anything",
-        "Question closes May 22, 2026 — for YES to resolve, Musk would need to actually pay (not just offer) before the shutdown ends; both legal and political path is closed"
+        "White House (spokeswoman Abigail Jackson) formally rejected the offer citing 18 USC 209 and Musk's federal contracts",
+        "Trump signed DHS appropriations bill on 2026-04-30 funding TSA through Sept 30 — the funding need has ended",
+        "Earlier executive workaround used 'One Big Beautiful Bill' funds, not Musk's money",
+        "Treasury 'Gifts to US Government' route does not legally direct funds to TSA",
+        "No reporting of any Musk-funded TSA payments before, during, or after the rejection",
+        "Market closes 2026-05-22 with shutdown already over for 14 days"
       ],
-      "crowd_signal": "Market at 1.99% YES, $9.4K volume, 55 bettors, very low recent activity ($1 vol in 24h) — pricing has been stable at near-floor since the rejection was reported. Crowd has correctly absorbed the rejection and legal barrier.",
-      "bias_check": "Anomaly flag (extreme_prob=2.0%) here is the crowd correctly pricing an effectively-zero outcome, not a mispricing. Failure log: extreme-institutional-action questions where the operational pathway has been formally closed (here: explicit White House rejection + named statute) require concrete reversal evidence to fade. None exists.",
-      "final_reasoning": "White House rejected the offer in March citing § 209; no path to YES exists by the May 22 close. Edge ~0 — skip."
+      "crowd_signal": "Market sits at 1.99% YES with 55 bettors and 9.4k lifetime volume — strong consensus NO; vol24h=1 means the price is settled.",
+      "bias_check": "Could the resolver interpret 'pay' loosely (e.g., a Musk PAC ad campaign or a charitable bonus)? Creator is Zvi Mowshowitz, who tends to resolve strictly on the literal question. No reports of any indirect Musk payment exist either.",
+      "final_reasoning": "Musk's offer was rejected, shutdown already ended via congressional appropriation, no payments occurred — market correctly near zero; 1pp NO edge is below 4% floor and well below noise on a thin-liquidity (vol24h=1) market."
     },
-    "sources_used": 10,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "EDGE_ZERO: p_model 2% matches p_market 2% within noise. White House rejected Musk's offer on March 28 2026; 18 U.S.C. § 209 blocks the mechanism; no operational pathway to YES before the May 22 close."
+    "skip_reason": "EDGE_TOO_THIN: 1pp NO edge below 4% floor; market correctly priced near terminal NO with 8 days to close and shutdown already resolved without Musk payment."
   }
 ]

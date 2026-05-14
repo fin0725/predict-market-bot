@@ -1,40 +1,5 @@
 [
   {
-    "id": "OU2hqNZPu0",
-    "creatorId": "byEds8x9SMYgX0BuPMufdcpbSIH2",
-    "creatorUsername": "predyx_markets",
-    "creatorName": "PREDYX",
-    "createdTime": 1774653329761,
-    "creatorAvatarUrl": "https://firebasestorage.googleapis.com/v0/b/mantic-markets.appspot.com/o/user-images%2Fpredyx_markets%2FlgLqS9CRSZ.png?alt=media&token=236c17f9-11e2-40bd-b23d-5115fe919354",
-    "closeTime": 1778914740000,
-    "question": "Trump visits China by May 15?",
-    "slug": "trump-visits-china-before-may-15",
-    "url": "https://manifold.markets/predyx_markets/trump-visits-china-before-may-15",
-    "pool": {
-      "NO": 9949.874371066526,
-      "YES": 100.50378152592324
-    },
-    "probability": 0.99,
-    "p": 0.49999999999999667,
-    "totalLiquidity": 1000,
-    "outcomeType": "BINARY",
-    "mechanism": "cpmm-1",
-    "volume": 127855.2476670978,
-    "volume24Hours": 13637.735452930528,
-    "isResolved": false,
-    "uniqueBettorCount": 320,
-    "lastUpdatedTime": 1778694746078,
-    "lastBetTime": 1778694746078,
-    "lastCommentTime": 1778682408749,
-    "days_to_close": 2.29,
-    "hours_to_close": 54.9,
-    "close_date": "2026-05-16 06:59 UTC",
-    "anomaly_flagged": true,
-    "anomaly_reasons": "extreme_prob=99.0%, vol_spike=127.9x",
-    "opportunity_score": 25386.4024,
-    "scan_time": "2026-05-14 00:05 UTC"
-  },
-  {
     "id": "hEZcA8l59I",
     "creatorId": "WKMODgdifofCHceoAN1evxBOJ6W2",
     "creatorUsername": "ZviMowshowitz",
@@ -61,12 +26,12 @@
     "lastUpdatedTime": 1778706491857,
     "lastBetTime": 1778706491857,
     "lastCommentTime": 1774353056557,
-    "days_to_close": 8.47,
-    "hours_to_close": 203.25,
+    "days_to_close": 8.28,
+    "hours_to_close": 198.83,
     "close_date": "2026-05-22 11:20 UTC",
     "anomaly_flagged": true,
     "anomaly_reasons": "extreme_prob=2.0%, vol_spike=9.4x",
-    "opportunity_score": 572.1638,
-    "scan_time": "2026-05-14 00:05 UTC"
+    "opportunity_score": 585.2932,
+    "scan_time": "2026-05-14 04:30 UTC"
   }
 ]
