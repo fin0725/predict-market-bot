@@ -2,65 +2,61 @@
   {
     "market_id": "OU2hqNZPu0",
     "question": "Trump visits China by May 15?",
-    "p_model": 0.99,
+    "p_model": 0.995,
     "p_market": 0.99,
-    "edge": 0.0,
+    "edge": 0.005,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Heads-of-state visits, once formally announced and underway, virtually always complete (>98%). Cancellation mid-trip requires medical emergency, coup, or sudden major-escalation event — none currently active for this trip.",
+      "base_rate": "State visits announced by both governments and tracked by major outlets resolve as announced ~98-99% of the time barring catastrophic disruption. Once the visiting head of state has physically landed, resolution probability approaches 1.",
       "key_evidence_for": [
-        "CNN live-blog dated 2026-05-13: 'Trump arrives in China for summit with Xi Jinping' — Trump physically landed in Beijing aboard Air Force One ~7:50pm local on May 13",
-        "Washington Post, NBC, ABC News, Euronews, Al Jazeera, USNews all confirm arrival on May 13",
-        "Chinese Foreign Ministry pre-confirmed the state visit dates May 12-15 at Xi's invitation",
-        "Wikipedia article '2026 state visit by Donald Trump to China' already documents the visit as in progress",
-        "Delegation accompanying him includes Musk (Tesla), Huang (Nvidia) — heavy CEO entourage confirms commitment",
-        "Welcome ceremony with 300 Chinese children and greeting by Vice President Han Zheng already occurred",
-        "Market close is 2026-05-16 06:59 UTC — well past the May 15 end of visit"
+        "Trump landed in Beijing aboard Air Force One ~7:50pm local on May 13, 2026 (CNN, CBS, ABC, WaPo, CNBC live coverage)",
+        "Chinese Foreign Ministry confirmed state visit dates May 12-15 in an official May 11 statement",
+        "Trump greeted by VP Han Zheng at airport; 300 children waving US/Chinese flags — formal arrival ceremony completed",
+        "Bilateral meetings with Xi scheduled Thursday May 14 and Friday May 15; state banquet and Temple of Heaven tour on agenda",
+        "Wikipedia 2026 state visit page documents the visit as in-progress",
+        "Major delegation in country: Musk, Cook, Huang, Rubio, Hegseth — physical presence on Chinese soil"
       ],
       "key_evidence_against": [
-        "No credible signal of trip abort — would need an extraordinary mid-visit cancellation",
-        "Theoretical resolution edge case if creator interprets 'visits China' to require some sub-step (e.g. specific city, specific meeting); 320 bettors at 99% suggests this is not the case"
+        "Market closes May 16 06:59 UTC; if 'by May 15' is read as 'arrival by end of May 15 UTC' rather than '...by close', there's a tiny ambiguity, but he landed May 13 so this is moot",
+        "Theoretical early-departure scenario (medical, security incident) before any formal meeting — extremely low base rate after landing"
       ],
-      "crowd_signal": "Market at 99% YES with 320 unique bettors, vol_spike 127.9x — heavy late-window inflow, all converging toward YES as arrival was confirmed. The pool skew (9950 NO / 100 YES in CPMM terms reflecting buyer-side YES pressure) is the standard pattern for a market priced near certainty after the event has effectively occurred.",
-      "bias_check": "Could the model be over-anchoring on news-of-the-day? Negligible risk here: arrival is a physical fact reported by 10+ independent top-tier outlets. The remaining ~1% uncertainty is creator-interpretation risk, not event risk. Failure-log lesson from 2026-04-22 (Virginia redistricting) explicitly says: when market is >80% and the price reflects post-event integration, DO NOT fade — and there is no fade opportunity here, the model agrees with the crowd.",
-      "final_reasoning": "Trump landed in Beijing today (May 13). Market correctly prices at 99% — no edge to either side; skip."
-    },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "EDGE_TOO_THIN: market correctly priced on a confirmed in-progress event (Trump arrived in Beijing 2026-05-13). p_model 0.99 ~= p_market 0.99; no actionable edge on either side and failure-log forbids fading liquid >80% political-event markets."
-  },
-  {
-    "market_id": "5zAE9ZAdnA",
-    "question": "Will the WTI Crude Oil Spot Price be above $100 on May 21, 2026?",
-    "p_model": 0.72,
-    "p_market": 0.77,
-    "edge": -0.05,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Short-window (<60d) commodity-strike markets with spot within 5% of the strike resolve YES roughly in line with the implied probability — but realized vs implied dispersion is large because day-to-day moves of 3-5% on geopolitical news are common during active conflict regimes.",
-      "key_evidence_for": [
-        "WTI spot trading ~$102/bbl on 2026-05-13 — already 2% above the $100 strike at start of the 8-day window",
-        "EIA May STEO forecasts Brent ~$106 for May/June (implies WTI ~$102-103) and assumes Strait of Hormuz remains effectively closed until late May",
-        "Strait of Hormuz handles ~17M bpd / ~20% of seaborne oil; current de-facto closure removes ~100M bbl/week from global supply per analyst consensus",
-        "Saudi Aramco CEO (May 11): oil market won't normalize until 2027 if Hormuz disruption persists",
-        "Q2 2026 global oil inventories projected to fall 8.5M b/d — bullish for spot pricing",
-        "Trailing 3-day rally of 7.6% shows momentum and persistent geopolitical risk premium intact"
-      ],
-      "key_evidence_against": [
-        "Trump-Xi summit on 2026-05-14/15 explicitly focused on Trump asking Xi to help reopen the Strait of Hormuz — a deal announcement could trigger a 5-10% same-day drop, pushing WTI below $100 within the resolution window",
-        "Wall Street already pricing in 'NACHO trade' (Trump-backs-down) per CNBC 2026-05-08 — implies non-trivial probability of geopolitical de-escalation",
-        "Spot buffer is only ~$2 above strike; one news-driven 2% down-move clears it",
-        "Iranian export shipments have stalled and could resume if any ceasefire emerges, releasing inventory pressure",
-        "Failure-log lesson 2026-05-01 (gas $4.30 strike): on short-window commodity strikes with model-vs-market gaps, the crowd is integrating supply/demand signal the model cannot enumerate"
-      ],
-      "crowd_signal": "Market at 77% YES with only 16 bettors and M$1373 cumulative volume — very thin liquidity. Vol_spike 0; no anomaly flag. The 77% is a reasonable read of (current spot above strike) discounted by (Trump-Xi summit binary catalyst this week). Low bettor count means the price could move significantly on minimal flow, but also that the consensus is not deeply researched.",
-      "bias_check": "Failure-log lesson is unambiguous: short-window (<60d) commodity strikes default to VERY_LOW + skip_trade UNLESS the model can name (a) a specific calendar catalyst AND (b) a concrete supply/demand mechanic. Both technically present here — but the catalyst (Trump-Xi summit) is BINARY in direction (could push price either way depending on Hormuz deal). When the named catalyst is direction-ambiguous, the lesson still applies: skip. Additionally the 5pp model-vs-market gap is below the 4% edge floor anyway.",
-      "final_reasoning": "Skip — short-window commodity strike with $2 spot-to-strike buffer and a binary direction-ambiguous Trump-Xi Hormuz catalyst occurring inside the resolution window. Edge below floor."
+      "crowd_signal": "Market at 99% YES, volume $127K, 320 bettors, 24h volume $13.6K — liquid market that has fully absorbed the May 11 MFA announcement and May 13 arrival news. Pricing is calibrated.",
+      "bias_check": "Anomaly flag (extreme_prob=99%, vol_spike=127.9x) is a structural marker of a near-resolution event, not mispricing. Failure log: liquid markets >80% on political/diplomatic events with concrete confirming evidence should not be faded — cap edge at ~5pp and require operational receipts the market hasn't seen (none exist here on the NO side).",
+      "final_reasoning": "Trump arrived in Beijing May 13; visit is mid-flight and resolution is essentially decided. Edge of 0.5pp is below the 4pp floor — skip."
     },
     "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "VERY_LOW_CONFIDENCE: short-window (<60d) commodity-strike market with thin $2 buffer to strike AND a binary direction-ambiguous geopolitical catalyst (Trump-Xi Hormuz summit May 14-15) inside the resolution window. Per failure-log 2026-05-01 lesson, defaulting to skip. Edge -5pp is also below the 4% edge floor on the YES side."
+    "skip_reason": "EDGE_TOO_THIN: market at 99%, p_model 99.5%, edge ~0.5pp on YES — well below the 4pp edge floor. Trump physically arrived in Beijing May 13, 2026; market is correctly pricing a near-certain resolution."
+  },
+  {
+    "market_id": "hEZcA8l59I",
+    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
+    "p_model": 0.02,
+    "p_market": 0.02,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Private-individual supplementation of federal employee salaries is essentially without precedent in modern US history. Base rate well under 1%.",
+      "key_evidence_for": [
+        "No public reporting that Musk has paid (or is about to pay) any TSA salary as of May 14, 2026",
+        "Federal law 18 U.S.C. § 209 prohibits federal employees from receiving outside compensation for their official duties — explicitly cited by the White House as the reason for rejection"
+      ],
+      "key_evidence_against": [
+        "Musk offered ~$250M to cover TSA salaries via X post (March 21, 2026)",
+        "White House formally rejected the offer on March 28, 2026 citing legal challenges tied to Musk's federal contracts (CBS, Fortune, The Hill, AA, BTimes, multiple other outlets)",
+        "Trump subsequently issued an executive order ordering TSA payment via other mechanisms, discarding Musk's offer (Colombia One reporting)",
+        "Northeastern University legal analysis confirms § 209 makes direct payment legally impractical",
+        "Shutdown reporting characterized 'partial shutdown likely to end soon' per White House officials — most likely the shutdown ended without Musk paying anything",
+        "Question closes May 22, 2026 — for YES to resolve, Musk would need to actually pay (not just offer) before the shutdown ends; both legal and political path is closed"
+      ],
+      "crowd_signal": "Market at 1.99% YES, $9.4K volume, 55 bettors, very low recent activity ($1 vol in 24h) — pricing has been stable at near-floor since the rejection was reported. Crowd has correctly absorbed the rejection and legal barrier.",
+      "bias_check": "Anomaly flag (extreme_prob=2.0%) here is the crowd correctly pricing an effectively-zero outcome, not a mispricing. Failure log: extreme-institutional-action questions where the operational pathway has been formally closed (here: explicit White House rejection + named statute) require concrete reversal evidence to fade. None exists.",
+      "final_reasoning": "White House rejected the offer in March citing § 209; no path to YES exists by the May 22 close. Edge ~0 — skip."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "EDGE_ZERO: p_model 2% matches p_market 2% within noise. White House rejected Musk's offer on March 28 2026; 18 U.S.C. § 209 blocks the mechanism; no operational pathway to YES before the May 22 close."
   }
 ]
