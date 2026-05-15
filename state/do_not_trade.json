@@ -1,11 +1,4 @@
 {
-  "8R52Cn0nAq": {
-    "reason": "Fight postponed past April 24 market close; market resolves N/A \u2014 identified in 2026-04-18T00:13 run but ignored by 12:32 run due to no persistence",
-    "skip_type": "structural",
-    "until": "2026-05-15T00:00:00+00:00",
-    "added_by": "manual_seed_2026-04-19",
-    "added_at": "2026-04-19T00:00:00+00:00"
-  },
   "ALFmyhPIJO": {
     "reason": "structural: self-referential / unresolvable meta market",
     "skip_type": "structural",
@@ -68,13 +61,6 @@
     "until": "2026-05-18T05:43:58.881000+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-12T12:15:58.785699+00:00"
-  },
-  "RE9uNLtn0u": {
-    "reason": "Subjective resolution criterion ('significant amounts'); thin market (9 bettors) \u2014 failure log mandates skip on unresolvable questions",
-    "skip_type": "structural",
-    "until": "2026-05-15T00:15:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-12T18:08:00.629449+00:00"
   },
   "n0SOsuUccS": {
     "reason": "AMBIGUOUS_RESOLUTION - 'come from Europe' interpretation depends on creator (geographic vs EBU-member); 2pp edge below floor.",

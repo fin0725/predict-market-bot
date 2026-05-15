@@ -39,16 +39,6 @@
     "entered_at": "2026-05-13T12:08:24.226564+00:00",
     "expires_at": ""
   },
-  "56cU0sptPS": {
-    "market_id": "56cU0sptPS",
-    "question": "Romania's Eurovision Song Contest 2026 entry disqualified or withdrawn?",
-    "side": "NO",
-    "entry_price": 0.0802454619388525,
-    "size": 55.05,
-    "p_model_at_entry": 0.04,
-    "entered_at": "2026-05-13T12:08:27.155070+00:00",
-    "expires_at": ""
-  },
   "guqE9SUcOs": {
     "market_id": "guqE9SUcOs",
     "question": "Will there be widespread gas rationing at the pump in Italy by noon May 21, 2026 (local time)?",
