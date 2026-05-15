@@ -2,62 +2,88 @@
   {
     "market_id": "CIZhypcz2p",
     "question": "Will the global tungsten APT price exceed $1,350/mtu by May 20, 2026?",
-    "p_model": 0.99,
+    "p_model": 0.97,
     "p_market": 0.958,
-    "edge": 0.032,
+    "edge": 0.012,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Tungsten APT (CIF Rotterdam, 88.5% WO3, the Metal Bulletin / Argus / Fastmarkets global benchmark named in the resolution criteria) broke $1,350/mtu in 2025 and has stayed there since. The threshold is not a forward bet — it is a price already realized many times over.",
+      "base_rate": "Question asks if APT spot price exceeds $1,350/mtu by a specific date 5 days away. Resolution per creator: 'highest reported price' from Metal Bulletin or Argus Metals around settlement. Western benchmarks have been sustained above $1,350 throughout Q1-Q2 2026 amid China's mining quota cuts and export controls.",
       "key_evidence_for": [
-        "Fastmarkets/SMM (May 7, 2026): CIF Rotterdam APT $3,050/mtu — 2.3x the $1,350 threshold.",
-        "PRNewswire/Mining Stock Education (May 2026): Rotterdam APT ~$3,185/mtu, up ~350% YTD, ~900% trailing 12 months.",
-        "SMM historical (Feb 20, 2026): CIF Rotterdam APT US$1,750-1,850/mtu — already through $1,350 three months before close.",
-        "USGS Mineral Commodity Summaries 2026 confirms China export quota cuts + military demand driving sustained price spike.",
-        "Market description itself says prices have already surged to $1,350/mtu in Europe — the threshold was set at a level already realized.",
-        "Resolution clause 'highest reported price around the settlement date' — even a 50% retracement would still settle far above $1,350."
+        "SMM data published May 7, 2026: APT CIF Rotterdam (principal Western benchmark) at $3,050/mtu — already 2.26x the $1,350 threshold",
+        "Tungsten supercycle thesis (Goldinvest, Fastmarkets, Discovery Alert) driven by China 2025 mining quota cuts and 2023 export controls",
+        "Resolution criterion uses 'highest reported price' across reputable sources — any single benchmark above $1,350 triggers YES, and CIF Rotterdam is structurally there",
+        "Western buyers holding elevated safety stocks post-export-control announcement — sustained price support through settlement"
       ],
       "key_evidence_against": [
-        "Northeast Asia/China-domestic APT around $611/mtu (businessanalytiq) — but the resolution names Metal Bulletin/Argus, which publish the global Rotterdam benchmark, not the Chinese domestic price.",
-        "Theoretical risk of a >60% price crash + creator picking the lowest of several published indices — both vanishingly unlikely in 5 days."
+        "Chinese domestic APT softened in early May (>$9,000/t single-session decline May 8) — could pressure spot if it spreads to Western benchmarks",
+        "Ambiguity over which benchmark counts as 'global' — Chinese FOB prices are reported much lower than CIF Rotterdam in some sources, opening a thin resolution-criterion attack",
+        "Market not at 99%+ suggests crowd carries some non-zero resolution-ambiguity discount"
       ],
-      "crowd_signal": "Market at 95.8% YES with 4.2x vol spike — crowd has correctly integrated the published Fastmarkets/Argus prints.",
-      "bias_check": "Anchor risk: with the underlying fact already realized, I'm pricing extreme confidence. Counter: the question explicitly names the Rotterdam benchmark publishers and the threshold is already exceeded by >2x. Tail risks (resolver picks NE Asia print, definitional dispute) are real but small; capping at 0.99 instead of 0.995 to leave room.",
-      "final_reasoning": "Rotterdam APT prints $3,050/mtu in May 2026 — more than 2x the $1,350 threshold and rising; near-certain YES, but edge vs 95.8% market is only ~3pp, likely below the execute-gate floor."
+      "crowd_signal": "Market at 95.8% on 7 bettors, 591 in 24h volume. Strong YES consensus reflecting actual price level being well above threshold; the residual 4% likely captures resolution-criterion ambiguity rather than fundamental price risk.",
+      "bias_check": "Anchoring risk on $3,050 Western benchmark — if creator interprets 'global' as Chinese FOB only, that could resolve differently. But the explicit citation of Metal Bulletin/Argus (Western reporters) makes that interpretation unlikely. Edge floor consideration: even with HIGH confidence, only ~1pp edge over market is far below 4% trading threshold — this is correctly priced and not actionable.",
+      "final_reasoning": "Western APT benchmark at $3,050/mtu — 2.26x the $1,350 threshold; near-certain YES but edge below action floor."
     },
-    "sources_used": 13,
+    "sources_used": 10,
     "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": null
   },
   {
-    "market_id": "8cglZP0EZ2",
-    "question": "Credible reporting confirms former Norwegian PM Thorbjørn Jagland attempted suicide following Epstein files revelation?",
-    "p_model": 0.22,
-    "p_market": 0.311,
-    "edge": 0.091,
+    "market_id": "8R52Cn0nAq",
+    "question": "Will Floyd Mayweather beat Mike Tyson?",
+    "p_model": 0.5,
+    "p_market": 0.784,
+    "edge": 0.284,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Exhibition boxing match between two retired legends. Original April 25/26, 2026 date came and went without the fight. Market closes May 24, 2026. Question resolves only if the fight actually occurs by close — otherwise N/A or ambiguous.",
+      "key_evidence_for": [
+        "Tyson reportedly sustained hand injury during preparation per Dan Rafael; fight 'definitely' not happening on original April 26 date",
+        "Worldboxingnews + BookmakersReview report fight 'canceled' / 'dropped' from current plans",
+        "Mayweather pivoted to a confirmed June 27 exhibition vs Mike Zambidis in Athens and a September 19 Pacquiao rematch at The Sphere — schedule signals he's moved on",
+        "No broadcaster, IRS lien on Mayweather, multiple lawsuits and breach-of-contract dispute behind the event per BET"
+      ],
+      "key_evidence_against": [
+        "Some reports float May 30, 2026 as a new postponed date — that would still be past the market's May 24 close",
+        "Mayweather, Tyson, and CSI Sports have not formally declared the bout cancelled in joint statement; door remains technically open"
+      ],
+      "crowd_signal": "Market at 78.4% YES with 39 bettors and 7.8x volume spike (anomaly-flagged). The high price suggests crowd is pricing 'IF the fight happens, Mayweather wins' rather than 'will the fight happen by May 24'. This is exactly the resolution-ambiguity pattern the failure log warns about.",
+      "bias_check": "Failure-log forks-and-spoons + OpenAI super-app lessons: questions whose resolution criterion is unclear (will fight happen by close? does N/A count? how does creator handle?) must be classified as unresolvable/ambiguous and skipped, regardless of how confident a directional read seems. Market was previously on do_not_trade list (expired today 2026-05-15) for exactly this reason. Structural skip — re-add via execute.py backstop.",
+      "final_reasoning": "Fight cancelled/postponed past close per multiple sources; market resolution ambiguous — structural skip."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Fight officially dropped from current plans per multiple boxing outlets (Worldboxingnews, BookmakersReview, BET); only proposed alternative date is May 30, which falls past the May 24 market close. Mayweather has pivoted to confirmed June 27 Zambidis bout and Sept 19 Pacquiao rematch. Resolution criterion unclear if fight does not occur by close — structural ambiguity per failure-log forks/spoons lesson; previously on do_not_trade list."
+  },
+  {
+    "market_id": "l2lZpE296E",
+    "question": "LIRR strike during morning rush hour Monday May 18?",
+    "p_model": 0.35,
+    "p_market": 0.407,
+    "edge": 0.057,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Story broke late Feb 2026 via iNyheter (right-wing Norwegian outlet); 3 months later, no Norwegian mainstream outlet, hospital, or government body has confirmed. Base rate that a single-source rumor flips into formally 'confirmed' status this late is low (typically <25%).",
+      "base_rate": "US transit-strike deadlines are averted at the eleventh hour in the strong majority of cases; the last LIRR strike was 1994 and lasted only 2 days. Base rate for a strike actually starting at a given deadline is ~30-40%; conditional probability it persists into a specific morning rush is further reduced by political/legal pressure.",
       "key_evidence_for": [
-        "Multiple international outlets (BBN Times, AA, TRT World, Cyprus Mail, EADaily, Republic World, LatestLY, Inshorts) have reported the suicide attempt as fact — depending on the resolver, this volume might qualify as 'consistent reporting from multiple reliable news outlets'.",
-        "iNyheter cited a 'rock-solid source' and lawyer Brosveet reportedly confirmed off-the-record before retracting — suggesting the underlying event may be true.",
-        "Norwegian Editors' Association media blackout deal is itself documented — confirms 'something' worth suppressing happened.",
-        "9 days until close: a single Norwegian mainstream outlet breaking the blackout or a leaked hospital record would flip resolution to YES."
+        "No deal as of May 15 evening; face-to-face talks Thursday ended without agreement (CBS, Newsday)",
+        "Five unions covering most LIRR workforce ready to walk Saturday May 16",
+        "Hochul publicly telling commuters to plan to WFH — a governor-level signal that walkout is plausible, not a guaranteed-aversion message",
+        "MTA already publishing detailed shuttle-bus contingency schedules (4:30-9 a.m. peak windows) — operational preparation, not bluff"
       ],
       "key_evidence_against": [
-        "Lawyer Anders Brosveet's on-record statement explicitly denies the suicide attempt — calls rumors 'incorrect', attributes hospitalization to stress.",
-        "Snopes (Feb 25 fact-check) treats the claim as a rumor, not a confirmed event.",
-        "All international 'reports' trace to one Norwegian source (iNyheter); they are downstream reproductions, not independent confirmations.",
-        "Norwegian Editors' Association coordinated to keep it OUT of mainstream press — meaning the established 'reliable' outlets specifically have NOT reported it as confirmed.",
-        "3 months of stasis since the original Feb 24 reports — no escalation, no Økokrim/hospital comment, no on-record family statement."
+        "Gap is small: MTA 4.5% (with work-rule concessions) vs union 5% in contract year 4 — 0.5pp, well within last-minute-deal range",
+        "Federal panel previously recommended 5% — gives both sides cover for compromise around that number",
+        "Hochul stated 'committed' to prevent strike; state has tools (back-to-work mediation, public pressure) and 1994 strike resolved in 2 days",
+        "Saturday strike + weekend without service = maximum political pressure for resolution before Monday rush"
       ],
-      "crowd_signal": "31% YES reflects exactly the ambiguity: not low enough to ignore the rumor volume, not high enough to treat as confirmed. Liquid 19-bettor market with M$2.6k volume — modest signal quality.",
-      "bias_check": "Failure-log pattern match: judgment-call resolutions (forks/spoons, OpenAI super-app, Virginia referendum) repeatedly burned the bot when it faded the crowd's reading of subjective criteria. 'Credible reporting confirms' depends entirely on the resolver's threshold for 'credible' + 'confirms' — I cannot reliably price the resolver's interpretation. Topic is also a sensitive subject where market mechanics may be unusual.",
-      "final_reasoning": "Lawyer denial + Norwegian media blackout + Snopes-as-rumor make NO the directionally right side, but resolution hinges on the judge's read of 'credible' vs the volume of derivative foreign coverage — exactly the judgment-call pattern the failure log says to skip."
+      "crowd_signal": "Market at 40.7% YES on extremely thin liquidity (4 unique bettors, 206 total volume, 206 in 24h). Anomaly-flagged for uncertainty near expiry. Thin market means price is barely informative — failure-log Atletico/Lakers lessons explicitly warn against 5pp edges on thin sports/event markets.",
+      "bias_check": "My 35% reflects (a) ~45-50% prob deadline passes with no deal × (b) ~70% conditional prob strike persists into Monday morning if it starts. Both terms are highly path-dependent over 3 days. Failure-log Yemen lesson: require date-stamped activation evidence or concrete operational receipts before pricing high on extreme-action markets. Here we have activation signals but also active diplomacy in motion — exactly the bias_check pattern that should drop confidence and skip.",
+      "final_reasoning": "Thin market, 3-day path-dependent labor outcome, 5.7pp edge below action threshold for high-variance single events — skip."
     },
-    "sources_used": 12,
+    "sources_used": 13,
     "skip_trade": true,
-    "skip_reason": "Judgment-dependent resolution ('credible reporting confirms'). Lawyer denied the attempt on record, Norwegian mainstream media has a coordinated blackout, Snopes treats it as rumor — but 8+ international outlets report it as fact citing the same iNyheter source. Whether that volume counts as 'consistent reporting from multiple reliable news outlets' is the resolver's judgment, not a verifiable fact. Failure log explicitly flags this pattern (forks/spoons, OpenAI super-app) as one to skip regardless of apparent edge."
+    "skip_reason": "Thin-liquidity market (4 bettors, 206 volume) on a single high-variance binary event over <3 days with active negotiations Hochul + federal panel recommendation are integrating in real-time. 5.7pp edge on NO is below the noise floor per failure-log Atletico/Lakers lessons; bias_check identifies active diplomacy pathway per Yemen lesson. Skip until clearer activation receipts."
   }
 ]
