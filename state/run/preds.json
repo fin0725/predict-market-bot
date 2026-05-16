@@ -1,32 +1,37 @@
 [
   {
-    "market_id": "CIZhypcz2p",
-    "question": "Will the global tungsten APT price exceed $1,350/mtu by May 20, 2026?",
-    "p_model": 0.97,
-    "p_market": 0.958,
-    "edge": 0.012,
-    "side": "YES",
-    "confidence": "HIGH",
+    "market_id": "l2lZpE296E",
+    "question": "LIRR strike during morning rush hour Monday May 18?",
+    "p_model": 0.38,
+    "p_market": 0.396,
+    "edge": 0.016,
+    "side": "NO",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Question asks if APT spot price exceeds $1,350/mtu by a specific date 5 days away. Resolution per creator: 'highest reported price' from Metal Bulletin or Argus Metals around settlement. Western benchmarks have been sustained above $1,350 throughout Q1-Q2 2026 amid China's mining quota cuts and export controls.",
+      "base_rate": "LIRR has had exactly one strike in the last 32 years (1994). The vast majority of US commuter-rail strike deadlines (Metro-North 2014, NJ Transit 2018, LIRR 2014) get last-minute deals or federal PEB intervention. Unconditional base rate for a major commuter-rail strike actually starting in any given negotiation cycle is ~15-20%; conditional on talks going to the wire, ~30-40%.",
       "key_evidence_for": [
-        "SMM data published May 7, 2026: APT CIF Rotterdam (principal Western benchmark) at $3,050/mtu — already 2.26x the $1,350 threshold",
-        "Tungsten supercycle thesis (Goldinvest, Fastmarkets, Discovery Alert) driven by China 2025 mining quota cuts and 2023 export controls",
-        "Resolution criterion uses 'highest reported price' across reputable sources — any single benchmark above $1,350 triggers YES, and CIF Rotterdam is structurally there",
-        "Western buyers holding elevated safety stocks post-export-control announcement — sustained price support through settlement"
+        "Strike deadline is 12:01 AM Sat May 16 ET; as of May 15 evening, no deal and MTA is publicly preparing for 'orderly shutdown'",
+        "Five unions (3,500 workers) jointly threatening — coordinated action is harder to walk back than a single-union threat",
+        "Union spokesperson on May 15: 'far from a deal'; unions have refused lump-sum compromises",
+        "If a strike starts Saturday, it would almost certainly persist through Monday morning rush — labor actions rarely resolve in 36-48h without congressional intervention",
+        "Karmactive (May 15) framed gap as ~1% wage spread with neither side blinking",
+        "MTA contingency plans (shuttle buses) being activated suggests they expect the strike to happen"
       ],
       "key_evidence_against": [
-        "Chinese domestic APT softened in early May (>$9,000/t single-session decline May 8) — could pressure spot if it spreads to Western benchmarks",
-        "Ambiguity over which benchmark counts as 'global' — Chinese FOB prices are reported much lower than CIF Rotterdam in some sources, opening a thin resolution-criterion attack",
-        "Market not at 99%+ suggests crowd carries some non-zero resolution-ambiguity discount"
+        "MTA Chair Lieber on May 13: 'close enough that we should be able to resolve this' — gap narrowed from 5% vs 3% to mid-3% vs upper-4%",
+        "$61M/day economic impact plus Memorial Day weekend politics creates intense settlement pressure on both sides",
+        "Gov. Hochul personally engaged: 'a strike would be terrible for everyone'",
+        "Historically Railway Labor Act gives wide latitude for last-minute PEB / cooling-off invocation, and the political ask is small (~1% of wage envelope)",
+        "Last LIRR strike (1994) is a strong anchor — the institutional preference for non-disruption has only strengthened since",
+        "Memorial Day weekend + Mets/Yankees series amplifies pressure for a Sunday emergency deal even if Saturday starts as a strike"
       ],
-      "crowd_signal": "Market at 95.8% on 7 bettors, 591 in 24h volume. Strong YES consensus reflecting actual price level being well above threshold; the residual 4% likely captures resolution-criterion ambiguity rather than fundamental price risk.",
-      "bias_check": "Anchoring risk on $3,050 Western benchmark — if creator interprets 'global' as Chinese FOB only, that could resolve differently. But the explicit citation of Metal Bulletin/Argus (Western reporters) makes that interpretation unlikely. Edge floor consideration: even with HIGH confidence, only ~1pp edge over market is far below 4% trading threshold — this is correctly priced and not actionable.",
-      "final_reasoning": "Western APT benchmark at $3,050/mtu — 2.26x the $1,350 threshold; near-certain YES but edge below action floor."
+      "crowd_signal": "Manifold market at 39.6% with only 7 unique bettors and M$245 volume — thin liquidity, but the price sits exactly where a base-rate-aware crowd would land: above the unconditional ~15-20% strike probability (reflecting how far talks went) but below 50% (reflecting historical settlement bias). The price is reasonable, not anomalous.",
+      "bias_check": "Risk of recency-bias overweighting the May 15 'orderly shutdown' headline. Failure log lesson 2026-05-01 (Powell/Yemen): when both pathways are credible and market is in 30-50% range, edge is almost always inside the noise floor. Also bias toward 'unprecedented event' narrative — but national rail freight 2022 went the same way (Congress intervened).",
+      "final_reasoning": "Market at 39.6% is well-calibrated for a coin-flip strike question with active last-minute negotiation; my 38% estimate gives only 1.6pp edge on NO, well below the 8pp floor for political/institutional action markets per the failure log. Skip on edge, not structural — re-research next cycle if it actually starts."
     },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": null
+    "sources_used": 18,
+    "skip_trade": true,
+    "skip_reason": "edge too small (1.6pp) on a 30-50% binary with credible pathways to both outcomes; below the 8pp floor learned from Yemen/Powell failures"
   },
   {
     "market_id": "8R52Cn0nAq",
@@ -37,53 +42,52 @@
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Exhibition boxing match between two retired legends. Original April 25/26, 2026 date came and went without the fight. Market closes May 24, 2026. Question resolves only if the fight actually occurs by close — otherwise N/A or ambiguous.",
+      "base_rate": "The fight has to occur for the YES side to be evaluable. With the original April 25 Congo date already missed and the market closing May 24, the relevant base rate is P(fight actually takes place before May 24, 2026) — currently very low given the lack of broadcaster, promotional rollout, and Tyson's reported hand injury.",
       "key_evidence_for": [
-        "Tyson reportedly sustained hand injury during preparation per Dan Rafael; fight 'definitely' not happening on original April 26 date",
-        "Worldboxingnews + BookmakersReview report fight 'canceled' / 'dropped' from current plans",
-        "Mayweather pivoted to a confirmed June 27 exhibition vs Mike Zambidis in Athens and a September 19 Pacquiao rematch at The Sphere — schedule signals he's moved on",
-        "No broadcaster, IRS lien on Mayweather, multiple lawsuits and breach-of-contract dispute behind the event per BET"
+        "Tyson advisor Amer Abdallah told Boxing News the contract is still in place and he believes the fight will happen",
+        "If it did happen, Mayweather is the heavy stylistic favorite (undefeated, technical boxer vs 59-year-old Tyson with declining health)"
       ],
       "key_evidence_against": [
-        "Some reports float May 30, 2026 as a new postponed date — that would still be past the market's May 24 close",
-        "Mayweather, Tyson, and CSI Sports have not formally declared the bout cancelled in joint statement; door remains technically open"
+        "Original April 25 Congo date already missed — fight has been postponed without rescheduling",
+        "BET (May 2026): 'serious doubt' — no broadcaster confirmed, no promotion, IRS $7.3M tax lien against Mayweather, multiple lawsuits, breach-of-contract dispute",
+        "Mayweather's confirmed next appearance: June 27 exhibition vs Mike Zambidis in Athens (post-resolution-date)",
+        "Mayweather signed for September rematch vs Pacquiao at the Sphere — that's the priority bout being built around",
+        "Tyson disclosed a hand injury that effectively signaled the fight was off",
+        "Market close date May 24, 2026 — only 8 days from now with zero promotional activity, venue confirmation, or broadcaster",
+        "Mayweather (8R52Cn0nAq) was already on the do_not_trade list until 2026-05-15 precisely because of this structural postponement"
       ],
-      "crowd_signal": "Market at 78.4% YES with 39 bettors and 7.8x volume spike (anomaly-flagged). The high price suggests crowd is pricing 'IF the fight happens, Mayweather wins' rather than 'will the fight happen by May 24'. This is exactly the resolution-ambiguity pattern the failure log warns about.",
-      "bias_check": "Failure-log forks-and-spoons + OpenAI super-app lessons: questions whose resolution criterion is unclear (will fight happen by close? does N/A count? how does creator handle?) must be classified as unresolvable/ambiguous and skipped, regardless of how confident a directional read seems. Market was previously on do_not_trade list (expired today 2026-05-15) for exactly this reason. Structural skip — re-add via execute.py backstop.",
-      "final_reasoning": "Fight cancelled/postponed past close per multiple sources; market resolution ambiguous — structural skip."
+      "crowd_signal": "Market at 78.4% with 39 bettors and only M$25 volume in last 24h — stale price reflecting the original 'if it happens, Mayweather wins' consensus from creation. Volume has dried up because the fight hasn't been rescheduled. Price is not actively integrating the cancellation signal.",
+      "bias_check": "This is the exact pattern from failure-log entry 2026-04-24 (forks vs spoons) and 2026-04-19 (Mayweather first-block) — a question whose truth value depends on an event happening that has structurally been postponed. Any directional bet is a bet on the resolver's interpretation, not on a research-able fact. The model can't say what 'beat' means if the fight doesn't occur (resolves N/A? NO by default?).",
+      "final_reasoning": "Structurally unresolvable for this resolution window — the fight is not on the schedule between now and May 24. Skip, and the execute.py structural backstop will re-add this to do_not_trade."
     },
-    "sources_used": 10,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Fight officially dropped from current plans per multiple boxing outlets (Worldboxingnews, BookmakersReview, BET); only proposed alternative date is May 30, which falls past the May 24 market close. Mayweather has pivoted to confirmed June 27 Zambidis bout and Sept 19 Pacquiao rematch. Resolution criterion unclear if fight does not occur by close — structural ambiguity per failure-log forks/spoons lesson; previously on do_not_trade list."
+    "skip_reason": "structural: fight postponed, no broadcaster, no rescheduled date, resolves N/A or ambiguous before market close May 24"
   },
   {
-    "market_id": "l2lZpE296E",
-    "question": "LIRR strike during morning rush hour Monday May 18?",
-    "p_model": 0.35,
-    "p_market": 0.407,
-    "edge": 0.057,
+    "market_id": "A59ct25ggS",
+    "question": "We sell >2x the boosts now that we add 5k liquidity to the AMM?",
+    "p_model": 0.5,
+    "p_market": 0.541,
+    "edge": 0.041,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "US transit-strike deadlines are averted at the eleventh hour in the strong majority of cases; the last LIRR strike was 1994 and lasted only 2 days. Base rate for a strike actually starting at a given deadline is ~30-40%; conditional probability it persists into a specific morning rush is further reduced by political/legal pressure.",
-      "key_evidence_for": [
-        "No deal as of May 15 evening; face-to-face talks Thursday ended without agreement (CBS, Newsday)",
-        "Five unions covering most LIRR workforce ready to walk Saturday May 16",
-        "Hochul publicly telling commuters to plan to WFH — a governor-level signal that walkout is plausible, not a guaranteed-aversion message",
-        "MTA already publishing detailed shuttle-bus contingency schedules (4:30-9 a.m. peak windows) — operational preparation, not bluff"
-      ],
+      "base_rate": "This is a Manifold platform-internal metaquestion about whether adding 5k AMM liquidity to boosted markets doubles boost sales — there is no public dataset on Manifold boost sales over time, and the resolution depends on creator-internal accounting visible only to platform staff.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Gap is small: MTA 4.5% (with work-rule concessions) vs union 5% in contract year 4 — 0.5pp, well within last-minute-deal range",
-        "Federal panel previously recommended 5% — gives both sides cover for compromise around that number",
-        "Hochul stated 'committed' to prevent strike; state has tools (back-to-work mediation, public pressure) and 1994 strike resolved in 2 days",
-        "Saturday strike + weekend without service = maximum political pressure for resolution before Monday rush"
+        "No external research sources exist — Manifold does not publish boost-sales analytics",
+        "Resolution criterion ambiguous: '>2x' over what baseline? 'Now that we add' over what window?",
+        "Creator (Ian Shea) is a Manifold internal user; this is platform-team telemetry, not researchable",
+        "Failure-log lesson 2026-04-24 (forks vs spoons): any question whose truth is not lookupable in a reputable external source must be classified unresolvable and skipped regardless of how elegant the prior",
+        "Anomaly flag (vol_spike=12.8x) suggests insider-information trading, not crowd wisdom — a model with zero insight is at a strict information disadvantage"
       ],
-      "crowd_signal": "Market at 40.7% YES on extremely thin liquidity (4 unique bettors, 206 total volume, 206 in 24h). Anomaly-flagged for uncertainty near expiry. Thin market means price is barely informative — failure-log Atletico/Lakers lessons explicitly warn against 5pp edges on thin sports/event markets.",
-      "bias_check": "My 35% reflects (a) ~45-50% prob deadline passes with no deal × (b) ~70% conditional prob strike persists into Monday morning if it starts. Both terms are highly path-dependent over 3 days. Failure-log Yemen lesson: require date-stamped activation evidence or concrete operational receipts before pricing high on extreme-action markets. Here we have activation signals but also active diplomacy in motion — exactly the bias_check pattern that should drop confidence and skip.",
-      "final_reasoning": "Thin market, 3-day path-dependent labor outcome, 5.7pp edge below action threshold for high-variance single events — skip."
+      "crowd_signal": "Market at 54.1% YES with 105 bettors, M$45k volume. 24h vol spike of 12.8x means someone with platform-internal data is moving the price — exactly the opposite of an exploitable mispricing for an external researcher.",
+      "bias_check": "Naive base-rate of '~50% means undifferentiated' would lead to either-side bets with no edge. The correct response is 'no signal, no trade'.",
+      "final_reasoning": "Manifold-internal metaquestion with no external resolution signal and adversarial information asymmetry; impossible to research, skip."
     },
-    "sources_used": 13,
+    "sources_used": 2,
     "skip_trade": true,
-    "skip_reason": "Thin-liquidity market (4 bettors, 206 volume) on a single high-variance binary event over <3 days with active negotiations Hochul + federal panel recommendation are integrating in real-time. 5.7pp edge on NO is below the noise floor per failure-log Atletico/Lakers lessons; bias_check identifies active diplomacy pathway per Yemen lesson. Skip until clearer activation receipts."
+    "skip_reason": "unresolvable: Manifold-internal metaquestion with no public dataset on boost sales; sources < 8 by structural necessity"
   }
 ]

@@ -89,5 +89,19 @@
     "until": "2026-05-17T09:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-14T06:11:07.956201+00:00"
+  },
+  "8R52Cn0nAq": {
+    "reason": "structural: fight postponed, no broadcaster, no rescheduled date, resolves N/A or ambiguous before market close May 24",
+    "skip_type": "structural",
+    "until": "2026-05-24T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-16T00:05:53.326445+00:00"
+  },
+  "A59ct25ggS": {
+    "reason": "unresolvable: Manifold-internal metaquestion with no public dataset on boost sales; sources < 8 by structural necessity",
+    "skip_type": "structural",
+    "until": "2026-05-19T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-16T00:05:54.109924+00:00"
   }
 }
