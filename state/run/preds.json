@@ -2,58 +2,62 @@
   {
     "market_id": "3rtPOzDg6Isk7lJfWPcz",
     "question": "Will Necrodominance be banned in Modern by 5/25/26?",
-    "p_model": 0.01,
-    "p_market": 0.00994681254424455,
-    "edge": 0.0,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.015,
+    "p_market": 0.0099,
+    "edge": 0.0051,
+    "side": "YES",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "MTG Banned & Restricted updates are scheduled, telegraphed events. Wizards commits to roughly one major banlist per year; the most recent big Modern update was June 2025, and the next is widely expected June or July 2026. Unscheduled emergency bans on a specific named card within a 9-day window have a sub-1% base rate.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Necrodominance does not appear on the current Modern banlist per Wizards' official Banned & Restricted page",
-        "Most recent B&R announcement was March 23, 2026 — Food Chain to Historic, no Modern actions",
-        "Wargamer's May 2026 banlist tracker expects the next MTG banlist June or July 2026, after the May 25 resolution date",
-        "No rumor or hint of Necrodominance-specific emergency action in 2026 banlist trackers"
+      "base_rate": "Wizards bans dominant, format-warping decks; Necrodominance has been legal in Modern since Modern Horizons 3 (mid-2024) without ban despite 2 years of monitoring. Base rate of a specific watch-listed card being banned in any single 6-day window is very low (~1-3%).",
+      "key_evidence_for": [
+        "May 18, 2026 is one of Wizards' announced 2026 ban windows and falls within the resolution window",
+        "Necrodominance remains competitively viable in Modern (Mono-Black, Dimir, Golgari variants)",
+        "mtgrocks listed a 'mono-black-necro' inevitable-ban speculation article in archives"
       ],
-      "crowd_signal": "Market sits at 1.0% YES with anomaly flag (vol_spike=11.3x), but 24h volume is only M$0.27 — the spike is noise off a near-zero base, not informed flow. Only 17 unique bettors over the market's entire lifetime.",
-      "bias_check": "The anomaly flag could mislead a model into reading inside information where none exists; checked Wizards' own announcements page plus two independent banlist trackers and found no scheduled or rumored action.",
-      "final_reasoning": "Market correctly prices ~1% — no scheduled B&R announcement falls inside the resolution window and no card-specific rumor exists; edge against the 1.0% market is essentially zero."
+      "key_evidence_against": [
+        "Multiple analyst previews of the May 18 announcement do not mention Necrodominance as a candidate (Amulet Titan is the Modern concern flagged)",
+        "Format dominance has waned — Necro has moved 'to the fringes' of Modern per recent meta coverage",
+        "Wizards has had 2 years to ban Necrodominance and has not, suggesting tolerance threshold is high",
+        "The May 18 window is widely predicted to be 'a quiet one' across all formats",
+        "Market created by Zvi Mowshowitz — domain expert in both forecasting and MTG — sitting at 0.99% YES is a strong calibration signal"
+      ],
+      "crowd_signal": "Manifold market at 0.99% YES with 17 bettors, including the expert creator. Anomaly flag is from the extreme low probability and historical volume spike on a stale (231h-to-close) market — not a real signal of new information. Crowd is confidently NO.",
+      "bias_check": "Risk of model anchoring on the existence of a ban announcement within the window and over-weighting it. Failure log lesson: niche-expert-author markets at extreme probabilities tend to integrate domain knowledge the model lacks (forks-vs-spoons trivia, MTG ban speculation).",
+      "final_reasoning": "Ban announcement May 18 falls in window but Necrodominance not on analyst shortlist; expert-created market at 0.99% is well-calibrated; ~0.5pp edge is below any reasonable trading threshold."
     },
-    "sources_used": 3,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge below 4% threshold — market correctly prices the near-zero base rate of an unscheduled emergency Modern ban in a 9-day window."
+    "skip_reason": "Edge too thin (~0.5pp) on niche expert-created market at extreme probability; failure log precedent (forks-vs-spoons, draft-prospect markets) shows these are well-calibrated by domain insiders."
   },
   {
     "market_id": "l2lZpE296E",
     "question": "LIRR strike during morning rush hour Monday May 18?",
-    "p_model": 0.60,
-    "p_market": 0.39680405323961265,
-    "edge": 0.20,
+    "p_model": 0.65,
+    "p_market": 0.6065,
+    "edge": 0.0435,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Recent comparable rail/transit strikes: 1994 LIRR ran ~2 days, 2005 NYC MTA ran ~3 days. Once a Railway Labor Act strike actually starts (60-day cooling-off already exhausted), median US passenger-rail strike duration is 2-3 days. Status-quo prior at hour ~6 of a labor strike with no talks scheduled is well above 50%.",
+      "base_rate": "Active rail strikes in the US have rarely resolved within 36 hours absent emergency intervention. The 1994 LIRR strike (the only modern precedent) lasted 2 days and was ended by Governor Cuomo imposing a settlement. Without comparable governor action, base rate for resolution-plus-restart-of-service in <60 hours is ~30-40%.",
       "key_evidence_for": [
-        "Strike officially began 12:01am Saturday May 16 after the 60-day cooling-off expired with no deal",
-        "Union spokesman Kevin Sexton: 'We're far apart at this point'; no follow-up talks scheduled as of Saturday morning",
-        "MTA Chairman Lieber framed unions as having 'always intended to walk out' — hardline rhetoric, not bridge-building",
-        "Trump administration's September mediation already failed; another federal intervention would have to spin up over a weekend",
-        "Year-4 wage gap (~$100M, 4.5% vs 5%) is small in percentage points but symbolic — neither side wants to be seen capitulating first",
-        "Gov. Hochul is publicly advising employers to plan for Monday work-from-home — NY authorities are not signaling expectation of quick resolution",
-        "Even if a deal is reached Sunday, operations-restoration (crew callbacks, equipment positioning) typically takes 6-12 hours"
+        "LIRR strike began 12:01 AM Saturday May 16; all service indefinitely suspended; 250,000-330,000 commuters impacted",
+        "Per latest reports negotiations stalled — MTA Chair Lieber said board 'cannot responsibly make a deal that implodes the budget'",
+        "Unions left the table at the deadline; Hochul publicly criticized the unions' wage demands as among highest in country, not signaling she would impose a settlement",
+        "Trump administration cut federal mediation short, reducing the standard escalation pathway",
+        "Even if Sunday-night deal reached, ramping engineers/signalmen/trainmen for Monday 6am rush is logistically tight",
+        "Only ~36 hours from now until Monday morning rush — narrow window for both negotiation AND operational restart"
       ],
       "key_evidence_against": [
-        "Year-4 disagreement is narrow (0.5 percentage points of pay) — bridgeable if either side blinks",
-        "Massive Monday commuter pressure: 300K riders, governor + mayor publicly pushing for a deal",
-        "First three years of the contract are already agreed — only the final year remains in dispute",
-        "Railway Labor Act allows Congress/White House to legislate workers back; weekend pressure can compress timelines"
+        "Wage gap is only ~1% (MTA mid-3% range, unions upper-4%) — a small economic distance to bridge",
+        "Political cost of a Monday-morning shutdown is enormous (300k+ commuters, NYC commercial impact)",
+        "1994 precedent: strike resolved within ~36 hours (Saturday→Sunday) via gubernatorial intervention",
+        "Both sides exchanged multiple proposals up to the deadline — not entrenched ideological dispute"
       ],
-      "crowd_signal": "Market at 39.7% YES with only M$1000 liquidity, 8 unique bettors, and M$246 24h volume. Last updated 06:37 UTC, roughly 2.5 hours after the strike began — likely under-integrated and noisy.",
-      "bias_check": "Status-quo bias could overweight 'strike continues' — strikes sometimes collapse faster than expected under weekend pressure. Counter: I am not extrapolating from a stale prior, I am reading concrete real-time signals (strike active, no talks scheduled, far-apart rhetoric, governor advising WFH). Holding confidence at LOW to respect single-event political variance flagged in earlier post-mortems.",
-      "final_reasoning": "Strike already active with no talks scheduled and 'far apart' rhetoric; with ~50h to Monday rush plus operations-restoration overhead, status-quo continuation is more likely than not — fair value ~60% vs market 40%."
+      "crowd_signal": "Manifold market at 60.6% YES with $693 volume in 24h and 10 bettors. Recently formed market (created Thursday); high volume relative to size suggests informed traders are pricing real-time news. Crowd lean: strike continues.",
+      "bias_check": "Risk: model cannot see late Saturday / Sunday negotiation developments before Monday rush. Failure log lessons applicable: (a) extreme-institutional-action / political-action markets near consensus are well-priced; (b) fast-moving events with real-time signal asymmetry favor the market. Counter: this is a near-binary question with a knowable mechanism (active strike continues OR doesn't), not a 'will politician X do extreme Y' question.",
+      "final_reasoning": "Active strike + stalled talks + no Hochul intervention signal lean YES, but ~4pp edge against a market that may already be integrating Sunday-night-deal probability is borderline; logged with LOW confidence to let the risk gate size it."
     },
-    "sources_used": 8,
+    "sources_used": 12,
     "skip_trade": false,
     "skip_reason": ""
   }

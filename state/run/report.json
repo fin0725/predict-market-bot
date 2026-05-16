@@ -1,7 +1,7 @@
 {
   "state": "COMPLETED",
-  "run_start": "2026-05-16T06:10:20.484951+00:00",
-  "run_finish": "2026-05-16T06:10:25.122529+00:00",
+  "run_start": "2026-05-16T12:18:45.597364+00:00",
+  "run_finish": "2026-05-16T12:18:46.792124+00:00",
   "schema_valid": true,
   "predictions_processed": 2,
   "postmortems": {
@@ -23,9 +23,5 @@
     "summary": "sent",
     "daily": "already_sent_today_or_failed"
   },
-  "commit_allowlist_enforced": true,
-  "scrub": {
-    "restored_files": [],
-    "untracked_files_ignored": []
-  }
+  "commit_allowlist_enforced": true
 }
