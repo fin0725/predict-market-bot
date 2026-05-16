@@ -1,93 +1,60 @@
 [
   {
-    "market_id": "l2lZpE296E",
-    "question": "LIRR strike during morning rush hour Monday May 18?",
-    "p_model": 0.38,
-    "p_market": 0.396,
-    "edge": 0.016,
+    "market_id": "3rtPOzDg6Isk7lJfWPcz",
+    "question": "Will Necrodominance be banned in Modern by 5/25/26?",
+    "p_model": 0.01,
+    "p_market": 0.00994681254424455,
+    "edge": 0.0,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "LIRR has had exactly one strike in the last 32 years (1994). The vast majority of US commuter-rail strike deadlines (Metro-North 2014, NJ Transit 2018, LIRR 2014) get last-minute deals or federal PEB intervention. Unconditional base rate for a major commuter-rail strike actually starting in any given negotiation cycle is ~15-20%; conditional on talks going to the wire, ~30-40%.",
-      "key_evidence_for": [
-        "Strike deadline is 12:01 AM Sat May 16 ET; as of May 15 evening, no deal and MTA is publicly preparing for 'orderly shutdown'",
-        "Five unions (3,500 workers) jointly threatening — coordinated action is harder to walk back than a single-union threat",
-        "Union spokesperson on May 15: 'far from a deal'; unions have refused lump-sum compromises",
-        "If a strike starts Saturday, it would almost certainly persist through Monday morning rush — labor actions rarely resolve in 36-48h without congressional intervention",
-        "Karmactive (May 15) framed gap as ~1% wage spread with neither side blinking",
-        "MTA contingency plans (shuttle buses) being activated suggests they expect the strike to happen"
-      ],
-      "key_evidence_against": [
-        "MTA Chair Lieber on May 13: 'close enough that we should be able to resolve this' — gap narrowed from 5% vs 3% to mid-3% vs upper-4%",
-        "$61M/day economic impact plus Memorial Day weekend politics creates intense settlement pressure on both sides",
-        "Gov. Hochul personally engaged: 'a strike would be terrible for everyone'",
-        "Historically Railway Labor Act gives wide latitude for last-minute PEB / cooling-off invocation, and the political ask is small (~1% of wage envelope)",
-        "Last LIRR strike (1994) is a strong anchor — the institutional preference for non-disruption has only strengthened since",
-        "Memorial Day weekend + Mets/Yankees series amplifies pressure for a Sunday emergency deal even if Saturday starts as a strike"
-      ],
-      "crowd_signal": "Manifold market at 39.6% with only 7 unique bettors and M$245 volume — thin liquidity, but the price sits exactly where a base-rate-aware crowd would land: above the unconditional ~15-20% strike probability (reflecting how far talks went) but below 50% (reflecting historical settlement bias). The price is reasonable, not anomalous.",
-      "bias_check": "Risk of recency-bias overweighting the May 15 'orderly shutdown' headline. Failure log lesson 2026-05-01 (Powell/Yemen): when both pathways are credible and market is in 30-50% range, edge is almost always inside the noise floor. Also bias toward 'unprecedented event' narrative — but national rail freight 2022 went the same way (Congress intervened).",
-      "final_reasoning": "Market at 39.6% is well-calibrated for a coin-flip strike question with active last-minute negotiation; my 38% estimate gives only 1.6pp edge on NO, well below the 8pp floor for political/institutional action markets per the failure log. Skip on edge, not structural — re-research next cycle if it actually starts."
-    },
-    "sources_used": 18,
-    "skip_trade": true,
-    "skip_reason": "edge too small (1.6pp) on a 30-50% binary with credible pathways to both outcomes; below the 8pp floor learned from Yemen/Powell failures"
-  },
-  {
-    "market_id": "8R52Cn0nAq",
-    "question": "Will Floyd Mayweather beat Mike Tyson?",
-    "p_model": 0.5,
-    "p_market": 0.784,
-    "edge": 0.284,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "The fight has to occur for the YES side to be evaluable. With the original April 25 Congo date already missed and the market closing May 24, the relevant base rate is P(fight actually takes place before May 24, 2026) — currently very low given the lack of broadcaster, promotional rollout, and Tyson's reported hand injury.",
-      "key_evidence_for": [
-        "Tyson advisor Amer Abdallah told Boxing News the contract is still in place and he believes the fight will happen",
-        "If it did happen, Mayweather is the heavy stylistic favorite (undefeated, technical boxer vs 59-year-old Tyson with declining health)"
-      ],
-      "key_evidence_against": [
-        "Original April 25 Congo date already missed — fight has been postponed without rescheduling",
-        "BET (May 2026): 'serious doubt' — no broadcaster confirmed, no promotion, IRS $7.3M tax lien against Mayweather, multiple lawsuits, breach-of-contract dispute",
-        "Mayweather's confirmed next appearance: June 27 exhibition vs Mike Zambidis in Athens (post-resolution-date)",
-        "Mayweather signed for September rematch vs Pacquiao at the Sphere — that's the priority bout being built around",
-        "Tyson disclosed a hand injury that effectively signaled the fight was off",
-        "Market close date May 24, 2026 — only 8 days from now with zero promotional activity, venue confirmation, or broadcaster",
-        "Mayweather (8R52Cn0nAq) was already on the do_not_trade list until 2026-05-15 precisely because of this structural postponement"
-      ],
-      "crowd_signal": "Market at 78.4% with 39 bettors and only M$25 volume in last 24h — stale price reflecting the original 'if it happens, Mayweather wins' consensus from creation. Volume has dried up because the fight hasn't been rescheduled. Price is not actively integrating the cancellation signal.",
-      "bias_check": "This is the exact pattern from failure-log entry 2026-04-24 (forks vs spoons) and 2026-04-19 (Mayweather first-block) — a question whose truth value depends on an event happening that has structurally been postponed. Any directional bet is a bet on the resolver's interpretation, not on a research-able fact. The model can't say what 'beat' means if the fight doesn't occur (resolves N/A? NO by default?).",
-      "final_reasoning": "Structurally unresolvable for this resolution window — the fight is not on the schedule between now and May 24. Skip, and the execute.py structural backstop will re-add this to do_not_trade."
-    },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "structural: fight postponed, no broadcaster, no rescheduled date, resolves N/A or ambiguous before market close May 24"
-  },
-  {
-    "market_id": "A59ct25ggS",
-    "question": "We sell >2x the boosts now that we add 5k liquidity to the AMM?",
-    "p_model": 0.5,
-    "p_market": 0.541,
-    "edge": 0.041,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "This is a Manifold platform-internal metaquestion about whether adding 5k AMM liquidity to boosted markets doubles boost sales — there is no public dataset on Manifold boost sales over time, and the resolution depends on creator-internal accounting visible only to platform staff.",
+      "base_rate": "MTG Banned & Restricted updates are scheduled, telegraphed events. Wizards commits to roughly one major banlist per year; the most recent big Modern update was June 2025, and the next is widely expected June or July 2026. Unscheduled emergency bans on a specific named card within a 9-day window have a sub-1% base rate.",
       "key_evidence_for": [],
       "key_evidence_against": [
-        "No external research sources exist — Manifold does not publish boost-sales analytics",
-        "Resolution criterion ambiguous: '>2x' over what baseline? 'Now that we add' over what window?",
-        "Creator (Ian Shea) is a Manifold internal user; this is platform-team telemetry, not researchable",
-        "Failure-log lesson 2026-04-24 (forks vs spoons): any question whose truth is not lookupable in a reputable external source must be classified unresolvable and skipped regardless of how elegant the prior",
-        "Anomaly flag (vol_spike=12.8x) suggests insider-information trading, not crowd wisdom — a model with zero insight is at a strict information disadvantage"
+        "Necrodominance does not appear on the current Modern banlist per Wizards' official Banned & Restricted page",
+        "Most recent B&R announcement was March 23, 2026 — Food Chain to Historic, no Modern actions",
+        "Wargamer's May 2026 banlist tracker expects the next MTG banlist June or July 2026, after the May 25 resolution date",
+        "No rumor or hint of Necrodominance-specific emergency action in 2026 banlist trackers"
       ],
-      "crowd_signal": "Market at 54.1% YES with 105 bettors, M$45k volume. 24h vol spike of 12.8x means someone with platform-internal data is moving the price — exactly the opposite of an exploitable mispricing for an external researcher.",
-      "bias_check": "Naive base-rate of '~50% means undifferentiated' would lead to either-side bets with no edge. The correct response is 'no signal, no trade'.",
-      "final_reasoning": "Manifold-internal metaquestion with no external resolution signal and adversarial information asymmetry; impossible to research, skip."
+      "crowd_signal": "Market sits at 1.0% YES with anomaly flag (vol_spike=11.3x), but 24h volume is only M$0.27 — the spike is noise off a near-zero base, not informed flow. Only 17 unique bettors over the market's entire lifetime.",
+      "bias_check": "The anomaly flag could mislead a model into reading inside information where none exists; checked Wizards' own announcements page plus two independent banlist trackers and found no scheduled or rumored action.",
+      "final_reasoning": "Market correctly prices ~1% — no scheduled B&R announcement falls inside the resolution window and no card-specific rumor exists; edge against the 1.0% market is essentially zero."
     },
-    "sources_used": 2,
+    "sources_used": 3,
     "skip_trade": true,
-    "skip_reason": "unresolvable: Manifold-internal metaquestion with no public dataset on boost sales; sources < 8 by structural necessity"
+    "skip_reason": "Edge below 4% threshold — market correctly prices the near-zero base rate of an unscheduled emergency Modern ban in a 9-day window."
+  },
+  {
+    "market_id": "l2lZpE296E",
+    "question": "LIRR strike during morning rush hour Monday May 18?",
+    "p_model": 0.60,
+    "p_market": 0.39680405323961265,
+    "edge": 0.20,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Recent comparable rail/transit strikes: 1994 LIRR ran ~2 days, 2005 NYC MTA ran ~3 days. Once a Railway Labor Act strike actually starts (60-day cooling-off already exhausted), median US passenger-rail strike duration is 2-3 days. Status-quo prior at hour ~6 of a labor strike with no talks scheduled is well above 50%.",
+      "key_evidence_for": [
+        "Strike officially began 12:01am Saturday May 16 after the 60-day cooling-off expired with no deal",
+        "Union spokesman Kevin Sexton: 'We're far apart at this point'; no follow-up talks scheduled as of Saturday morning",
+        "MTA Chairman Lieber framed unions as having 'always intended to walk out' — hardline rhetoric, not bridge-building",
+        "Trump administration's September mediation already failed; another federal intervention would have to spin up over a weekend",
+        "Year-4 wage gap (~$100M, 4.5% vs 5%) is small in percentage points but symbolic — neither side wants to be seen capitulating first",
+        "Gov. Hochul is publicly advising employers to plan for Monday work-from-home — NY authorities are not signaling expectation of quick resolution",
+        "Even if a deal is reached Sunday, operations-restoration (crew callbacks, equipment positioning) typically takes 6-12 hours"
+      ],
+      "key_evidence_against": [
+        "Year-4 disagreement is narrow (0.5 percentage points of pay) — bridgeable if either side blinks",
+        "Massive Monday commuter pressure: 300K riders, governor + mayor publicly pushing for a deal",
+        "First three years of the contract are already agreed — only the final year remains in dispute",
+        "Railway Labor Act allows Congress/White House to legislate workers back; weekend pressure can compress timelines"
+      ],
+      "crowd_signal": "Market at 39.7% YES with only M$1000 liquidity, 8 unique bettors, and M$246 24h volume. Last updated 06:37 UTC, roughly 2.5 hours after the strike began — likely under-integrated and noisy.",
+      "bias_check": "Status-quo bias could overweight 'strike continues' — strikes sometimes collapse faster than expected under weekend pressure. Counter: I am not extrapolating from a stale prior, I am reading concrete real-time signals (strike active, no talks scheduled, far-apart rhetoric, governor advising WFH). Holding confidence at LOW to respect single-event political variance flagged in earlier post-mortems.",
+      "final_reasoning": "Strike already active with no talks scheduled and 'far apart' rhetoric; with ~50h to Monday rush plus operations-restoration overhead, status-quo continuation is more likely than not — fair value ~60% vs market 40%."
+    },
+    "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
