@@ -55,13 +55,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-12T12:15:58.785699+00:00"
   },
-  "n0SOsuUccS": {
-    "reason": "AMBIGUOUS_RESOLUTION - 'come from Europe' interpretation depends on creator (geographic vs EBU-member); 2pp edge below floor.",
-    "skip_type": "structural",
-    "until": "2026-05-17T00:00:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-13T00:16:37.698857+00:00"
-  },
   "5zAE9ZAdnA": {
     "reason": "VERY_LOW_CONFIDENCE: short-window (<60d) commodity-strike market with thin $2 buffer to strike AND a binary direction-ambiguous geopolitical catalyst (Trump-Xi Hormuz summit May 14-15) inside the resolution window. Per failure-log 2026-05-01 lesson, defaulting to skip. Edge -5pp is also below the 4% edge floor on the YES side.",
     "skip_type": "structural",
@@ -89,5 +82,12 @@
     "until": "2026-05-19T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-16T00:05:54.109924+00:00"
+  },
+  "8cglZP0EZ2": {
+    "reason": "Unresolvable conspiracy-framing market about living person; no authoritative source can adjudicate 'credible reporting'; structural skip",
+    "skip_type": "structural",
+    "until": "2026-05-24T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-17T00:13:21.149167+00:00"
   }
 }
