@@ -89,5 +89,12 @@
     "until": "2026-05-24T22:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-17T00:13:21.149167+00:00"
+  },
+  "PZNqZqh2U2": {
+    "reason": "Self-referential / unresolvable; sources < 8; VERY_LOW confidence",
+    "skip_type": "structural",
+    "until": "2026-05-24T16:16:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-17T06:12:38.151835+00:00"
   }
 }

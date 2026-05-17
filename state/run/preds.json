@@ -2,229 +2,145 @@
   {
     "market_id": "hEZcA8l59I",
     "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.02,
+    "p_model": 0.015,
     "p_market": 0.0227,
-    "edge": 0.0027,
+    "edge": 0.0077,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Private individuals paying federal salaries is essentially unprecedented; legal barriers (Office of Government Ethics anti-deficiency rules) and Musk's existing government contracts create conflict-of-interest exposure",
+      "base_rate": "Private billionaires directly paying federal employee salaries during shutdowns has never happened (base rate near 0%). 18 U.S.C. § 209 prohibits federal employees from receiving outside-government compensation.",
       "key_evidence_for": [
-        "White House publicly rejected Musk's offer per CBS News",
-        "US Office of Government Ethics legally bars outside individuals from paying government employees directly",
-        "No mechanism exists to route private funds to TSA payroll",
-        "Market priced at 2.27% reflects this consensus"
+        "If shutdown were ongoing and a workaround were found, Musk did publicly offer to pay via X post"
       ],
       "key_evidence_against": [
-        "Musk has resources to attempt creative workarounds",
-        "Shutdown pressure could create political opening if extended"
+        "White House formally REJECTED Musk's offer in March 2026, citing legal challenges from his federal contractor status",
+        "The DHS shutdown ENDED April 30, 2026 — Trump signed funding bill, TSA now funded through Sept 30",
+        "Resolution requires Musk to pay 50%+ of salary for 25%+ of TSA agents for 7+ days — never operationalized",
+        "Legal pathway (donate to DHS, which then chooses to pay TSA) requires DHS cooperation it never gave"
       ],
-      "crowd_signal": "Market at 2.27% YES with 56 bettors and 9.4x volume spike — strong NO consensus already priced",
-      "bias_check": "Edge between model (2%) and market (2.27%) is sub-1pp, well below 4pp floor; no actionable mispricing",
-      "final_reasoning": "WH rejected offer + legal barriers + market already at 2.3% leaves no actionable edge; skip"
+      "crowd_signal": "Market at 2.27% with 56 bettors and M$9.4k volume reflects strong consensus this won't happen",
+      "bias_check": "I anchored on the fact that the structural blockers (legal rejection + shutdown ending) make this essentially settled. Edge is too small (<1pp) to justify a NO bet at the floor.",
+      "final_reasoning": "DHS shutdown ended April 30 and WH already rejected Musk's offer on legal grounds — market correctly priced near floor; edge below noise."
     },
-    "sources_used": 10,
+    "sources_used": 15,
     "skip_trade": true,
-    "skip_reason": "Edge 0.3pp well below 4pp floor; market correctly prices the legal/political block"
+    "skip_reason": "Market already correctly priced near floor (2.27%); edge ~1pp below execute floor"
   },
   {
     "market_id": "ggEt9PzyhU",
     "question": "Will GPT-image-2's LMArena score drop meaningfully, 1 month after release?",
-    "p_model": 0.5,
+    "p_model": 0.98,
     "p_market": 0.9788,
-    "edge": 0.0,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "edge": 0.0012,
+    "side": "YES",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Frontier image models historically slip modest amounts (~20-50 Elo) after debut as matchups stabilize, but GPT-image-2 launched with a record +242 lead so even a 100-point drop leaves it #1",
+      "base_rate": "Launch-day Elo scores for new models on LMArena are routinely inflated by early-adopter selection bias and small sample sizes, typically drifting toward more representative levels within 2-4 weeks as vote count expands.",
       "key_evidence_for": [
-        "Released April 21, 2026 with Elo 1512 and +242 lead over Nano-banana-2",
-        "Initial post-launch ratings often regress as more matchups accumulate"
+        "Resolution threshold is below 1490 Elo (22-point drop from baseline 1512)",
+        "Current LMArena score for GPT-image-2 (medium) is 1393±7 — already 119 points below baseline, well below the 1490 threshold",
+        "May 5, 2026 leaderboard update specifically recalibrated to broader user base, driving the drop",
+        "Market resolution date (May 21) is just 4 days away — barely any time for score to rebound past 1490"
       ],
       "key_evidence_against": [
-        "Resolution criterion 'meaningfully' is creator-judgment-driven and undefined",
-        "Market at 97.9% suggests insiders already see a confirmed drop or strict resolution",
-        "Could not verify live LMArena Elo within research window"
+        "Score is still marked 'Preliminary' — possible methodology change could affect resolution interpretation",
+        "Creator could rule the May 5 recalibration counts as a different metric than the original 1512 baseline"
       ],
-      "crowd_signal": "97.9% YES with 24 bettors and 6.7x volume spike — strong conviction the drop has occurred or is mechanically locked in",
-      "bias_check": "Lesson 2026-05-01 (OpenAI super-app): when market price is extreme AND resolution criterion is strict/fuzzy AND I can't verify first-party data, the crowd is reading the criterion correctly. Defer.",
-      "final_reasoning": "Resolution-ambiguity + 97.9% market leaves <2.2pp NO room; cannot verify Elo movement; skip per super-app lesson"
+      "crowd_signal": "Market at 97.9% with vol_spike 6.7x — bettors have already absorbed the score drop and priced near ceiling",
+      "bias_check": "My confident YES matches the market — there is no meaningful edge to capture even though the prediction itself is very likely correct.",
+      "final_reasoning": "Score already at 1393, far below 1490 threshold; resolution YES essentially locked in — but market at 97.9% leaves only 0.1pp edge, far below floor."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Resolution criterion 'meaningfully' is creator-judgment-driven; market at 97.9% leaves <2.2pp room; cannot verify live LMArena Elo"
-  },
-  {
-    "market_id": "PUNEEIhELR",
-    "question": "Will Embroidery win the G1 Victoria Mile at Tokyo?",
-    "p_model": 0.35,
-    "p_market": 0.4695,
-    "edge": 0.1195,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "In the last 10 Victoria Mile runnings, only 3 of 10 favorites won outright; 4 winners came from double-digit-odds outsiders — historical favorite-win rate ~30%",
-      "key_evidence_for": [
-        "Embroidery is the public favorite (2x G1 winner, won Hanshin Himba Stakes G2T in April)",
-        "Natural speed suits the 1600m flat course at Tokyo"
-      ],
-      "key_evidence_against": [
-        "Victoria Mile has historically been chalk-poor (favorites only ~30% strike rate)",
-        "Strong rivals Kamunyak and Queen's Walk also in field",
-        "Race within 6.5 hours — single high-variance sports event",
-        "Only 6 bettors on Manifold — thin liquidity, market unreliable"
-      ],
-      "crowd_signal": "47% YES with only 6 bettors and uncertain_near_expiry anomaly — market is essentially noise",
-      "bias_check": "Lesson 2026-04-25 (Lakers): single-game/single-race sports markets with thin liquidity have outcome variance dominating any model edge; skip rule applies",
-      "final_reasoning": "Sports event with extreme outcome variance, 6-bettor market, no specialized handicapping advantage — skip"
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Single high-variance race in 6h, only 6 bettors (thin liquidity), no specialized handicapping edge — per Lakers lesson"
-  },
-  {
-    "market_id": "l2lZpE296E",
-    "question": "LIRR strike during morning rush hour Monday May 18?",
-    "p_model": 0.88,
-    "p_market": 0.7701,
-    "edge": 0.1099,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "NYC-area commuter rail strikes once started historically last 3-7+ days; the 1994 LIRR strike (last prior) lasted 3 days; major union strikes rarely resolve within 36h once 'far apart' rhetoric appears",
-      "key_evidence_for": [
-        "Strike active since 12:01 AM Saturday May 16",
-        "As of Sunday May 17, no new negotiations scheduled per unions",
-        "Unions describe gap as 'far apart' (5% vs 3% on year-4 wage)",
-        "Unions calling it 'open-ended strike'",
-        "MTA already deploying shuttle bus contingency for Monday 4:30am-9am rush = institutional expectation strike continues",
-        "Gov Hochul publicly urging Long Islanders to work from home Monday",
-        "First LIRR strike in 32 years (1994 lasted 3 days)"
-      ],
-      "key_evidence_against": [
-        "Hochul pushing both sides — possible weekend breakthrough",
-        "Subway Series weekend pressure adds public-relations heat",
-        "Theoretical Railway Labor Act emergency board / Congressional injunction (slow process, unlikely in 36h)"
-      ],
-      "crowd_signal": "Market at 77% YES with 15 bettors and 1100+ M$ 24h volume — solid conviction but not pricing the 'no Sunday talks' signal aggressively",
-      "bias_check": "Lesson 2026-05-02 (Yemen): avoid HIGH-confidence directional bets when de-escalation pathway is credible. Here Sunday talks are NOT scheduled, so the de-escalation pathway is actively blocked — but capping confidence at MEDIUM and p at 0.88 (not 0.95) to allow for unannounced backchannel.",
-      "final_reasoning": "Strike active, no Sunday talks, 'far apart' wage gap, MTA deploying Monday alternatives — 11pp YES edge above noise floor; bet YES MEDIUM"
-    },
-    "sources_used": 14,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "8cglZP0EZ2",
-    "question": "Credible reporting confirms former Norwegian PM Thorbjørn Jagland attempted suicide following Epstein files revelation?",
-    "p_model": 0.05,
-    "p_market": 0.3104,
-    "edge": 0.2604,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Specific 'credible reporting confirms suicide attempt by named former-PM' on a conspiracy-adjacent premise has near-zero base rate; questions tethered to 'Epstein files revelation' are typically unfalsifiable / creator-judgment driven",
-      "key_evidence_for": [
-        "No mainstream Norwegian or international reporting links Jagland to Epstein files",
-        "Jagland (b. 1950, former Council of Europe SG) has no known public connection to Epstein"
-      ],
-      "key_evidence_against": [
-        "Market at 31% YES suggests creator/community has an unobservable resolution path",
-        "Question structurally relies on conspiracy framing — 'credible reporting' is undefined",
-        "Cannot research without spreading defamatory speculation about a living person"
-      ],
-      "crowd_signal": "31% YES with 19 bettors and a year-old creation date — likely a meme/joke market with persistent ambiguity",
-      "bias_check": "Lesson 2026-04-24 (forks/spoons): joke or opinion-style questions without an authoritative source are unresolvable; default to VERY_LOW + skip_trade",
-      "final_reasoning": "Defamatory-conspiracy framing about a living person, no resolvable evidence path, creator-judgment resolution — structural skip, add to do_not_trade"
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Unresolvable conspiracy-framing market about living person; no authoritative source can adjudicate 'credible reporting'; structural skip"
+    "skip_reason": "Market correctly priced at ceiling (97.9%); edge ~0.1pp below execute floor"
   },
   {
     "market_id": "PZNqZqh2U2",
     "question": "Will this market get between 55-75 unique traders?",
-    "p_model": 0.3,
+    "p_model": 0.25,
     "p_market": 0.2401,
-    "edge": 0.0599,
+    "edge": 0.0099,
     "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Self-referential bettor-count markets are gameable — bet placement is the resolution variable, so the market reflects coordination rather than fundamentals",
+      "base_rate": "Self-referential trader-count markets have no external base rate; resolution depends on idiosyncratic Manifold user behavior over 7 days.",
       "key_evidence_for": [
-        "Currently at 20 bettors with 7 days to close — would need 35-55 more to land in range",
-        "Mochi (creator) has run similar markets historically"
+        "Currently 20 unique traders with 7.42 days to close",
+        "Self-referential markets often attract attention bumps as resolution approaches",
+        "Need ~35 more unique bettors to hit 55 — plausible if creator promotes"
       ],
       "key_evidence_against": [
-        "Outcome is endogenous to traders' actions — not an external event",
-        "Range markets (55-75) have small target windows even when count grows",
-        "Resolution depends on who joins/avoids; cannot model"
+        "No fundamentals or external news could move this market",
+        "Risk of overshoot above 75 if it goes viral, undershoot if it stays quiet",
+        "Unresolvable in any researchable sense — pure noise"
       ],
-      "crowd_signal": "24% YES, 20 bettors — likely under-priced if the market gets attention but inherently manipulable",
-      "bias_check": "Meta/self-referential markets are gameable and outside the bot's research framework; structural skip per general 'unresolvable by external evidence' lesson",
-      "final_reasoning": "Self-referential outcome is endogenous and gameable; no external evidence improves the model; skip and add to do_not_trade"
+      "crowd_signal": "Market at 24% with 20 bettors — narrow band makes both undershoot and overshoot plausible",
+      "bias_check": "I should not pretend to have edge on a question whose outcome depends on Manifold user whims over the next week. This is the kind of market the failure log warns about (forks-vs-spoons unresolvability).",
+      "final_reasoning": "Self-referential trader-count question is structurally unresolvable via research — no signal possible."
     },
-    "sources_used": 0,
+    "sources_used": 2,
     "skip_trade": true,
-    "skip_reason": "Self-referential meta-market — outcome depends on betting behavior not external events; structurally outside research framework"
+    "skip_reason": "Self-referential / unresolvable; sources < 8; VERY_LOW confidence"
+  },
+  {
+    "market_id": "PsqCA9pzyd",
+    "question": "Will large amounts of GTA VI-related time-off requests be reported within two weeks of release?",
+    "p_model": 0.025,
+    "p_market": 0.1939,
+    "edge": 0.1689,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Tier-1 news outlets reporting employer time-off spikes attributable to a specific game release requires the game to actually release. Without release, this category of news has 0% probability.",
+      "key_evidence_for": [
+        "Resolution window per market description: May 26 - June 9, 2026",
+        "GTA VI delay to November 19, 2026 was officially confirmed by Rockstar on November 6, 2025 — 6 months before this market closes",
+        "Resolution criteria requires 3+ Tier-1 outlets (AP, Reuters, Bloomberg, NYT, WSJ, BBC etc) with quantitative data or on-record employer statements",
+        "A commenter on the Manifold market itself already noted the release-date issue",
+        "Without a release, there is no triggering event for the kind of HR / absence-spike coverage the criteria demand",
+        "Market description explicitly states 'If criteria aren't met by the close date, the market resolves NO'"
+      ],
+      "key_evidence_against": [
+        "Tiny chance Rockstar announces a surprise early access (essentially zero given the magnitude of the delay)",
+        "Outside chance creator interprets 'release' generously (e.g. trailer release) — but resolution requires quantitative time-off data which wouldn't apply"
+      ],
+      "crowd_signal": "Market at 19.4% with only 11 bettors and 1 M$/24h volume — extremely thin liquidity, traders haven't repriced for the November delay",
+      "bias_check": "Failure log lesson on unresolvable trivia (forks/spoons) doesn't apply here — this question IS resolvable and the resolution mechanism (no release → NO) is mechanically clear. Risk: creator resolves N/A instead of NO, but description explicitly says NO if criteria not met. Thin liquidity is the main caveat.",
+      "final_reasoning": "GTA VI delayed to Nov 19, 2026 — no release in the May 26-June 9 window means resolution criteria cannot be met; market resolves NO mechanically."
+    },
+    "sources_used": 13,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "6ZZ5cpgcdZ",
     "question": "Will Starship Flight 12 Achieve All Flight Goals?",
-    "p_model": 0.25,
-    "p_market": 0.54,
-    "edge": 0.29,
+    "p_model": 0.22,
+    "p_market": 0.4985,
+    "edge": 0.2785,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Maiden flights of new Starship versions: V1 debut (April 2023) exploded short of orbit; V2 debut (January 2025) lost upper stage. 0-for-2 historical record on V-debuts hitting all stated goals",
+      "base_rate": "Maiden flights of major new launch vehicle variants achieving every published mission objective is rare (~20-30%); for Starship V2's early flights (7, 8, 9) multiple objectives failed and there was a pad explosion before flight 10.",
       "key_evidence_for": [
-        "First flight of V3 architecture (Booster 19 + Ship 39, Raptor 3 engines, new Launch Pad 2)",
-        "Goal list is extensive: booster boostback+landing burn, payload deploy (20 Starlink sims + 2 modified), Raptor relight in space, intentional heat-shield tile removal test, flap stress test, banking maneuver",
-        "V1 and V2 maiden flights both failed to achieve full goal set"
+        "Flights 10 and 11 (V2) were largely successful",
+        "SpaceX has accumulated 11 prior Starship flights of test data",
+        "Booster offshore landing target is easier than catch maneuver"
       ],
       "key_evidence_against": [
-        "Resolution criterion 'all flight goals' is creator-judgment-driven and undefined",
-        "SpaceX has set narrowly defined 'goals' on prior debuts that allowed partial success to be claimed",
-        "Only 5 bettors on Manifold — market price is essentially noise",
-        "$75B IPO incentive may bias public-goal definitions toward achievable subset"
+        "Flight 12 is the V3 maiden flight — brand new Booster 19 + Ship 39, new Raptor 3 engines, never-flown configuration",
+        "First launch from the new Second Pad at Starbase, also unproven",
+        "Mission has 8+ distinct strict objectives: launch/staging, booster soft splashdown offshore, deployment of 20+ Starlink simulators, two modified satellites scanning heat shield with imagery downlink, in-space Raptor relight, ablation measurement around intentionally-removed tile, structural stress test on rear flaps, dynamic banking maneuver, ship soft splashdown",
+        "All-or-nothing strict resolution: 'will resolve yes if all events happen as listed' — any single failure across 8 objectives fails the market",
+        "V2 first flights showed multiple objective failures (Flight 7 fiery debris, Flight 8 fiery debris, Flight 9 fell short) — V3 is an even bigger redesign",
+        "Multiplicative success math: even at 85% per-objective success, P(all 8) ≈ 27%; at 80% per-objective ≈ 17%"
       ],
-      "crowd_signal": "54% YES with only 5 bettors and 420 M$ volume — essentially a coin-flip-priced thin market, unreliable signal",
-      "bias_check": "Lessons 2026-04-25 + 2026-05-01: thin (≤11 bettor) markets + creator-judgment resolution + 29pp gap is a flashing red flag the crowd reads the criterion differently than the model. Defer.",
-      "final_reasoning": "5-bettor market, undefined 'all flight goals' resolution, high V-debut variance — large nominal edge but unreliable; skip"
+      "crowd_signal": "Market at 49.9% with only 7 bettors and M$500 volume — extremely thin liquidity, no Vegas-equivalent reference price, no clear consensus",
+      "bias_check": "Failure log warns about single-event high-variance markets (Lakers/Rockets, Arsenal/Atletico) with thin liquidity. Counter: edge here is 28pp not 5pp, and the strict ALL-objectives criterion structurally favors NO regardless of variance. I'm sizing this MEDIUM not HIGH because of the maiden-flight uncertainty and thin liquidity.",
+      "final_reasoning": "Maiden V3 flight with 8+ strict all-or-nothing objectives; even charitable per-objective success rates make full success ~20-25%, well below the 50% market."
     },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Only 5 bettors (extremely thin); 'all flight goals' is creator-judgment-driven; resolution ambiguity dominates the apparent 29pp edge"
-  },
-  {
-    "market_id": "P2g68ELAOU",
-    "question": "Situational Awareness LP Q1 13F holdings public by May 24?",
-    "p_model": 0.5,
-    "p_market": 0.6098,
-    "edge": 0.1098,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "13F-HR filings are due 45 days after quarter-end (May 15 for Q1). Situational Awareness LP has filed on or before deadline every quarter since inception (Q4 2024 → Q4 2025 all filed Feb 11, May 14, Aug 14, Nov 14, Feb 11)",
-      "key_evidence_for": [
-        "Fund has 4-quarter history of timely filings (always 1-3 days before deadline)",
-        "Standard practice for liquid hedge funds is filing within deadline week",
-        "7 calendar days remain before May 24 — plenty of margin"
-      ],
-      "key_evidence_against": [
-        "As of May 17, fund is already 2 days past historical pattern — anomalous behavior",
-        "Possible confidential treatment request for new positions (AI-power thesis fund may want to hide new concentrated bet)",
-        "If confidential treatment granted, public 13F could be delayed 6-12 months",
-        "Only 2 bettors on Manifold — market price unreliable",
-        "Cannot verify EDGAR filing status without authenticated SEC fetch"
-      ],
-      "crowd_signal": "61% YES with only 2 bettors and 150 M$ 24h volume — essentially one-trader-set price",
-      "bias_check": "Lesson 2026-05-01 (Trump-Powell): low-base-rate institutional questions where the crowd's price already integrates friction — here the friction is confidential-treatment risk. Don't fade a 61% market on 2-bettor liquidity.",
-      "final_reasoning": "Anomalous lateness suggests possible confidential treatment; 2-bettor market unreliable; cannot verify EDGAR; skip"
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Only 2 bettors (one-trader-set price); anomalous filing delay vs historical pattern; cannot verify SEC EDGAR confidentially; thin liquidity dominates"
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
