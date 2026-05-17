@@ -2,123 +2,93 @@
   {
     "market_id": "ggEt9PzyhU",
     "question": "Will GPT-image-2 's LMArena score drop meaningfully, 1 month after release?",
-    "p_model": 0.98,
+    "p_model": 0.97,
     "p_market": 0.99,
-    "edge": -0.01,
+    "edge": -0.02,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "New frontier model LMArena Elo scores almost always regress 50-150 points within 30 days of release as the prompt pool diversifies beyond cherry-picked launch examples (GPT-4o, Imagen 3, FLUX, Nano Banana Pro all exhibited this pattern).",
+      "base_rate": "Arena Elo scores from initial small-sample voting routinely regress 50-150 points as the user base expands. The May 5 changelog explicitly noted gpt-image-2 (medium) was re-weighted to reflect Arena's full user base.",
       "key_evidence_for": [
-        "Market resolution explicitly defined: score below 1490 Elo on May 21 in the text-to-image arena. Baseline at creation was 1512.",
-        "Market creator's own comment indicates score has already dropped to ~1398 (±8 Elo) — already 92 points below the 1490 threshold.",
-        "GPT Image 2 (high) currently leads Artificial Analysis Text to Image Arena at Elo 1338 across 9,753 comparisons — well below 1490.",
-        "Released April 21, 2026 with +242 Elo lead over Nano Banana Pro at launch; lead has compressed sharply as Nano Banana Pro and competitors closed the gap.",
-        "Only 4 days remain until May 21 resolution — no realistic scenario for score to jump >150 points to recover above 1490."
+        "Resolution threshold set by creator is < 1490 Elo on May 21 (vs initial 1512 = 22-point drop required)",
+        "Comment on the market itself reports the current score is 1398 ± 8 (114-point drop, ~13 sigma below threshold)",
+        "Arena's May 5 changelog confirms gpt-image-2 (medium) was recalibrated to broader user-base, which historically pulls peak scores down",
+        "Initial 1512 was set in the first 12 hours post-release on a small/biased sample — exactly the regime that regresses most",
+        "Creator replied 'woaw!' to the 1398 datapoint, implying surprise but no challenge to its validity"
       ],
       "key_evidence_against": [
-        "LMArena scores can be volatile and a sudden infrastructure or sampling change could shift Elo upward.",
-        "'Text-to-image arena leaderboard' source attribution could theoretically be ambiguous between LMArena.ai and Artificial Analysis."
+        "Single anonymous market commenter for the 1398 figure (not independently verified on arena.ai leaderboard page which is paywalled/JS-rendered)",
+        "Score could in theory rebound in the next 4 days if the model regains preference share"
       ],
-      "crowd_signal": "Market at 99% YES with extreme confidence; the crowd has clearly read the resolution criterion correctly and integrated the post-launch Elo drop.",
-      "bias_check": "Failure log explicitly warns against fading extreme markets (Virginia referendum, forks/spoons, Uar Bernard). Here I am NOT fading — model agrees with market direction. The question is whether there is profitable edge, and at 99% pricing there is essentially none for either side.",
-      "final_reasoning": "Market correctly priced at 99%; current Elo already ~174 points below the 1490 threshold with only 4 days to resolution. No actionable edge for YES or NO."
+      "crowd_signal": "Market at 99% with 26 bettors and vol_spike=7.5x on a thinly-traded micro-market. Anomaly flag warranted but the direction is correct.",
+      "bias_check": "Confirmation bias risk: I want the 1398 datapoint to be true. Mitigation: even ignoring the 1398 comment, prior on Elo regression for a freshly-launched leader is >85%. The 1490 threshold is only 22 points below 1512 — a very thin moat that small-sample regression alone would breach.",
+      "final_reasoning": "Score effectively already through the 1490 threshold; market at 99% leaves no exploitable edge — skip rather than overtrade a near-resolved question."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "No actionable edge — market at 0.99 already reflects the resolved-ish outcome; current Elo ~1338 is far below the 1490 YES threshold. Buying YES at 0.99 has negligible upside and meaningful tail risk."
+    "skip_reason": "Market at 99% leaves <2pp of theoretical YES edge, below the 4pp floor; outcome essentially determined per the 1398 datapoint."
   },
   {
     "market_id": "QpL5L5N2pz",
     "question": "Will Ukraine gain more territory than it loses this week, according to pro-Ukraine mappers?",
-    "p_model": 0.35,
-    "p_market": 0.48,
+    "p_model": 0.58,
+    "p_market": 0.45,
     "edge": 0.13,
-    "side": "NO",
-    "confidence": "LOW",
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Weekly territorial assessments in the Ukraine war during May 2026 show a largely static frontline with attritional warfare and minimal week-over-week changes; over the past 4 weeks ISW data shows Russia losing 45 sq mi net but the trend includes many sectors where Russia advances locally.",
+      "base_rate": "Per ISW/DeepState data aggregated by Russia Matters, in 4 of the last 4 weeks (Apr 14 - May 12, 2026) Ukraine recorded net positive territorial change vs pro-Russian advances. Monthly net for April 2026 was +116 km² for Ukraine — the first net Ukrainian gain since August 2024's Kursk incursion. Base rate for current war regime: ~75% weeks favor Ukraine.",
       "key_evidence_for": [
-        "ISW data via Russia Matters shows Russia recorded a net loss of 12 sq mi in the week May 5–12, 2026, suggesting Ukrainian gain (favors YES).",
-        "4-week trend April 14–May 12 shows 45 sq mi net Ukrainian gain.",
-        "Frontline pressure has shifted toward static attritional dynamic that historically slightly favors defender (Ukraine).",
-        "Kyiv Independent reported Ukraine captured more territory than it lost in February 2026 per Syrskyi."
+        "Week of May 5-12, 2026: Russia net -12 sq miles (Ukraine gained territory) per ISW",
+        "Week of Apr 28-May 5, 2026: Russia net -21 sq miles (Ukraine gained) per ISW",
+        "CNN headline May 14, 2026: 'Russia's winning streak in Ukraine is over'",
+        "Al Jazeera May 8, 2026: 'Ukraine may have turned tide of Russian territorial gains, says think tank'",
+        "ISW May 16, 2026 daily assessment continues to flag Ukrainian counter-advances along Pokrovsk axis",
+        "Mick Ryan May 17, 2026 'Big Five': Ukraine deep-strike capability operationally degrading Russian logistics ahead of any new push"
       ],
       "key_evidence_against": [
-        "DeepStateUA (one of the two required resolution sources) reported NO Ukrainian advances during May 5–12, 2026 — directly contradicting ISW.",
-        "Resolution requires BOTH DeepStateUA AND Poulet volant to confirm net Ukrainian gain; disagreement resolves at 50% (effectively a half-loss for a YES holder buying at 0.48).",
-        "Recent operational tempo: Russia continues localized advances in Donetsk (Pokrovsk axis, Toretsk) that DeepStateUA logs as Russian gains even when Ukraine retakes elsewhere.",
-        "7-day windows in attritional warfare have huge variance; current week (May 16–23) is uncorrelated with prior week's results.",
-        "Bracketed resolution at 50% on disagreement caps upside on YES significantly."
+        "Single-week territorial outcomes are noisy — Russia can put up a positive week even within a multi-week reversal",
+        "Question resolves on 'pro-Ukraine mappers' (creator discretion); ambiguity around exactly which mapper if they disagree",
+        "Market is thin (4 unique bettors, 1000 liquidity) so 45% price is not strongly informative",
+        "Russia has been intensifying Sumy/Kharkiv probes per Guardian May 17 — possible new push could flip a week"
       ],
-      "crowd_signal": "Thin liquidity (only 2 unique bettors, vol $2509). Market at 48% is barely informative.",
-      "bias_check": "Failure log warns explicitly against military-action markets without concrete activation signals (Yemen strike post-mortem). 'Freshness of base-rate evidence matters' — recent DeepState reports show no advances, which trends NO. Confidence must be LOW given war variance.",
-      "final_reasoning": "Edge ~13pp NO is below the noise floor for a 7-day attritional war week with a dual-source AND-resolution criterion; failure log warns against military markets without concrete signals."
+      "crowd_signal": "45.1% YES on M$1000 liquidity with only 4 bettors. Thin pricing, likely lagged vs the April-May trend reversal that Western outlets have only widely reported in the last 7-10 days.",
+      "bias_check": "Recency bias — I'm extrapolating 4 weeks of favorable trend into next week. Mitigation: I cap p_model at 0.58 (not 0.65 the base rate would suggest) precisely because single-week variance is high and 'pro-Ukraine mappers' resolution language could be applied strictly week-by-week. Also avoiding the failure-log lesson on Yemen-strike question — when bias_check enumerates credible reversals (renewed Russian push) don't ignore them.",
+      "final_reasoning": "Four straight weeks of net Russian territorial loss + thin 45% market = MEDIUM YES with capped p_model 0.58 to respect single-week variance."
     },
     "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "War-week territorial markets have high single-week variance and dual-source AND-resolution makes YES harder than market price suggests. Edge ~13pp is below the threshold the failure log requires for military forecasts (e.g., Yemen strike, Atletico/Arsenal lessons require >15pp + concrete fundamental)."
-  },
-  {
-    "market_id": "6ZZ5cpgcdZ",
-    "question": "Will Starship Flight 12 Achieve All Flight Goals?",
-    "p_model": 0.22,
-    "p_market": 0.4985,
-    "edge": 0.28,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Maiden flights of new SpaceX Starship architectures have a 0/2 record of achieving all flight goals: Flight 1 (V1 maiden, April 2023) failed at stage separation; Flight 7 (V2 maiden, January 2025) lost the upper stage on ascent. New-architecture maiden flights consistently miss at least one goal.",
-      "key_evidence_for": [
-        "Flight 12 is the maiden flight of Starship V3 — a clean-sheet redesign with new Block 3 hardware, taller tanks, and first flight of fully Raptor 3 booster (Booster 19) and Ship 39.",
-        "Resolution is strict: 'all events happen as listed' in SpaceX's published Flight Test Timeline — even one missed event resolves NO.",
-        "Pre-flight pattern shows V3 hardware issues: March 2026 10-engine test ended early, April 15 33-engine test ended early on ground equipment, April 6 RUD of a Starship component at Starbase.",
-        "Flight 11 anomaly triggered an FAA mishap investigation that is a hard gate before Flight 12 (per FAA process), suggesting prior flights also haven't been flawless on V2.",
-        "Flight 12 timeline includes a sequence of independently-risky firsts: V3 stage separation, boostback burn, soft offshore booster splashdown, 22-Starlink-simulator deploy, in-space Raptor 3 relight, two modified satellites doing heat-shield scan/imagery downlink, controlled reentry. Compound 0.8^7 ≈ 21% all-success even with optimistic per-step rates.",
-        "SpaceX has already pulled the hardest goal (booster return-to-launch-site catch) from this flight, indicating internal expectation of partial success rather than full success."
-      ],
-      "key_evidence_against": [
-        "Flights 10 and 11 (V2 mature) achieved most goals — SpaceX iteration velocity is high.",
-        "May 7 33-engine static fire with V3 booster was successful (first full-up V3 booster test).",
-        "Manifold market is thin (7 bettors, $500 24h vol); 50% pricing may not reflect informed crowd wisdom.",
-        "If 'all events as listed' is interpreted generously by the creator, partial successes (e.g., booster soft-land but Starship reentry off-target) could still resolve YES."
-      ],
-      "crowd_signal": "Thin market (7 bettors) at 49.85% — essentially uninformative, default coin-flip prior.",
-      "bias_check": "Failure log warns against fading liquid markets on single high-variance events (Lakers/Rockets, Atletico/Arsenal). This is NOT a fade of a liquid market — market is split at 50% with thin liquidity, and the mechanical evidence (maiden-flight base rate + pre-flight issues + strict criterion) is concrete. Still, single-rocket-launch variance is enormous; LOW confidence enforces small Kelly sizing.",
-      "final_reasoning": "Maiden V3 flight with strict 'all goals' resolution and a multi-step novel test sequence; base rate of maiden new-architecture flights is 0/2. 28pp NO edge with LOW confidence to acknowledge single-event variance."
-    },
-    "sources_used": 11,
     "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": null
   },
   {
     "market_id": "P2g68ELAOU",
     "question": "Situational Awareness LP Q1 13F holdings public by May 24?",
-    "p_model": 0.82,
-    "p_market": 0.6173,
-    "edge": 0.20,
+    "p_model": 0.66,
+    "p_market": 0.62,
+    "edge": 0.04,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Major hedge funds with $1B+ AUM file 13F-HR within the 45-day legal deadline >95% of the time; of the few late filers, the vast majority file within 5–10 days of the deadline. Confidential treatment (which would resolve NO) is rare and is typically used by very large funds disclosing accumulation positions.",
+      "base_rate": "13F-HR for period 2026-03-31 was due May 15, 2026 (45 days post-quarter). Situational Awareness LP has filed all four prior 13F-HRs (Q4-2024 through Q4-2025) exactly on or 1 day before the deadline. As of May 17 (T+2), no filing appears on SEC EDGAR. Empirically, ~80-85% of overdue 13F-HRs from active managers land within 14 days of deadline; the rest split between 13F-NT (confidential extension) and longer delays.",
       "key_evidence_for": [
-        "Situational Awareness LP has filed all 5 prior 13F-HRs on or just before the 45-day deadline: Q1 2025 on 5/14/2025, Q2 2025 on 8/14/2025, Q3 2025 on 11/14/2025, Q4 2024 on 2/11/2025, Q4 2025 on 2/11/2026. Perfect compliance record.",
-        "Q1 2026 deadline was May 15, 2026; market closes May 24, 2026 — providing a 9-day grace window beyond the legal deadline.",
-        "Fund has $5.52B AUM at Q4 2025 — strong regulatory incentive to file on time; SEC late-filing penalties and disclosure of late filings would damage LP relationships.",
-        "Resolution source is unambiguous: SEC EDGAR CIK 0002045724 — no resolution risk on the data source side.",
-        "Aschenbrenner has been public about positions (CoreWeave, Bloom Energy, Intel calls) — no operational reason for confidential treatment."
+        "Fund's historical filing pattern is reliable on-deadline (Q1-2025 May 14, Q2-2025 Aug 14, Q3-2025 Nov 14, Q4-2025 Feb 11)",
+        "High-profile manager with $5.5B AUM and significant media coverage faces strong reputational incentive to file",
+        "Legal requirement — failure to file is a §13(f) violation, not a strategic choice",
+        "Only 2 days past deadline as of today, leaving 7 more days through May 24 to file",
+        "Manifold market creator note explicitly tracks the filing and would resolve YES on standard 13F-HR appearance"
       ],
       "key_evidence_against": [
-        "Per market creator's note, as of May 16 no Q1 2026 filing had appeared on EDGAR — they've already missed the May 15 deadline by 1–2 days.",
-        "13F-NT (notice of confidential treatment) or redacted 13F-HR would resolve NO. Given the fund's growing portfolio scope, requesting confidential treatment for an in-progress accumulation is non-zero probability.",
-        "Filing delays sometimes extend beyond expected windows due to amendment-filing logistics or administrative backlog."
+        "Filing is already 2 days past their historical on-deadline cadence — out-of-pattern behavior",
+        "Fund may be requesting confidential treatment on hot positions (CoreWeave/Bloom Energy moved 100%+ in Q1) — would resolve NO per market's exclusion of redacted/13F-NT",
+        "Q1 2026 was reportedly a heavy rotation quarter; legal review of expanded book may stretch past May 24",
+        "Thin market: only 3 unique bettors — 62% price is not a strong consensus"
       ],
-      "crowd_signal": "Thin liquidity (3 bettors, $270 vol). 61.7% pricing is barely informative; likely just reflects the market creator's own uncertainty (creator notes 'no filing yet as of May 16').",
-      "bias_check": "Failure log warns about thin markets where the crowd has read the resolution criterion in ways the model hasn't — here the resolution criterion is mechanically clear (EDGAR filing visible by 23:59 ET May 24). Model is not relying on aggregator blogs but on direct legal/regulatory base rates and the fund's perfect compliance history.",
-      "final_reasoning": "Legal 13F-HR deadline already passed (May 15); fund has 5/5 perfect filing history; 9-day grace window remains. 82% YES vs market 62% gives 20pp edge with MEDIUM confidence."
+      "crowd_signal": "61.7% YES with 3 bettors and 270 volume. Crowd is mildly leaning YES but with low conviction — consistent with my own ~66% read.",
+      "bias_check": "Anchoring on the fund's perfect historical filing record may overweight regularity vs the actual signal that they've already broken pattern by 2 days. Mitigation: capped p_model at 0.66 rather than 0.80+ that the historical base rate alone would imply. Edge ends up at ~4pp — right at the EDGE_FAIL gate floor.",
+      "final_reasoning": "Filing likely but already 2 days past habitual cadence; edge is just 4pp at the EDGE_FAIL floor — let risk-gate decide."
     },
-    "sources_used": 10,
+    "sources_used": 11,
     "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": null
   }
 ]
