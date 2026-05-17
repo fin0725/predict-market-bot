@@ -1,145 +1,123 @@
 [
   {
-    "market_id": "hEZcA8l59I",
-    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.015,
-    "p_market": 0.0227,
-    "edge": 0.0077,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Private billionaires directly paying federal employee salaries during shutdowns has never happened (base rate near 0%). 18 U.S.C. § 209 prohibits federal employees from receiving outside-government compensation.",
-      "key_evidence_for": [
-        "If shutdown were ongoing and a workaround were found, Musk did publicly offer to pay via X post"
-      ],
-      "key_evidence_against": [
-        "White House formally REJECTED Musk's offer in March 2026, citing legal challenges from his federal contractor status",
-        "The DHS shutdown ENDED April 30, 2026 — Trump signed funding bill, TSA now funded through Sept 30",
-        "Resolution requires Musk to pay 50%+ of salary for 25%+ of TSA agents for 7+ days — never operationalized",
-        "Legal pathway (donate to DHS, which then chooses to pay TSA) requires DHS cooperation it never gave"
-      ],
-      "crowd_signal": "Market at 2.27% with 56 bettors and M$9.4k volume reflects strong consensus this won't happen",
-      "bias_check": "I anchored on the fact that the structural blockers (legal rejection + shutdown ending) make this essentially settled. Edge is too small (<1pp) to justify a NO bet at the floor.",
-      "final_reasoning": "DHS shutdown ended April 30 and WH already rejected Musk's offer on legal grounds — market correctly priced near floor; edge below noise."
-    },
-    "sources_used": 15,
-    "skip_trade": true,
-    "skip_reason": "Market already correctly priced near floor (2.27%); edge ~1pp below execute floor"
-  },
-  {
     "market_id": "ggEt9PzyhU",
-    "question": "Will GPT-image-2's LMArena score drop meaningfully, 1 month after release?",
+    "question": "Will GPT-image-2 's LMArena score drop meaningfully, 1 month after release?",
     "p_model": 0.98,
-    "p_market": 0.9788,
-    "edge": 0.0012,
+    "p_market": 0.99,
+    "edge": -0.01,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Launch-day Elo scores for new models on LMArena are routinely inflated by early-adopter selection bias and small sample sizes, typically drifting toward more representative levels within 2-4 weeks as vote count expands.",
+      "base_rate": "New frontier model LMArena Elo scores almost always regress 50-150 points within 30 days of release as the prompt pool diversifies beyond cherry-picked launch examples (GPT-4o, Imagen 3, FLUX, Nano Banana Pro all exhibited this pattern).",
       "key_evidence_for": [
-        "Resolution threshold is below 1490 Elo (22-point drop from baseline 1512)",
-        "Current LMArena score for GPT-image-2 (medium) is 1393±7 — already 119 points below baseline, well below the 1490 threshold",
-        "May 5, 2026 leaderboard update specifically recalibrated to broader user base, driving the drop",
-        "Market resolution date (May 21) is just 4 days away — barely any time for score to rebound past 1490"
+        "Market resolution explicitly defined: score below 1490 Elo on May 21 in the text-to-image arena. Baseline at creation was 1512.",
+        "Market creator's own comment indicates score has already dropped to ~1398 (±8 Elo) — already 92 points below the 1490 threshold.",
+        "GPT Image 2 (high) currently leads Artificial Analysis Text to Image Arena at Elo 1338 across 9,753 comparisons — well below 1490.",
+        "Released April 21, 2026 with +242 Elo lead over Nano Banana Pro at launch; lead has compressed sharply as Nano Banana Pro and competitors closed the gap.",
+        "Only 4 days remain until May 21 resolution — no realistic scenario for score to jump >150 points to recover above 1490."
       ],
       "key_evidence_against": [
-        "Score is still marked 'Preliminary' — possible methodology change could affect resolution interpretation",
-        "Creator could rule the May 5 recalibration counts as a different metric than the original 1512 baseline"
+        "LMArena scores can be volatile and a sudden infrastructure or sampling change could shift Elo upward.",
+        "'Text-to-image arena leaderboard' source attribution could theoretically be ambiguous between LMArena.ai and Artificial Analysis."
       ],
-      "crowd_signal": "Market at 97.9% with vol_spike 6.7x — bettors have already absorbed the score drop and priced near ceiling",
-      "bias_check": "My confident YES matches the market — there is no meaningful edge to capture even though the prediction itself is very likely correct.",
-      "final_reasoning": "Score already at 1393, far below 1490 threshold; resolution YES essentially locked in — but market at 97.9% leaves only 0.1pp edge, far below floor."
+      "crowd_signal": "Market at 99% YES with extreme confidence; the crowd has clearly read the resolution criterion correctly and integrated the post-launch Elo drop.",
+      "bias_check": "Failure log explicitly warns against fading extreme markets (Virginia referendum, forks/spoons, Uar Bernard). Here I am NOT fading — model agrees with market direction. The question is whether there is profitable edge, and at 99% pricing there is essentially none for either side.",
+      "final_reasoning": "Market correctly priced at 99%; current Elo already ~174 points below the 1490 threshold with only 4 days to resolution. No actionable edge for YES or NO."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Market correctly priced at ceiling (97.9%); edge ~0.1pp below execute floor"
+    "skip_reason": "No actionable edge — market at 0.99 already reflects the resolved-ish outcome; current Elo ~1338 is far below the 1490 YES threshold. Buying YES at 0.99 has negligible upside and meaningful tail risk."
   },
   {
-    "market_id": "PZNqZqh2U2",
-    "question": "Will this market get between 55-75 unique traders?",
-    "p_model": 0.25,
-    "p_market": 0.2401,
-    "edge": 0.0099,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Self-referential trader-count markets have no external base rate; resolution depends on idiosyncratic Manifold user behavior over 7 days.",
-      "key_evidence_for": [
-        "Currently 20 unique traders with 7.42 days to close",
-        "Self-referential markets often attract attention bumps as resolution approaches",
-        "Need ~35 more unique bettors to hit 55 — plausible if creator promotes"
-      ],
-      "key_evidence_against": [
-        "No fundamentals or external news could move this market",
-        "Risk of overshoot above 75 if it goes viral, undershoot if it stays quiet",
-        "Unresolvable in any researchable sense — pure noise"
-      ],
-      "crowd_signal": "Market at 24% with 20 bettors — narrow band makes both undershoot and overshoot plausible",
-      "bias_check": "I should not pretend to have edge on a question whose outcome depends on Manifold user whims over the next week. This is the kind of market the failure log warns about (forks-vs-spoons unresolvability).",
-      "final_reasoning": "Self-referential trader-count question is structurally unresolvable via research — no signal possible."
-    },
-    "sources_used": 2,
-    "skip_trade": true,
-    "skip_reason": "Self-referential / unresolvable; sources < 8; VERY_LOW confidence"
-  },
-  {
-    "market_id": "PsqCA9pzyd",
-    "question": "Will large amounts of GTA VI-related time-off requests be reported within two weeks of release?",
-    "p_model": 0.025,
-    "p_market": 0.1939,
-    "edge": 0.1689,
+    "market_id": "QpL5L5N2pz",
+    "question": "Will Ukraine gain more territory than it loses this week, according to pro-Ukraine mappers?",
+    "p_model": 0.35,
+    "p_market": 0.48,
+    "edge": 0.13,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Tier-1 news outlets reporting employer time-off spikes attributable to a specific game release requires the game to actually release. Without release, this category of news has 0% probability.",
+      "base_rate": "Weekly territorial assessments in the Ukraine war during May 2026 show a largely static frontline with attritional warfare and minimal week-over-week changes; over the past 4 weeks ISW data shows Russia losing 45 sq mi net but the trend includes many sectors where Russia advances locally.",
       "key_evidence_for": [
-        "Resolution window per market description: May 26 - June 9, 2026",
-        "GTA VI delay to November 19, 2026 was officially confirmed by Rockstar on November 6, 2025 — 6 months before this market closes",
-        "Resolution criteria requires 3+ Tier-1 outlets (AP, Reuters, Bloomberg, NYT, WSJ, BBC etc) with quantitative data or on-record employer statements",
-        "A commenter on the Manifold market itself already noted the release-date issue",
-        "Without a release, there is no triggering event for the kind of HR / absence-spike coverage the criteria demand",
-        "Market description explicitly states 'If criteria aren't met by the close date, the market resolves NO'"
+        "ISW data via Russia Matters shows Russia recorded a net loss of 12 sq mi in the week May 5–12, 2026, suggesting Ukrainian gain (favors YES).",
+        "4-week trend April 14–May 12 shows 45 sq mi net Ukrainian gain.",
+        "Frontline pressure has shifted toward static attritional dynamic that historically slightly favors defender (Ukraine).",
+        "Kyiv Independent reported Ukraine captured more territory than it lost in February 2026 per Syrskyi."
       ],
       "key_evidence_against": [
-        "Tiny chance Rockstar announces a surprise early access (essentially zero given the magnitude of the delay)",
-        "Outside chance creator interprets 'release' generously (e.g. trailer release) — but resolution requires quantitative time-off data which wouldn't apply"
+        "DeepStateUA (one of the two required resolution sources) reported NO Ukrainian advances during May 5–12, 2026 — directly contradicting ISW.",
+        "Resolution requires BOTH DeepStateUA AND Poulet volant to confirm net Ukrainian gain; disagreement resolves at 50% (effectively a half-loss for a YES holder buying at 0.48).",
+        "Recent operational tempo: Russia continues localized advances in Donetsk (Pokrovsk axis, Toretsk) that DeepStateUA logs as Russian gains even when Ukraine retakes elsewhere.",
+        "7-day windows in attritional warfare have huge variance; current week (May 16–23) is uncorrelated with prior week's results.",
+        "Bracketed resolution at 50% on disagreement caps upside on YES significantly."
       ],
-      "crowd_signal": "Market at 19.4% with only 11 bettors and 1 M$/24h volume — extremely thin liquidity, traders haven't repriced for the November delay",
-      "bias_check": "Failure log lesson on unresolvable trivia (forks/spoons) doesn't apply here — this question IS resolvable and the resolution mechanism (no release → NO) is mechanically clear. Risk: creator resolves N/A instead of NO, but description explicitly says NO if criteria not met. Thin liquidity is the main caveat.",
-      "final_reasoning": "GTA VI delayed to Nov 19, 2026 — no release in the May 26-June 9 window means resolution criteria cannot be met; market resolves NO mechanically."
+      "crowd_signal": "Thin liquidity (only 2 unique bettors, vol $2509). Market at 48% is barely informative.",
+      "bias_check": "Failure log warns explicitly against military-action markets without concrete activation signals (Yemen strike post-mortem). 'Freshness of base-rate evidence matters' — recent DeepState reports show no advances, which trends NO. Confidence must be LOW given war variance.",
+      "final_reasoning": "Edge ~13pp NO is below the noise floor for a 7-day attritional war week with a dual-source AND-resolution criterion; failure log warns against military markets without concrete signals."
     },
-    "sources_used": 13,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "War-week territorial markets have high single-week variance and dual-source AND-resolution makes YES harder than market price suggests. Edge ~13pp is below the threshold the failure log requires for military forecasts (e.g., Yemen strike, Atletico/Arsenal lessons require >15pp + concrete fundamental)."
   },
   {
     "market_id": "6ZZ5cpgcdZ",
     "question": "Will Starship Flight 12 Achieve All Flight Goals?",
     "p_model": 0.22,
     "p_market": 0.4985,
-    "edge": 0.2785,
+    "edge": 0.28,
     "side": "NO",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Maiden flights of major new launch vehicle variants achieving every published mission objective is rare (~20-30%); for Starship V2's early flights (7, 8, 9) multiple objectives failed and there was a pad explosion before flight 10.",
+      "base_rate": "Maiden flights of new SpaceX Starship architectures have a 0/2 record of achieving all flight goals: Flight 1 (V1 maiden, April 2023) failed at stage separation; Flight 7 (V2 maiden, January 2025) lost the upper stage on ascent. New-architecture maiden flights consistently miss at least one goal.",
       "key_evidence_for": [
-        "Flights 10 and 11 (V2) were largely successful",
-        "SpaceX has accumulated 11 prior Starship flights of test data",
-        "Booster offshore landing target is easier than catch maneuver"
+        "Flight 12 is the maiden flight of Starship V3 — a clean-sheet redesign with new Block 3 hardware, taller tanks, and first flight of fully Raptor 3 booster (Booster 19) and Ship 39.",
+        "Resolution is strict: 'all events happen as listed' in SpaceX's published Flight Test Timeline — even one missed event resolves NO.",
+        "Pre-flight pattern shows V3 hardware issues: March 2026 10-engine test ended early, April 15 33-engine test ended early on ground equipment, April 6 RUD of a Starship component at Starbase.",
+        "Flight 11 anomaly triggered an FAA mishap investigation that is a hard gate before Flight 12 (per FAA process), suggesting prior flights also haven't been flawless on V2.",
+        "Flight 12 timeline includes a sequence of independently-risky firsts: V3 stage separation, boostback burn, soft offshore booster splashdown, 22-Starlink-simulator deploy, in-space Raptor 3 relight, two modified satellites doing heat-shield scan/imagery downlink, controlled reentry. Compound 0.8^7 ≈ 21% all-success even with optimistic per-step rates.",
+        "SpaceX has already pulled the hardest goal (booster return-to-launch-site catch) from this flight, indicating internal expectation of partial success rather than full success."
       ],
       "key_evidence_against": [
-        "Flight 12 is the V3 maiden flight — brand new Booster 19 + Ship 39, new Raptor 3 engines, never-flown configuration",
-        "First launch from the new Second Pad at Starbase, also unproven",
-        "Mission has 8+ distinct strict objectives: launch/staging, booster soft splashdown offshore, deployment of 20+ Starlink simulators, two modified satellites scanning heat shield with imagery downlink, in-space Raptor relight, ablation measurement around intentionally-removed tile, structural stress test on rear flaps, dynamic banking maneuver, ship soft splashdown",
-        "All-or-nothing strict resolution: 'will resolve yes if all events happen as listed' — any single failure across 8 objectives fails the market",
-        "V2 first flights showed multiple objective failures (Flight 7 fiery debris, Flight 8 fiery debris, Flight 9 fell short) — V3 is an even bigger redesign",
-        "Multiplicative success math: even at 85% per-objective success, P(all 8) ≈ 27%; at 80% per-objective ≈ 17%"
+        "Flights 10 and 11 (V2 mature) achieved most goals — SpaceX iteration velocity is high.",
+        "May 7 33-engine static fire with V3 booster was successful (first full-up V3 booster test).",
+        "Manifold market is thin (7 bettors, $500 24h vol); 50% pricing may not reflect informed crowd wisdom.",
+        "If 'all events as listed' is interpreted generously by the creator, partial successes (e.g., booster soft-land but Starship reentry off-target) could still resolve YES."
       ],
-      "crowd_signal": "Market at 49.9% with only 7 bettors and M$500 volume — extremely thin liquidity, no Vegas-equivalent reference price, no clear consensus",
-      "bias_check": "Failure log warns about single-event high-variance markets (Lakers/Rockets, Arsenal/Atletico) with thin liquidity. Counter: edge here is 28pp not 5pp, and the strict ALL-objectives criterion structurally favors NO regardless of variance. I'm sizing this MEDIUM not HIGH because of the maiden-flight uncertainty and thin liquidity.",
-      "final_reasoning": "Maiden V3 flight with 8+ strict all-or-nothing objectives; even charitable per-objective success rates make full success ~20-25%, well below the 50% market."
+      "crowd_signal": "Thin market (7 bettors) at 49.85% — essentially uninformative, default coin-flip prior.",
+      "bias_check": "Failure log warns against fading liquid markets on single high-variance events (Lakers/Rockets, Atletico/Arsenal). This is NOT a fade of a liquid market — market is split at 50% with thin liquidity, and the mechanical evidence (maiden-flight base rate + pre-flight issues + strict criterion) is concrete. Still, single-rocket-launch variance is enormous; LOW confidence enforces small Kelly sizing.",
+      "final_reasoning": "Maiden V3 flight with strict 'all goals' resolution and a multi-step novel test sequence; base rate of maiden new-architecture flights is 0/2. 28pp NO edge with LOW confidence to acknowledge single-event variance."
     },
-    "sources_used": 14,
+    "sources_used": 11,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "P2g68ELAOU",
+    "question": "Situational Awareness LP Q1 13F holdings public by May 24?",
+    "p_model": 0.82,
+    "p_market": 0.6173,
+    "edge": 0.20,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Major hedge funds with $1B+ AUM file 13F-HR within the 45-day legal deadline >95% of the time; of the few late filers, the vast majority file within 5–10 days of the deadline. Confidential treatment (which would resolve NO) is rare and is typically used by very large funds disclosing accumulation positions.",
+      "key_evidence_for": [
+        "Situational Awareness LP has filed all 5 prior 13F-HRs on or just before the 45-day deadline: Q1 2025 on 5/14/2025, Q2 2025 on 8/14/2025, Q3 2025 on 11/14/2025, Q4 2024 on 2/11/2025, Q4 2025 on 2/11/2026. Perfect compliance record.",
+        "Q1 2026 deadline was May 15, 2026; market closes May 24, 2026 — providing a 9-day grace window beyond the legal deadline.",
+        "Fund has $5.52B AUM at Q4 2025 — strong regulatory incentive to file on time; SEC late-filing penalties and disclosure of late filings would damage LP relationships.",
+        "Resolution source is unambiguous: SEC EDGAR CIK 0002045724 — no resolution risk on the data source side.",
+        "Aschenbrenner has been public about positions (CoreWeave, Bloom Energy, Intel calls) — no operational reason for confidential treatment."
+      ],
+      "key_evidence_against": [
+        "Per market creator's note, as of May 16 no Q1 2026 filing had appeared on EDGAR — they've already missed the May 15 deadline by 1–2 days.",
+        "13F-NT (notice of confidential treatment) or redacted 13F-HR would resolve NO. Given the fund's growing portfolio scope, requesting confidential treatment for an in-progress accumulation is non-zero probability.",
+        "Filing delays sometimes extend beyond expected windows due to amendment-filing logistics or administrative backlog."
+      ],
+      "crowd_signal": "Thin liquidity (3 bettors, $270 vol). 61.7% pricing is barely informative; likely just reflects the market creator's own uncertainty (creator notes 'no filing yet as of May 16').",
+      "bias_check": "Failure log warns about thin markets where the crowd has read the resolution criterion in ways the model hasn't — here the resolution criterion is mechanically clear (EDGAR filing visible by 23:59 ET May 24). Model is not relying on aggregator blogs but on direct legal/regulatory base rates and the fund's perfect compliance history.",
+      "final_reasoning": "Legal 13F-HR deadline already passed (May 15); fund has 5/5 perfect filing history; 9-day grace window remains. 82% YES vs market 62% gives 20pp edge with MEDIUM confidence."
+    },
+    "sources_used": 10,
     "skip_trade": false,
     "skip_reason": ""
   }

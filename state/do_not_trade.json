@@ -62,13 +62,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-13T18:14:07.476219+00:00"
   },
-  "ItnZUhqyUZ": {
-    "reason": "Edge |p_model - p_market| = 0.0224 is below the 4% min-edge floor. Resolution criterion 'pro-Ukraine mappers' is ambiguous: ISW and DeepState disagreed on direction last week. Thin market (7 bettors). Per forks-vs-spoons lesson, skip ambiguous-resolution questions regardless of macro signal.",
-    "skip_type": "structural",
-    "until": "2026-05-17T09:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-14T06:11:07.956201+00:00"
-  },
   "8R52Cn0nAq": {
     "reason": "structural: fight postponed, no broadcaster, no rescheduled date, resolves N/A or ambiguous before market close May 24",
     "skip_type": "structural",
