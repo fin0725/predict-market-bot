@@ -1,33 +1,89 @@
 [
   {
-    "market_id": "QpL5L5N2pz",
-    "question": "Will Ukraine gain more territory than it loses this week, according to pro-Ukraine mappers?",
-    "p_model": 0.30,
-    "p_market": 0.50,
-    "edge": 0.20,
+    "market_id": "hEZcA8l59I",
+    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
+    "p_model": 0.01,
+    "p_market": 0.01,
+    "edge": 0.00,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Over Feb-2022 to early-2026, pro-Ukraine mapper DeepState has shown net Ukrainian territorial losses in the vast majority of weeks. Even in the favorable spring-2026 window, DeepState's most recent published week (May 5-12, 2026) reported ZERO Ukrainian advances, while Russia advanced near Pishchane, Rodynske, Berestok, Pokrovsk axis. ISW's metric for the same week showed Russia net-losing 12 sq mi (because ISW counts withdrawal from grey zones), but that's a different mapper's methodology.",
-      "key_evidence_for": [
-        "ISW: Russia recorded first monthly net territorial loss in April 2026 since the Kursk incursion of August 2024 (-116 sq km)",
-        "Russian daily average advance has fallen from 9.76 km^2/day (early 2025) to 2.9 km^2/day (early 2026)",
-        "Dobropillia counteroffensive cited by Zelensky as having reclaimed territory; Ukraine has positive momentum narrative in Western press May 2026",
-        "ISW shows Russia net-losing for the past 4 weeks (April 14-May 12: -45 sq mi)",
-        "If 'pro-Ukraine mappers' is interpreted to include ISW or favourable Western analysts, the YES case is much stronger"
-      ],
+      "base_rate": "Federal law (18 U.S.C. § 209) prohibits non-government parties from paying federal employee salaries. Historical base rate for billionaire-funded federal payroll during a shutdown: 0%.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "DeepState — THE canonical pro-Ukraine mapper — reported ZERO Ukrainian advances in the most recent published week (May 5-12, 2026)",
-        "DeepState's April 2026 summary still credits Russia with ~300 sq km of new gains (53 in Donetsk, 44 in Sumy, 32 in Kharkiv, 17 in Zaporizhzhia); Ukrainian sweeps were minor (Rodynske, Vilne)",
-        "DeepState May 17 update: Russian clashes/advances near 13+ settlements in Pokrovsk direction (Zatyshok, Novooleksandrivka, Bilytske, Hryshyne, Kotlyne, Udachne, etc.) plus Kindrashivka and Radkivka in Kupyansk",
-        "ISW vs DeepState methodology gap: ISW credits grey-zone withdrawals as Russian losses; DeepState only credits confirmed forward Ukrainian moves — pro-Ukraine mappers' OWN method is more conservative on declaring gains"
+        "75-day DHS partial shutdown ENDED on May 1, 2026 when Trump signed an appropriations bill funding DHS (including TSA) through Sept 30",
+        "White House formally rejected Musk's March 2026 offer to pay TSA salaries, citing legal challenges due to his federal contract involvement",
+        "Trump signed his own presidential memorandum directing DHS/OMB to pay TSA officers from existing funds — not Musk's money",
+        "18 U.S.C. Section 209 explicitly bars non-government payment of federal employee salaries",
+        "No reporting indicates Musk's offered ~$250M was ever transferred or deployed"
       ],
-      "crowd_signal": "p_market=0.50 on a Manifold market with only 7 unique bettors and modest M$2.7K volume. Thin liquidity, split crowd, no clear consensus — the market is effectively pricing pure ambiguity rather than any informed read.",
-      "bias_check": "Strong narrative tailwind from Western press (Al Jazeera/Kyiv Independent/UNITED24 headlines 'Ukraine retakes ground', 'Russia losing first time in 27 months') could pull the model toward overconfident YES. But the actual pro-Ukraine MAPPER (DeepState), as opposed to pro-Ukraine ANALYSTS, has been more measured. Also: 'this week' is a single-week sample with high variance; one Russian breakthrough OR one Ukrainian success in one sector flips the answer. Failure-log lessons #1 (creator-judgment trivia) and #5 (insufficient mechanical anchor for short-window claim) both apply.",
-      "final_reasoning": "Resolution hinges on which pro-Ukraine mapper Alex picks and how loosely he reads 'gains > losses' — ISW says YES (Russia net-losing 4 weeks running), DeepState says NO (zero Ukrainian advances last week). Creator-judgment ambiguity + thin 7-bettor market + single-week variance = unresolvable enough to skip per failure-log."
+      "crowd_signal": "Market at 1.0% YES with 56 bettors and M$12,832 volume correctly integrates the rejection and the shutdown's end without Musk's involvement.",
+      "bias_check": "Risk of confirmation bias — but the legal, political, and chronological record all converge on settled NO with no remaining pathway to YES before May 22.",
+      "final_reasoning": "Shutdown ended May 1 without Musk paying anyone; White House rejected the offer outright. Market correctly priced at 1%; no exploitable edge above the 4pp floor."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Creator-judgment resolution with conflicting pro-Ukraine mapper signal: ISW shows Russia net-losing for 4 weeks (supports YES), but DeepState specifically reported zero Ukrainian advances in the most recent published week (supports NO). Cannot price reliably without knowing which mapper Alex will defer to. Thin liquidity (7 bettors, market at 50%) + single-week war-territory variance compounds risk. Matches failure-log pattern: unresolvable subjective questions default to VERY_LOW + skip."
+    "skip_reason": "Market correctly priced at 1% — shutdown already ended without Musk paying, residual edge below 4pp floor"
+  },
+  {
+    "market_id": "6ZZ5cpgcdZ",
+    "question": "Will Starship Flight 12 Achieve All Flight Goals?",
+    "p_model": 0.30,
+    "p_market": 0.52,
+    "edge": 0.22,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Maiden flights of new Starship major versions: 0/2 succeeded fully. V1 Flight 1 (Apr 2023) lost vehicle during ascent; V2 Flight 7 (Jan 2025) lost the upper stage post-separation. 0% base rate on the two prior precedents.",
+      "key_evidence_for": [
+        "Flight 11 (Oct 2025, last V2) achieved every stated objective — SpaceX trending up at end of V2",
+        "Raptor 3 engines extensively static-fired at McGregor before flight",
+        "SpaceX has institutional learning from 11 prior Starship flights"
+      ],
+      "key_evidence_against": [
+        "Flight 12 is the maiden flight of Starship V3 — entirely new 408-foot stretched architecture",
+        "Maiden integrated flight of Raptor 3 engines on the vehicle (250 tf sea-level / 275 tf vacuum)",
+        "First launch from brand-new Orbital Launch Pad 2 — untested under full thermal/acoustic/mechanical flight loads",
+        "SpaceX itself characterized this as 'higher-risk approach than incremental upgrades' — three major subsystems debuting simultaneously",
+        "Six strict mission goals must ALL succeed: 22-Starlink-simulator deploy, in-space Raptor relight, heat shield imaging, intentional tile damage study, structural stress-to-limit on rear flaps, dynamic banking maneuver",
+        "Launch slip risk: NET May 19, market closes May 24 — Starship has historically scrubbed multiple days (Flight 5 scrubbed 3x, Flight 11 scrubbed 1x)"
+      ],
+      "crowd_signal": "Market at 52.3% YES with only 8 bettors and M$549 total volume — thin liquidity, likely retail SpaceX enthusiasts. No vol_spike anomaly. The price feels anchored on Flight 11 success rather than on V3 novelty.",
+      "bias_check": "Recency bias from Flight 11's clean success could push p_model too low on NO; conversely, generic anti-Musk skepticism could push it too low on YES. Anchoring at 30% respects the maiden-version base rate (0/2) while crediting SpaceX's improvement trajectory and Raptor 3 ground testing. Lakers/Rockets lesson about thin-liquidity sports markets does not bite here — 22pp >> the 5pp noise floor that bit there, and the fundamental (V3 maiden, novel pad, novel engines) is concrete, not generic.",
+      "final_reasoning": "V3 maiden flight with three brand-new subsystems and six strict all-or-nothing goals — 0/2 historical maiden-version base rate plus SpaceX's own 'higher-risk' framing give ~22pp NO edge over a thinly-traded 52% market."
+    },
+    "sources_used": 11,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "P2g68ELAOU",
+    "question": "Situational Awareness LP Q1 13F holdings public by May 24?",
+    "p_model": 0.55,
+    "p_market": 0.64,
+    "edge": 0.09,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Most 13F filers meet the 45-day deadline. Situational Awareness LP itself has filed every prior 13F on or before the deadline: Q1 2025 on 5/14/25, Q2 2025 on 8/14/25, Q3 2025 on 11/14/25, Q4 2025 on 2/11/26. Perfect deadline-compliance track record until now.",
+      "key_evidence_for": [
+        "SEC enforcement penalties for delinquent 13F filers can reach $750K, creating strong incentive to catch up within days",
+        "Fund's prior filings all met deadline — a late-by-a-week catch-up is plausible and historically common",
+        "Strategic late filers usually still file within 1-2 weeks of deadline to avoid SEC enforcement scrutiny"
+      ],
+      "key_evidence_against": [
+        "Q1 2026 13F deadline was May 15, 2026 — fund did NOT file by deadline (today is May 18)",
+        "Breaking a perfect 4-quarter deadline-compliance streak is intentional, not accidental — implies a deliberate choice (confidential treatment request, strategic delay, or material legal issue)",
+        "X.com observers (Anders Storm, sp3cul8r, Sleuth, mon) explicitly speculate confidential treatment request (form 13F-CTR) — would keep holdings private for up to ~1 year",
+        "No filing visible on EDGAR aggregators (whalewisdom, 13f.info) as of May 18 — including no 13F-CTR",
+        "Strategic delay aligns with Aschenbrenner's high-profile single-thesis fund whose positions move markets when disclosed"
+      ],
+      "crowd_signal": "Market at 63.5% YES with only 4 bettors and M$320 volume — extremely thin, likely uninformed. The crowd appears to be betting on a routine catch-up filing within the week, possibly underweighting the confidential-treatment possibility.",
+      "bias_check": "I lack ground-truth visibility into whether a 13F-CTR was actually filed (EDGAR returned 403, aggregators don't yet show one). My p_model of 0.55 is a near-coin-flip with a slight NO lean — confidence is genuinely LOW. The 'crowd may know more' warning from referendum and trivia lessons applies: SEC-watcher specialists may have signals I lack.",
+      "final_reasoning": "Fund missed its perfect deadline streak — likely intentional, possibly confidential treatment — but I can't directly verify. Edge ~9pp on LOW confidence on a specialized financial criterion the crowd may read better than me; below trade threshold."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "LOW confidence on specialized 13F resolution criterion (CTR status unverifiable); thin 9pp edge insufficient given crowd may have specialized signal"
   }
 ]
