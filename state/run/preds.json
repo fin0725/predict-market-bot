@@ -2,88 +2,60 @@
   {
     "market_id": "hEZcA8l59I",
     "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.01,
-    "p_market": 0.01,
-    "edge": 0.00,
+    "p_model": 0.02,
+    "p_market": 0.034,
+    "edge": 0.014,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Federal law (18 U.S.C. § 209) prohibits non-government parties from paying federal employee salaries. Historical base rate for billionaire-funded federal payroll during a shutdown: 0%.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "75-day DHS partial shutdown ENDED on May 1, 2026 when Trump signed an appropriations bill funding DHS (including TSA) through Sept 30",
-        "White House formally rejected Musk's March 2026 offer to pay TSA salaries, citing legal challenges due to his federal contract involvement",
-        "Trump signed his own presidential memorandum directing DHS/OMB to pay TSA officers from existing funds — not Musk's money",
-        "18 U.S.C. Section 209 explicitly bars non-government payment of federal employee salaries",
-        "No reporting indicates Musk's offered ~$250M was ever transferred or deployed"
+      "base_rate": "Billionaire offers to fund federal employee salaries during shutdowns historically never materialize because federal law (18 USC 209) bars private parties from paying government employees and the political optics for any administration accepting such a gift are severely complicated by the donor's existing federal contracts.",
+      "key_evidence_for": [
+        "Musk publicly offered (~$250M) on X to cover TSA salaries during the DHS shutdown in late March 2026"
       ],
-      "crowd_signal": "Market at 1.0% YES with 56 bettors and M$12,832 volume correctly integrates the rejection and the shutdown's end without Musk's involvement.",
-      "bias_check": "Risk of confirmation bias — but the legal, political, and chronological record all converge on settled NO with no remaining pathway to YES before May 22.",
-      "final_reasoning": "Shutdown ended May 1 without Musk paying anyone; White House rejected the offer outright. Market correctly priced at 1%; no exploitable edge above the 4pp floor."
+      "key_evidence_against": [
+        "White House (spokesperson Abigail Jackson) publicly rejected the offer citing legal challenges due to Musk's federal contracts",
+        "Federal law 18 USC 209 prohibits payment of federal employees by any entity besides the U.S. government",
+        "DHS shutdown ended April 30, 2026 (signed by Trump); TSA back on regular DHS payroll funded through Sep 30 2026",
+        "No reporting in any major outlet indicates Musk ever donated funds or set up a workaround payment",
+        "Market closes May 22, 2026 — shutdown has been resolved for ~3 weeks, no remaining 'during-shutdown' payment window exists"
+      ],
+      "crowd_signal": "Manifold price 3.4% YES across 62 bettors and M$13K volume — strong crowd consensus already aligns with NO direction; vol_spike (13x) anomaly reflects late offer-news bursts, not a directional re-pricing.",
+      "bias_check": "Could a retroactive Musk philanthropic gesture (e.g. funding a TSA-employee charity) be ruled YES by creator judgment? The literal question is salaries-during-shutdown; the shutdown is over and no payment was made, so creator-leniency tail risk is very low.",
+      "final_reasoning": "White House rejected the offer, shutdown ended without any Musk payment, no remaining window — direction is clearly NO but the 96.6% NO market price leaves only ~1.4pp edge, well below the 4pp threshold."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Market correctly priced at 1% — shutdown already ended without Musk paying, residual edge below 4pp floor"
+    "skip_reason": "Direction correct (NO) but market already prices 96.6% NO; edge ~1.4pp is below the 4pp trade threshold."
   },
   {
     "market_id": "6ZZ5cpgcdZ",
     "question": "Will Starship Flight 12 Achieve All Flight Goals?",
     "p_model": 0.30,
-    "p_market": 0.52,
-    "edge": 0.22,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Maiden flights of new Starship major versions: 0/2 succeeded fully. V1 Flight 1 (Apr 2023) lost vehicle during ascent; V2 Flight 7 (Jan 2025) lost the upper stage post-separation. 0% base rate on the two prior precedents.",
-      "key_evidence_for": [
-        "Flight 11 (Oct 2025, last V2) achieved every stated objective — SpaceX trending up at end of V2",
-        "Raptor 3 engines extensively static-fired at McGregor before flight",
-        "SpaceX has institutional learning from 11 prior Starship flights"
-      ],
-      "key_evidence_against": [
-        "Flight 12 is the maiden flight of Starship V3 — entirely new 408-foot stretched architecture",
-        "Maiden integrated flight of Raptor 3 engines on the vehicle (250 tf sea-level / 275 tf vacuum)",
-        "First launch from brand-new Orbital Launch Pad 2 — untested under full thermal/acoustic/mechanical flight loads",
-        "SpaceX itself characterized this as 'higher-risk approach than incremental upgrades' — three major subsystems debuting simultaneously",
-        "Six strict mission goals must ALL succeed: 22-Starlink-simulator deploy, in-space Raptor relight, heat shield imaging, intentional tile damage study, structural stress-to-limit on rear flaps, dynamic banking maneuver",
-        "Launch slip risk: NET May 19, market closes May 24 — Starship has historically scrubbed multiple days (Flight 5 scrubbed 3x, Flight 11 scrubbed 1x)"
-      ],
-      "crowd_signal": "Market at 52.3% YES with only 8 bettors and M$549 total volume — thin liquidity, likely retail SpaceX enthusiasts. No vol_spike anomaly. The price feels anchored on Flight 11 success rather than on V3 novelty.",
-      "bias_check": "Recency bias from Flight 11's clean success could push p_model too low on NO; conversely, generic anti-Musk skepticism could push it too low on YES. Anchoring at 30% respects the maiden-version base rate (0/2) while crediting SpaceX's improvement trajectory and Raptor 3 ground testing. Lakers/Rockets lesson about thin-liquidity sports markets does not bite here — 22pp >> the 5pp noise floor that bit there, and the fundamental (V3 maiden, novel pad, novel engines) is concrete, not generic.",
-      "final_reasoning": "V3 maiden flight with three brand-new subsystems and six strict all-or-nothing goals — 0/2 historical maiden-version base rate plus SpaceX's own 'higher-risk' framing give ~22pp NO edge over a thinly-traded 52% market."
-    },
-    "sources_used": 11,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "P2g68ELAOU",
-    "question": "Situational Awareness LP Q1 13F holdings public by May 24?",
-    "p_model": 0.55,
-    "p_market": 0.64,
-    "edge": 0.09,
+    "p_market": 0.523,
+    "edge": 0.223,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Most 13F filers meet the 45-day deadline. Situational Awareness LP itself has filed every prior 13F on or before the deadline: Q1 2025 on 5/14/25, Q2 2025 on 8/14/25, Q3 2025 on 11/14/25, Q4 2025 on 2/11/26. Perfect deadline-compliance track record until now.",
+      "base_rate": "Maiden flights of clean-sheet rocket variants achieving 100% of stated stretch objectives have a historical base rate around 25-30% (Starship IFT-1 lost both stages; New Glenn maiden reached orbit but lost booster; Falcon Heavy maiden lost center core). Even Flights 7-9 of mature V2 had ship-loss anomalies.",
       "key_evidence_for": [
-        "SEC enforcement penalties for delinquent 13F filers can reach $750K, creating strong incentive to catch up within days",
-        "Fund's prior filings all met deadline — a late-by-a-week catch-up is plausible and historically common",
-        "Strategic late filers usually still file within 1-2 weeks of deadline to avoid SEC enforcement scrutiny"
+        "SpaceX flights 10 and 11 (mature V2) both achieved 'every major objective'",
+        "Booster 19 completed a clean 33-engine static fire on April 15, 2026 after an earlier abort, clearing the major pre-launch gate",
+        "Extensive ground testing of V3 propellant systems and new Pad 2 has been completed",
+        "Primary stated goal is data-gathering, so SpaceX framing may give partial-success the 'major objectives achieved' label that lenient creators sometimes accept"
       ],
       "key_evidence_against": [
-        "Q1 2026 13F deadline was May 15, 2026 — fund did NOT file by deadline (today is May 18)",
-        "Breaking a perfect 4-quarter deadline-compliance streak is intentional, not accidental — implies a deliberate choice (confidential treatment request, strategic delay, or material legal issue)",
-        "X.com observers (Anders Storm, sp3cul8r, Sleuth, mon) explicitly speculate confidential treatment request (form 13F-CTR) — would keep holdings private for up to ~1 year",
-        "No filing visible on EDGAR aggregators (whalewisdom, 13f.info) as of May 18 — including no 13F-CTR",
-        "Strategic delay aligns with Aschenbrenner's high-profile single-thesis fund whose positions move markets when disclosed"
+        "Maiden flight of Starship V3 — clean-sheet redesign with 33 brand-new Raptor 3 engines never flown together",
+        "First launch from new Pad 2 adds infrastructure / launch-window risk",
+        "Earlier V3 test: 10-engine static fire damaged half the engines on a hard shutdown; first 33-engine attempt aborted on a pad-sensor fault before April 15 clean fire",
+        "Resolution requires ALL listed timeline events — 22 Starlink simulator deploys, two heat-shield-imager sats with downlink, Raptor 3 in-space relight (first ever), deliberate flap stress test, tile-loss aerodynamic test, controlled booster splashdown — many independent failure modes",
+        "Launch NET May 19/20; market closes May 24 — only a ~4-day buffer for further weather/range scrubs after multiple prior delays from early May -> May 15 -> May 19"
       ],
-      "crowd_signal": "Market at 63.5% YES with only 4 bettors and M$320 volume — extremely thin, likely uninformed. The crowd appears to be betting on a routine catch-up filing within the week, possibly underweighting the confidential-treatment possibility.",
-      "bias_check": "I lack ground-truth visibility into whether a 13F-CTR was actually filed (EDGAR returned 403, aggregators don't yet show one). My p_model of 0.55 is a near-coin-flip with a slight NO lean — confidence is genuinely LOW. The 'crowd may know more' warning from referendum and trivia lessons applies: SEC-watcher specialists may have signals I lack.",
-      "final_reasoning": "Fund missed its perfect deadline streak — likely intentional, possibly confidential treatment — but I can't directly verify. Edge ~9pp on LOW confidence on a specialized financial criterion the crowd may read better than me; below trade threshold."
+      "crowd_signal": "Manifold price 52.3% YES on only 8 bettors and M$550 volume — extremely thin liquidity, weak crowd signal. Kalshi puts liftoff-before-June at ~70%; Polymarket pegs launch-by-end-of-May at ~88% — but those are launch events, not all-goals success.",
+      "bias_check": "Resolution ambiguity is the dominant tail risk: a market commenter explicitly asked how SpaceX's disclosure level (heat-shield scan results, deployment confirmations) factors in. SpaceX historically uses generous 'every major objective achieved' framing and a lenient creator could resolve YES on partial success. This warrants LOW (not MEDIUM) confidence on the NO side despite the 22pp edge.",
+      "final_reasoning": "Maiden V3 flight with ~10 distinct stretch objectives is roughly 25-30% to hit ALL; market overpricing at 52% YES on thin liquidity gives ~22pp NO edge, but resolution-criterion ambiguity caps confidence at LOW."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "LOW confidence on specialized 13F resolution criterion (CTR status unverifiable); thin 9pp edge insufficient given crowd may have specialized signal"
+    "sources_used": 15,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
