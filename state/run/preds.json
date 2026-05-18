@@ -2,60 +2,31 @@
   {
     "market_id": "hEZcA8l59I",
     "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.02,
-    "p_market": 0.034,
-    "edge": 0.014,
+    "p_model": 0.005,
+    "p_market": 0.01,
+    "edge": 0.005,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Billionaire offers to fund federal employee salaries during shutdowns historically never materialize because federal law (18 USC 209) bars private parties from paying government employees and the political optics for any administration accepting such a gift are severely complicated by the donor's existing federal contracts.",
+      "base_rate": "Billionaire offers to assume payroll for a federal agency during a shutdown are essentially unprecedented at the size required by this market (50%+ salary for 25%+ of TSA agents, ~$250M scale). The base rate for such an offer actually being executed within a defined resolution window is well below 1%.",
       "key_evidence_for": [
-        "Musk publicly offered (~$250M) on X to cover TSA salaries during the DHS shutdown in late March 2026"
+        "Musk did publicly offer to cover TSA salaries on March 21-22, 2026 via X post",
+        "Trump initially said he would 'love it' if Musk paid the agents' salaries"
       ],
       "key_evidence_against": [
-        "White House (spokesperson Abigail Jackson) publicly rejected the offer citing legal challenges due to Musk's federal contracts",
-        "Federal law 18 USC 209 prohibits payment of federal employees by any entity besides the U.S. government",
-        "DHS shutdown ended April 30, 2026 (signed by Trump); TSA back on regular DHS payroll funded through Sep 30 2026",
-        "No reporting in any major outlet indicates Musk ever donated funds or set up a workaround payment",
-        "Market closes May 22, 2026 — shutdown has been resolved for ~3 weeks, no remaining 'during-shutdown' payment window exists"
+        "White House officially REJECTED Musk's offer on March 25-26, 2026 (spokesperson Abigail Jackson, citing legal challenges from Musk's federal contracts)",
+        "The 75-day DHS shutdown ENDED on May 1, 2026 — Congress passed funding and the shutdown that triggered the offer is over",
+        "Trump signed a March order directing DHS to use existing funds to restart TSA pay, so the federal government took on the role Musk's offer was meant to fill",
+        "No reporting between late-March rejection and today (May 18) indicates any subsequent Musk-funded payment, legal workaround, or revived proposal",
+        "Resolution criteria require 7+ days of fully legally-committed-to payment with at least 1 actual day paid — none has occurred and the precipitating shutdown is over with 4 days left until close (May 22)",
+        "Market sits at 1% with vol_spike 17.7x — late-stage NO-side trading consistent with a market that is effectively resolved pending close"
       ],
-      "crowd_signal": "Manifold price 3.4% YES across 62 bettors and M$13K volume — strong crowd consensus already aligns with NO direction; vol_spike (13x) anomaly reflects late offer-news bursts, not a directional re-pricing.",
-      "bias_check": "Could a retroactive Musk philanthropic gesture (e.g. funding a TSA-employee charity) be ruled YES by creator judgment? The literal question is salaries-during-shutdown; the shutdown is over and no payment was made, so creator-leniency tail risk is very low.",
-      "final_reasoning": "White House rejected the offer, shutdown ended without any Musk payment, no remaining window — direction is clearly NO but the 96.6% NO market price leaves only ~1.4pp edge, well below the 4pp threshold."
+      "crowd_signal": "Market priced at 1% YES with 63 unique bettors and 17.7x volume spike. The crowd has correctly integrated the WH rejection and shutdown end; the 1% YES residual is essentially the bid-ask floor / NO-side carry trade for a market days from resolution.",
+      "bias_check": "Risk of structural surprise (e.g. last-minute Musk side-channel, creator-judgment ambiguity if Musk announces 'I'm paying X retroactively'). Mitigations: shutdown is over so 'during shutdown' clause is no longer satisfiable for new commitments; resolution criterion requires legally-committed 7-day window which is operationally unreachable in 4 days. Also: extreme-probability commodity-strike lesson (2026-05-01 gas) warns against fading prices below ~3% when crowd may have signal — but here the directional signal aligns with the market and we are not fading it, just confirming.",
+      "final_reasoning": "Musk's offer was officially rejected by the White House in late March; the DHS shutdown ended May 1; market resolves May 22 with no path to YES — but at 1% YES the NO-side edge is only 0.5pp, well under the 4pp floor, so skip."
     },
-    "sources_used": 12,
+    "sources_used": 14,
     "skip_trade": true,
-    "skip_reason": "Direction correct (NO) but market already prices 96.6% NO; edge ~1.4pp is below the 4pp trade threshold."
-  },
-  {
-    "market_id": "6ZZ5cpgcdZ",
-    "question": "Will Starship Flight 12 Achieve All Flight Goals?",
-    "p_model": 0.30,
-    "p_market": 0.523,
-    "edge": 0.223,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Maiden flights of clean-sheet rocket variants achieving 100% of stated stretch objectives have a historical base rate around 25-30% (Starship IFT-1 lost both stages; New Glenn maiden reached orbit but lost booster; Falcon Heavy maiden lost center core). Even Flights 7-9 of mature V2 had ship-loss anomalies.",
-      "key_evidence_for": [
-        "SpaceX flights 10 and 11 (mature V2) both achieved 'every major objective'",
-        "Booster 19 completed a clean 33-engine static fire on April 15, 2026 after an earlier abort, clearing the major pre-launch gate",
-        "Extensive ground testing of V3 propellant systems and new Pad 2 has been completed",
-        "Primary stated goal is data-gathering, so SpaceX framing may give partial-success the 'major objectives achieved' label that lenient creators sometimes accept"
-      ],
-      "key_evidence_against": [
-        "Maiden flight of Starship V3 — clean-sheet redesign with 33 brand-new Raptor 3 engines never flown together",
-        "First launch from new Pad 2 adds infrastructure / launch-window risk",
-        "Earlier V3 test: 10-engine static fire damaged half the engines on a hard shutdown; first 33-engine attempt aborted on a pad-sensor fault before April 15 clean fire",
-        "Resolution requires ALL listed timeline events — 22 Starlink simulator deploys, two heat-shield-imager sats with downlink, Raptor 3 in-space relight (first ever), deliberate flap stress test, tile-loss aerodynamic test, controlled booster splashdown — many independent failure modes",
-        "Launch NET May 19/20; market closes May 24 — only a ~4-day buffer for further weather/range scrubs after multiple prior delays from early May -> May 15 -> May 19"
-      ],
-      "crowd_signal": "Manifold price 52.3% YES on only 8 bettors and M$550 volume — extremely thin liquidity, weak crowd signal. Kalshi puts liftoff-before-June at ~70%; Polymarket pegs launch-by-end-of-May at ~88% — but those are launch events, not all-goals success.",
-      "bias_check": "Resolution ambiguity is the dominant tail risk: a market commenter explicitly asked how SpaceX's disclosure level (heat-shield scan results, deployment confirmations) factors in. SpaceX historically uses generous 'every major objective achieved' framing and a lenient creator could resolve YES on partial success. This warrants LOW (not MEDIUM) confidence on the NO side despite the 22pp edge.",
-      "final_reasoning": "Maiden V3 flight with ~10 distinct stretch objectives is roughly 25-30% to hit ALL; market overpricing at 52% YES on thin liquidity gives ~22pp NO edge, but resolution-criterion ambiguity caps confidence at LOW."
-    },
-    "sources_used": 15,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": "EDGE_TOO_THIN: NO-side edge is ~0.5pp (p_model 0.005 vs p_market 0.010), well below the 4pp floor. Market correctly prices the rejected-offer + shutdown-ended outcome; no actionable edge despite high directional confidence."
   }
 ]
