@@ -2,27 +2,59 @@
   {
     "market_id": "hEZcA8l59I",
     "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.005,
-    "p_market": 0.0103,
-    "edge": 0.0053,
+    "p_model": 0.015,
+    "p_market": 0.011,
+    "edge": 0.004,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Billionaires personally bankrolling federal-agency payrolls during a shutdown has no historical precedent in US federal-employment law; effective base rate is near-zero.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "The 75-day DHS shutdown that triggered this question ended on May 1, 2026 — the funding gap that any Musk payment would have to fill is closed three weeks before the market closes",
-        "White House officially rejected Musk's TSA salary offer on March 25, 2026 (CBS, The Hill, Fortune), citing legal challenges from his federal contracts — without WH cooperation he cannot meet the resolution criteria",
-        "Trump signed an executive memo directing DHS to pay TSA officers using emergency funds (whitehouse.gov, Federal News Network), making any private payment legally redundant and politically unnecessary",
-        "Resolution criteria require Musk to make a legally binding 7-day commitment covering 50% of pay for 25% of all TSA agents — an extraordinarily strict bar with zero reported movement",
-        "Manifold's 1.03% price on M$17.8k volume across 63 bettors reflects the crowd having already integrated both the WH rejection and the shutdown-end news; the 17.8x volume spike is the resolution-driven settling, not new YES information"
+      "base_rate": "Private individuals paying federal employee salaries during a shutdown has never happened in modern history; base rate ~1-2%.",
+      "key_evidence_for": [
+        "Musk publicly offered to pay TSA salaries via X post on March 21, 2026 during the DHS shutdown",
+        "Shutdown caused real strain: 480+ screeners quit, ~$1B in missed paychecks, record airport miseries"
       ],
-      "crowd_signal": "Manifold priced at 1.03% YES with 17.8x recent volume spike and 63 unique bettors — a strong, well-informed NO consensus that has already absorbed the public news cycle on Musk's rejected offer.",
-      "bias_check": "Tail YES scenarios — Musk re-offering via a private foundation, or a new shutdown triggering before May 22 — are speculative with no reporting; neither would have time to complete a legally-committed 7-day pay window before close. No reason to suspect insider information on the YES side.",
-      "final_reasoning": "Shutdown ended May 1 and the White House already rejected Musk's offer — the resolution path to YES is effectively closed and the market correctly prices it near zero."
+      "key_evidence_against": [
+        "White House formally turned down Musk's offer (The Hill, CBS, Fortune, Forbes, late March 2026)",
+        "18 U.S.C. § 209 prohibits non-government entities from paying federal employees — cited by WH spokeswoman Abigail Jackson",
+        "Musk's federal contractor status compounds the legal-conflict problem; any gift to the federal government can't be earmarked for TSA payroll",
+        "No reporting after the WH refusal indicates Musk found a workaround; the storyline died in April 2026",
+        "Market close is May 22 with only 65 hours remaining — no path for a workaround to be set up and executed in that window"
+      ],
+      "crowd_signal": "Market at 1.09% YES with 64 unique bettors and M$17.8k volume — crowd is integrating the WH refusal and the statutory bar.",
+      "bias_check": "Tempting to trade NO for free money, but at 1.09% the market is already nearly perfectly priced; any edge is sub-1pp and below the risk gate. Failure-log lessons (commodity-strike post-mortem, Yemen-strike post-mortem) warn that fading near-extreme markets without operational receipts is structurally unsound — same logic applies in reverse: confirming a near-extreme market doesn't generate tradeable edge.",
+      "final_reasoning": "WH already refused Musk's offer and 18 U.S.C. § 209 blocks it; resolves NO with near-certainty but market at 1.09% already prices this — no tradeable edge."
     },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 11,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4pp risk-gate floor on either side: p_model_NO=0.985 vs p_market_NO=0.989 (negative edge); YES edge only 0.4pp. Market correctly prices the WH refusal."
+  },
+  {
+    "market_id": "3rtPOzDg6Isk7lJfWPcz",
+    "question": "Will Necrodominance be banned in Modern by 5/25/26?",
+    "p_model": 0.005,
+    "p_market": 0.010,
+    "edge": 0.005,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "WotC B&R announcements occur on a published schedule; emergency mid-cycle bans within a 7-day window without prior signaling are extremely rare (~0.5%).",
+      "key_evidence_for": [
+        "Necrodominance is a known meta-warping card in Modern Vampires/Necro Bowl shells; has been a long-standing ban candidate",
+        "MTG Rocks framed a future ban as 'inevitable' in older coverage (2024)"
+      ],
+      "key_evidence_against": [
+        "May 18, 2026 B&R announcement is OVER — Modern bans were Phlage, Titan of Fire's Fury and Lotus Field; Necrodominance was NOT banned (confirmed via wizards.com fetch)",
+        "Unbans in same announcement (Violent Outburst, Umezawa's Jitte) — WotC explicitly chose other targets",
+        "Next scheduled B&R announcement is June 30, 2026 — AFTER the market close date of May 25/26",
+        "No emergency-ban signaling from WotC since the May 18 cycle; ban schedule article confirms 'no Commander changes until summer'",
+        "Only 6 days to close — emergency mid-cycle bans within this window are essentially nonexistent absent a tournament-rules controversy"
+      ],
+      "crowd_signal": "Market at 1.03% YES with 19 unique bettors and M$11.3k volume; thinner bettor count than Musk market but volume signal is the same direction. Crowd has absorbed the May 18 announcement.",
+      "bias_check": "Could be tempted to take NO 'free money' at 1% but the edge is sub-1pp. Failure-log lesson 2026-04-24 (utensils) warned against confident plays where the market is already correctly priced.",
+      "final_reasoning": "May 18 B&R already passed with no Necrodominance ban; next B&R is June 30 (post-close). Near-zero YES, but market at 1.03% leaves no tradeable edge."
+    },
+    "sources_used": 11,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4pp risk-gate floor: NO edge only 0.5pp, YES edge negative. May 18 B&R already settled this NO; market correctly priced."
   }
 ]
