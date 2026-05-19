@@ -2,31 +2,76 @@
   {
     "market_id": "hEZcA8l59I",
     "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.005,
+    "p_model": 0.02,
     "p_market": 0.01,
-    "edge": 0.005,
+    "edge": 0.01,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Billionaire offers to assume payroll for a federal agency during a shutdown are essentially unprecedented at the size required by this market (50%+ salary for 25%+ of TSA agents, ~$250M scale). The base rate for such an offer actually being executed within a defined resolution window is well below 1%.",
-      "key_evidence_for": [
-        "Musk did publicly offer to cover TSA salaries on March 21-22, 2026 via X post",
-        "Trump initially said he would 'love it' if Musk paid the agents' salaries"
-      ],
+      "base_rate": "Historically zero — no private billionaire has unilaterally covered federal civil-servant salaries during a U.S. shutdown. Statutory bar 18 U.S.C. § 209 prohibits federal employees from being compensated by non-government entities, making this near-impossible structurally.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "White House officially REJECTED Musk's offer on March 25-26, 2026 (spokesperson Abigail Jackson, citing legal challenges from Musk's federal contracts)",
-        "The 75-day DHS shutdown ENDED on May 1, 2026 — Congress passed funding and the shutdown that triggered the offer is over",
-        "Trump signed a March order directing DHS to use existing funds to restart TSA pay, so the federal government took on the role Musk's offer was meant to fill",
-        "No reporting between late-March rejection and today (May 18) indicates any subsequent Musk-funded payment, legal workaround, or revived proposal",
-        "Resolution criteria require 7+ days of fully legally-committed-to payment with at least 1 actual day paid — none has occurred and the precipitating shutdown is over with 4 days left until close (May 22)",
-        "Market sits at 1% with vol_spike 17.7x — late-stage NO-side trading consistent with a market that is effectively resolved pending close"
+        "Musk publicly offered ~$250M to cover TSA salaries in March 2026 but the White House formally rejected the offer citing legal challenges (CBS, Fox Business, The Hill, Fortune all confirmed)",
+        "DHS shutdown ended April 30, 2026 with Trump signing the funding bill — the eligibility window for 'during shutdown' is closed",
+        "Resolution criteria require ≥50% salary for ≥25% of TSA agents for a 7-day commitment with ≥1 day actual payment — none of this occurred",
+        "Per 18 U.S.C. § 209, gov employees cannot be paid by non-gov entities; Musk could only gift money to gov, not directly pay"
       ],
-      "crowd_signal": "Market priced at 1% YES with 63 unique bettors and 17.7x volume spike. The crowd has correctly integrated the WH rejection and shutdown end; the 1% YES residual is essentially the bid-ask floor / NO-side carry trade for a market days from resolution.",
-      "bias_check": "Risk of structural surprise (e.g. last-minute Musk side-channel, creator-judgment ambiguity if Musk announces 'I'm paying X retroactively'). Mitigations: shutdown is over so 'during shutdown' clause is no longer satisfiable for new commitments; resolution criterion requires legally-committed 7-day window which is operationally unreachable in 4 days. Also: extreme-probability commodity-strike lesson (2026-05-01 gas) warns against fading prices below ~3% when crowd may have signal — but here the directional signal aligns with the market and we are not fading it, just confirming.",
-      "final_reasoning": "Musk's offer was officially rejected by the White House in late March; the DHS shutdown ended May 1; market resolves May 22 with no path to YES — but at 1% YES the NO-side edge is only 0.5pp, well under the 4pp floor, so skip."
+      "crowd_signal": "Market at 1.0% YES with vol_spike 17.7x — crowd has integrated the rejection and ceasefire of the shutdown; pricing is essentially efficient.",
+      "bias_check": "Risk of recency-bias on the topic (Musk newsworthy). Counterbalanced by clear resolution criteria and confirmed rejection. No mechanical pathway for YES.",
+      "final_reasoning": "White House rejected Musk's offer in March 2026; shutdown ended April 30. Market at 1% is correctly priced — only ~1pp edge on NO is below 4% edge floor."
     },
-    "sources_used": 14,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "EDGE_TOO_THIN: NO-side edge is ~0.5pp (p_model 0.005 vs p_market 0.010), well below the 4pp floor. Market correctly prices the rejected-offer + shutdown-ended outcome; no actionable edge despite high directional confidence."
+    "skip_reason": "EDGE_TOO_THIN — market efficiently priced at 1% YES; only ~1pp edge on NO is below the 4% edge floor required for execution."
+  },
+  {
+    "market_id": "3t8kqf4SQB",
+    "question": "Do you like 54% odds?",
+    "p_model": 0.5,
+    "p_market": 0.542,
+    "edge": 0.042,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Not applicable — this is a self-referential opinion/joke market with no objective resolution criteria. There is no discoverable fact about whether 'you' (any individual or aggregate) 'like' a particular probability.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Question is self-referential (asks about the very probability the market is pricing)",
+        "No external resolution source — depends on subjective creator judgment or platform vote",
+        "Only 10 unique bettors; thin engagement, low signal",
+        "Failure log lesson from 2026-04-24 (forks-vs-spoons): unanswerable/opinion markets must default to VERY_LOW + skip_trade regardless of how elegant the a priori argument"
+      ],
+      "crowd_signal": "Market floating around 54% — appears to be self-fulfilling/joke equilibrium with no genuine information being aggregated.",
+      "bias_check": "Tempting to take any side on a meta-market, but failure log explicitly warns against trading questions whose truth cannot be looked up in a reputable source.",
+      "final_reasoning": "Self-referential joke market with no objective resolution criteria — classic VERY_LOW skip per failure log lesson on unanswerable questions."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "UNRESOLVABLE_QUESTION — self-referential joke market with no objective resolution criteria; per failure log default to VERY_LOW + skip."
+  },
+  {
+    "market_id": "PsqCA9pzyd",
+    "question": "Will large amounts of GTA VI-related time-off requests be reported within two weeks of release?",
+    "p_model": 0.02,
+    "p_market": 0.35,
+    "edge": 0.33,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Resolution window per market description is May 26–June 9, 2026 (14 days after the originally-scheduled May 26 release). Without an actual product launch, no Tier-1 outlet would publish HR-data-backed time-off reporting tied to GTA VI.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Rockstar Games delayed GTA VI from May 26, 2026 to November 19, 2026 (Bloomberg, Variety, ESPN, GamingBible all confirmed in late 2025/early 2026)",
+        "Game will not release in the May 26–June 9 resolution window, making the underlying YES condition (3+ tier-1 outlets reporting time-off spikes) structurally impossible",
+        "Resolution criteria require quantitative HR data / national stats / large-employer statements citing GTA VI specifically — none can exist absent a release",
+        "Other Manifold trader (Claudius MaximusBot) noted ~2% YES estimate and the delay impact; creator has not commented on how delay affects market"
+      ],
+      "crowd_signal": "Market at 35% — anomalously high given structural impossibility. Likely reflects stale traders who haven't updated on the delay, plus uncertainty about whether the creator will N/A vs. resolve NO vs. extend the close date.",
+      "bias_check": "Apparent large NO edge (33pp) is real on a probability basis but resolution-mechanism risk dominates: market could be N/A'd (refund), extended past close (capital tied up indefinitely), or NO'd. This matches the structural-skip pattern from failure log (Mayweather/Tyson 'fight postponed → N/A') that the do_not_trade module is designed to catch.",
+      "final_reasoning": "GTA VI delayed to Nov 19, 2026 — release won't happen in the May 26–Jun 9 resolution window. Structurally NO but mechanism-uncertain (could be N/A'd or extended). Per failure log precedent, structural-impossibility markets are auto-skipped."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "STRUCTURAL_IMPOSSIBILITY — GTA VI delayed from May 26 to Nov 19, 2026; release won't happen in the May 26–Jun 9 resolution window. Resolution likely N/A or NO but mechanism-uncertain; matches do_not_trade structural-skip pattern."
   }
 ]
