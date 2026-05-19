@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "hEZcA8l59I",
+    "creatorId": "WKMODgdifofCHceoAN1evxBOJ6W2",
+    "creatorUsername": "ZviMowshowitz",
+    "creatorName": "Zvi Mowshowitz",
+    "createdTime": 1774265195791,
+    "creatorAvatarUrl": "https://lh3.googleusercontent.com/a-/AOh14GjZzVqACtxwmB1FREO1eZAIgN70yLkYEFBbecQn=s96-c",
+    "closeTime": 1779448800000,
+    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
+    "slug": "will-musk-pay-the-salaries-of-tsa-a",
+    "url": "https://manifold.markets/ZviMowshowitz/will-musk-pay-the-salaries-of-tsa-a",
+    "pool": {
+      "NO": 101.97534369388099,
+      "YES": 9806.292028805372
+    },
+    "probability": 0.010291945085870145,
+    "p": 0.5000000000000004,
+    "totalLiquidity": 1000,
+    "outcomeType": "BINARY",
+    "mechanism": "cpmm-1",
+    "volume": 17795.956521901746,
+    "volume24Hours": 4762.679195464291,
+    "isResolved": false,
+    "uniqueBettorCount": 63,
+    "lastUpdatedTime": 1779188628109,
+    "lastBetTime": 1779188628109,
+    "lastCommentTime": 1774353056557,
+    "days_to_close": 2.97,
+    "hours_to_close": 71.25,
+    "close_date": "2026-05-22 11:20 UTC",
+    "anomaly_flagged": true,
+    "anomaly_reasons": "extreme_prob=1.0%, vol_spike=17.8x",
+    "opportunity_score": 2898.3773,
+    "scan_time": "2026-05-19 12:04 UTC"
+  }
+]

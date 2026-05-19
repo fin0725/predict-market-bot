@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "market_id": "hEZcA8l59I",
+    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
+    "p_model": 0.005,
+    "p_market": 0.0103,
+    "edge": 0.0053,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Billionaires personally bankrolling federal-agency payrolls during a shutdown has no historical precedent in US federal-employment law; effective base rate is near-zero.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "The 75-day DHS shutdown that triggered this question ended on May 1, 2026 — the funding gap that any Musk payment would have to fill is closed three weeks before the market closes",
+        "White House officially rejected Musk's TSA salary offer on March 25, 2026 (CBS, The Hill, Fortune), citing legal challenges from his federal contracts — without WH cooperation he cannot meet the resolution criteria",
+        "Trump signed an executive memo directing DHS to pay TSA officers using emergency funds (whitehouse.gov, Federal News Network), making any private payment legally redundant and politically unnecessary",
+        "Resolution criteria require Musk to make a legally binding 7-day commitment covering 50% of pay for 25% of all TSA agents — an extraordinarily strict bar with zero reported movement",
+        "Manifold's 1.03% price on M$17.8k volume across 63 bettors reflects the crowd having already integrated both the WH rejection and the shutdown-end news; the 17.8x volume spike is the resolution-driven settling, not new YES information"
+      ],
+      "crowd_signal": "Manifold priced at 1.03% YES with 17.8x recent volume spike and 63 unique bettors — a strong, well-informed NO consensus that has already absorbed the public news cycle on Musk's rejected offer.",
+      "bias_check": "Tail YES scenarios — Musk re-offering via a private foundation, or a new shutdown triggering before May 22 — are speculative with no reporting; neither would have time to complete a legally-committed 7-day pay window before close. No reason to suspect insider information on the YES side.",
+      "final_reasoning": "Shutdown ended May 1 and the White House already rejected Musk's offer — the resolution path to YES is effectively closed and the market correctly prices it near zero."
+    },
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
+  }
+]

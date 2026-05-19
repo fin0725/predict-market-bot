@@ -1,29 +1,32 @@
 {
   "state": "READY",
-  "markets_count": 0,
+  "markets_count": 1,
   "postmortems_count": 0,
   "resolve_summary": {
     "newly_resolved": 0,
-    "still_open": 11,
-    "skipped": 2,
+    "still_open": 13,
+    "skipped": 0,
     "metrics": {
       "resolved_count": 40,
       "win_rate": 0.675,
       "brier_score": 0.15326625000000002,
       "open_count": 9,
       "skipped_count": 101,
-      "generated_at": "2026-05-19T06:08:15.150671+00:00"
+      "generated_at": "2026-05-19T12:04:42.624149+00:00"
     }
   },
   "bankroll_sync": {
-    "synced": false,
-    "error": "get_balance failed: HTTPSConnectionPool(host='api.manifold.markets', port=443): Read timed out. (read timeout=10)",
-    "previous_bankroll": 1039.7898541545649
+    "synced": true,
+    "previous_bankroll": 1039.7898541545649,
+    "new_bankroll": 1039.7898541545649,
+    "delta": 0.0,
+    "peak_bumped": false,
+    "new_peak": 1159.0
   },
   "pending_actions_summary": {
     "processed": 0,
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-05-19T06:08:35.185481+00:00"
+  "run_start": "2026-05-19T12:04:42.988296+00:00"
 }

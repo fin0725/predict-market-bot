@@ -62,13 +62,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-16T00:05:53.326445+00:00"
   },
-  "A59ct25ggS": {
-    "reason": "unresolvable: Manifold-internal metaquestion with no public dataset on boost sales; sources < 8 by structural necessity",
-    "skip_type": "structural",
-    "until": "2026-05-19T06:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-16T00:05:54.109924+00:00"
-  },
   "8cglZP0EZ2": {
     "reason": "Unresolvable conspiracy-framing market about living person; no authoritative source can adjudicate 'credible reporting'; structural skip",
     "skip_type": "structural",
