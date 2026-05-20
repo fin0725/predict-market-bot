@@ -1,9 +1,9 @@
 {
   "state": "COMPLETED",
-  "run_start": "2026-05-20T12:08:18.002947+00:00",
-  "run_finish": "2026-05-20T12:08:19.597686+00:00",
+  "run_start": "2026-05-20T18:10:52.676325+00:00",
+  "run_finish": "2026-05-20T18:10:53.802222+00:00",
   "schema_valid": true,
-  "predictions_processed": 1,
+  "predictions_processed": 2,
   "postmortems": {
     "stubs_pending_at_start": 0,
     "lessons_received": 0,
@@ -14,7 +14,7 @@
   "outcomes": {
     "PLACED": 0,
     "BLOCKED": 0,
-    "SKIPPED": 1
+    "SKIPPED": 2
   },
   "bankroll": 1039.7898541545649,
   "open_positions": 4,
@@ -23,9 +23,5 @@
     "summary": "sent",
     "daily": "already_sent_today_or_failed"
   },
-  "commit_allowlist_enforced": true,
-  "scrub": {
-    "restored_files": [],
-    "untracked_files_ignored": []
-  }
+  "commit_allowlist_enforced": true
 }

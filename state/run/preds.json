@@ -2,31 +2,56 @@
   {
     "market_id": "z9QZn5cyhh",
     "question": "Will De'Aaron Fox play in game 2?",
-    "p_model": 0.65,
-    "p_market": 0.611,
-    "edge": 0.039,
+    "p_model": 0.63,
+    "p_market": 0.629,
+    "edge": 0.001,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Star guards listed 'questionable / game-time decision' with reported optimism for a high-stakes playoff game (WCF Game 2) play roughly 60-70% of the time; the soft-tissue ankle soreness (not a structural injury) and one missed game of rest both push toward the higher end.",
+      "base_rate": "Players listed 'questionable' with soft-tissue/ankle soreness in the playoffs play roughly 55-65% of the time; the qualifier itself is calibrated by team medical staff to ~coin-flip-plus.",
       "key_evidence_for": [
-        "Marc Spears (Andscape) reports 'growing optimism' Fox plays Game 2 after missing Game 1 with ankle soreness",
-        "Fadeaway World: Fox's status was 'upgraded' ahead of Game 2",
-        "Coach Mitch Johnson called it a game-time decision with pregame warmup test, which typically signals a player trending toward availability",
-        "Injury is sore right ankle (soft tissue), not a structural injury requiring extended absence"
+        "Spurs coach Mitch Johnson called Fox a game-time decision and there is reported optimism he plays",
+        "Multiple beat outlets (NBA.com, Larry Brown Sports, Fadeaway World) describe his status as 'upgraded' and 'trending toward a comeback' for Game 2",
+        "It is a Western Conference Finals elimination-stakes game; star guards push to return in this context"
       ],
       "key_evidence_against": [
-        "Yahoo Sports: Mitch Johnson has 'no idea' if Fox will be ready",
-        "Sports Illustrated (most recent, 12:00 UTC May 20): status 'still up in the air'",
-        "Final ruling not made until pregame warmups, so genuine binary uncertainty remains",
-        "Backup Dylan Harper is prepped to start if Fox sits, giving the Spurs no incentive to rush him"
+        "He already missed Game 1 with the same right-ankle soreness",
+        "Status remains officially 'questionable' / game-time decision as of the afternoon report",
+        "Re-aggravation risk on an ankle can flip a late scratch"
       ],
-      "crowd_signal": "Manifold market sits at 0.611 YES (thin: 3 bettors, M$1.1k volume). Reddit search returned no results (403-blocked on cloud). The Manifold price already integrates the same public 'questionable / optimism' injury reporting I have access to.",
-      "bias_check": "Resisting the urge to fade or follow a rationally-priced single-event market. Failure log repeatedly burned on sub-5pp edges in high-variance sports questions (Lakers/Rockets, Atletico/Arsenal). I have no informational advantage here: I am reading the exact same Marc Spears report the crowd is, and the decisive event (warmups) hasn't happened.",
-      "final_reasoning": "Fox questionable/game-time decision with optimism but no info edge over a market already at 0.611; ~4pp edge is below the noise floor on a coin-flip injury call. Skip."
+      "crowd_signal": "Manifold prices 62.9% YES on a thin pool (3 bettors, M$500 liquidity); that level is consistent with 'questionable but optimistic' reporting.",
+      "bias_check": "Avoiding recency/optimism bias from headline framing — 'trending to play' is not 'cleared'. My estimate lands on top of the market, which is the correct read: I have no private signal the crowd lacks.",
+      "final_reasoning": "Game-time decision on ankle soreness; market already prices the optimism, no edge, thin liquidity — skip."
     },
-    "sources_used": 12,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Rationally-priced game-time-decision injury market (0.611 YES) with only ~4pp model edge, below the noise floor. No informational advantage over the crowd reading the same public injury reports, and the decisive ruling (pregame warmups) has not yet occurred."
+    "skip_reason": "Game-time decision on ankle soreness; Manifold 62.9% already reflects 'questionable, trending to play' reporting. No information edge over the market and thin liquidity (3 bettors). Per sports-market lesson, a sub-5pp edge on a binary availability question is below the noise floor."
+  },
+  {
+    "market_id": "qtzp92hy5Z",
+    "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
+    "p_model": 0.44,
+    "p_market": 0.4305,
+    "edge": 0.0095,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Champions League final, single match at a neutral venue (Puskas Arena, Budapest, May 30). Roughly 27-28% of finals are drawn after 90 minutes, leaving the regular-time win probability split between the two sides.",
+      "key_evidence_for": [
+        "PSG are the reigning CL holders and the market/bookmaker favorite to lift the trophy (bet365 -152 outright)",
+        "bet365 90-minute 1X2 prices PSG at 2.15 (favorite over Arsenal at 3.10)"
+      ],
+      "key_evidence_against": [
+        "Arsenal entered the final unbeaten in this season's Champions League with one of Europe's strongest defensive records, which suppresses PSG's regular-time win chance",
+        "Draw is priced ~28% (bet365 3.60), and 'regular time' excludes PSG winning via extra time or penalties",
+        "Neutral venue removes any home edge for PSG"
+      ],
+      "crowd_signal": "Manifold 43.05% YES sits almost exactly on the devigged bet365 90-minute PSG-win probability (46.5% raw / ~43.6% after removing the ~6.6% overround).",
+      "bias_check": "Checked for favorite/narrative bias toward the reigning champions — once the draw and extra-time/penalty paths are stripped out, PSG's pure 90-minute win prob is well below their outright price. The Manifold market has already done this decomposition correctly.",
+      "final_reasoning": "Manifold 43% matches devigged bet365 90-min PSG-win prob (~43.6%); <1pp edge on a knockout final — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Manifold 43.05% is within ~1pp of the devigged bet365 90-minute PSG-win probability (~43.6%). Knockout-soccer lesson requires >=15pp edge AND a concrete fundamental the market hasn't absorbed; neither is present, so no exploitable edge."
   }
 ]
