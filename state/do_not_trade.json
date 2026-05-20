@@ -1,25 +1,4 @@
 {
-  "ALFmyhPIJO": {
-    "reason": "structural: self-referential / unresolvable meta market",
-    "skip_type": "structural",
-    "until": "2026-05-20T06:15:04.000044+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-04-20T06:15:04.000896+00:00"
-  },
-  "5nO8zNNp9u": {
-    "reason": "structural: personal market, unresolvable",
-    "skip_type": "structural",
-    "until": "2026-05-20T06:15:04.058808+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-04-20T06:15:04.059443+00:00"
-  },
-  "QUlUpzqyNh": {
-    "reason": "structural: self-referential / unresolvable market",
-    "skip_type": "structural",
-    "until": "2026-05-20T06:15:04.112830+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-04-20T06:15:04.113538+00:00"
-  },
   "RcRy5POOpq": {
     "reason": "VERY_LOW confidence \u2014 geopolitical resolution criterion ambiguous (boundary between power plants vs petrochemical/gas/refinery facilities; whether pre-ceasefire strikes count toward April total) and 83-bettor liquid market already prices NO consensus tightly. No mechanical reason to fade further.",
     "skip_type": "structural",
