@@ -19,16 +19,6 @@
     "entered_at": "2026-05-13T08:51:33.536242+00:00",
     "expires_at": ""
   },
-  "uQdQc8sICZ": {
-    "market_id": "uQdQc8sICZ",
-    "question": "Thomas Massie wins Kentucky's 4th Republican primary in 2026?",
-    "side": "YES",
-    "entry_price": 0.6890471973514644,
-    "size": 53.96,
-    "p_model_at_entry": 0.75,
-    "entered_at": "2026-05-13T12:08:24.226564+00:00",
-    "expires_at": ""
-  },
   "guqE9SUcOs": {
     "market_id": "guqE9SUcOs",
     "question": "Will there be widespread gas rationing at the pump in Italy by noon May 21, 2026 (local time)?",

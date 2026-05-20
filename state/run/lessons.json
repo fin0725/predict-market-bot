@@ -1,0 +1,12 @@
+[
+  {
+    "market_id": "uQdQc8sICZ",
+    "date": "2026-05-20",
+    "question": "Thomas Massie wins Kentucky's 4th Republican primary in 2026?",
+    "predicted": 0.72,
+    "outcome": 0,
+    "loss": 53.96,
+    "category": "bad_prediction",
+    "lesson": "Took YES at p_model=0.72 (later 0.75, MEDIUM confidence, M$53.96 placed at entry 0.689) against a market priced at 0.6749 on a Republican incumbent primary, anchored on Quantus +9pp Massie poll lead and a fundraising edge. Massie lost. Two compounding errors: (1) the model's own key_evidence_against explicitly named the exact mechanism that flipped the race — Trump endorsed Gallrein in October 2025, MAGA mobilization 'could close ~9pp gap', off-cycle primary turnout 'favors most-motivated faction (often MAGA base)', and 14% undecided large enough to flip — yet still concluded with only a 4.5pp YES edge; when bias_check enumerates a credible pathway to the opposite outcome and the market is rationally priced at 65-70%, a sub-5pp edge is below the noise floor on a politically-contested primary; (2) Republican primaries 3+ months out are extraordinarily path-dependent (new polls, candidate gaffes, Trump rally schedule, ad-spend surges, late endorsements) — the Manifold price at 0.6749 was already integrating both the polling lead AND the Trump-endorsement counter-risk, and the bot's modest YES tilt did not reflect a concrete fundamental the crowd had missed. Takeaway: on contested partisan primaries where (a) a sitting president has endorsed the challenger AND (b) the resolution date is >60 days out AND (c) the market is pricing 60-75% on the incumbent — treat this as a 'rationally-priced contested race' and either skip or cap edge at ~3pp on the favorite side. A polling lead inside the margin of error plus 14% undecided is NOT an exploitable signal; it is exactly the uncertainty the market is pricing. Specific to Trump-endorsed challengers: 2018-2024 history shows Trump endorsements in GOP primaries move polling by 8-15pp toward the endorsee in the final 30 days, which is enough to convert a 9pp polling deficit into a win — so any incumbent vs Trump-endorsed challenger primary should default to a 50/50 prior absent operational evidence (early-vote tallies, late independent polls released within 14 days of election, defections of named local party officials)."
+  }
+]
