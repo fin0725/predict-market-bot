@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "market_id": "zzzyUEznAt",
+    "question": "Free Lottery (interstellar medium)",
+    "p_model": 0.13,
+    "p_market": 0.15,
+    "edge": 0.02,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "The interstellar medium of the Milky Way is roughly 10-15% of the mass of its stars (stellar mass ~5e10 M_sun vs gas ~5-10e9 M_sun), so the underlying astrophysical 'x%' the creator will resolve to plausibly lands near the market's 15%.",
+      "key_evidence_for": ["Standard galactic mass-budget estimates put ISM gas at ~10-15% of stellar mass, broadly consistent with the 15% market price."],
+      "key_evidence_against": ["Resolution is a creator-chosen percentage of a fuzzy literature value, not a crisp YES/NO fact.", "Primary mechanic is a FairlyRandom lottery draw (Mth unique trader wins 300 mana), so price reflects play incentives, not a probability estimate."],
+      "crowd_signal": "Only 4 unique bettors and the price pinned exactly at 0.15 indicate a creator-anchored novelty/lottery market, not a crowd integrating real information.",
+      "bias_check": "Tempting to 'solve the science' and claim edge, but failure-log lesson (forks-vs-spoons) is explicit: questions resolving to creator judgment / a non-lookup-able value must be skipped regardless of how clean the a-priori argument feels.",
+      "final_reasoning": "Free-lottery market with creator-set PROB resolution and a random prize draw — no tradeable ground truth, skip."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "Free Lottery market: resolves to a creator-chosen percentage of an astrophysical value with a FairlyRandom prize-draw mechanic. PROB-style/creator-judgment resolution with no lookup-able ground truth — unresolvable per failure-log policy."
+  },
+  {
+    "market_id": "z9QZn5cyhh",
+    "question": "Will De'Aaron Fox play in game 2?",
+    "p_model": 0.60,
+    "p_market": 0.62,
+    "edge": 0.02,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "NBA players officially listed 'questionable' play roughly 60-65% of the time; a game-time decision with a reaggravated ankle sits squarely in that band.",
+      "key_evidence_for": ["Officially listed QUESTIONABLE (not doubtful/out) for Game 2.", "Marc J. Spears reported 'optimism' he plays; multiple outlets describe his status as 'upgraded' (May 19).", "Western Conference Finals stakes give a star strong incentive to suit up."],
+      "key_evidence_against": ["Reaggravated the right ankle in the round-2 clincher and was ruled OUT just before Game 1 despite attempting warmups — bad load-response signal.", "Spurs WON Game 1 122-115 in 2OT without him (Wembanyama 41/24, Harper 24-pt debut), reducing urgency and giving the team room to rest him cautiously.", "Coach Mitch Johnson said he has 'no idea'; final call only after pregame warmup."],
+      "crowd_signal": "Market at 0.62 with thin participation (2 bettors, M$1k liquidity); beat reporters with pregame/warmup access hold information I cannot.",
+      "bias_check": "Failure-log lesson on thin sports markets: a ~2pp gap is below the noise floor; require >=8pp edge AND a concrete fundamental the crowd hasn't priced. I have neither — my estimate essentially equals the market.",
+      "final_reasoning": "Game-time-decision ankle questionable priced ~fair (my 0.60 vs 0.62); no actionable edge on a thin sports market, skip."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Player-availability game-time decision priced near fair value (~0.60 vs market 0.62); ~2pp edge is below the noise floor on a thin (2-bettor) sports market, and beat reporters with pregame access will know more than I can. Fails the failure-log >=8pp-edge rule for individual sports markets."
+  }
+]

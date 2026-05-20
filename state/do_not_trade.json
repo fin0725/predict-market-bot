@@ -34,13 +34,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-27T18:27:00.007567+00:00"
   },
-  "hc6LCLPSPq": {
-    "reason": "Subjective resolution criterion ('really better than humans at AI R&D'), asymmetric source quality (company self-claim only), thin market (13 bettors). Failure-log rules on strict-criterion / unresolvable questions apply.",
-    "skip_type": "structural",
-    "until": "2026-05-20T00:50:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-10T02:16:25.873235+00:00"
-  },
   "0t89h6qSEE": {
     "reason": "Resolution timing ambiguous (market closes May 20, FM deadline June 4); market efficient at 1%; no actionable edge.",
     "skip_type": "structural",
@@ -96,5 +89,12 @@
     "until": "2026-05-27T03:51:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-19T00:08:35.460429+00:00"
+  },
+  "zzzyUEznAt": {
+    "reason": "Free Lottery market: resolves to a creator-chosen percentage of an astrophysical value with a FairlyRandom prize-draw mechanic. PROB-style/creator-judgment resolution with no lookup-able ground truth \u2014 unresolvable per failure-log policy.",
+    "skip_type": "structural",
+    "until": "2026-05-21T03:02:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-20T06:09:10.821357+00:00"
   }
 }
