@@ -1,162 +1,210 @@
 [
   {
-    "market_id": "hEZcA8l59I",
-    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
-    "p_model": 0.01,
-    "p_market": 0.0109,
-    "edge": 0.001,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Private individuals essentially never directly pay federal employee salaries; 18 U.S.C. 209 bars federal employees being paid by non-government entities.",
-      "key_evidence_for": ["Musk publicly offered on X to pay TSA personnel salaries during the funding impasse"],
-      "key_evidence_against": ["White House publicly turned down Musk's offer, citing legal challenges tied to his federal contracts and 18 U.S.C. 209", "No mechanism was ever established for the payments"],
-      "crowd_signal": "Market sits at ~1.1% YES with 64 bettors — a confident, well-populated NO consensus consistent with the offer having been rejected.",
-      "bias_check": "Tempting to read Musk's headline-grabbing offer as YES-leaning, but the operative fact is the White House declined it.",
-      "final_reasoning": "White House rejected Musk's offer on legal grounds; market correctly priced near-zero, no actionable edge."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Question effectively settled NO (offer declined); market already at ~1%, NO edge below floor."
-  },
-  {
-    "market_id": "ggEt9PzyhU",
-    "question": "Will GPT-image-2's LMArena score drop meaningfully, 1 month after release?",
-    "p_model": 0.95,
-    "p_market": 0.99,
-    "edge": 0.04,
+    "market_id": "stsCLONICN",
+    "question": "US Gas Price hits $4(NO) or $5(YES) Next?",
+    "p_model": 0.73,
+    "p_market": 0.4491,
+    "edge": 0.2809,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Brand-new models that launch atop LMArena with record initial Elo typically see that Elo compress as votes accumulate and the leaderboard recalibrates over the following weeks.",
-      "key_evidence_for": ["GPT-Image-2 launched 2026-04-22 at a record Elo 1512 with a +242 lead — historically the largest gaps compress within a month", "Initial board was led by the medium-quality tier, prone to settling downward"],
-      "key_evidence_against": ["A 93% blind win rate and +242 lead is dominant enough that even a settle leaves it #1", "'Meaningfully' is a subjective threshold the creator must adjudicate"],
-      "crowd_signal": "Market at 99% YES with the question closing in hours — strongly implies the drop has effectively already occurred in the data.",
-      "bias_check": "Direction agrees with the crowd; the disagreement (model 95% vs market 99%) is on a fuzzy 'meaningfully' threshold I cannot pin, not a real fade opportunity.",
-      "final_reasoning": "Near-settled 99% YES on a niche benchmark with an ambiguous 'meaningfully' bar and imminent close — no clean edge."
+      "base_rate": "Question resolves on which threshold the US national average touches first from a current price of $4.564 (AAA, 2026-05-21). Hitting $5 needs +$0.44; falling to $4 needs -$0.56 against a steep uptrend.",
+      "key_evidence_for": [
+        "AAA national average $4.564 on 2026-05-21, up +$0.25/week two straight weeks and +$1.00 over the past month (+44% nationwide).",
+        "EIA STEO: Strait of Hormuz assumed effectively closed until late May, shipping only picking up in June — supply shock persists through this market's window.",
+        "EIA STEO: Brent ~$106/b in May AND June 2026, keeping pump prices elevated near-term.",
+        "Memorial Day / summer-driving demand season starting, adding seasonal upward pressure."
+      ],
+      "key_evidence_against": [
+        "EIA/GasBuddy/JPM longer-horizon forecasts see oil and gas normalizing lower in H2 2026 (Brent to $79-89, GasBuddy sub-$3 yearly avg) — but those are full-year averages, not the acute May-June war window.",
+        "A sudden Iran ceasefire reopening Hormuz could collapse the war premium and reverse prices quickly."
+      ],
+      "crowd_signal": "Manifold prices $5-next at 44.9% with recent volume (24h vol 76) — the crowd is treating it as a coin-flip and appears to underweight the persistence of the Hormuz disruption and the sustained +$0.25/week trajectory.",
+      "bias_check": "Recency-bias risk from extrapolating a sharp recent spike. Mitigant: this is the opposite error-mode from my 2026-05-01 gas loss (I faded a strike); here I trade WITH momentum and can name both the catalyst (ongoing 2026 Iran war / Hormuz closed until late May) and the mechanic (Brent $106 supply disruption), satisfying the failure-log exception.",
+      "final_reasoning": "Gas at $4.564 and rising +$0.25/wk with Hormuz closed until late May; $5 is far more likely to be touched next than a reversal to $4."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Near-settled 99% market closing in hours; 'meaningfully' is subjective and no actionable edge exists on either side."
-  },
-  {
-    "market_id": "3rtPOzDg6Isk7lJfWPcz",
-    "question": "Will Necrodominance be banned in Modern by 5/25/26?",
-    "p_model": 0.005,
-    "p_market": 0.0103,
-    "edge": 0.005,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Cards are only added to the Modern banlist on scheduled B&R announcement dates; off-cycle emergency bans are very rare.",
-      "key_evidence_for": ["Necrodominance is a high-power card that has drawn banlist discussion"],
-      "key_evidence_against": ["The 2026-05-18 B&R announcement already happened and banned Phlage and Lotus Field (unbanned Violent Outburst, Umezawa's Jitte) — Necrodominance was NOT touched", "No further B&R window falls before the 2026-05-25 deadline"],
-      "crowd_signal": "Market at ~1% YES across 20 bettors aligns with the post-2026-05-18 reality that the only relevant window passed without a ban.",
-      "bias_check": "No reason to expect an unscheduled emergency ban in the next few days; resisting any urge to overweight banlist chatter.",
-      "final_reasoning": "May 18 B&R passed without banning Necrodominance and no window remains before 5/25; market correctly near-zero."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Resolved-in-practice NO (May 18 B&R already passed without a ban, no window before 5/25); market at ~1%, no edge."
-  },
-  {
-    "market_id": "ZtEgquQ2In",
-    "question": "Arsenal vs PSG, Champions League Grand Final",
-    "p_model": 0.45,
-    "p_market": 0.398,
-    "edge": 0.052,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Champions League finals between evenly matched elite sides are close to coin-flips; outcome variance over a single match is enormous.",
-      "key_evidence_for": ["Opta's 10,000-sim model makes Arsenal the favorite at 55.8%", "bet365 implies Arsenal ~45.5% (devig ~43%), above Manifold's 39.8%"],
-      "key_evidence_against": ["Most bookmakers favor PSG outright (bet365 PSG -152)", "Final is 9 days out — no lineup/injury news yet; resolution wording (trophy vs 90-minute result) is ambiguous"],
-      "crowd_signal": "Manifold at 39.8% sits below both Opta and bookmaker-implied Arsenal probabilities, but on a liquid 52-bettor two-way market.",
-      "bias_check": "My failure log repeatedly punishes single-match soccer fades under ~15pp without a concrete fundamental the crowd lacks.",
-      "final_reasoning": "Possible ~5pp Arsenal lean but far below the single-match soccer edge bar; 9 days out with ambiguous resolution — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Single soccer match, edge ~5pp far below the >=15pp + concrete-fundamental threshold my failure log requires; resolution wording ambiguous."
-  },
-  {
-    "market_id": "yAph7bGhG9",
-    "question": "Do you like 2% odds?",
-    "p_model": 0.02,
-    "p_market": 0.02,
-    "edge": 0.0,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Meta/opinion poll markets have no external ground truth; resolution is set by creator judgment or platform vote.",
-      "key_evidence_for": [],
-      "key_evidence_against": ["No discoverable fact resolves a subjective 'do you like' question"],
-      "crowd_signal": "Pool pinned at 2% with only 7 bettors and trivial volume — a self-referential joke market.",
-      "bias_check": "Failure log explicitly says unanswerable/opinion questions must be classified unresolvable and skipped regardless of any clever argument.",
-      "final_reasoning": "Subjective, unresolvable joke poll with no ground truth — skip."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Unresolvable subjective opinion poll with no external ground truth."
-  },
-  {
-    "market_id": "h8Qzu8ytZd",
-    "question": "Will XRP go up in the next 24 hours?",
-    "p_model": 0.5,
-    "p_market": 0.5797,
-    "edge": 0.08,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "A 24-hour crypto price move is approximately a random walk; the directional base rate is ~50% with no forecastable signal.",
-      "key_evidence_for": [],
-      "key_evidence_against": ["No fundamental or news edge is obtainable for a sub-24h XRP move", "Market is thin (3 bettors) and creator is an impersonation account, so the 58% price is noise"],
-      "crowd_signal": "Only 3 bettors — the ~58% price carries no informational weight.",
-      "bias_check": "The nominal 8pp gap is pure noise, not edge; betting it would be gambling on a coin-flip.",
-      "final_reasoning": "24h crypto direction is an unforecastable coin-flip on a 3-bettor pool — no edge, skip."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Sub-24h crypto price move is a random walk with no forecastable edge; thin 3-bettor pool."
-  },
-  {
-    "market_id": "222UC5Eh0E",
-    "question": "How likely is the farm bill to pass with the save our bacon act provision?",
-    "p_model": 0.04,
-    "p_market": 0.0725,
-    "edge": 0.0325,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "A House-passed bill provision surviving the Senate intact and becoming law within ~4 weeks is rare, especially a controversial rider needing 60 votes.",
-      "key_evidence_for": ["House passed H.R. 7567 with the Save Our Bacon Act intact 224-200 on 2026-04-30; an amendment to strip it was rejected"],
-      "key_evidence_against": ["Senate Ag Chair Boozman publicly says the provision won't survive the Senate ('not a single Democrat would vote for it')", "60-vote threshold blocks party-line passage; Senate hasn't taken it up and the market closes 2026-05-29"],
-      "crowd_signal": "Market at 7.2% YES across 35 bettors already prices the Senate friction.",
-      "bias_check": "Failure log warns against thin fades of already-low-priced institutional-action markets; the NO edge here is small.",
-      "final_reasoning": "NO is correct directionally but edge is only ~3pp, below floor and exactly the thin-fade pattern my log punishes — skip."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "NO edge ~3pp is below the 4% floor; thin fade of an already-low-priced legislative-timing market that lessons warn against."
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "qtzp92hy5Z",
     "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
     "p_model": 0.44,
     "p_market": 0.4361,
-    "edge": 0.004,
+    "edge": 0.0039,
     "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Champions League final, Budapest, 2026-05-30. 'Beat in regular time' = PSG win in 90 minutes (excludes draw/ET/pens).",
+      "key_evidence_for": [
+        "PSG are reigning holders and clear favorites; bet365 has PSG -152 to lift the trophy.",
+        "bet365 90-minute market PSG ~6/5 (~45% implied), Arsenal 11/5, draw 12/5."
+      ],
+      "key_evidence_against": [
+        "Devigged 90-minute PSG win lands ~43-44%, essentially identical to the Manifold price.",
+        "Single knockout football match — enormous variance; one early goal flips the result."
+      ],
+      "crowd_signal": "Manifold 43.6% lines up almost exactly with Vegas devigged 90-minute PSG-win odds and Polymarket's PSG 57c trophy price.",
+      "bias_check": "Failure log: single soccer matches require >=15pp edge AND a concrete fundamental the market hasn't priced. Neither holds here.",
+      "final_reasoning": "Manifold matches the Vegas 90-minute line within ~0.4pp — no edge on a high-variance single match."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "No edge: 43.6% matches Vegas devigged 90-minute PSG-win odds; single-match variance with no unpriced fundamental."
+  },
+  {
+    "market_id": "lZ0tchC5N0",
+    "question": "Will a full-scale military conflict between the US/Israel and Iran resume by May 31, 2026?",
+    "p_model": 0.30,
+    "p_market": 0.3442,
+    "edge": 0.0442,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "A favorite winning a CL final within 90 minutes (excluding extra time/penalties) typically runs in the low-to-mid 40s% even when favored to lift the trophy.",
-      "key_evidence_for": ["Bookmakers favor PSG to win the tie overall (bet365 PSG -152)"],
-      "key_evidence_against": ["'In regular time' strips out PSG's extra-time/penalty paths, lowering the YES probability versus their trophy odds", "Final is 9 days out with no lineup news; single-match variance is high"],
-      "crowd_signal": "Liquid two-way market at 43.6% YES — close to my own estimate.",
-      "bias_check": "Essentially no gap between model and market; nothing to exploit on a high-variance single match.",
-      "final_reasoning": "Model and market both ~44% for PSG-in-regulation; negligible edge on a 9-day-out single match — skip."
+      "base_rate": "Fragile ceasefire (agreed mid-April 2026) currently holding with small-scale violations. Question asks for FULL-SCALE resumption within ~10 days (by 5/31).",
+      "key_evidence_for": [
+        "US is publicly backing away from threats to resume bombing Iran.",
+        "Ceasefire has survived ~5 weeks despite repeated minor violations; full-scale resumption is a high bar in a 10-day window."
+      ],
+      "key_evidence_against": [
+        "Israeli political establishment reportedly 'itching for war'; Netanyahu chaired a second security-cabinet meeting on renewing the conflict.",
+        "Both sides continue smaller-scale attacks; escalation could tip to full-scale quickly.",
+        "'Full-scale' is an ambiguous resolution threshold given ongoing skirmishes."
+      ],
+      "crowd_signal": "Manifold at 34.4% is pricing meaningful near-term resumption risk, consistent with the active brinkmanship.",
+      "bias_check": "Failure log is littered with military-timing losses (Yemen strike at 0.88, etc.). Lesson: require sub-30-day kinetic evidence of full-scale action and otherwise cap edge ~5pp; I have no concrete catalyst, and a NO fade depends on a fragile ceasefire holding.",
+      "final_reasoning": "Slight NO lean but military-timing variance plus ambiguous 'full-scale' threshold keep this below my actionable edge."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Negligible edge (<1pp) on a high-variance single soccer match 9 days out."
+    "skip_reason": "Military-conflict timing market; thin (~4pp) edge below floor given variance and ambiguous 'full-scale' resolution criterion."
+  },
+  {
+    "market_id": "222UC5Eh0E",
+    "question": "How likely is the farm bill to pass with the save our bacon act provision?",
+    "p_model": 0.05,
+    "p_market": 0.0725,
+    "edge": 0.0225,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "House passed the Farm Bill with the Save Our Bacon provision on 2026-04-30 (224-200), but Senate enactment with the provision intact by the ~8-day window is a high bar.",
+      "key_evidence_for": [
+        "Senate requires a 60-vote threshold; provision cannot pass on party lines.",
+        "Senate Ag Chairman Boozman (R) himself says he doesn't expect the provision to survive ('not a single Democrat would vote for it')."
+      ],
+      "key_evidence_against": [
+        "House passage shows real Republican momentum behind the provision.",
+        "Resolution timing is ambiguous (full farm-bill process can extend months beyond the close date)."
+      ],
+      "crowd_signal": "Manifold at 7.25% already reflects the low probability of passage-with-provision.",
+      "bias_check": "Avoid over-fading an already-low market; my NO edge (~2pp) sits below the noise floor and legislative timing is uncertain.",
+      "final_reasoning": "Senate 60-vote wall and even the GOP chairman expecting the provision stripped make NO likely, but the market's 7% already prices it — edge too thin."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge below floor (~2pp): market's 7.25% already prices the Senate 60-vote obstacle; legislative resolution timing ambiguous."
+  },
+  {
+    "market_id": "vrIjqFtYiDPpIlgcWY0e",
+    "question": "Will Sam Bankman-Fried successfully appeal any of his convictions or sentence?",
+    "p_model": 0.13,
+    "p_market": 0.151,
+    "edge": 0.021,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Federal fraud-conviction appellate success is low (~10-15%); SBF convicted on all 7 counts, serving 25 years.",
+      "key_evidence_for": [
+        "Second Circuit panel was reported skeptical of his retrial arguments at the Nov 2025 hearing.",
+        "SDNY rejected his new-trial motion on 2026-04-28; he then withdrew the motion."
+      ],
+      "key_evidence_against": [
+        "Direct appeal remains pending at the Second Circuit — outcome not yet decided.",
+        "'Successfully appeal ANY conviction OR sentence' is a broad criterion that even a partial remand/sentence reduction would satisfy."
+      ],
+      "crowd_signal": "Manifold at 15.1% aligns with the low appellate base rate.",
+      "bias_check": "Ambiguous resolution window (by close 5/30 vs. eventual ruling) and a broad success criterion offset the skeptical-panel signal; don't manufacture edge.",
+      "final_reasoning": "Low appellate base rate and skeptical panel point NO, but the market already prices it and the broad 'any' criterion plus timing ambiguity leave edge too thin."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge below floor (~2pp): 15.1% already reflects the low appellate base rate; broad 'any conviction or sentence' criterion and timing are ambiguous."
+  },
+  {
+    "market_id": "DVMPNEQtyh65n2RniWPM",
+    "question": "Will the New York Times case against OpenAI and Microsoft go to Supreme court?",
+    "p_model": 0.1,
+    "p_market": 0.2589,
+    "edge": 0.1589,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Case is still in district court (SDNY), no trial date set. Reaching SCOTUS requires trial -> Second Circuit appeal -> cert grant; SCOTUS grants <1% of cert petitions, and most copyright disputes settle.",
+      "key_evidence_for": [
+        "SCOTUS rarely takes such cases and a multi-year path makes any resolution by the close date impossible — favors NO if the horizon is bounded."
+      ],
+      "key_evidence_against": [
+        "Question contains no date; resolution is effectively open-ended ('ever reaches SCOTUS'), so it may stay unresolved for years.",
+        "Creator account is deleted (~deleted~), adding resolution/criteria risk."
+      ],
+      "crowd_signal": "Manifold at 25.9% looks like a loose long-horizon guess with stale activity (last comment 2025).",
+      "bias_check": "Failure log: classify questions with undiscoverable/open-ended resolution as unresolvable and skip, regardless of an elegant a-priori argument.",
+      "final_reasoning": "Open-ended multi-year horizon and a deleted creator make this effectively unresolvable in this run's window — skip."
+    },
+    "sources_used": 7,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable/ambiguous: no date in question (open-ended multi-year horizon), deleted creator, case still in district court."
+  },
+  {
+    "market_id": "hEZcA8l59I",
+    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
+    "p_model": 0.01,
+    "p_market": 0.0109,
+    "edge": 0.0009,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Record-long shutdown ongoing since 2026-02-14. TSA pay during the shutdown was restored via a Trump memorandum using existing DHS funds — not via Elon Musk personally.",
+      "key_evidence_for": [
+        "No reporting indicates Musk is personally funding TSA salaries; the relief came from a March 2026 Trump presidential memorandum and DHS emergency funds.",
+        "Closes in ~17h (5/22) with no Musk action in evidence."
+      ],
+      "key_evidence_against": [
+        "Shutdown remains unresolved and chaotic, leaving a tail chance of an unexpected private intervention."
+      ],
+      "crowd_signal": "Manifold at 1.1% already prices this as near-impossible.",
+      "bias_check": "Market and model agree at ~1%; no exploitable gap.",
+      "final_reasoning": "TSA pay came from a Trump memo and DHS funds, not Musk personally; market correctly near 1% so no edge."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge below floor: market correctly prices near 1%; TSA pay restored via Trump memo/DHS funds, not Musk personally."
+  },
+  {
+    "market_id": "3rtPOzDg6Isk7lJfWPcz",
+    "question": "Will Necrodominance be banned in Modern by 5/25/26?",
+    "p_model": 0.005,
+    "p_market": 0.0103,
+    "edge": 0.0053,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "WotC Banned & Restricted updates follow a published schedule. The most recent B&R announcement was 2026-05-18 (banned Phlage and Lotus Field in Modern; Necrodominance untouched).",
+      "key_evidence_for": [
+        "Necrodominance was explicitly NOT actioned in the 2026-05-18 B&R update.",
+        "No further B&R announcement is scheduled before 5/25, so a ban in that window is effectively impossible."
+      ],
+      "key_evidence_against": [
+        "Emergency off-schedule bans are theoretically possible but extremely rare and unsignaled here."
+      ],
+      "crowd_signal": "Manifold at 1.0% already prices this as near-impossible.",
+      "bias_check": "Discoverable scheduling fact; market and model agree, leaving no actionable gap.",
+      "final_reasoning": "B&R was 5/18 with no Necrodominance action and none scheduled before 5/25 — near-certain NO, but market already at 1%."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge below floor (<1pp): 5/18 B&R left Necrodominance untouched and no announcement is scheduled before 5/25; market already ~1%."
   }
 ]
