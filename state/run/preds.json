@@ -1,56 +1,162 @@
 [
   {
-    "market_id": "ggEt9PzyhU",
-    "question": "Will GPT-image-2 's LMArena score drop meaningfully, 1 month after release?",
-    "p_model": 0.98,
-    "p_market": 0.99,
-    "edge": 0.01,
-    "side": "YES",
+    "market_id": "hEZcA8l59I",
+    "question": "Will Musk pay the salaries of TSA agents during shutdown?",
+    "p_model": 0.01,
+    "p_market": 0.0109,
+    "edge": 0.001,
+    "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Frontier models almost always shed Elo from their launch peak within weeks as novelty fades, more diverse prompts arrive, and style-control adjustments land. GPT-image-2 launched 2026-04-22 at a record Arena Elo of 1512 (+242 over #2); a meaningful 1-month decline is the modal outcome, not the tail.",
-      "key_evidence_for": [
-        "Launch Arena Elo was 1512 on 2026-04-22; current text-to-image Elo is reported around 1338 — a ~174-point (~11.5%) drop, comfortably 'meaningful'.",
-        "The +242-point launch gap was the largest in Arena history, i.e. an extreme outlier that mean-reverts as vote volume normalizes.",
-        "Question resolves on an observable, discoverable metric (the Arena score), and the close is today — the drop has already occurred and is locked in."
-      ],
-      "key_evidence_against": [
-        "Different leaderboards (Arena.ai vs Artificial Analysis) use different scales, so the exact 1512->1338 figures aren't strictly apples-to-apples.",
-        "GPT-image-2 still holds the #1 rank, so 'meaningful' is a subjective threshold the creator must judge."
-      ],
-      "crowd_signal": "Market sits at 99% YES, an extreme-confidence price on a question with discoverable ground truth — the crowd is reading an observable score decline, which my own research confirms.",
-      "bias_check": "Failure log warns against fading confident markets without a mechanical reason. Here the mechanical evidence CONFIRMS the market (score dropped ~174 pts), so there is no contrarian case and no value on either side.",
-      "final_reasoning": "Score already fell ~1512->1338 (meaningful drop); market correctly at 0.99, no tradeable edge so skip."
+      "base_rate": "Private individuals essentially never directly pay federal employee salaries; 18 U.S.C. 209 bars federal employees being paid by non-government entities.",
+      "key_evidence_for": ["Musk publicly offered on X to pay TSA personnel salaries during the funding impasse"],
+      "key_evidence_against": ["White House publicly turned down Musk's offer, citing legal challenges tied to his federal contracts and 18 U.S.C. 209", "No mechanism was ever established for the payments"],
+      "crowd_signal": "Market sits at ~1.1% YES with 64 bettors — a confident, well-populated NO consensus consistent with the offer having been rejected.",
+      "bias_check": "Tempting to read Musk's headline-grabbing offer as YES-leaning, but the operative fact is the White House declined it.",
+      "final_reasoning": "White House rejected Musk's offer on legal grounds; market correctly priced near-zero, no actionable edge."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "No edge: market correctly priced at 0.99 and my research confirms the meaningful drop already happened (launch 1512 -> ~1338). Neither side clears the 4pp edge floor; I cannot beat a 99% price on an event that is already observably true."
+    "skip_reason": "Question effectively settled NO (offer declined); market already at ~1%, NO edge below floor."
+  },
+  {
+    "market_id": "ggEt9PzyhU",
+    "question": "Will GPT-image-2's LMArena score drop meaningfully, 1 month after release?",
+    "p_model": 0.95,
+    "p_market": 0.99,
+    "edge": 0.04,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Brand-new models that launch atop LMArena with record initial Elo typically see that Elo compress as votes accumulate and the leaderboard recalibrates over the following weeks.",
+      "key_evidence_for": ["GPT-Image-2 launched 2026-04-22 at a record Elo 1512 with a +242 lead — historically the largest gaps compress within a month", "Initial board was led by the medium-quality tier, prone to settling downward"],
+      "key_evidence_against": ["A 93% blind win rate and +242 lead is dominant enough that even a settle leaves it #1", "'Meaningfully' is a subjective threshold the creator must adjudicate"],
+      "crowd_signal": "Market at 99% YES with the question closing in hours — strongly implies the drop has effectively already occurred in the data.",
+      "bias_check": "Direction agrees with the crowd; the disagreement (model 95% vs market 99%) is on a fuzzy 'meaningfully' threshold I cannot pin, not a real fade opportunity.",
+      "final_reasoning": "Near-settled 99% YES on a niche benchmark with an ambiguous 'meaningfully' bar and imminent close — no clean edge."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Near-settled 99% market closing in hours; 'meaningfully' is subjective and no actionable edge exists on either side."
+  },
+  {
+    "market_id": "3rtPOzDg6Isk7lJfWPcz",
+    "question": "Will Necrodominance be banned in Modern by 5/25/26?",
+    "p_model": 0.005,
+    "p_market": 0.0103,
+    "edge": 0.005,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Cards are only added to the Modern banlist on scheduled B&R announcement dates; off-cycle emergency bans are very rare.",
+      "key_evidence_for": ["Necrodominance is a high-power card that has drawn banlist discussion"],
+      "key_evidence_against": ["The 2026-05-18 B&R announcement already happened and banned Phlage and Lotus Field (unbanned Violent Outburst, Umezawa's Jitte) — Necrodominance was NOT touched", "No further B&R window falls before the 2026-05-25 deadline"],
+      "crowd_signal": "Market at ~1% YES across 20 bettors aligns with the post-2026-05-18 reality that the only relevant window passed without a ban.",
+      "bias_check": "No reason to expect an unscheduled emergency ban in the next few days; resisting any urge to overweight banlist chatter.",
+      "final_reasoning": "May 18 B&R passed without banning Necrodominance and no window remains before 5/25; market correctly near-zero."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Resolved-in-practice NO (May 18 B&R already passed without a ban, no window before 5/25); market at ~1%, no edge."
   },
   {
     "market_id": "ZtEgquQ2In",
     "question": "Arsenal vs PSG, Champions League Grand Final",
-    "p_model": 0.42,
-    "p_market": 0.4,
-    "edge": 0.02,
+    "p_model": 0.45,
+    "p_market": 0.398,
+    "edge": 0.052,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Single-match knockout finals are extremely high-variance; one early goal or red card flips the outcome. Trophy resolution includes extra time and penalties, which compresses any pre-match favourite's edge toward 50/50.",
-      "key_evidence_for": [
-        "Opta's supercomputer (10,000 sims) makes Arsenal the favourite at ~55.8% to lift the trophy.",
-        "Arsenal rated 'best team in Europe out of possession' by PSG's own manager; strong defensive structure travels well to a neutral final."
-      ],
-      "key_evidence_against": [
-        "Bookmaker consensus favours PSG: bet365 has PSG ~60% / Arsenal ~45.5% (devigged Arsenal ~43%), and PSG are the holders who knocked Arsenal out at this stage last year.",
-        "Hakimi returns for PSG (a key fullback) — a PSG-positive lineup development already absorbed by the market.",
-        "Manifold's 40% Arsenal price is roughly in line with devigged bookmaker odds, leaving no clear mispricing."
-      ],
-      "crowd_signal": "Manifold at 40% YES (Arsenal) sits close to devigged bookmaker odds (~43%). Opta's higher figure is a pure-stats sim that doesn't price holders/form/in-play news the way books do; the ~13pp Opta-vs-book split is itself a signal to defer to the books.",
-      "bias_check": "Failure log has repeated single-soccer-match losses (Atletico vs Arsenal): require >=15pp edge AND a concrete fundamental the market hasn't absorbed. I have neither — only a ~2-3pp edge vs book consensus on a high-variance final.",
-      "final_reasoning": "Edge ~2-3pp on a high-variance final, market aligned with bookmakers; below noise floor, so skip."
+      "base_rate": "Champions League finals between evenly matched elite sides are close to coin-flips; outcome variance over a single match is enormous.",
+      "key_evidence_for": ["Opta's 10,000-sim model makes Arsenal the favorite at 55.8%", "bet365 implies Arsenal ~45.5% (devig ~43%), above Manifold's 39.8%"],
+      "key_evidence_against": ["Most bookmakers favor PSG outright (bet365 PSG -152)", "Final is 9 days out — no lineup/injury news yet; resolution wording (trophy vs 90-minute result) is ambiguous"],
+      "crowd_signal": "Manifold at 39.8% sits below both Opta and bookmaker-implied Arsenal probabilities, but on a liquid 52-bettor two-way market.",
+      "bias_check": "My failure log repeatedly punishes single-match soccer fades under ~15pp without a concrete fundamental the crowd lacks.",
+      "final_reasoning": "Possible ~5pp Arsenal lean but far below the single-match soccer edge bar; 9 days out with ambiguous resolution — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Single soccer match, edge ~5pp far below the >=15pp + concrete-fundamental threshold my failure log requires; resolution wording ambiguous."
+  },
+  {
+    "market_id": "yAph7bGhG9",
+    "question": "Do you like 2% odds?",
+    "p_model": 0.02,
+    "p_market": 0.02,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Meta/opinion poll markets have no external ground truth; resolution is set by creator judgment or platform vote.",
+      "key_evidence_for": [],
+      "key_evidence_against": ["No discoverable fact resolves a subjective 'do you like' question"],
+      "crowd_signal": "Pool pinned at 2% with only 7 bettors and trivial volume — a self-referential joke market.",
+      "bias_check": "Failure log explicitly says unanswerable/opinion questions must be classified unresolvable and skipped regardless of any clever argument.",
+      "final_reasoning": "Subjective, unresolvable joke poll with no ground truth — skip."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable subjective opinion poll with no external ground truth."
+  },
+  {
+    "market_id": "h8Qzu8ytZd",
+    "question": "Will XRP go up in the next 24 hours?",
+    "p_model": 0.5,
+    "p_market": 0.5797,
+    "edge": 0.08,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "A 24-hour crypto price move is approximately a random walk; the directional base rate is ~50% with no forecastable signal.",
+      "key_evidence_for": [],
+      "key_evidence_against": ["No fundamental or news edge is obtainable for a sub-24h XRP move", "Market is thin (3 bettors) and creator is an impersonation account, so the 58% price is noise"],
+      "crowd_signal": "Only 3 bettors — the ~58% price carries no informational weight.",
+      "bias_check": "The nominal 8pp gap is pure noise, not edge; betting it would be gambling on a coin-flip.",
+      "final_reasoning": "24h crypto direction is an unforecastable coin-flip on a 3-bettor pool — no edge, skip."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Sub-24h crypto price move is a random walk with no forecastable edge; thin 3-bettor pool."
+  },
+  {
+    "market_id": "222UC5Eh0E",
+    "question": "How likely is the farm bill to pass with the save our bacon act provision?",
+    "p_model": 0.04,
+    "p_market": 0.0725,
+    "edge": 0.0325,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "A House-passed bill provision surviving the Senate intact and becoming law within ~4 weeks is rare, especially a controversial rider needing 60 votes.",
+      "key_evidence_for": ["House passed H.R. 7567 with the Save Our Bacon Act intact 224-200 on 2026-04-30; an amendment to strip it was rejected"],
+      "key_evidence_against": ["Senate Ag Chair Boozman publicly says the provision won't survive the Senate ('not a single Democrat would vote for it')", "60-vote threshold blocks party-line passage; Senate hasn't taken it up and the market closes 2026-05-29"],
+      "crowd_signal": "Market at 7.2% YES across 35 bettors already prices the Senate friction.",
+      "bias_check": "Failure log warns against thin fades of already-low-priced institutional-action markets; the NO edge here is small.",
+      "final_reasoning": "NO is correct directionally but edge is only ~3pp, below floor and exactly the thin-fade pattern my log punishes — skip."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Single high-variance knockout final 9 days out; Manifold's 40% Arsenal is in line with devigged bookmaker consensus (~43%), giving only a ~2-3pp edge — well below the noise floor and the failure-log rule requiring >=15pp plus a concrete unpriced fundamental for individual soccer matches."
+    "skip_reason": "NO edge ~3pp is below the 4% floor; thin fade of an already-low-priced legislative-timing market that lessons warn against."
+  },
+  {
+    "market_id": "qtzp92hy5Z",
+    "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
+    "p_model": 0.44,
+    "p_market": 0.4361,
+    "edge": 0.004,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "A favorite winning a CL final within 90 minutes (excluding extra time/penalties) typically runs in the low-to-mid 40s% even when favored to lift the trophy.",
+      "key_evidence_for": ["Bookmakers favor PSG to win the tie overall (bet365 PSG -152)"],
+      "key_evidence_against": ["'In regular time' strips out PSG's extra-time/penalty paths, lowering the YES probability versus their trophy odds", "Final is 9 days out with no lineup news; single-match variance is high"],
+      "crowd_signal": "Liquid two-way market at 43.6% YES — close to my own estimate.",
+      "bias_check": "Essentially no gap between model and market; nothing to exploit on a high-variance single match.",
+      "final_reasoning": "Model and market both ~44% for PSG-in-regulation; negligible edge on a 9-day-out single match — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Negligible edge (<1pp) on a high-variance single soccer match 9 days out."
   }
 ]

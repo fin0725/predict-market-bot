@@ -61,5 +61,19 @@
     "until": "2026-05-27T03:51:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-19T00:08:35.460429+00:00"
+  },
+  "ZtEgquQ2In": {
+    "reason": "Single soccer match, edge ~5pp far below the >=15pp + concrete-fundamental threshold my failure log requires; resolution wording ambiguous.",
+    "skip_type": "structural",
+    "until": "2026-05-30T20:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-21T12:09:02.516431+00:00"
+  },
+  "yAph7bGhG9": {
+    "reason": "Unresolvable subjective opinion poll with no external ground truth.",
+    "skip_type": "structural",
+    "until": "2026-05-29T16:44:35.744000+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-21T12:09:02.666163+00:00"
   }
 }
