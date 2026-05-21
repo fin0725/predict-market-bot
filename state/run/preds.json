@@ -1,55 +1,56 @@
 [
   {
+    "market_id": "ggEt9PzyhU",
+    "question": "Will GPT-image-2 's LMArena score drop meaningfully, 1 month after release?",
+    "p_model": 0.98,
+    "p_market": 0.99,
+    "edge": 0.01,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Frontier models almost always shed Elo from their launch peak within weeks as novelty fades, more diverse prompts arrive, and style-control adjustments land. GPT-image-2 launched 2026-04-22 at a record Arena Elo of 1512 (+242 over #2); a meaningful 1-month decline is the modal outcome, not the tail.",
+      "key_evidence_for": [
+        "Launch Arena Elo was 1512 on 2026-04-22; current text-to-image Elo is reported around 1338 — a ~174-point (~11.5%) drop, comfortably 'meaningful'.",
+        "The +242-point launch gap was the largest in Arena history, i.e. an extreme outlier that mean-reverts as vote volume normalizes.",
+        "Question resolves on an observable, discoverable metric (the Arena score), and the close is today — the drop has already occurred and is locked in."
+      ],
+      "key_evidence_against": [
+        "Different leaderboards (Arena.ai vs Artificial Analysis) use different scales, so the exact 1512->1338 figures aren't strictly apples-to-apples.",
+        "GPT-image-2 still holds the #1 rank, so 'meaningful' is a subjective threshold the creator must judge."
+      ],
+      "crowd_signal": "Market sits at 99% YES, an extreme-confidence price on a question with discoverable ground truth — the crowd is reading an observable score decline, which my own research confirms.",
+      "bias_check": "Failure log warns against fading confident markets without a mechanical reason. Here the mechanical evidence CONFIRMS the market (score dropped ~174 pts), so there is no contrarian case and no value on either side.",
+      "final_reasoning": "Score already fell ~1512->1338 (meaningful drop); market correctly at 0.99, no tradeable edge so skip."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "No edge: market correctly priced at 0.99 and my research confirms the meaningful drop already happened (launch 1512 -> ~1338). Neither side clears the 4pp edge floor; I cannot beat a 99% price on an event that is already observably true."
+  },
+  {
     "market_id": "ZtEgquQ2In",
     "question": "Arsenal vs PSG, Champions League Grand Final",
     "p_model": 0.42,
-    "p_market": 0.40,
+    "p_market": 0.4,
     "edge": 0.02,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Resolves YES if Arsenal win the trophy (incl. extra time + penalties). Single knockout final, two elite sides; base rate for a UCL final is near coin-flip, then tilted by relative strength.",
+      "base_rate": "Single-match knockout finals are extremely high-variance; one early goal or red card flips the outcome. Trophy resolution includes extra time and penalties, which compresses any pre-match favourite's edge toward 50/50.",
       "key_evidence_for": [
-        "Opta supercomputer (10,000 sims) makes Arsenal the favourite at 55.77% to lift the trophy",
-        "Arsenal's defence is the stingiest in the competition (6 goals conceded in 14 matches) and they went 8-0-0 in the league phase"
+        "Opta's supercomputer (10,000 sims) makes Arsenal the favourite at ~55.8% to lift the trophy.",
+        "Arsenal rated 'best team in Europe out of possession' by PSG's own manager; strong defensive structure travels well to a neutral final."
       ],
       "key_evidence_against": [
-        "Sharp bookmakers favour PSG: bet365 PSG -152 / Arsenal +120, devigged ~Arsenal 43% / PSG 57%",
-        "PSG carry devastating knockout form (12-2 combined vs Chelsea & Liverpool, beat Opta's #1-ranked Bayern 6-5 on aggregate)",
-        "Manifold (40%) sits right on the bookmaker devig, so the crowd has already integrated Opta and still favours PSG"
+        "Bookmaker consensus favours PSG: bet365 has PSG ~60% / Arsenal ~45.5% (devigged Arsenal ~43%), and PSG are the holders who knocked Arsenal out at this stage last year.",
+        "Hakimi returns for PSG (a key fullback) — a PSG-positive lineup development already absorbed by the market.",
+        "Manifold's 40% Arsenal price is roughly in line with devigged bookmaker odds, leaving no clear mispricing."
       ],
-      "crowd_signal": "Manifold 40% YES Arsenal aligns almost exactly with the sharp-bookmaker devigged ~43%; Opta's 55.77% is the lone outlier, not a fundamental the market has missed.",
-      "bias_check": "Tempting to fade to Opta for a ~16pp YES edge, but the Atletico/Arsenal post-mortem warns against trusting a single model when sharp money agrees with Manifold; on a single soccer final outcome variance is enormous and an early goal flips everything.",
-      "final_reasoning": "Rationally-priced knockout final; market matches sharp books, edge ~2pp is well below the 15pp soccer threshold — skip."
+      "crowd_signal": "Manifold at 40% YES (Arsenal) sits close to devigged bookmaker odds (~43%). Opta's higher figure is a pure-stats sim that doesn't price holders/form/in-play news the way books do; the ~13pp Opta-vs-book split is itself a signal to defer to the books.",
+      "bias_check": "Failure log has repeated single-soccer-match losses (Atletico vs Arsenal): require >=15pp edge AND a concrete fundamental the market hasn't absorbed. I have neither — only a ~2-3pp edge vs book consensus on a high-variance final.",
+      "final_reasoning": "Edge ~2-3pp on a high-variance final, market aligned with bookmakers; below noise floor, so skip."
     },
-    "sources_used": 11,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Single knockout soccer final priced in line with sharp bookmakers (~40-43%); edge ~2pp is far below the >=15pp threshold the failure log mandates for individual soccer matches, and Opta's outlier number is not a fundamental the market has missed."
-  },
-  {
-    "market_id": "qtzp92hy5Z",
-    "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
-    "p_model": 0.45,
-    "p_market": 0.43,
-    "edge": 0.02,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Resolves YES only if PSG win in the 90-minute regular time (a draw or Arsenal win resolves NO). Regular-time win for a favourite in a tight final is typically priced in the low-to-mid 40s percent.",
-      "key_evidence_for": [
-        "PSG are the bookmakers' favourites and priced ~2.15 to win in 90 minutes (~45% devigged)",
-        "PSG's attack overran Chelsea, Liverpool and Bayern in the knockout rounds"
-      ],
-      "key_evidence_against": [
-        "Arsenal have the competition's best defence (under 0.5 goals conceded per game), raising the chance of a draw in regulation",
-        "Excluding extra time/penalties caps the YES ceiling: any draw after 90 mins resolves NO"
-      ],
-      "crowd_signal": "Manifold 43% sits just below the ~45% devigged 90-minute PSG price; the crowd and the books essentially agree.",
-      "bias_check": "No concrete fundamental (lineup leak, late injury) gives an information edge over the market; injuries are roughly symmetric (Arsenal: Timber/Merino out; PSG: Hakimi/Chevalier doubtful).",
-      "final_reasoning": "PSG 90-min win priced fairly at ~43-45%; ~2pp edge on a high-variance single match is below the soccer threshold — skip."
-    },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "Regular-time PSG win priced in line with bookmakers (~43-45%); edge ~2pp on a single high-variance knockout match is far below the >=15pp soccer threshold and there is no fundamental the market has not absorbed."
+    "skip_reason": "Single high-variance knockout final 9 days out; Manifold's 40% Arsenal is in line with devigged bookmaker consensus (~43%), giving only a ~2-3pp edge — well below the noise floor and the failure-log rule requiring >=15pp plus a concrete unpriced fundamental for individual soccer matches."
   }
 ]

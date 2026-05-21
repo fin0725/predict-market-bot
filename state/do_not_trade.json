@@ -61,12 +61,5 @@
     "until": "2026-05-27T03:51:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-19T00:08:35.460429+00:00"
-  },
-  "zzzyUEznAt": {
-    "reason": "Free Lottery market: resolves to a creator-chosen percentage of an astrophysical value with a FairlyRandom prize-draw mechanic. PROB-style/creator-judgment resolution with no lookup-able ground truth \u2014 unresolvable per failure-log policy.",
-    "skip_type": "structural",
-    "until": "2026-05-21T03:02:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-20T06:09:10.821357+00:00"
   }
 }
