@@ -1,57 +1,55 @@
 [
   {
-    "market_id": "z9QZn5cyhh",
-    "question": "Will De'Aaron Fox play in game 2?",
-    "p_model": 0.63,
-    "p_market": 0.629,
-    "edge": 0.001,
+    "market_id": "ZtEgquQ2In",
+    "question": "Arsenal vs PSG, Champions League Grand Final",
+    "p_model": 0.42,
+    "p_market": 0.40,
+    "edge": 0.02,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Players listed 'questionable' with soft-tissue/ankle soreness in the playoffs play roughly 55-65% of the time; the qualifier itself is calibrated by team medical staff to ~coin-flip-plus.",
+      "base_rate": "Resolves YES if Arsenal win the trophy (incl. extra time + penalties). Single knockout final, two elite sides; base rate for a UCL final is near coin-flip, then tilted by relative strength.",
       "key_evidence_for": [
-        "Spurs coach Mitch Johnson called Fox a game-time decision and there is reported optimism he plays",
-        "Multiple beat outlets (NBA.com, Larry Brown Sports, Fadeaway World) describe his status as 'upgraded' and 'trending toward a comeback' for Game 2",
-        "It is a Western Conference Finals elimination-stakes game; star guards push to return in this context"
+        "Opta supercomputer (10,000 sims) makes Arsenal the favourite at 55.77% to lift the trophy",
+        "Arsenal's defence is the stingiest in the competition (6 goals conceded in 14 matches) and they went 8-0-0 in the league phase"
       ],
       "key_evidence_against": [
-        "He already missed Game 1 with the same right-ankle soreness",
-        "Status remains officially 'questionable' / game-time decision as of the afternoon report",
-        "Re-aggravation risk on an ankle can flip a late scratch"
+        "Sharp bookmakers favour PSG: bet365 PSG -152 / Arsenal +120, devigged ~Arsenal 43% / PSG 57%",
+        "PSG carry devastating knockout form (12-2 combined vs Chelsea & Liverpool, beat Opta's #1-ranked Bayern 6-5 on aggregate)",
+        "Manifold (40%) sits right on the bookmaker devig, so the crowd has already integrated Opta and still favours PSG"
       ],
-      "crowd_signal": "Manifold prices 62.9% YES on a thin pool (3 bettors, M$500 liquidity); that level is consistent with 'questionable but optimistic' reporting.",
-      "bias_check": "Avoiding recency/optimism bias from headline framing — 'trending to play' is not 'cleared'. My estimate lands on top of the market, which is the correct read: I have no private signal the crowd lacks.",
-      "final_reasoning": "Game-time decision on ankle soreness; market already prices the optimism, no edge, thin liquidity — skip."
+      "crowd_signal": "Manifold 40% YES Arsenal aligns almost exactly with the sharp-bookmaker devigged ~43%; Opta's 55.77% is the lone outlier, not a fundamental the market has missed.",
+      "bias_check": "Tempting to fade to Opta for a ~16pp YES edge, but the Atletico/Arsenal post-mortem warns against trusting a single model when sharp money agrees with Manifold; on a single soccer final outcome variance is enormous and an early goal flips everything.",
+      "final_reasoning": "Rationally-priced knockout final; market matches sharp books, edge ~2pp is well below the 15pp soccer threshold — skip."
     },
-    "sources_used": 9,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Game-time decision on ankle soreness; Manifold 62.9% already reflects 'questionable, trending to play' reporting. No information edge over the market and thin liquidity (3 bettors). Per sports-market lesson, a sub-5pp edge on a binary availability question is below the noise floor."
+    "skip_reason": "Single knockout soccer final priced in line with sharp bookmakers (~40-43%); edge ~2pp is far below the >=15pp threshold the failure log mandates for individual soccer matches, and Opta's outlier number is not a fundamental the market has missed."
   },
   {
     "market_id": "qtzp92hy5Z",
     "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
-    "p_model": 0.44,
-    "p_market": 0.4305,
-    "edge": 0.0095,
+    "p_model": 0.45,
+    "p_market": 0.43,
+    "edge": 0.02,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Champions League final, single match at a neutral venue (Puskas Arena, Budapest, May 30). Roughly 27-28% of finals are drawn after 90 minutes, leaving the regular-time win probability split between the two sides.",
+      "base_rate": "Resolves YES only if PSG win in the 90-minute regular time (a draw or Arsenal win resolves NO). Regular-time win for a favourite in a tight final is typically priced in the low-to-mid 40s percent.",
       "key_evidence_for": [
-        "PSG are the reigning CL holders and the market/bookmaker favorite to lift the trophy (bet365 -152 outright)",
-        "bet365 90-minute 1X2 prices PSG at 2.15 (favorite over Arsenal at 3.10)"
+        "PSG are the bookmakers' favourites and priced ~2.15 to win in 90 minutes (~45% devigged)",
+        "PSG's attack overran Chelsea, Liverpool and Bayern in the knockout rounds"
       ],
       "key_evidence_against": [
-        "Arsenal entered the final unbeaten in this season's Champions League with one of Europe's strongest defensive records, which suppresses PSG's regular-time win chance",
-        "Draw is priced ~28% (bet365 3.60), and 'regular time' excludes PSG winning via extra time or penalties",
-        "Neutral venue removes any home edge for PSG"
+        "Arsenal have the competition's best defence (under 0.5 goals conceded per game), raising the chance of a draw in regulation",
+        "Excluding extra time/penalties caps the YES ceiling: any draw after 90 mins resolves NO"
       ],
-      "crowd_signal": "Manifold 43.05% YES sits almost exactly on the devigged bet365 90-minute PSG-win probability (46.5% raw / ~43.6% after removing the ~6.6% overround).",
-      "bias_check": "Checked for favorite/narrative bias toward the reigning champions — once the draw and extra-time/penalty paths are stripped out, PSG's pure 90-minute win prob is well below their outright price. The Manifold market has already done this decomposition correctly.",
-      "final_reasoning": "Manifold 43% matches devigged bet365 90-min PSG-win prob (~43.6%); <1pp edge on a knockout final — skip."
+      "crowd_signal": "Manifold 43% sits just below the ~45% devigged 90-minute PSG price; the crowd and the books essentially agree.",
+      "bias_check": "No concrete fundamental (lineup leak, late injury) gives an information edge over the market; injuries are roughly symmetric (Arsenal: Timber/Merino out; PSG: Hakimi/Chevalier doubtful).",
+      "final_reasoning": "PSG 90-min win priced fairly at ~43-45%; ~2pp edge on a high-variance single match is below the soccer threshold — skip."
     },
-    "sources_used": 8,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Manifold 43.05% is within ~1pp of the devigged bet365 90-minute PSG-win probability (~43.6%). Knockout-soccer lesson requires >=15pp edge AND a concrete fundamental the market hasn't absorbed; neither is present, so no exploitable edge."
+    "skip_reason": "Regular-time PSG win priced in line with bookmakers (~43-45%); edge ~2pp on a single high-variance knockout match is far below the >=15pp soccer threshold and there is no fundamental the market has not absorbed."
   }
 ]
