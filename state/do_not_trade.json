@@ -13,13 +13,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-27T18:27:00.007567+00:00"
   },
-  "5zAE9ZAdnA": {
-    "reason": "VERY_LOW_CONFIDENCE: short-window (<60d) commodity-strike market with thin $2 buffer to strike AND a binary direction-ambiguous geopolitical catalyst (Trump-Xi Hormuz summit May 14-15) inside the resolution window. Per failure-log 2026-05-01 lesson, defaulting to skip. Edge -5pp is also below the 4% edge floor on the YES side.",
-    "skip_type": "structural",
-    "until": "2026-05-21T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-13T18:14:07.476219+00:00"
-  },
   "8R52Cn0nAq": {
     "reason": "structural: fight postponed, no broadcaster, no rescheduled date, resolves N/A or ambiguous before market close May 24",
     "skip_type": "structural",
@@ -103,5 +96,26 @@
     "until": "2026-05-31T07:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-21T18:10:41.081752+00:00"
+  },
+  "ghI9lZO0CP": {
+    "reason": "Resolution criterion ('permanent peace deal') is ambiguous vs the ceasefire MOU actually being negotiated; news-sensitive 9-day window. Unresolvable edge.",
+    "skip_type": "structural",
+    "until": "2026-05-31T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-22T00:18:11.000671+00:00"
+  },
+  "dlydgnEP59": {
+    "reason": "Cannot verify the daily national-average series for May 1-21 (event may have already triggered). Gas-strike category flagged in failure log. Unresolvable from available data.",
+    "skip_type": "structural",
+    "until": "2026-05-31T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-22T00:18:17.094278+00:00"
+  },
+  "Lzh2g9PINy": {
+    "reason": "Resolution criterion ambiguous: a Trump-Xi tariff truce already exists yet the market prices only 10.9%, signalling a strict definition I cannot pin down. OpenAI-superapp lesson: do not read news as confirmation.",
+    "skip_type": "structural",
+    "until": "2026-05-31T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-22T00:18:17.474322+00:00"
   }
 }
