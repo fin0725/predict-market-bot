@@ -117,5 +117,19 @@
     "until": "2026-05-31T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-22T00:18:17.474322+00:00"
+  },
+  "EgPqNEQq89": {
+    "reason": "Geopolitical event market with ambiguous wording and a fragile, fast-moving situation; ~6pp edge is below the threshold the failure log requires for confident geopolitical fades.",
+    "skip_type": "structural",
+    "until": "2026-05-31T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-22T12:13:34.915514+00:00"
+  },
+  "OoV1VLIGNMqu9mywrvii": {
+    "reason": "Unresolvable/ambiguous: resolves only at the undefined end of the war with contested death-toll sourcing; cannot be scored on this horizon.",
+    "skip_type": "structural",
+    "until": "2026-06-01T05:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-22T12:13:35.320249+00:00"
   }
 }
