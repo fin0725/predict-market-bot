@@ -2,187 +2,112 @@
   {
     "market_id": "2ItEg96spt",
     "question": "Strait of Hormuz traffic returns to normal by end of May? [Polymarket]",
-    "p_model": 0.02,
-    "p_market": 0.053,
-    "edge": 0.033,
+    "p_model": 0.015,
+    "p_market": 0.028,
+    "edge": 0.013,
     "side": "NO",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Major waterway closures from active naval mining + dual blockade historically take weeks-to-months to clear, never days. Pre-war baseline ~138 vessels/day; currently near zero since Feb 28.",
+      "base_rate": "Choke-point closures from active state conflict historically take months, not days, to normalize once a ceasefire holds; physical shipping recovery lags any political deal by weeks.",
       "key_evidence_for": [
-        "US-Iran one-page MOU under active negotiation; Trump said willing to wait 'a few days' as of May 21",
-        "Trump launched escort mission (Operation Project Freedom) May 4"
+        "Iran has blocked Hormuz since 28 Feb 2026; only ~2 vessels transited on 21 May vs a 95/day pre-crisis baseline (~5% of normal across April per Kpler)",
+        "DHL Global Forwarding forecasts at least 4-6 months to normalize shipping through the strait",
+        "1,550+ vessels stranded, ~22,500 mariners trapped as of 8 May; no signed US-Iran deal yet"
       ],
       "key_evidence_against": [
-        "IRGC laid sea mines in the strait; physical mine-clearing alone takes weeks regardless of any diplomatic deal",
-        "The MOU itself only opens a 30-day NEGOTIATION period to reopen the strait, not immediate normalization",
-        "1,550 vessels stranded, ~0 transits/day; Project Freedom PAUSED May 6 after only 2 ships transited",
-        "Khamenei rejected US nuclear demands May 16 as 'excessive' — no signed deal exists yet"
+        "US-Iran one-page MOU reportedly close ('closest since war began'); a sudden breakthrough is possible",
+        "IRGC claims 31 commercial vessels passed in 24h (disputed by independent trackers)"
       ],
-      "crowd_signal": "Market already low at 5.3%, correctly skeptical; my disagreement is modest.",
-      "bias_check": "Confirming the market direction, not fading it. Risk is over-precision on a near-impossible event — but the mechanical mine-clearing + 30-day-framework timeline makes 'normal by May 31' physically implausible.",
-      "final_reasoning": "Mines in the water plus a 30-day reopening framework make full normalization in 9 days physically impossible; confident NO."
-    },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "ghI9lZO0CP",
-    "question": "US x Iran permanent peace deal by May 31? [Polymarket]",
-    "p_model": 0.14,
-    "p_market": 0.18,
-    "edge": 0.04,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Permanent peace treaties between adversarial states almost never materialize within a 9-day window; what's on the table is a ceasefire MOU, not a permanent settlement.",
-      "key_evidence_for": [
-        "Active 14-point MOU negotiation via Pakistani mediation",
-        "Axios: sides 'closing in on one-page memo to end war'"
-      ],
-      "key_evidence_against": [
-        "What's negotiated is a war-ending MOU plus a 30-day window for a detailed deal — explicitly NOT a permanent peace deal",
-        "Khamenei rejected the nuclear-enrichment demand May 16 as 'excessive and outrageous'"
-      ],
-      "crowd_signal": "Market 18% likely blends MOU-signing odds with resolution ambiguity over what counts as 'permanent peace'.",
-      "bias_check": "Resolution criterion ('permanent peace deal') is genuinely ambiguous vs a ceasefire/MOU — the OpenAI-superapp lesson says strict-criterion + ambiguity = skip.",
-      "final_reasoning": "Ambiguous 'permanent peace' criterion in a fast-moving negotiation; not actionable — skip."
+      "crowd_signal": "Market sits at ~2.8% YES, integrating the same 4-6 month normalization horizon; the crowd is correctly near-certain this does not happen in 9 days.",
+      "bias_check": "I am directionally aligned with the market, so no contrarian over-reach risk; the only risk is overstating certainty on a fluid conflict.",
+      "final_reasoning": "Traffic at ~5% of normal with a 4-6 month recovery forecast makes 'normal by May 31' near-impossible, but the market already prices this so edge is ~1pp below the floor."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Resolution criterion ('permanent peace deal') is ambiguous vs the ceasefire MOU actually being negotiated; news-sensitive 9-day window. Unresolvable edge."
+    "skip_reason": "Edge ~1.3pp is below the 4% floor; the market is already correctly priced near 3% YES."
   },
   {
     "market_id": "g2lE0I6Etq",
     "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
-    "p_model": 0.03,
+    "p_model": 0.02,
     "p_market": 0.037,
-    "edge": 0.007,
+    "edge": 0.017,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "WTI at ~$101; reaching $150 (+50%) in 9 days requires a catastrophic supply shock. Such a move has near-zero base rate absent total escalation.",
+      "base_rate": "Short-window (<60d) commodity-price strikes are dominated by path-dependent shocks; a ~48% move in 9 days requires a catastrophic escalation, which is rare even mid-crisis.",
       "key_evidence_for": [
-        "Oil already ~50% above pre-war levels with supply tightness",
-        "US-Iran talks could collapse (nuclear sticking point), spiking prices"
+        "WTI is ~$101/bbl as of mid-May, down from ~$106 early-May; ~$150 requires a ~48% jump in 9 days",
+        "Diplomatic momentum (US-Iran MOU 'great progress') biases oil flat-to-down, not toward a new spike",
+        "Prices already ~50% above pre-war levels, so much of the war premium is priced in"
       ],
       "key_evidence_against": [
-        "WTI FELL ~6% recently on de-escalation optimism, then partially recovered to ~$101",
-        "$150 needs a 50% move in 9 days — extreme tail"
+        "Hormuz remains effectively closed; a fresh kinetic escalation (failed talks, refinery/tanker strike) could spike crude fast",
+        "Thin tail-risk markets can move violently on a single headline"
       ],
-      "crowd_signal": "Market 3.7% already prices this as a low-probability tail.",
-      "bias_check": "Short-window commodity strike — my failure log's #1 danger category. Being NO collects a tiny premium against a fat escalation tail I cannot price.",
-      "final_reasoning": "Short-window commodity strike; negligible edge over an already-low market, escalation tail unpriceable — skip."
+      "crowd_signal": "Market ~3.7% YES already reflects a small fat-tail premium for escalation; the crowd is appropriately near-zero.",
+      "bias_check": "Failure log explicitly warns: short-window commodity strikes default to skip unless I can name a specific in-window catalyst — I cannot name one driving $150.",
+      "final_reasoning": "$150 needs a ~48% jump in 9 days against a de-escalating backdrop; market already prices it correctly so edge is below the floor — skip per commodity-strike discipline."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity-price strike (lesson: default VERY_LOW + skip). Edge over the 3.7% market is negligible and the escalation tail is unpriceable."
+    "skip_reason": "Short-window commodity strike with no nameable in-window catalyst; edge ~1.7pp below floor and market correctly priced."
   },
   {
     "market_id": "EgPqNEQq89",
     "question": "Trump announces US blockade of Hormuz lifted by May 31? [Polymarket]",
-    "p_model": 0.2,
-    "p_market": 0.26,
-    "edge": 0.06,
+    "p_model": 0.20,
+    "p_market": 0.27,
+    "edge": 0.07,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Lifting a wartime blockade requires a closed deal first; Trump's self-imposed deadlines historically slip (border, tariffs, NATO). A clean announcement in a 9-day window is the minority outcome.",
+      "base_rate": "Formal lifting of a wartime blockade typically follows a signed agreement and a sequenced implementation window, not a snap announcement; institutional/diplomatic friction usually pushes such milestones past optimistic deadlines.",
       "key_evidence_for": [
-        "Axios: sides 'closing in on one-page memo'; Trump 'willing to wait a few days' (May 21)",
-        "Trump already paused Project Freedom May 6, showing willingness to de-escalate"
+        "US-Iran one-page MOU reportedly the closest to agreement since the war began; Trump touts 'great progress'",
+        "Trump paused 'Project Freedom' on 5 May citing deal progress — shows willingness to de-escalate publicly",
+        "Trump favors announcing diplomatic 'wins' quickly and unpredictably"
       ],
       "key_evidence_against": [
-        "No deal signed; Khamenei rejected the core nuclear demand May 16 — the hardest sticking point remains open",
-        "Lifting the blockade is downstream of a signed MOU, compressing two sequential events into 9 days",
-        "Trump-deadline-slips pattern from failure log (Powell-firing lesson): rhetoric/deadlines are leverage, not commitments"
+        "Trump explicitly said on 5 May the US blockade of Iranian ports REMAINS in place even while pausing Project Freedom",
+        "The proposed MOU only starts a 30-day negotiation period to open the strait — full lift would post-date May 31",
+        "No deal is signed yet; Trump separately threatened strikes and said it was 'too soon' for new direct talks"
       ],
-      "crowd_signal": "Market 26% is already skeptical; my fade to ~20% is modest and direction-confirming.",
-      "bias_check": "This is a 'will [politician] do X by deadline' market — my lessons demand humility absent operational receipts of imminent signing, which don't exist yet. Sized small accordingly (LOW).",
-      "final_reasoning": "Deal-then-announce must both clear in 9 days with the nuclear sticking point still open; lean NO but news-sensitive, low conviction."
+      "crowd_signal": "Market at 27% YES prices a real but minority chance of a fast announcement; vol_spike=36.6x shows active repricing on each diplomacy headline.",
+      "bias_check": "Failure log warns against fading fluid Trump-driven political markets on modest edge; I keep this LOW confidence and lean only slightly under the crowd, betting that the structural 30-day sequencing makes a formal lift-by-May-31 unlikely.",
+      "final_reasoning": "Blockade explicitly remains and even a signed deal triggers a 30-day window, so a formal lift announced within 9 days is less likely than the 27% market — a small NO lean."
     },
-    "sources_used": 12,
+    "sources_used": 10,
     "skip_trade": false,
     "skip_reason": null
   },
   {
-    "market_id": "dlydgnEP59",
-    "question": "Will US Average Gas Prices rise or fall 10 cents in one day in May 2026?",
-    "p_model": 0.12,
-    "p_market": 0.201,
-    "edge": 0.081,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "The US NATIONAL average is a smoothed mean of thousands of stations; even in 2022's spike, peak daily moves were ~5-6c. A single-day 10c move is near-record-rare.",
-      "key_evidence_for": [
-        "Extreme oil volatility (6% intraday swings) during the Iran war could drive an abnormally large daily gas move",
-        "A sudden Hormuz reopening or talks-collapse headline could jolt prices"
-      ],
-      "key_evidence_against": [
-        "Recent national avg moved $4.50 (May 12) to $4.564 (~May 22) = ~0.6c/day, far below 10c",
-        "National average is structurally smoothed; 10c single-day moves essentially never occur"
-      ],
-      "crowd_signal": "Market 20% seems high for a near-record daily move, but the crowd may know it already triggered earlier in May.",
-      "bias_check": "Cannot verify the daily series for May 1-21 — it may have already happened during an early-May spike. Gas-strike category that cost the bot M$55. Cannot resolve confidently.",
-      "final_reasoning": "Can't verify whether a 10c day already occurred earlier in May; cursed gas-strike category — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Cannot verify the daily national-average series for May 1-21 (event may have already triggered). Gas-strike category flagged in failure log. Unresolvable from available data."
-  },
-  {
     "market_id": "lqhq6OQQPp",
     "question": "Will US average gas price reach $4.690 in May 2026?",
-    "p_model": 0.18,
-    "p_market": 0.229,
-    "edge": 0.049,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "p_model": 0.72,
+    "p_market": 0.25,
+    "edge": 0.47,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Current national avg $4.564; reaching $4.690 = +12.6c in 9 days. At the recent ~0.6c/day pace it would take ~3 weeks — won't reach organically.",
+      "base_rate": "When a retail price is already within one typical weekly move of a threshold and in a sustained uptrend driven by an unresolved supply shock, it usually crosses that threshold within the window.",
       "key_evidence_for": [
-        "Recent organic rise is far too slow to reach $4.69 by May 31",
-        "Oil recently fell on de-escalation optimism, easing pump pressure"
+        "AAA national average is $4.564 on 21 May, only +12.6 cents from the $4.690 target",
+        "Average has risen ~25 cents over the prior two weeks; +13 cents is well under one week of recent momentum, with 9 days left",
+        "GasBuddy (20 May) forecasts a summer average of $4.80 and 'most expensive summer in years'; CBS/CNN/Washington Examiner all report prices continuing to rise to record highs",
+        "Underlying driver (Strait of Hormuz closure, WTI ~$101) is unresolved; summer-driving demand adds upward pressure"
       ],
       "key_evidence_against": [
-        "If US-Iran talks collapse (Khamenei rejected nuclear terms), oil/gas could spike fast within the window",
-        "Gas already 44% up nationwide; momentum is upward and crisis-driven"
+        "A sudden US-Iran deal could crater crude, but retail gas lags crude by 1-2 weeks so it would not reverse the pump trajectory before May 31",
+        "Resolution source ($4.690 specific threshold) could differ slightly from AAA, and prices could briefly plateau"
       ],
-      "crowd_signal": "Market 22.9% is integrating the war-escalation tail that I cannot price.",
-      "bias_check": "This is EXACTLY the M$55 loss pattern: model sitting below market on a short-window gas strike. The lesson explicitly says the crowd has supply/geopolitical signal I lack — do NOT fade. Default VERY_LOW + skip.",
-      "final_reasoning": "Textbook gas-strike-from-below trap (the M$55 lesson); crowd prices the escalation tail I can't — skip."
+      "crowd_signal": "Market sits at only 25% YES on a thin pool (78 bettors) that appears stale relative to the current $4.564 print — a likely inefficiency rather than hidden information.",
+      "bias_check": "The failure-log gas burn was the model going NO with no concrete basis; here I have a current price, a measured weekly trend, and uniform rising forecasts — a concrete, recent, evidence-backed YES, not an a priori fade. The ~47pp gap demanded I find why the crowd disagrees; best explanation is a stale thin market, not superior crowd information.",
+      "final_reasoning": "Gas is $4.564 and rising ~25c/wk with Hormuz unresolved; only +13c to $4.690 over 9 days makes YES likely, and the 25% market looks stale."
     },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Short-window gas-price strike fading the market from below — the exact pattern of the M$55 April loss. Failure-log rule: default VERY_LOW + skip; crowd integrates war-escalation supply signal."
-  },
-  {
-    "market_id": "Lzh2g9PINy",
-    "question": "US x China tariff agreement by May 31st? [Polymarket]",
-    "p_model": 0.11,
-    "p_market": 0.109,
-    "edge": 0.001,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "A Trump-Xi summit (~May 14-18) already produced a tariff truce (fentanyl duty 20%->10%, reciprocal-tariff suspension extended to Nov 10), yet the market sits at only 10.9%.",
-      "key_evidence_for": [
-        "Mid-May summit announced soybean/rare-earth deals and tariff reductions",
-        "Both sides established trade/investment boards"
-      ],
-      "key_evidence_against": [
-        "Market at 10.9% despite apparent deals implies a STRICT resolution criterion not met by the tactical truce",
-        "US readout notably did NOT mention duties; deal is fragile, semiconductors/rare-earths unresolved"
-      ],
-      "crowd_signal": "The low 10.9% price despite a real-world summit deal is a strong tell that the resolution requires something specific the crowd knows and I don't.",
-      "bias_check": "Reading aggregator/summit news as confirmation of a strict-criterion market is the OpenAI-superapp error. The market knows the resolution definition better than my surface read.",
-      "final_reasoning": "Summit truce exists but market's low price signals a strict criterion I can't pin down — skip rather than misread the resolution."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Resolution criterion ambiguous: a Trump-Xi tariff truce already exists yet the market prices only 10.9%, signalling a strict definition I cannot pin down. OpenAI-superapp lesson: do not read news as confirmation."
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "u8UuypuNzQ",
@@ -191,22 +116,101 @@
     "p_market": 0.035,
     "edge": 0.015,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "BTC at ~$77.3K; $90K = +16.4% in 9 days, far above the month's high of ~$81.5K (May 15). Such a move in 9 days without a catalyst is rare.",
+      "base_rate": "A ~17% rally in 9 days during an established downtrend is a low-base-rate event for BTC absent a major catalyst.",
       "key_evidence_for": [
-        "Crypto can move 16% in 9 days during a sharp risk-on rally"
+        "BTC is ~$77,135 on 22 May, down from a ~$82K early-May high; $90K requires ~+17% in 9 days",
+        "May trend is downward ($81.3K on 5 May, $80.1K on 15 May, $77.1K on 22 May)"
       ],
       "key_evidence_against": [
-        "BTC down 2.5% on the week, trending DOWN amid Iran-war risk-off",
-        "$90K is well above the May high of ~$81.5K; would need a record-pace breakout from a downtrend"
+        "Crypto can rally violently on macro/ETF/Fed surprises within days",
+        "Risk-on rotation if a Hormuz deal lands could lift BTC"
       ],
-      "crowd_signal": "Market 3.5% already prices this as a low-probability strike; my disagreement is small.",
-      "bias_check": "Direction is confident (price too far, trend wrong way) but edge over an already-low market is thin — sized LOW, let the risk gate decide.",
-      "final_reasoning": "$90K is +16% from $77K in 9 days against a downtrend; confident NO but thin edge over a 3.5% market."
+      "crowd_signal": "Market ~3.5% YES already prices the long-shot correctly given the downtrend.",
+      "bias_check": "Short-window crypto strike — failure log defaults these to skip; I am aligned with the market so there is no fade, just no tradable edge.",
+      "final_reasoning": "$90K needs +17% in 9 days against a downtrend; market already prices it near-zero so edge is ~1.5pp below the floor."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Short-window crypto strike; edge ~1.5pp below floor and market correctly priced near 3.5%."
+  },
+  {
+    "market_id": "c0LcldPQlL",
+    "question": "Bitcoin $85K in May?",
+    "p_model": 0.06,
+    "p_market": 0.102,
+    "edge": 0.042,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "A ~10% rally in 9 days during a downtrend is uncommon for BTC without a clear catalyst.",
+      "key_evidence_for": [
+        "BTC is ~$77,135 on 22 May; $85K requires ~+10% in 9 days",
+        "May high was only ~$82K (5 May) and price has since fallen, so $85K was not reached even at the monthly peak"
+      ],
+      "key_evidence_against": [
+        "$85K is closer than the $90K strike, so a single sharp risk-on day could bring it into range",
+        "Crypto volatility means 10% swings happen, occasionally within a week"
+      ],
+      "crowd_signal": "Market ~10.2% YES; modestly higher than my estimate but within the noise of crypto path-dependence.",
+      "bias_check": "Edge is only ~4pp and this is a short-window crypto strike with no bullish catalyst — failure log defaults such strikes to skip rather than take a thin NO.",
+      "final_reasoning": "$85K needs +10% in 9 days against a downtrend and was never reached in May; edge is marginal (~4pp) so skip per crypto-strike discipline."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Short-window crypto strike with no bullish catalyst; ~4pp edge is marginal and discipline defaults these to skip."
+  },
+  {
+    "market_id": "5s8n6Zn8qd",
+    "question": "Thunder vs Spurs, NBA Western Conference Final Series Winner",
+    "p_model": 0.59,
+    "p_market": 0.59,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "A higher-seeded favorite at 1-1 with home-court advantage in a best-of-seven typically holds a ~58-62% series win probability.",
+      "key_evidence_for": [
+        "Thunder are the #1 seed with home-court advantage; Vegas series price Thunder -160 (~61.5% implied, ~59% devig)",
+        "Thunder won Game 2 122-113 (SGA 30) and are back to odds-on NBA Finals favorites"
+      ],
+      "key_evidence_against": [
+        "Series is tied 1-1; Spurs won Game 1 in double-OT (Wembanyama 41/24) and are 1.5-pt home favorites for Game 3",
+        "Wembanyama is a series-swinging variance source"
+      ],
+      "crowd_signal": "Manifold YES is ~59%, essentially identical to the Vegas devigged series price — an efficiently priced market.",
+      "bias_check": "Failure log requires >=8pp edge plus a concrete fundamental Vegas hasn't priced for single-sport bets; I have neither — edge is ~0.",
+      "final_reasoning": "Manifold 59% matches the Vegas devigged Thunder series price almost exactly, so there is no edge to trade."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Market (59%) equals the Vegas devigged series price; zero edge."
+  },
+  {
+    "market_id": "UNsOOIL0LE",
+    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
+    "p_model": 0.30,
+    "p_market": 0.47,
+    "edge": 0.17,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Colombia requires >50% to win in the first round; with a fragmented field the presidency is almost always decided in a June runoff, weeks after this market's May 31 close.",
+      "key_evidence_for": [
+        "de la Espriella polled ~21.5% (Invamer, 26 Apr), trailing Iván Cepeda at ~44.3%; he cannot win outright in the first round",
+        "Cepeda holds a large, stable first-round lead since January"
+      ],
+      "key_evidence_against": [
+        "In a runoff the right could consolidate (Valencia ~20% + de la Espriella ~22% + others) and beat Cepeda, so 'eventual president' is more open than first-round numbers suggest",
+        "Market at 47% implies bettors price strong right-wing runoff consolidation"
+      ],
+      "crowd_signal": "Market at 47% YES is far above his ~22% first-round polling, reflecting runoff-consolidation pricing I cannot cleanly model.",
+      "bias_check": "Core problem is resolution ambiguity: the market closes 31 May (first round) but the presidency is decided in a June runoff — failure log says classify unresolvable/ambiguous-by-close questions as skip regardless of any directional view.",
+      "final_reasoning": "Presidency is decided in a June runoff but the market closes at the 31 May first round, making it unresolvable cleanly — skip on ambiguity despite a nominal NO lean."
     },
     "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": null
+    "skip_trade": true,
+    "skip_reason": "Resolution ambiguity: market closes at the 31 May first round but the presidency is decided in a June runoff; cannot be resolved cleanly by close."
   }
 ]
