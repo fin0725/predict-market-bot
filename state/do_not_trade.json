@@ -124,5 +124,19 @@
     "until": "2026-06-01T05:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-22T12:13:35.320249+00:00"
+  },
+  "on6DF1JpPTw9enrPfHwm": {
+    "reason": "Question resolution depends on 'end of war' which has not occurred and is not expected before market close 2026-06-01. Structurally unresolvable/ambiguous resolves N/A or MKT \u2014 skip per failure_log lesson 2026-04-24.",
+    "skip_type": "structural",
+    "until": "2026-06-01T00:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-23T12:11:25.934621+00:00"
+  },
+  "Kz9ITBnFwToAe6j5mfRM": {
+    "reason": "Subjective/unresolvable question with no authoritative ground truth ('many advocates', 'agree' undefined). Skip per failure_log lesson 2026-04-24 (forks vs spoons).",
+    "skip_type": "structural",
+    "until": "2026-06-02T03:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-23T12:11:26.527470+00:00"
   }
 }

@@ -11,8 +11,8 @@
       "win_rate": 0.6666666666666666,
       "brier_score": 0.15926309523809526,
       "open_count": 13,
-      "skipped_count": 123,
-      "generated_at": "2026-05-23T06:04:11.816108+00:00"
+      "skipped_count": 124,
+      "generated_at": "2026-05-23T12:07:34.815049+00:00"
     }
   },
   "bankroll_sync": {
@@ -28,5 +28,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-05-23T06:04:12.485855+00:00"
+  "run_start": "2026-05-23T12:07:35.414839+00:00"
 }
