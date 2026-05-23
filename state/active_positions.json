@@ -19,16 +19,6 @@
     "entered_at": "2026-05-13T08:51:33.536242+00:00",
     "expires_at": ""
   },
-  "6ZZ5cpgcdZ": {
-    "market_id": "6ZZ5cpgcdZ",
-    "question": "Will Starship Flight 12 Achieve All Flight Goals?",
-    "side": "NO",
-    "entry_price": 0.5229724057196431,
-    "size": 54.73,
-    "p_model_at_entry": 0.3,
-    "entered_at": "2026-05-18T12:17:18.590353+00:00",
-    "expires_at": ""
-  },
   "stsCLONICN": {
     "market_id": "stsCLONICN",
     "question": "US Gas Price hits $4(NO) or $5(YES) Next?",
@@ -37,6 +27,16 @@
     "size": 55.89,
     "p_model_at_entry": 0.73,
     "entered_at": "2026-05-21T18:10:39.573795+00:00",
+    "expires_at": ""
+  },
+  "2ItEg96spt": {
+    "market_id": "2ItEg96spt",
+    "question": "Strait of Hormuz traffic returns to normal by end of May? [Polymarket]",
+    "side": "NO",
+    "entry_price": 0.10999999999999996,
+    "size": 58.67,
+    "p_model_at_entry": 0.02,
+    "entered_at": "2026-05-23T18:08:29.561141+00:00",
     "expires_at": ""
   }
 }

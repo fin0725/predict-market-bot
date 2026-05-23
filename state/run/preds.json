@@ -1,234 +1,221 @@
 [
   {
-    "market_id": "hNCnRQy90d",
-    "question": "New York Knicks beat Cleveland Cavaliers? - Game 3 May 23 2026",
-    "p_model": 0.46,
-    "p_market": 0.456,
-    "edge": 0.004,
-    "side": "YES",
-    "confidence": "LOW",
+    "market_id": "LyOQdL5Q26",
+    "question": "Free Lottery (galactic year)",
+    "p_model": 0.08,
+    "p_market": 0.08,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Road team in NBA conference finals Game 3 with 2-0 series lead historically wins ~46% of road Game 3s (Vegas-implied range 42-48%). No team has ever come back from 0-3.",
-      "key_evidence_for": [
-        "Knicks up 2-0 in series, dominating both home games",
-        "Series momentum; 0-3 deficit is unprecedented",
-        "Knicks' defense has held Cavs below their regular-season offense"
-      ],
+      "base_rate": "Manifold 'free lottery' joke markets have no factual basis; resolution is random by creator's design.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Vegas spread: Cavs -2.5 at home, Vegas-implied Cavs 53-56%",
-        "Cleveland is at home in must-win Game 3 (Rocket Arena, ABC 8pm ET)",
-        "Home-court advantage in playoffs typically worth 3-4pp",
-        "Cavs have desperation/elimination-edge motivation",
-        "Two computer projections both within 1-2 points (Knicks 115-114 / Cavs 113-111)"
+        "No public criterion or external truth to research",
+        "Pool ~M$10k with only 12 bettors — pure curiosity market",
+        "Closes in 8.6 hours, leaving no window for new info"
       ],
-      "crowd_signal": "Manifold 45.6% YES, FanDuel implied 48.1% YES (with vig); devigged Vegas ~46% Knicks. Manifold is essentially at Vegas; no information asymmetry visible.",
-      "bias_check": "Lakers-vs-Rockets 2026-04-25 lesson is the exact template here: single sports game, sub-5pp edge vs Vegas-implied, MEDIUM confidence on series momentum vs Vegas point spread — Lakers won outright when I faded Vegas at 5pp edge. Same setup today: thin edge, high single-game variance, market essentially at Vegas. Skip.",
-      "final_reasoning": "Manifold (45.6%) sits within 1pp of devigged Vegas (~46%); zero exploitable edge on a high-variance single playoff game. Per Lakers/Rockets lesson, sub-8pp edge vs Vegas on individual sports games is below noise floor."
+      "crowd_signal": "Market at 8% reflects creator's stated arbitrary lottery odds, not any informational consensus.",
+      "bias_check": "Tempting to fade extremes but extremes here are by construction, not by mispricing.",
+      "final_reasoning": "Joke/lottery market with no resolvable factual basis — skip per unresolvable-question rule."
     },
-    "sources_used": 9,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Sub-1pp edge vs Vegas-implied; individual sports games require >=8pp edge per failure_log lesson 2026-04-25 (Lakers vs Rockets). Single-game variance dominates."
+    "skip_reason": "Joke/lottery market — no factual basis for prediction, resolution is creator-defined randomness."
   },
   {
     "market_id": "2ItEg96spt",
     "question": "Strait of Hormuz traffic returns to normal by end of May? [Polymarket]",
-    "p_model": 0.01,
-    "p_market": 0.0353,
-    "edge": 0.0253,
+    "p_model": 0.02,
+    "p_market": 0.1,
+    "edge": 0.08,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Active wartime closure of a contested strait does not 'normalize' in 8 days. Iran-blockade-driven shipping collapses (Tanker War 1984-88, 2019 incidents) took months-to-years to recover even after the kinetic phase ended.",
+      "base_rate": "Historical Hormuz disruptions (Iran-Iraq tanker war 1984-88, 2019 tanker seizures, 2024 escalations) consistently took months to normalize after kinetic actions stopped; base rate for full normalization within 8 days of an active war is <5%.",
       "key_evidence_for": [
-        "Putin-Trump diplomacy active; could in theory broker rapid de-escalation"
+        "US-Iran 60-day ceasefire framework with 'gradual reopening' language being negotiated (CNBC May 23)",
+        "Trump considering Iran's draft agreement with advisers",
+        "Pakistani/Qatari mediators near deal per FT report"
       ],
       "key_evidence_against": [
-        "Strait largely closed since 2026-02-28 when US/Israel launched air war on Iran",
-        "Iran assassinated Khamenei retaliated with missile/drone attacks; IRGC still forbidding passage, boarding ships, laying mines",
-        "April 2026 transit: 191 vessels vs normal ~3,000/month (94% reduction)",
-        "USNI News (2026-05-01): commercial transits at lowest level since Operation Epic Fury",
-        "US Project Freedom (15,000 personnel, 100+ aircraft) only launched May 4 — active dual blockade",
-        "Mines remain laid; clearance is multi-week minimum once kinetic phase ends",
-        "No formal ceasefire announced"
+        "Only 2 vessels transited May 22 vs pre-crisis baseline of 95/day (2% of normal)",
+        "22,500 mariners trapped on 1,550+ vessels per Joint Chiefs (May 8)",
+        "IRGC Navy declared Strait a 'vast operational area' in May 2026",
+        "Open transits at near zero/day since May 6 per UANI shipping update",
+        "WTI still ~50% above pre-war levels, IEA warns of summer 'red zone' if Hormuz stays closed",
+        "Even if deal signed this week, insurance markets/crew availability/route planning take weeks to restore — 'gradual' ≠ 'normal' by May 31",
+        "Iran's top negotiator publicly distrusted US and refused compromise on 'legitimate rights' (Al Jazeera May 8)"
       ],
-      "crowd_signal": "Manifold market 3.5% YES; Polymarket clone presumably similar. Crowd correctly pricing near-zero.",
-      "bias_check": "Crowd and model agree. Risk is that 'returns to normal' has fuzzy creator-defined threshold — could resolve YES on partial reopening or symbolic transit count. Forks-vs-spoons lesson 2026-04-24: subjective threshold + crowd already at extreme = the model lacks creator-intent visibility.",
-      "final_reasoning": "Hormuz is actively contested with active US dual blockade and mines in the water; physical normalization in 8 days is essentially impossible, but market already prices 96.5% NO so edge is only 2.5pp — below 4pp execution floor."
+      "crowd_signal": "Market at 10% YES with 284 bettors and 108x vol spike — liquid Polymarket-mirror price, crowd already pricing low probability but still leaves 8pp edge given the binary 'normal traffic' bar and the operational reality of 2% throughput.",
+      "bias_check": "Risk: a ceasefire announcement this weekend could spike the YES price. But the resolution criterion is shipping NORMAL by May 31 — not 'ceasefire announced' — and even the most optimistic gradual-reopening timeline doesn't restore 95 transits/day from 2 in 8 days. No reason to dismiss the 8pp gap.",
+      "final_reasoning": "Traffic at 2% of baseline with 8 days to close — even an immediate ceasefire cannot normalize shipping by May 31; NO at p_market 0.10 is clean 8pp edge."
     },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 2.5pp on NO side is below 4pp execution floor; market already at 96.5% NO consensus, no exploitable mispricing."
-  },
-  {
-    "market_id": "on6DF1JpPTw9enrPfHwm",
-    "question": "At the end of the war, will Ukraine control any territory they didn't control at the start?",
-    "p_model": 0.5,
-    "p_market": 0.149,
-    "edge": 0.351,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "The Ukraine-Russia war is ongoing as of May 2026. Recent two-day symbolic ceasefires (May 5-6 Ukraine, May 8-9 Russia) are not a war-ending event. The market closes 2026-06-01.",
-      "key_evidence_for": [
-        "Ukraine has held parts of Kursk oblast and other Russian-territory areas through 2025-26"
-      ],
-      "key_evidence_against": [
-        "War has not ended; question resolves on 'end of war' condition",
-        "Market closes June 1 2026 with no peace deal on the calendar",
-        "Resolution is N/A or MKT-style ambiguous if war isn't over by close",
-        "Putin-Trump diplomacy in early discussion phase only"
-      ],
-      "crowd_signal": "Market at 14.9% with very low recent volume (M$51 in 24h) — stale pricing, not active integration.",
-      "bias_check": "Forks-vs-spoons 2026-04-24 lesson: questions whose resolution depends on an undefined future event ('end of war') must be classified unresolvable/skip. Even though the model could argue 35pp edge YES, the resolution criterion is undefined within the market's close window — the apparent edge is illusory.",
-      "final_reasoning": "War is ongoing with no end in sight before market close (June 1); 'end of war' condition cannot be evaluated. Skip as structurally unresolvable per forks/spoons lesson."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Question resolution depends on 'end of war' which has not occurred and is not expected before market close 2026-06-01. Structurally unresolvable/ambiguous resolves N/A or MKT — skip per failure_log lesson 2026-04-24."
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "g2lE0I6Etq",
     "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
-    "p_model": 0.015,
-    "p_market": 0.0326,
-    "edge": 0.0176,
+    "p_model": 0.005,
+    "p_market": 0.027,
+    "edge": 0.022,
     "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "WTI hitting $150 in any given month is historically rare; the all-time intraday high is $147 (2008). Polymarket parallel pricing $150 strike at 1.8%.",
-      "key_evidence_for": [
-        "Strait of Hormuz effectively closed; Gulf producers shut in 10.5 million b/d in April",
-        "Active Iran-Israel-US kinetic conflict could spike further on tail-risk event"
-      ],
-      "key_evidence_against": [
-        "WTI trading around $96 as of late May 2026; needs +56% in 8 days",
-        "Polymarket-equivalent prices $150 at only 1.8%",
-        "EIA STEO sees Brent at ~$106 in May/June; WTI typically $5-10 below Brent",
-        "Cryptobriefing analysis: WTI unlikely $150 in May amid US exports and Hormuz easing signals",
-        "Forecast range $74-139 with $150 only 1.8% likelihood",
-        "OPEC+ slack capacity could be released on further escalation"
-      ],
-      "crowd_signal": "Manifold 3.3% YES vs Polymarket-implied ~1.8%. Manifold is slightly higher (thin liquidity ~M$1k).",
-      "bias_check": "Gas $4.30 lesson 2026-05-01: short-window commodity strikes default VERY_LOW + skip — path-dependent shocks dominate. WTI $150 strike with 8 days left is exactly that pattern.",
-      "final_reasoning": "WTI at $96 needs +56% in 8 days; possible only on extreme tail event. NO is correct but edge only 1.8pp vs Manifold, below 4pp floor. Skip per commodity-strike lesson."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity-strike market; per failure_log lesson 2026-05-01 ($4.30 gas), default VERY_LOW + skip unless specific calendar catalyst named. Edge 1.8pp below 4pp floor."
-  },
-  {
-    "market_id": "Kz9ITBnFwToAe6j5mfRM",
-    "question": "Will many open source advocates agree frontier models have crossed capability thresholds too dangerous to open source?",
-    "p_model": 0.05,
-    "p_market": 0.039,
-    "edge": 0.011,
-    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Question has no objective resolution criterion: 'many advocates' is undefined, 'agree' has no measurement, 'capability threshold' is subjective.",
+      "base_rate": "WTI has never closed above $150 in any month; all-time intraday high was $147 (July 2008).",
       "key_evidence_for": [
-        "Some prominent ML researchers (Hinton, Bengio) have voiced open-source restrictions"
+        "Hormuz crisis ongoing, supply tight, IEA warns of summer 'red zone'"
       ],
       "key_evidence_against": [
-        "'Many' is undefined — could be 5, 50, or majority depending on creator intent",
-        "Open-source advocacy community (Stallman, OSI, HuggingFace) remains pro-release",
-        "Llama-style open weights releases continue in 2026",
-        "No vote, poll, or consensus statement exists to measure 'agreement'",
-        "Creator likely retains broad interpretive authority on close"
+        "WTI settled $96.60 May 22 — needs +55% in 8 days",
+        "US-Iran ceasefire framework in negotiation, oil down >8% on the week",
+        "No precedent for such a rapid spike absent total Hormuz blockade + SPR exhaustion"
       ],
-      "crowd_signal": "Market at 3.9% YES, very thin volume (vol_spike artifact). Crowd correctly priced near-zero.",
-      "bias_check": "Forks-vs-spoons 2026-04-24 lesson: subjective comparative claims without authoritative ground truth must be classified unresolvable. This question has even less objective grounding than forks-vs-spoons.",
-      "final_reasoning": "No objective measurement of 'many open-source advocates agree' exists; resolution is creator-judgment. Skip as unresolvable per forks/spoons lesson."
+      "crowd_signal": "Market at 2.7% with 112 bettors — already prices this as a tail event.",
+      "bias_check": "Even with Hormuz fully blocked, $150 in 8 days requires a black-swan escalation (Iran sinking a US carrier, regional power outage). Edge of 2.2pp on NO is below the 5pp noise floor.",
+      "final_reasoning": "Short-window commodity-strike per failure_log rule — default VERY_LOW + skip absent specific calendar catalyst within resolution window."
     },
-    "sources_used": 8,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Subjective/unresolvable question with no authoritative ground truth ('many advocates', 'agree' undefined). Skip per failure_log lesson 2026-04-24 (forks vs spoons)."
+    "skip_reason": "Short-window (<60d) commodity-strike — per failure_log rule, default VERY_LOW + skip absent specific catalyst within resolution window; 2.2pp edge also below noise floor."
   },
   {
     "market_id": "u8UuypuNzQ",
     "question": "Will Bitcoin reach $90K USD in May 2026?",
-    "p_model": 0.003,
-    "p_market": 0.0146,
-    "edge": 0.0116,
+    "p_model": 0.01,
+    "p_market": 0.015,
+    "edge": 0.005,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC has not touched $90K in May 2026; highest print was $81,286 on May 5 (Fortune). Currently $75,411 as of May 22. Need +19.3% in 8 days.",
+      "base_rate": "BTC trading $76-78K range throughout May 2026 per Fortune daily prices; $90K requires +17% in 8 days, which has occurred but is well above current realized volatility.",
       "key_evidence_for": [
-        "Crypto markets can move 10-20% on Fed/macro surprise events"
+        "Crypto markets can spike on Iran-deal headlines (risk-on)"
       ],
       "key_evidence_against": [
-        "BTC currently $75,411 (May 22, 2026)",
-        "May high was $81,286 on May 5; +19.3% required to hit $90K",
-        "BTC has been declining from May 5 peak through May 22",
-        "Analyst consensus May 2026 max ~$84,718 (Changelly)",
-        "No scheduled macro catalyst in next 8 days that would move BTC +19%",
-        "Active Iran war already priced into risk-off environment"
+        "BTC at $77,070 May 20, consolidating $76-78K",
+        "Forecast targets $80.5K end of May (below $90K)",
+        "No imminent ETF/regulatory catalyst within window",
+        "8 days = ~6 trading days at most"
       ],
-      "crowd_signal": "Manifold 1.5% YES — crowd already prices near-zero.",
-      "bias_check": "Gas $4.30 lesson: short-window commodity/asset strikes are path-dependent. BTC $90K strike with 8 days left is exactly that pattern.",
-      "final_reasoning": "BTC needs +19% in 8 days from $75K to hit $90K with no catalyst on calendar; correct answer is NO but market already at 98.5% NO leaves only 1.2pp edge — below 4pp floor."
+      "crowd_signal": "Market at 1.5% — crowd correctly prices a tail event.",
+      "bias_check": "Could chase the obvious NO bet but edge is 0.5pp, far below noise floor.",
+      "final_reasoning": "Short-window commodity/asset-strike — default skip per failure_log rule; edge nearly zero anyway."
     },
-    "sources_used": 10,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Short-window asset-strike market; edge 1.2pp on NO is below 4pp execution floor. Skip per failure_log lesson 2026-05-01."
+    "skip_reason": "Short-window (<60d) commodity-strike — per failure_log rule, default VERY_LOW + skip; edge 0.5pp below noise floor."
   },
   {
     "market_id": "lqhq6OQQPp",
     "question": "Will US average gas price reach $4.690 in May 2026?",
     "p_model": 0.22,
-    "p_market": 0.229,
-    "edge": 0.009,
+    "p_market": 0.22,
+    "edge": 0.0,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "US gas hit $4.55 (May 21, AAA), up from $4.53 prior week. To reach $4.690 needs +$0.14 in 8 days (+3.1%).",
+      "base_rate": "Avg US gas price was $4.56 (AAA May 21), EIA weekly $4.621 (week of May 18), trending up due to Hormuz closure + Memorial Day demand.",
       "key_evidence_for": [
-        "Hormuz closed, Gulf producers shut in 10.5 million b/d",
-        "Gas trending up $0.02/week recently",
-        "Memorial Day weekend demand uplift",
-        "Iran war could escalate refining/supply pressure"
+        "EIA weekly at $4.621 — just 7 cents below strike",
+        "Memorial Day weekend demand surge incoming",
+        "Hormuz blockade tightening crude supply"
       ],
       "key_evidence_against": [
-        "$0.14 in 8 days = $0.0175/day, more than recent $0.0029/day trend rate",
-        "WTI actually pulled back from peak; refining margins not spiking",
-        "Strategic reserves and Atlantic Basin substitution active",
-        "AAA headline 'one dollar in one month' refers to earlier April spike, not late-May trend"
+        "AAA daily avg $4.56 May 21 — would need 13 cents in 10 days",
+        "Iran-deal headlines could collapse the prompt-month crude rally",
+        "WTI down >8% on the week as ceasefire framework progresses"
       ],
-      "crowd_signal": "Manifold 22.9% YES; crowd pricing this as a real-but-unlikely tail.",
-      "bias_check": "Gas $4.30 lesson 2026-05-01: short-window commodity-strike markets default VERY_LOW + skip. Even with current price ~$0.14 below strike, recent trend rate suggests 15-25% YES is fair — market essentially priced correctly.",
-      "final_reasoning": "Gas at $4.55, +$0.14 needed in 8 days at recent +$0.02/week pace makes 22% YES roughly fair; edge ~1pp on NO. Skip per commodity-strike short-window lesson."
+      "crowd_signal": "Market at 22% — crowd thinks plausible but not likely.",
+      "bias_check": "Strong temptation to take YES given price proximity to strike — but commodity strikes are exactly the failure mode flagged in failure_log (2026-05-01 $4.30 strike lost M$55).",
+      "final_reasoning": "Short-window commodity-strike — skip per failure_log rule even though the catalyst (Hormuz + Memorial Day) is identifiable; also have correlated exposure in stsCLONICN ($4/$5 gas market) already."
     },
-    "sources_used": 10,
+    "sources_used": 7,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity-strike market; per failure_log lesson 2026-05-01 ($4.30 gas), default VERY_LOW + skip. Market essentially fair, sub-1pp edge."
+    "skip_reason": "Short-window commodity-strike — per failure_log rule default skip; also correlated with active position in stsCLONICN gas-price market."
   },
   {
     "market_id": "ghlss6lRq9",
     "question": "Will the first Starship catch attempt target a launch from Pad A, booster catch on tower A, and ship catch on tower B?",
-    "p_model": 0.03,
-    "p_market": 0.0292,
-    "edge": 0.0008,
+    "p_model": 0.05,
+    "p_market": 0.029,
+    "edge": 0.021,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "SpaceX has caught booster on Pad A tower A on Flight 5 (Oct 2024) and Flight 7. No dual ship+booster catch attempted yet. New Pad B (V3) is now operational.",
+      "key_evidence_for": [
+        "Pad A tower A was the venue for prior successful booster catches"
+      ],
+      "key_evidence_against": [
+        "Flight 12 (May 2026, V3 debut) launched from new Pad B and skipped catch — booster water landing attempted, failed",
+        "Resolution criterion ambiguous ('first catch attempt' — first ever? first dual? first V3?)",
+        "Closes June 1 — no announced flight scheduled with dual-tower catch in this window",
+        "Pad B is the new V3 pad, so future catches likely use Pad B not Pad A"
+      ],
+      "crowd_signal": "Market at 2.9% with only 9 bettors and 1 vol24h — illiquid, stale, market created Jan 2025.",
+      "bias_check": "Highly stale low-liquidity market with ambiguous resolution criterion that's been overtaken by V3 transition — exactly the unresolvable-question type flagged in failure_log (2026-04-24 forks-vs-spoons lesson).",
+      "final_reasoning": "Ambiguous resolution criterion + stale low-liquidity market + closes before any plausible dual-catch attempt — skip as unresolvable."
+    },
+    "sources_used": 6,
+    "skip_trade": true,
+    "skip_reason": "Ambiguous resolution criterion + stale market (9 bettors, 1 vol24h) + no plausible catch attempt before June 1 close — unresolvable per failure_log rule."
+  },
+  {
+    "market_id": "IZNcZQAu0d",
+    "question": "Will the ICE deployment in Minnesota be substantially reduced by June 1, 2026?",
+    "p_model": 0.97,
+    "p_market": 0.954,
+    "edge": 0.016,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Operation Metro Surge already concluded in February 2026 — Homan announced 700-agent withdrawal Feb 4, then majority left by Feb 23, fewer than 500 expected to remain. Already substantially reduced 3 months before deadline.",
+      "key_evidence_for": [
+        "Homan publicly announced surge conclusion Feb 12",
+        "Peak ~4000 personnel reduced to fewer than 500 by late Feb (>87% reduction)",
+        "Trigger event (two US citizens fatally shot by federal agents in Minneapolis Jan 2026) made continuation politically untenable",
+        "NPR, CBS Minnesota, Washington Times all confirm wind-down complete"
+      ],
+      "key_evidence_against": [
+        "'Small force' remaining means some presence persists — depends on creator's threshold for 'substantially'",
+        "Possible new surge announcement before June 1 (unlikely but non-zero)"
+      ],
+      "crowd_signal": "Market at 95.4% with 36 bettors and 13x vol spike — crowd has correctly absorbed the Feb drawdown news; market is rationally priced.",
+      "bias_check": "Edge of only 1.6pp YES against a well-informed market is below noise floor; this is exactly the 'rationally priced consensus' case where failure_log says cap edge at ~5pp.",
+      "final_reasoning": "Reality strongly supports YES (peak 4000 → <500), but market already prices it; 1.6pp edge below 5pp floor — skip."
+    },
+    "sources_used": 7,
+    "skip_trade": true,
+    "skip_reason": "Edge 1.6pp on YES below 5pp noise floor — market correctly prices the Feb 2026 surge drawdown; no exploitable gap."
+  },
+  {
+    "market_id": "zASdLnIEzR",
+    "question": "Bitcoin $84K in May?",
+    "p_model": 0.04,
+    "p_market": 0.072,
+    "edge": 0.032,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Starship ship-catch attempts have only been attempted from Boca Chica's Pad A onto Tower A; Tower B is the newer Pad B tower. No public confirmation of dual-pad first ship-catch configuration.",
+      "base_rate": "BTC at $77,070 May 20, consolidating $76-78K. Needs +9% in 8 days to hit $84K. Realized 7-day volatility insufficient to support that move on no specific catalyst.",
       "key_evidence_for": [
-        "SpaceX has built Tower B which could enable concurrent operations"
+        "Iran-deal headline could trigger broader risk-on rally"
       ],
       "key_evidence_against": [
-        "First ship-catch attempt has not happened yet (per long-standing market)",
-        "Standard cadence has been launch + booster catch on same pad/tower",
-        "Highly specific 3-condition configuration is unlikely outcome",
-        "Engineering plans not publicly committed to this configuration",
-        "Question's strict triple-condition resolution is highly path-narrow"
+        "BTC trading flat-to-down 1% over recent days",
+        "Forecast targets $80.5K end of May — short of $84K",
+        "No imminent regulatory/ETF catalyst within 8-day window",
+        "Crypto historically lags rather than leads broader risk-on moves"
       ],
-      "crowd_signal": "Market 2.9% YES with only 9 unique bettors and stale activity — very thin signal.",
-      "bias_check": "I have no specific insight into SpaceX launch hardware planning; question is engineering-strict and dominated by SpaceX internal decisions I cannot observe. Forks/spoons-style lack of authoritative source.",
-      "final_reasoning": "Highly specific 3-condition engineering configuration with no public commitment; correct answer probably NO but market already at 97% NO with thin liquidity. Skip — no informational edge."
+      "crowd_signal": "Market at 7.2% with 62 bettors — crowd prices low but with some optionality.",
+      "bias_check": "Edge of 3.2pp on NO below 5pp noise floor; commodity/asset strike rule applies.",
+      "final_reasoning": "Short-window asset-strike — skip per failure_log rule; 3.2pp edge below noise floor anyway."
     },
-    "sources_used": 8,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Highly specific engineering configuration question with no public information edge; market at 97% NO already, sub-1pp edge. Skip per insufficient information signal."
+    "skip_reason": "Short-window (<60d) asset-strike — per failure_log rule default skip; edge 3.2pp below noise floor."
   }
 ]

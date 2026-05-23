@@ -138,5 +138,12 @@
     "until": "2026-06-02T03:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-23T12:11:26.527470+00:00"
+  },
+  "ghlss6lRq9": {
+    "reason": "Ambiguous resolution criterion + stale market (9 bettors, 1 vol24h) + no plausible catch attempt before June 1 close \u2014 unresolvable per failure_log rule.",
+    "skip_type": "structural",
+    "until": "2026-06-01T13:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-23T18:08:30.616641+00:00"
   }
 }
