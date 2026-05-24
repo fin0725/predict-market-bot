@@ -38,5 +38,15 @@
     "p_model_at_entry": 0.02,
     "entered_at": "2026-05-23T18:08:29.561141+00:00",
     "expires_at": ""
+  },
+  "lqhq6OQQPp": {
+    "market_id": "lqhq6OQQPp",
+    "question": "Will US average gas price reach $4.690 in May 2026?",
+    "side": "YES",
+    "entry_price": 0.15791391323255594,
+    "size": 55.74,
+    "p_model_at_entry": 0.7,
+    "entered_at": "2026-05-24T18:12:35.640501+00:00",
+    "expires_at": ""
   }
 }

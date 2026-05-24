@@ -2,225 +2,231 @@
   {
     "market_id": "O6R80dnggu",
     "question": "GTA VI released on May 26, 2026?",
-    "p_model": 0.005,
+    "p_model": 0.003,
     "p_market": 0.01,
-    "edge": 0.005,
+    "edge": 0.007,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Game release dates that have been formally postponed by the publisher do not get un-postponed in 2 days; base rate ~0%.",
-      "key_evidence_for": [
-        "Original Rockstar announcement (May 2, 2025) had set release for May 26, 2026."
-      ],
+      "base_rate": "AAA-tier game releases honor publicly-announced delayed dates ~95%+ of the time once the delay is formally announced; mid-flight reversal back to an earlier abandoned date is essentially unheard of.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Rockstar Games formally delayed GTA VI to November 19, 2026 in newswire announcement on November 6, 2025.",
-        "Take-Two CEO Strauss Zelnick reaffirmed the November 19 date subsequently.",
-        "No news in May 2026 search of any reversal, pull-forward, or surprise release."
+        "Rockstar Games officially announced on Nov 6, 2025 that GTA VI is delayed from May 26, 2026 to Nov 19, 2026",
+        "Rockstar Games newswire post titled 'Grand Theft Auto VI is Now Set to Launch November 19, 2026'",
+        "Rockstar tweet (Nov 6, 2025) explicitly states 'these extra months will allow us to finish the game with the level of polish you have come to expect'",
+        "Take-Two has reiterated the Nov 19, 2026 date in subsequent investor and marketing communications",
+        "No reversal or earlier-release announcement in the past 6+ months",
+        "Question closes May 26, 2026 — already past the delay decision"
       ],
-      "crowd_signal": "Manifold at 1.0% reflects rational tiny tail (residual chance of confusion/typo resolution).",
-      "bias_check": "No motivated reasoning — outcome is a publicly announced corporate fact.",
-      "final_reasoning": "GTA VI was officially delayed to Nov 19, 2026 last November; a May 26 release is essentially impossible."
+      "crowd_signal": "Market priced at 1.0% YES — at the Manifold AMM floor, essentially reflecting consensus the May 26 release will not happen.",
+      "bias_check": "Possible the market description has wording that makes the question resolve on something other than the public launch (e.g. limited demo, leak). Reviewed: question is plain 'GTA VI released on May 26, 2026' with no such caveat.",
+      "final_reasoning": "Rockstar formally delayed GTA VI to Nov 19, 2026 — the May 26 date will not happen, but market at 1% already reflects this so the edge is below the 4pp floor."
     },
     "sources_used": 8,
-    "skip_trade": false,
-    "skip_reason": null
+    "skip_trade": true,
+    "skip_reason": "Edge below 4pp floor — market at 1.0% already at AMM floor and correctly priced near zero given the confirmed delay."
   },
   {
-    "market_id": "PRUQ222ddQ",
-    "question": "Oklahoma City Thunder vs San Antonio Spurs, game 4 May 24th",
-    "p_model": 0.46,
-    "p_market": 0.4465,
-    "edge": 0.0135,
+    "market_id": "NS29nyOqZQ",
+    "question": "New York Knicks beat Cleveland Cavaliers? - Game 4 May 25 2026",
+    "p_model": 0.6,
+    "p_market": 0.5694,
+    "edge": 0.0306,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Underdog with 2-1 series lead in WCF: ~46% to win game 4 per Vegas-implied.",
+      "base_rate": "When NBA teams lead a series 3-0, the leading team wins Game 4 roughly 55-60% historically — many letdown losses but momentum and matchup advantage still favor the leader.",
       "key_evidence_for": [
-        "Thunder lead the WCF series 2-1, road team carrying momentum.",
-        "Vegas moneyline +102 on Thunder implies ~45.9% win probability."
+        "Knicks lead the series 3-0 going into Game 4 of the Eastern Conference Finals",
+        "Knicks favored by 2.5 points in Vegas, implying ~58-60% win probability after devigging",
+        "All five Knicks starters averaging 14+ points — strong depth eliminates single-player dependency",
+        "Knicks have momentum after a historic Game 1 comeback and two convincing follow-ups"
       ],
       "key_evidence_against": [
-        "Spurs favored by 1.5 at home (Vegas -120 ML, ~54.5% implied).",
-        "Manifold 44.65% effectively matches Vegas devigged consensus."
+        "Vegas spread of -2.5 suggests a close game, not a runaway — Cavaliers expected to compete hard for pride",
+        "One model gives Cavaliers 57.2% to win, suggesting some analytical disagreement with Vegas",
+        "Manifold at 56.94% is essentially in line with Vegas — no clear crowd mispricing",
+        "Single sports games carry enormous outcome variance"
       ],
-      "crowd_signal": "Manifold price (44.65%) sits within 1pp of Vegas devigged (~46%); aligned.",
-      "bias_check": "No specific information advantage over Vegas/Manifold on a same-day NBA game.",
-      "final_reasoning": "Sports market matches Vegas; per failure_log lesson, single-game NBA markets need 8pp+ edge — only 1pp here."
+      "crowd_signal": "Manifold price at 56.94% closely tracks Vegas devigged moneyline at ~58-60% — markets agree.",
+      "bias_check": "Failure log explicitly warns: on individual sports games, require >=8pp edge vs Vegas OR a concrete fundamental Vegas hasn't priced. Here edge is ~3pp and no novel fundamental.",
+      "final_reasoning": "Knicks favored on Vegas and Manifold roughly in agreement at ~57-60%; 3pp edge is below the 8pp sports-game floor mandated by past losses."
     },
-    "sources_used": 9,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Sports market matches Vegas devigged (44.65% market vs ~46% Vegas); per failure_log lesson requires 8pp+ edge on single-game NBA markets — only ~1pp here."
+    "skip_reason": "Sports market with edge <8pp vs Vegas devigged price — per failure log Lakers-vs-Rockets and Atletico-vs-Arsenal lessons."
   },
   {
     "market_id": "g2lE0I6Etq",
     "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
-    "p_model": 0.005,
-    "p_market": 0.027,
-    "edge": 0.022,
+    "p_model": 0.01,
+    "p_market": 0.0271,
+    "edge": 0.0171,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "WTI hitting $150 in 7 days from $96 = +56% move; no precedent in modern oil-market history absent multi-month crisis.",
+      "base_rate": "WTI crude has only exceeded $150/barrel once in history (briefly in July 2008 at ~$147). A move from ~$97 to $150 in under 10 days is unprecedented outside of a 1973-style total supply cutoff.",
       "key_evidence_for": [
-        "Strait of Hormuz has been closed since Feb 2026, elevating WTI from $60s into the $90s.",
-        "Iran/US tension still provides tail risk for further escalation."
+        "Strait of Hormuz still partially closed due to Iran tensions — supply shock catalyst exists",
+        "WTI up 57% YoY off Iran war supply disruption"
       ],
       "key_evidence_against": [
-        "Current WTI ~$96/barrel; needs +56% jump in 7 days to clear $150.",
-        "US-Iran diplomacy hints (May 2026) suggest de-escalation pathway.",
-        "Even Russia/Ukraine 2022 shock only briefly took WTI to ~$130.",
-        "No named OPEC+ supply cut or Strait-of-Hormuz escalation event scheduled in window."
+        "Current WTI ~$97/barrel as of May 22, 2026 — needs +55% in 6 trading days",
+        "Even at the height of 2022 Russia-Ukraine invasion, WTI peaked at ~$130 over weeks",
+        "Iran reportedly signaled Hormuz could reopen — de-escalation pathway active",
+        "OPEC+ has spare capacity (~3 mb/d) to release into supply shocks",
+        "No historical precedent for +$50 in 6 days absent total Gulf war or nuclear escalation"
       ],
-      "crowd_signal": "Manifold at 2.7% reflects market consensus on extreme-tail commodity strike.",
-      "bias_check": "Short-window (<60d) commodity-strike — per failure_log default to VERY_LOW + skip regardless of directional intuition.",
-      "final_reasoning": "Commodity-strike skip per failure_log; WTI at $96 needs +56% in 7 days to clear the $150 strike."
+      "crowd_signal": "Manifold at 2.7% YES reflects rational tail-risk pricing for a low-probability extreme event.",
+      "bias_check": "Failure log warns short-window (<60d) commodity strikes default to skip unless model can name calendar catalyst AND supply mechanic. Have a Hormuz mechanic but the required move size (+55%) is far beyond historical precedent — model at 1% is fair, but market at 2.7% NO edge is only 1.7pp.",
+      "final_reasoning": "Oil at $97 cannot reach $150 in 6 days absent total Gulf war; market at 2.7% is already pricing tail risk fairly so NO edge is ~1.7pp, below floor."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Commodity-strike pattern per failure_log lesson (short-window <60d strike). Directional view high-confidence NO but edge only 2.2pp and lesson mandates skip on short-window commodity strikes."
+    "skip_reason": "Edge ~1.7pp on NO is below 4pp floor; commodity strike market with extreme tail correctly priced near zero."
   },
   {
-    "market_id": "u8UuypuNzQ",
-    "question": "Will Bitcoin reach $90K USD in May 2026?",
-    "p_model": 0.015,
-    "p_market": 0.0175,
-    "edge": 0.0025,
+    "market_id": "PHBrieoPxIS6nmTIbiiL",
+    "question": "Will Volodomyr Zelenskyy be in power at the conclusion of the Russia-Ukraine war?",
+    "p_model": 0.7,
+    "p_market": 0.7042,
+    "edge": 0.0042,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC needs +17.6% in 7 days from $76.5K to clear $90K; rare swing absent named catalyst.",
+      "base_rate": "Wartime heads-of-state survival to end-of-war is variable; depends entirely on how and when the war ends, which is currently undetermined.",
       "key_evidence_for": [
-        "Crypto markets can rally sharply on ETF inflow surprises.",
-        "Some momentum from late-April recovery off $74K lows."
+        "Zelenskyy retains democratic mandate and Western backing",
+        "May 9-11 ceasefire and prisoner exchange show he is the recognized negotiator",
+        "No credible domestic challenger; martial law in effect"
       ],
       "key_evidence_against": [
-        "BTC peaked at only $82,305 on May 6, never close to $90K in May.",
-        "BTC currently $76,500, down -1.3% over past 7 days (May 17 reading $78,135 then decline).",
-        "Needs +17.6% in 7 days — that magnitude move requires a named catalyst (ETF approval, FOMC surprise, sovereign accumulation).",
-        "No imminent macro catalyst named in the resolution window."
+        "Question resolution depends on the war ending — unclear if/when within Manifold's close window of June 1, 2026",
+        "Putin only willing to meet after terms settled — suggests no imminent end",
+        "Broader peace talks remain stalled; intermittent ceasefires not resolution",
+        "If war doesn't end by close date, market may resolve MKT or stay open"
       ],
-      "crowd_signal": "Manifold at 1.75% is consistent with low tail probability across crypto books.",
-      "bias_check": "Commodity-strike pattern per failure_log — default VERY_LOW + skip on short-window crypto strikes.",
-      "final_reasoning": "BTC at $76.5K needs +17.6% in 7 days for $90K; market priced fairly, skip per commodity-strike rule."
+      "crowd_signal": "Market at 70.4% reflects a long-running consensus from years of trading; minimal recent volume movement suggests crowd has settled view.",
+      "bias_check": "Question is structurally unresolvable in current window — the war is not ending by June 1. Per do_not_trade structural-skip pattern.",
+      "final_reasoning": "Resolution depends on war ending, which won't occur by close date — structurally unresolvable, skip rather than predict."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Commodity-strike pattern per failure_log lesson (short-window <60d crypto strike). Direction NO is high-confidence but edge tiny and lesson mandates skip on short-window strikes."
+    "skip_reason": "Structurally unresolvable in the close window — war is not ending by June 1, 2026 and the question requires 'conclusion of the war' to evaluate."
   },
   {
     "market_id": "TeB8Z7GvhUdx2tB48bbO",
     "question": "Will Germany recognize Palestine within 2 years of Ireland, Norway and Spain?",
     "p_model": 0.005,
-    "p_market": 0.017,
-    "edge": 0.012,
+    "p_market": 0.0176,
+    "edge": 0.0126,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Major countries do not reverse decade-long foreign-policy positions in a 5-day window without explicit signaling.",
+      "base_rate": "Germany has consistently held that Palestinian recognition must come at the end of negotiations, not the start; no major Western power has reversed an explicit chancellor-level statement within a 1-week window.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Chancellor Friedrich Merz (Dec 2025) said Berlin will not recognize Palestinian state 'in the foreseeable future'",
+        "Germany reiterated non-recognition stance at September 2025 UN High-level Conference",
+        "Position is rooted in Germany's special historical relationship with Israel — strong institutional resistance",
+        "Deadline is May 28, 2026 (2 years from Ireland/Norway/Spain May 28, 2024) — fewer than 4 days remain",
+        "No reporting of any policy shift, cabinet discussion, or scheduled Bundestag vote on recognition"
+      ],
+      "crowd_signal": "Market at 1.8% YES correctly reflects extremely low probability given explicit chancellor-level non-recognition.",
+      "bias_check": "Tempted to chase the NO side at 98.2% but edge is only 1.3pp — same trap as small-edge fades the failure log warns against.",
+      "final_reasoning": "Germany has publicly refused recognition with deadline 4 days away — market at 1.8% is fair so NO edge is only 1.3pp, below floor."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge ~1.3pp on NO below 4pp floor — market correctly priced near zero."
+  },
+  {
+    "market_id": "u8UuypuNzQ",
+    "question": "Will Bitcoin reach $90K USD in May 2026?",
+    "p_model": 0.01,
+    "p_market": 0.0175,
+    "edge": 0.0075,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Bitcoin daily moves of +17% in a week occur ~2-5% of the time historically; recent BTC volatility has compressed in consolidation phase.",
       "key_evidence_for": [
-        "Domestic pressure from Left Party and opposition urging recognition.",
-        "Several G7 peers (UK, France, Canada) recognized in Sep 2025, increasing isolation pressure."
+        "Bitcoin has previously seen +17% spikes in weekly windows"
       ],
       "key_evidence_against": [
-        "Chancellor Friedrich Merz publicly stated (Dec 2025) Germany will not recognize 'in the foreseeable future'.",
-        "German FM in May 2026 en route to Israel said it is 'too soon' to recognize Palestine.",
-        "Official German position: recognition is the endpoint of a peace process, not its precondition.",
-        "No news of any scheduled cabinet vote, Bundestag motion, or surprise diplomatic move in window."
+        "Bitcoin at $77,070 on May 20, 2026 — needs +16.8% to reach $90K in 7 remaining days",
+        "Recent May range: $76,565 (May 19) to $80,120 (May 15) — consolidation near $77-78K, no upward momentum",
+        "Analysts describe BTC as 'consolidating above $77K amid macro uncertainty'",
+        "No imminent catalyst (ETF flows neutral, no halving, no major adoption event)"
       ],
-      "crowd_signal": "Manifold at 1.7% reflects rational ~0% expectation among traders.",
-      "bias_check": "No bias risk; outcome is essentially decided by explicit government statements within last 6 months.",
-      "final_reasoning": "Merz government publicly refuses recognition; resolves NO with virtual certainty in remaining 5 days."
+      "crowd_signal": "Market at 1.75% YES correctly prices a deep out-of-the-money short-dated strike on a consolidating asset.",
+      "bias_check": "Per failure log, short-window commodity strikes default to VERY_LOW + skip unless calendar catalyst + supply/demand mechanic present. Neither present here.",
+      "final_reasoning": "BTC at $77K needs +17% in 7 days with no catalyst; market at 1.75% is fair so NO edge is ~0.7pp, below floor."
     },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": null
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Commodity strike with no calendar catalyst; edge ~0.7pp on NO well below 4pp floor."
   },
   {
     "market_id": "lqhq6OQQPp",
     "question": "Will US average gas price reach $4.690 in May 2026?",
-    "p_model": 0.10,
-    "p_market": 0.158,
-    "edge": 0.058,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "p_model": 0.7,
+    "p_market": 0.1579,
+    "edge": 0.5421,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Gas reaching a specific 4-cent-above-recent-peak strike in 7 days requires further geopolitical shock or refinery outage.",
+      "base_rate": "Historically gas prices peak the week of Memorial Day during ongoing supply shocks; once a week-over-week trend exceeds +20¢ with rising input costs, a further +12¢ within 9 days has typically materialized.",
       "key_evidence_for": [
-        "Strait of Hormuz closure since Feb 2026 has driven prices from $2.96 to $4.55+.",
-        "May peak was $4.55 on May 21 — only $0.14 below the $4.69 strike.",
-        "Memorial Day driving demand starting now."
+        "AAA national average was $4.564 on May 21, 2026 — only $0.126 below threshold",
+        "AAA confirmed 'national average rises 25 cents for second straight week' — pace of ~1.8¢/day already in train",
+        "Strait of Hormuz closure persists, WTI at $97 (up 57% YoY) — wholesale costs still feeding through to retail",
+        "Memorial Day weekend (May 25-26) is historic peak demand period for US gasoline",
+        "AAA called May 21 prices 'four-year high' for Memorial Day — momentum is upward not topping",
+        "GasBuddy summer forecast: $4.80 average between Memorial Day and Labor Day — implies $4.69 crossed in May",
+        "Resolution criterion is single-day touch on AAA national average — not monthly average, lower bar"
       ],
       "key_evidence_against": [
-        "Current AAA national average $4.515, already 3.5 cents off the May 21 peak.",
-        "Post-Memorial-Day prices historically retreat after holiday-weekend spike.",
-        "$4.69 is +3.9% from current; requires renewed geopolitical escalation.",
-        "OPEC+ has not signaled additional production cuts.",
-        "US-Iran diplomatic hints argue against further price spike."
+        "Iran reportedly signaled Hormuz could reopen — if oil suddenly drops, gas rally could pause",
+        "Demand destruction at $4.50+ historically slows price rises",
+        "AAA reporting lag could delay the print past May 31",
+        "Recent month-over-month change only 1.2% — slower than weekly pace suggests"
       ],
-      "crowd_signal": "Manifold at 15.8% reflects the proximity of the May 21 peak; market understands tail risk.",
-      "bias_check": "Commodity-strike per failure_log — direction view NO not enough to override the rule that short-window commodity strikes default to skip.",
-      "final_reasoning": "Gas peaked $4.55 then declined; needs renewed escalation to hit $4.69 — commodity-strike skip per failure_log."
+      "crowd_signal": "Market at 15.8% appears to be discounting either the supply shock persistence or the published-source resolution mechanic; weekly volume of M$568 suggests modest engagement but not deep informed flow.",
+      "bias_check": "Failure log explicitly warns commodity strikes default skip. Carve-out: calendar catalyst (Memorial Day + summer driving season) + supply mechanic (Hormuz closure + Iran war) both present and named. Trade qualifies. Also similar to April $4.30 strike where bot under-priced — same lesson, reverse direction: don't fade a clear supply-shock path.",
+      "final_reasoning": "Gas at $4.56 needs only +13¢ in 9 days at a +1.8¢/day pace into peak demand and ongoing Hormuz closure — market at 16% is severely under-pricing the YES path."
     },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Commodity-strike pattern per failure_log lesson; short-window (<60d) gas-price strike with active Hormuz-closure-driven volatility. Default VERY_LOW + skip even though directional edge appears."
+    "sources_used": 9,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "zASdLnIEzR",
     "question": "Bitcoin $84K in May?",
-    "p_model": 0.10,
-    "p_market": 0.1105,
-    "edge": 0.0105,
+    "p_model": 0.06,
+    "p_market": 0.1098,
+    "edge": 0.0498,
     "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "BTC needs +9.8% in 7 days from $76.5K; medium-rare swing for a 7-day window without catalyst.",
-      "key_evidence_for": [
-        "BTC peaked at $82,305 on May 6, was within ~2% of the $84K target.",
-        "Crypto can rally sharply on ETF inflow news (recent $700M inflows reported)."
-      ],
-      "key_evidence_against": [
-        "BTC currently $76,500, down -1.3% over past 7 days — momentum is sideways-to-down.",
-        "Need +9.8% rally in 7 days to hit $84K from current level.",
-        "Did not hit $84K even at May 6 peak ($82,305).",
-        "No imminent macro catalyst named in the resolution window."
-      ],
-      "crowd_signal": "Manifold 11.05% aligned with my ~10%; cross-market consensus.",
-      "bias_check": "Commodity-strike pattern per failure_log — default VERY_LOW + skip on short-window crypto strikes regardless of model-market alignment.",
-      "final_reasoning": "BTC needs +9.8% in 7 days for $84K; market priced fairly at 11%, no edge."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Commodity-strike pattern per failure_log lesson. Market priced fairly (11.05% vs my 10%); edge only 1pp, lesson mandates skip on short-window crypto strikes."
-  },
-  {
-    "market_id": "UtAp0z5PhC",
-    "question": "UEFA Champions League 2025/26 final [Genuine Prediction]",
-    "p_model": 0.58,
-    "p_market": 0.5802,
-    "edge": 0.0,
-    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Defending UCL champions as slight favorites in the final win ~55-60% historically.",
+      "base_rate": "Bitcoin moves of +9% in 7-10 days occur ~10-20% of the time historically; in a consolidation regime with no catalyst, frequency drops materially.",
       "key_evidence_for": [
-        "PSG is defending UCL champion and beat Arsenal in both 2025 semi-final legs (1-0 away, 2-1 home).",
-        "PSG demolished Bayern Munich and Chelsea (8-2 aggregate) in 2025-26 knockouts.",
-        "bet365 -152 PSG (devigged ~57%) and Polymarket 57c confirm cross-market consensus.",
-        "PSG roster (Dembele, Doue, Hakimi, Donnarumma) deeper and more experienced than Arsenal's."
+        "Bitcoin reached $80,120 on May 15, 2026 — only ~$4K from $84K, recent proximity",
+        "Volatility could surge on macro news (Fed signaling, geopolitical event)"
       ],
       "key_evidence_against": [
-        "Arsenal won UCL group stage 8/8 with 9 clean sheets — best defensive record.",
-        "Opta supercomputer (10,000 sims) actually makes Arsenal 55.77% favorite.",
-        "Knockout single-leg variance is enormous — one early goal flips everything.",
-        "Arsenal value play widely flagged by betting analysts."
+        "Bitcoin at $77,070 on May 20, 2026 — needs +9% in 7-10 days",
+        "BTC has been consolidating in $76-80K range; failed at $80K on May 15 and pulled back",
+        "Analysts uniformly note 'macro uncertainty' weighing on BTC",
+        "No fresh ETF inflow catalyst, no halving, no major adoption event in window",
+        "Resolution criterion likely peak-touch, but May 15 peak at $80,120 missed threshold"
       ],
-      "crowd_signal": "Manifold 58% effectively matches Vegas devigged (57-60%) and Polymarket (57%); strong consensus PSG slight favorite.",
-      "bias_check": "Per failure_log soccer lesson, single-match markets need 15pp+ edge — none here. Opta model is one outlier signal but bookmakers integrate lineups/momentum that Opta doesn't.",
-      "final_reasoning": "PSG vs Arsenal final aligned across Manifold (58%), Polymarket (57%), and Vegas devigged (57-60%); no actionable edge per failure_log soccer rule."
+      "crowd_signal": "Market at 11% reflects modest tail-risk pricing for a near-but-not-imminent strike — within reasonable range.",
+      "bias_check": "Per failure log: short-window commodity/crypto strikes default to skip unless calendar catalyst + supply mechanic. Neither present. The 5pp edge on NO is the floor but not strongly supported.",
+      "final_reasoning": "BTC consolidating $76-80K with no catalyst — strike $84K possible but path-dependent; commodity-strike rule says skip rather than fade at marginal edge."
     },
-    "sources_used": 16,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Soccer final market aligned across Manifold (58%), Polymarket (57%), and Vegas devigged (57-60% PSG); per failure_log lesson requires 15pp+ edge on single-match soccer markets — effectively zero edge here."
+    "skip_reason": "Crypto strike market with no calendar catalyst or named supply mechanic; per failure log default skip and edge ~5pp on NO is at the floor with high variance."
   }
 ]

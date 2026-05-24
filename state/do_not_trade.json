@@ -27,13 +27,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-17T00:13:21.149167+00:00"
   },
-  "PZNqZqh2U2": {
-    "reason": "Self-referential / unresolvable; sources < 8; VERY_LOW confidence",
-    "skip_type": "structural",
-    "until": "2026-05-24T16:16:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-17T06:12:38.151835+00:00"
-  },
   "PsqCA9pzyd": {
     "reason": "STRUCTURAL_IMPOSSIBILITY \u2014 GTA VI delayed from May 26 to Nov 19, 2026; release won't happen in the May 26\u2013Jun 9 resolution window. Resolution likely N/A or NO but mechanism-uncertain; matches do_not_trade structural-skip pattern.",
     "skip_type": "structural",
@@ -138,5 +131,12 @@
     "until": "2026-06-01T13:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-23T18:08:30.616641+00:00"
+  },
+  "PHBrieoPxIS6nmTIbiiL": {
+    "reason": "Structurally unresolvable in the close window \u2014 war is not ending by June 1, 2026 and the question requires 'conclusion of the war' to evaluate.",
+    "skip_type": "structural",
+    "until": "2026-06-01T00:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-24T18:12:34.414612+00:00"
   }
 }
