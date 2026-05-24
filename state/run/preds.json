@@ -1,221 +1,226 @@
 [
   {
-    "market_id": "LyOQdL5Q26",
-    "question": "Free Lottery (galactic year)",
-    "p_model": 0.08,
-    "p_market": 0.08,
-    "edge": 0.0,
+    "market_id": "PRUQ222ddQ",
+    "question": "Oklahoma City Thunder vs San Antonio Spurs, game 4 May 24th",
+    "p_model": 0.44,
+    "p_market": 0.462,
+    "edge": 0.022,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Manifold 'free lottery' joke markets have no factual basis; resolution is random by creator's design.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No public criterion or external truth to research",
-        "Pool ~M$10k with only 12 bettors — pure curiosity market",
-        "Closes in 8.6 hours, leaving no window for new info"
+      "base_rate": "Vegas opened SAS -1.5 on a neutral-format game; devigged moneyline ~56% Spurs / 44% Thunder. Manifold is at 46.2% Thunder, essentially in line with Vegas.",
+      "key_evidence_for": [
+        "Spurs lead Western Conference Finals 2-1 with momentum after Game 3",
+        "OKC bench depth (61 PPG, 121.6 min) vastly exceeds SAS bench (21.3 PPG, 60.4 min); Wembanyama at 41.7 min, Harper and Fox banged up — fatigue model favors Thunder in Game 4",
+        "Home court in Game 4: Spurs hosting — slight HCA bake-in"
       ],
-      "crowd_signal": "Market at 8% reflects creator's stated arbitrary lottery odds, not any informational consensus.",
-      "bias_check": "Tempting to fade extremes but extremes here are by construction, not by mispricing.",
-      "final_reasoning": "Joke/lottery market with no resolvable factual basis — skip per unresolvable-question rule."
+      "key_evidence_against": [
+        "Vegas line (SAS -1.5) implies Spurs ~56% — sharp money has already priced both depth and fatigue concerns",
+        "Wembanyama series-altering on both ends; one elite performance reverses any depth narrative on a single-game basis",
+        "Single NBA game variance is enormous; 2pp model-vs-market gap is well below the 8pp threshold the failure log requires for sports plays"
+      ],
+      "crowd_signal": "Manifold at 46.2% Thunder closely tracks Vegas (~44%) — no crowd disagreement. Tight 4-bettor pool means little independent information beyond Vegas anchoring.",
+      "bias_check": "Per 2026-04-25 Lakers/Rockets failure log: thin-liquidity sports markets within ~5pp of Vegas don't offer enough edge for MEDIUM confidence. This is exactly that pattern.",
+      "final_reasoning": "Spurs slightly favored per Vegas; Manifold within 2pp of Vegas-implied; sub-4pp edge on a single NBA game is below the noise floor per failure log."
     },
-    "sources_used": 0,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Joke/lottery market — no factual basis for prediction, resolution is creator-defined randomness."
+    "skip_reason": "Edge 2.2% is below 4% floor; single NBA game with thin liquidity and within 5pp of Vegas — failure log explicitly forbids per 2026-04-25 Lakers/Rockets lesson."
   },
   {
-    "market_id": "2ItEg96spt",
-    "question": "Strait of Hormuz traffic returns to normal by end of May? [Polymarket]",
-    "p_model": 0.02,
-    "p_market": 0.1,
-    "edge": 0.08,
+    "market_id": "O6R80dnggu",
+    "question": "GTA VI released on May 26, 2026?",
+    "p_model": 0.005,
+    "p_market": 0.0163,
+    "edge": 0.0113,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Historical Hormuz disruptions (Iran-Iraq tanker war 1984-88, 2019 tanker seizures, 2024 escalations) consistently took months to normalize after kinetic actions stopped; base rate for full normalization within 8 days of an active war is <5%.",
+      "base_rate": "Rockstar formally announced delay of GTA VI from May 26, 2026 to November 19, 2026 (Take-Two/Rockstar Newswire). Wikipedia, Deadline, Variety, ESPN all corroborate.",
       "key_evidence_for": [
-        "US-Iran 60-day ceasefire framework with 'gradual reopening' language being negotiated (CNBC May 23)",
-        "Trump considering Iran's draft agreement with advisers",
-        "Pakistani/Qatari mediators near deal per FT report"
+        "Original Rockstar Newswire targeted May 26, 2026"
       ],
       "key_evidence_against": [
-        "Only 2 vessels transited May 22 vs pre-crisis baseline of 95/day (2% of normal)",
-        "22,500 mariners trapped on 1,550+ vessels per Joint Chiefs (May 8)",
-        "IRGC Navy declared Strait a 'vast operational area' in May 2026",
-        "Open transits at near zero/day since May 6 per UANI shipping update",
-        "WTI still ~50% above pre-war levels, IEA warns of summer 'red zone' if Hormuz stays closed",
-        "Even if deal signed this week, insurance markets/crew availability/route planning take weeks to restore — 'gradual' ≠ 'normal' by May 31",
-        "Iran's top negotiator publicly distrusted US and refused compromise on 'legitimate rights' (Al Jazeera May 8)"
+        "Rockstar Newswire (Nov 2025) explicitly delayed to Nov 19, 2026 for additional polish",
+        "Multiple major outlets (Variety, ESPN, Deadline, GamingBible) covered the delay",
+        "Take-Two stock dropped 5% on the news — financially confirmed",
+        "May 26 is 2 days away; no surprise re-announcement is realistic in 48h after a 6-month formal slip"
       ],
-      "crowd_signal": "Market at 10% YES with 284 bettors and 108x vol spike — liquid Polymarket-mirror price, crowd already pricing low probability but still leaves 8pp edge given the binary 'normal traffic' bar and the operational reality of 2% throughput.",
-      "bias_check": "Risk: a ceasefire announcement this weekend could spike the YES price. But the resolution criterion is shipping NORMAL by May 31 — not 'ceasefire announced' — and even the most optimistic gradual-reopening timeline doesn't restore 95 transits/day from 2 in 8 days. No reason to dismiss the 8pp gap.",
-      "final_reasoning": "Traffic at 2% of baseline with 8 days to close — even an immediate ceasefire cannot normalize shipping by May 31; NO at p_market 0.10 is clean 8pp edge."
+      "crowd_signal": "Market at 1.6% YES is already pricing the delay accurately; vol_spike=34.1x is residual volume from prior delay-announcement period, not new information.",
+      "bias_check": "No realistic mechanism by which Rockstar would un-delay in 48 hours. Risk: edge is negligible; even being right pays almost nothing.",
+      "final_reasoning": "GTA VI confirmed delayed to Nov 19, 2026; market correctly prices ~1.6% YES; remaining edge of ~1pp on NO is below the trade floor."
     },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Edge 1.1% on NO is far below 4% floor — market already correctly priced the GTA VI delay to Nov 19, 2026."
   },
   {
     "market_id": "g2lE0I6Etq",
     "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
     "p_model": 0.005,
-    "p_market": 0.027,
-    "edge": 0.022,
+    "p_market": 0.0285,
+    "edge": 0.0235,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "WTI has never closed above $150 in any month; all-time intraday high was $147 (July 2008).",
+      "base_rate": "WTI currently ~$96/barrel (TradingEconomics, EIA). To reach $150 in 8 days requires +56% — historic single-week moves include 2022 Russia-invasion ~+30% from $90s; no precedent for +56% in 8 days outside cascading supply-shock scenarios.",
       "key_evidence_for": [
-        "Hormuz crisis ongoing, supply tight, IEA warns of summer 'red zone'"
+        "Iran-US diplomatic tensions ongoing — potential Strait of Hormuz risk",
+        "WTI elevated relative to early-2026 baseline (~$70s), nearer to $100"
       ],
       "key_evidence_against": [
-        "WTI settled $96.60 May 22 — needs +55% in 8 days",
-        "US-Iran ceasefire framework in negotiation, oil down >8% on the week",
-        "No precedent for such a rapid spike absent total Hormuz blockade + SPR exhaustion"
+        "8-day window is too short for $150 absent a Hormuz closure that hasn't been signaled",
+        "OPEC+ has spare capacity and no announced cuts",
+        "$96 → $150 is +56% in 8 days; no historical analogue at this magnitude/speed",
+        "Per failure log: short-window commodity strikes default to VERY_LOW + skip unless a specific calendar catalyst exists within the window — none here"
       ],
-      "crowd_signal": "Market at 2.7% with 112 bettors — already prices this as a tail event.",
-      "bias_check": "Even with Hormuz fully blocked, $150 in 8 days requires a black-swan escalation (Iran sinking a US carrier, regional power outage). Edge of 2.2pp on NO is below the 5pp noise floor.",
-      "final_reasoning": "Short-window commodity-strike per failure_log rule — default VERY_LOW + skip absent specific calendar catalyst within resolution window."
+      "crowd_signal": "Market at 2.9% YES is integrating tail-risk Hormuz scenarios; vol_spike=52.0x suggests speculative chips on the YES tail.",
+      "bias_check": "Failure log 2026-05-01 (gas $4.30) explicitly burned the bot on a NO bet against a low-priced commodity strike — never repeat that pattern. Default to VERY_LOW + skip on these.",
+      "final_reasoning": "Short-window commodity strike with no concrete catalyst — failure log mandates VERY_LOW + skip regardless of how unlikely $150 appears."
     },
-    "sources_used": 6,
+    "sources_used": 3,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity-strike — per failure_log rule, default VERY_LOW + skip absent specific catalyst within resolution window; 2.2pp edge also below noise floor."
+    "skip_reason": "Short-window (<60d) commodity strike with no specific calendar catalyst. Failure log 2026-05-01 (gas $4.30) explicitly forbids NO bets on these patterns."
   },
   {
     "market_id": "u8UuypuNzQ",
     "question": "Will Bitcoin reach $90K USD in May 2026?",
     "p_model": 0.01,
-    "p_market": 0.015,
-    "edge": 0.005,
+    "p_market": 0.0175,
+    "edge": 0.0075,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC trading $76-78K range throughout May 2026 per Fortune daily prices; $90K requires +17% in 8 days, which has occurred but is well above current realized volatility.",
+      "base_rate": "BTC currently ~$74-76K (multiple sources, May 23, 2026). To reach $90K in remaining ~8 days requires ~+18-22%. Historical 8-day BTC rallies of +20% are rare but have occurred in major halving/ETF catalysts.",
       "key_evidence_for": [
-        "Crypto markets can spike on Iran-deal headlines (risk-on)"
+        "Crypto markets retain capacity for sudden 10-15% moves in a single session"
       ],
       "key_evidence_against": [
-        "BTC at $77,070 May 20, consolidating $76-78K",
-        "Forecast targets $80.5K end of May (below $90K)",
-        "No imminent ETF/regulatory catalyst within window",
-        "8 days = ~6 trading days at most"
+        "Fear & Greed Index at 29 (Fear); bearish technicals at 26%",
+        "Major forecasters target $80-82K for end-May, well below $90K",
+        "No imminent catalyst (no FOMC, no ETF approval, no halving) in the 8-day window",
+        "Per failure log: short-window crypto strikes default to VERY_LOW + skip"
       ],
-      "crowd_signal": "Market at 1.5% — crowd correctly prices a tail event.",
-      "bias_check": "Could chase the obvious NO bet but edge is 0.5pp, far below noise floor.",
-      "final_reasoning": "Short-window commodity/asset-strike — default skip per failure_log rule; edge nearly zero anyway."
+      "crowd_signal": "Market at 1.75% YES priced cleanly — already integrating no-catalyst environment.",
+      "bias_check": "Failure log 2026-05-01 gas-strike loss directly applies — small p_model on a low-priced commodity/crypto strike is precisely the pattern that burned the bot. Even when direction is right, take the loss on small edge or skip.",
+      "final_reasoning": "BTC at $75K with no catalyst makes $90K in 8 days highly unlikely, but failure log forbids NO bets on short-window crypto strikes — skip."
+    },
+    "sources_used": 4,
+    "skip_trade": true,
+    "skip_reason": "Short-window crypto strike; edge 0.75% well below floor. Failure log mandates VERY_LOW + skip on these patterns."
+  },
+  {
+    "market_id": "TeB8Z7GvhUdx2tB48bbO",
+    "question": "Will Germany recognize Palestine within 2 years of Ireland, Norway and Spain?",
+    "p_model": 0.008,
+    "p_market": 0.0173,
+    "edge": 0.0093,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Ireland, Norway, Spain recognized Palestine May 28, 2024. The 2-year window closes May 28, 2026 (resolution May 29). Germany has not recognized Palestine through 2026; Chancellor Merz (Dec 2025) reiterated 'not in the near future.'",
+      "key_evidence_for": [
+        "FM Wadephul has hinted Germany 'may be forced to reconsider' if Israeli-Palestinian negotiations don't begin"
+      ],
+      "key_evidence_against": [
+        "Chancellor Merz explicitly stated Dec 2025 Germany will not recognize Palestine 'in the near future'",
+        "Germany's UN statement (Sep 2025) maintains recognition comes 'at the end' of negotiations",
+        "5 days remain in the window; no indication Germany is preparing a reversal of decades-long policy",
+        "Germany consistently has tied recognition to direct Israeli-PA negotiations (which are not active)"
+      ],
+      "crowd_signal": "Market at 1.7% YES is correctly pricing near-zero. Volume spike is residual; recent low engagement (last comment Oct 2025).",
+      "bias_check": "No risk of last-minute flip — Merz government has been explicit; coalition politics make sudden recognition impossible in 5 days.",
+      "final_reasoning": "Germany has explicitly declined to recognize Palestine through 2026; market correctly prices ~1.7% — edge too small to act on."
     },
     "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity-strike — per failure_log rule, default VERY_LOW + skip; edge 0.5pp below noise floor."
+    "skip_reason": "Edge 0.9% on NO is far below 4% floor — market already correctly prices Germany's stated non-recognition policy."
   },
   {
     "market_id": "lqhq6OQQPp",
     "question": "Will US average gas price reach $4.690 in May 2026?",
-    "p_model": 0.22,
-    "p_market": 0.22,
-    "edge": 0.0,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Avg US gas price was $4.56 (AAA May 21), EIA weekly $4.621 (week of May 18), trending up due to Hormuz closure + Memorial Day demand.",
-      "key_evidence_for": [
-        "EIA weekly at $4.621 — just 7 cents below strike",
-        "Memorial Day weekend demand surge incoming",
-        "Hormuz blockade tightening crude supply"
-      ],
-      "key_evidence_against": [
-        "AAA daily avg $4.56 May 21 — would need 13 cents in 10 days",
-        "Iran-deal headlines could collapse the prompt-month crude rally",
-        "WTI down >8% on the week as ceasefire framework progresses"
-      ],
-      "crowd_signal": "Market at 22% — crowd thinks plausible but not likely.",
-      "bias_check": "Strong temptation to take YES given price proximity to strike — but commodity strikes are exactly the failure mode flagged in failure_log (2026-05-01 $4.30 strike lost M$55).",
-      "final_reasoning": "Short-window commodity-strike — skip per failure_log rule even though the catalyst (Hormuz + Memorial Day) is identifiable; also have correlated exposure in stsCLONICN ($4/$5 gas market) already."
-    },
-    "sources_used": 7,
-    "skip_trade": true,
-    "skip_reason": "Short-window commodity-strike — per failure_log rule default skip; also correlated with active position in stsCLONICN gas-price market."
-  },
-  {
-    "market_id": "ghlss6lRq9",
-    "question": "Will the first Starship catch attempt target a launch from Pad A, booster catch on tower A, and ship catch on tower B?",
-    "p_model": 0.05,
-    "p_market": 0.029,
-    "edge": 0.021,
+    "p_model": 0.28,
+    "p_market": 0.251,
+    "edge": 0.029,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "SpaceX has caught booster on Pad A tower A on Flight 5 (Oct 2024) and Flight 7. No dual ship+booster catch attempted yet. New Pad B (V3) is now operational.",
+      "base_rate": "AAA national average at $4.529 on May 23, 2026 (per AAA Memorial Day report 'national gas average jumps one dollar in one month'). To hit $4.69 in 8 days requires +3.55%, equivalent to ~16 cents.",
       "key_evidence_for": [
-        "Pad A tower A was the venue for prior successful booster catches"
+        "Memorial Day weekend gas prices reaching four-year highs (AAA headline)",
+        "National gas average jumped $1 in past month — strong upward momentum",
+        "WTI elevated at ~$96 with Iran-US tensions providing upside pressure",
+        "Holiday demand spike typically lifts pump prices 5-15 cents over the long weekend"
       ],
       "key_evidence_against": [
-        "Flight 12 (May 2026, V3 debut) launched from new Pad B and skipped catch — booster water landing attempted, failed",
-        "Resolution criterion ambiguous ('first catch attempt' — first ever? first dual? first V3?)",
-        "Closes June 1 — no announced flight scheduled with dual-tower catch in this window",
-        "Pad B is the new V3 pad, so future catches likely use Pad B not Pad A"
+        "16 cents in 8 days is well above typical 8-day pump moves outside acute supply shocks",
+        "AAA national average is a 7-day rolling figure — laggy, dampens spikes",
+        "Refiners ramping summer-blend production may relieve pressure"
       ],
-      "crowd_signal": "Market at 2.9% with only 9 bettors and 1 vol24h — illiquid, stale, market created Jan 2025.",
-      "bias_check": "Highly stale low-liquidity market with ambiguous resolution criterion that's been overtaken by V3 transition — exactly the unresolvable-question type flagged in failure_log (2026-04-24 forks-vs-spoons lesson).",
-      "final_reasoning": "Ambiguous resolution criterion + stale low-liquidity market + closes before any plausible dual-catch attempt — skip as unresolvable."
+      "crowd_signal": "Market at 25.1% YES is pricing in both the momentum and the gap-to-strike — reasonable price.",
+      "bias_check": "Per failure log 2026-05-01 (gas $4.30 strike): short-window commodity strikes default to VERY_LOW + skip absent a specific calendar catalyst. Memorial Day is a catalyst but the resolution mechanism (AAA daily average) is laggy and unpredictable.",
+      "final_reasoning": "Memorial Day momentum suggests slight YES lean but only 3pp edge — below floor and failure log forbids short-window commodity strikes."
     },
-    "sources_used": 6,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Ambiguous resolution criterion + stale market (9 bettors, 1 vol24h) + no plausible catch attempt before June 1 close — unresolvable per failure_log rule."
-  },
-  {
-    "market_id": "IZNcZQAu0d",
-    "question": "Will the ICE deployment in Minnesota be substantially reduced by June 1, 2026?",
-    "p_model": 0.97,
-    "p_market": 0.954,
-    "edge": 0.016,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Operation Metro Surge already concluded in February 2026 — Homan announced 700-agent withdrawal Feb 4, then majority left by Feb 23, fewer than 500 expected to remain. Already substantially reduced 3 months before deadline.",
-      "key_evidence_for": [
-        "Homan publicly announced surge conclusion Feb 12",
-        "Peak ~4000 personnel reduced to fewer than 500 by late Feb (>87% reduction)",
-        "Trigger event (two US citizens fatally shot by federal agents in Minneapolis Jan 2026) made continuation politically untenable",
-        "NPR, CBS Minnesota, Washington Times all confirm wind-down complete"
-      ],
-      "key_evidence_against": [
-        "'Small force' remaining means some presence persists — depends on creator's threshold for 'substantially'",
-        "Possible new surge announcement before June 1 (unlikely but non-zero)"
-      ],
-      "crowd_signal": "Market at 95.4% with 36 bettors and 13x vol spike — crowd has correctly absorbed the Feb drawdown news; market is rationally priced.",
-      "bias_check": "Edge of only 1.6pp YES against a well-informed market is below noise floor; this is exactly the 'rationally priced consensus' case where failure_log says cap edge at ~5pp.",
-      "final_reasoning": "Reality strongly supports YES (peak 4000 → <500), but market already prices it; 1.6pp edge below 5pp floor — skip."
-    },
-    "sources_used": 7,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.6pp on YES below 5pp noise floor — market correctly prices the Feb 2026 surge drawdown; no exploitable gap."
+    "skip_reason": "Short-window commodity strike; edge 2.9% below floor. Failure log mandates VERY_LOW + skip on gas/oil/crypto strikes <60 days."
   },
   {
     "market_id": "zASdLnIEzR",
     "question": "Bitcoin $84K in May?",
-    "p_model": 0.04,
-    "p_market": 0.072,
-    "edge": 0.032,
-    "side": "NO",
+    "p_model": 0.17,
+    "p_market": 0.145,
+    "edge": 0.025,
+    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC at $77,070 May 20, consolidating $76-78K. Needs +9% in 8 days to hit $84K. Realized 7-day volatility insufficient to support that move on no specific catalyst.",
+      "base_rate": "BTC at ~$75K (May 23, 2026); needs +12% in 8 days to hit $84K. Multiple analyst forecasts target $80-85K range for end-May; CoinDesk has 'three signals pointing to a possible move to $85K.' Some target $83K+.",
       "key_evidence_for": [
-        "Iran-deal headline could trigger broader risk-on rally"
+        "Multiple analysts forecast $80-85K range for end-May",
+        "CoinDesk article specifically flagging $85K as possible target",
+        "Technical resistance at $75K appears to be breaking",
+        "Forecasted +5-8% by end-May, plus typical month-end positioning"
       ],
       "key_evidence_against": [
-        "BTC trading flat-to-down 1% over recent days",
-        "Forecast targets $80.5K end of May — short of $84K",
-        "No imminent regulatory/ETF catalyst within 8-day window",
-        "Crypto historically lags rather than leads broader risk-on moves"
+        "Fear & Greed at 29 (Fear), bearish sentiment 26%",
+        "+12% in 8 days requires sustained momentum without a clear catalyst",
+        "No major scheduled events (FOMC, ETF news, halving) in window",
+        "Per failure log: short-window crypto strikes default to VERY_LOW + skip"
       ],
-      "crowd_signal": "Market at 7.2% with 62 bettors — crowd prices low but with some optionality.",
-      "bias_check": "Edge of 3.2pp on NO below 5pp noise floor; commodity/asset strike rule applies.",
-      "final_reasoning": "Short-window asset-strike — skip per failure_log rule; 3.2pp edge below noise floor anyway."
+      "crowd_signal": "Market at 14.5% YES is consistent with analyst spread; vol_spike=14.7x suggests active interest but no clear directional bias.",
+      "bias_check": "Per failure log 2026-05-01 gas-strike loss: small edge on short-window commodity/crypto strikes is the exact pattern that burned the bot. Skip regardless of perceived directional lean.",
+      "final_reasoning": "BTC could plausibly reach $84K but only 2.5pp edge over market — failure log forbids short-window crypto-strike plays."
+    },
+    "sources_used": 4,
+    "skip_trade": true,
+    "skip_reason": "Short-window crypto strike; edge 2.5% below floor. Failure log mandates VERY_LOW + skip per 2026-05-01 lesson."
+  },
+  {
+    "market_id": "IZNcZQAu0d",
+    "question": "Will the ICE deployment in Minnesota be substantially reduced by June 1, 2026?",
+    "p_model": 0.95,
+    "p_market": 0.9336,
+    "edge": 0.0164,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Operation Metro Surge began Dec 2025 with ~3,000 agents. Tom Homan announced Feb 4, 2026 the withdrawal of 700 agents. NPR (Feb 12, 2026) reports 'Minnesota ICE crackdown will end.' The Hill reports Homan 'says Minnesota immigration crackdown operation concludes.' By May 2026 the surge has been substantially wound down.",
+      "key_evidence_for": [
+        "Tom Homan formally announced operation conclusion in mid-February 2026",
+        "700 agents withdrawn (NPR, Hill, Military.com all corroborate)",
+        "Two civilian deaths (Macklin Good, Pretti) created political pressure to draw down",
+        "By late May 2026, no major news of re-surge"
+      ],
+      "key_evidence_against": [
+        "Military.com framed the withdrawal as 'tactical shift, not retreat' — ambiguity in what 'substantially reduced' means",
+        "Some agents may have stayed; creator's threshold for 'substantially reduced' is subjective"
+      ],
+      "crowd_signal": "Market at 93.4% YES correctly integrates the Homan announcement and NPR coverage. Vol_spike=13.2x consistent with the Feb news cycle.",
+      "bias_check": "Resolution criterion 'substantially reduced' is somewhat creator-judgment-dependent — minor risk of surprise NO ruling, capped at 5-10%.",
+      "final_reasoning": "Operation concluded mid-Feb 2026 per Homan + NPR + The Hill; ICE deployment substantially reduced from peak. Edge only 1.6pp — below floor despite high directional confidence."
     },
     "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) asset-strike — per failure_log rule default skip; edge 3.2pp below noise floor."
+    "skip_reason": "Edge 1.6% on YES is below 4% floor — market already integrated the Feb 2026 Homan-announced drawdown."
   }
 ]
