@@ -34,13 +34,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-17T06:12:38.151835+00:00"
   },
-  "QpL5L5N2pz": {
-    "reason": "Creator-judgment resolution with conflicting pro-Ukraine mapper signal: ISW shows Russia net-losing for 4 weeks (supports YES), but DeepState specifically reported zero Ukrainian advances in the most recent published week (supports NO). Cannot price reliably without knowing which mapper Alex will defer to. Thin liquidity (7 bettors, market at 50%) + single-week war-territory variance compounds risk. Matches failure-log pattern: unresolvable subjective questions default to VERY_LOW + skip.",
-    "skip_type": "structural",
-    "until": "2026-05-24T09:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-18T00:16:52.284305+00:00"
-  },
   "PsqCA9pzyd": {
     "reason": "STRUCTURAL_IMPOSSIBILITY \u2014 GTA VI delayed from May 26 to Nov 19, 2026; release won't happen in the May 26\u2013Jun 9 resolution window. Resolution likely N/A or NO but mechanism-uncertain; matches do_not_trade structural-skip pattern.",
     "skip_type": "structural",
