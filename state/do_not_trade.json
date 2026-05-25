@@ -13,20 +13,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-27T18:27:00.007567+00:00"
   },
-  "8R52Cn0nAq": {
-    "reason": "structural: fight postponed, no broadcaster, no rescheduled date, resolves N/A or ambiguous before market close May 24",
-    "skip_type": "structural",
-    "until": "2026-05-24T22:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-16T00:05:53.326445+00:00"
-  },
-  "8cglZP0EZ2": {
-    "reason": "Unresolvable conspiracy-framing market about living person; no authoritative source can adjudicate 'credible reporting'; structural skip",
-    "skip_type": "structural",
-    "until": "2026-05-24T22:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-17T00:13:21.149167+00:00"
-  },
   "PsqCA9pzyd": {
     "reason": "STRUCTURAL_IMPOSSIBILITY \u2014 GTA VI delayed from May 26 to Nov 19, 2026; release won't happen in the May 26\u2013Jun 9 resolution window. Resolution likely N/A or NO but mechanism-uncertain; matches do_not_trade structural-skip pattern.",
     "skip_type": "structural",
@@ -138,5 +124,12 @@
     "until": "2026-06-01T00:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-24T18:12:34.414612+00:00"
+  },
+  "S18wAeUdYs": {
+    "reason": "UNRESOLVABLE \u2014 subjective/meta-joke market with no external resolution criterion. Failure log 2026-04-24 + 2026-05-21 forbid trading these regardless of apparent edge. Adding to do_not_trade.",
+    "skip_type": "structural",
+    "until": "2026-05-31T19:43:23.471000+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-25T00:17:52.765530+00:00"
   }
 }

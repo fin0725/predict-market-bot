@@ -4,22 +4,22 @@
   "postmortems_count": 0,
   "resolve_summary": {
     "newly_resolved": 0,
-    "still_open": 15,
+    "still_open": 16,
     "skipped": 0,
     "metrics": {
       "resolved_count": 42,
       "win_rate": 0.6666666666666666,
       "brier_score": 0.15926309523809526,
       "open_count": 13,
-      "skipped_count": 132,
-      "generated_at": "2026-05-24T18:06:31.292632+00:00"
+      "skipped_count": 134,
+      "generated_at": "2026-05-25T00:14:22.408654+00:00"
     }
   },
   "bankroll_sync": {
     "synced": true,
     "previous_bankroll": 1114.8158193982138,
-    "new_bankroll": 1114.8158193982138,
-    "delta": 0.0,
+    "new_bankroll": 1059.0758193982138,
+    "delta": -55.74,
     "peak_bumped": false,
     "new_peak": 1173.4858193982138
   },
@@ -28,5 +28,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-05-24T18:06:32.223175+00:00"
+  "run_start": "2026-05-25T00:14:23.183243+00:00"
 }
