@@ -11,15 +11,15 @@
       "win_rate": 0.6666666666666666,
       "brier_score": 0.15926309523809526,
       "open_count": 13,
-      "skipped_count": 134,
-      "generated_at": "2026-05-25T00:14:22.408654+00:00"
+      "skipped_count": 137,
+      "generated_at": "2026-05-25T06:07:40.600963+00:00"
     }
   },
   "bankroll_sync": {
     "synced": true,
-    "previous_bankroll": 1114.8158193982138,
+    "previous_bankroll": 1059.0758193982138,
     "new_bankroll": 1059.0758193982138,
-    "delta": -55.74,
+    "delta": 0.0,
     "peak_bumped": false,
     "new_peak": 1173.4858193982138
   },
@@ -28,5 +28,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-05-25T00:14:23.183243+00:00"
+  "run_start": "2026-05-25T06:07:41.015152+00:00"
 }
