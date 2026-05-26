@@ -131,5 +131,12 @@
     "until": "2026-05-31T19:43:23.471000+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-25T00:17:52.765530+00:00"
+  },
+  "S8g9zQdL9g": {
+    "reason": "Crypto strike with ambiguous resolution criterion and <1pp edge \u2014 fails both the commodity-strike lesson and the unresolvable-question lesson.",
+    "skip_type": "structural",
+    "until": "2026-06-01T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-26T06:09:04.869182+00:00"
   }
 }
