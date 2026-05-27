@@ -4,231 +4,211 @@
     "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
     "p_model": 0.005,
     "p_market": 0.025,
-    "edge": 0.02,
+    "edge": 0.020,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "WTI has only traded above $150 once in history (briefly July 2008). Base rate for hitting $150 in any given 5-day window from sub-$100 starting point: <0.5%.",
-      "key_evidence_for": [
-        "Active US-Iran-Israel escalation: US strikes Iran, Iran vows retaliation (CNBC May 26)",
-        "Hormuz shipping risk premium pushed Brent +4% over the weekend",
-        "Strait of Hormuz closure scenario could spike WTI to triple-digits"
-      ],
+      "base_rate": "WTI has never closed above $147 (July 2008 ATH). Hitting $150 in five days from ~$93 requires ~60% upward move — no precedent in modern oil-market history outside black-swan war shocks.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Current WTI spot $93.83 (tradingeconomics May 26) — needs ~+60% move in 5 days, virtually unprecedented",
-        "Down 2.87% day-over-day, near 5-week low",
-        "US-Iran negotiating two-month ceasefire framework; deal optimism unwinding war premium",
-        "Even peak 2022 Russia-Ukraine spike only took WTI to ~$130"
+        "Current WTI ~$93/bbl (May 26, 2026)",
+        "Recent direction is DOWN >10% on Iran-ceasefire optimism",
+        "Consensus May-28 forecast ~$85, even bull-case monthly max only ~$139",
+        "Five-day window leaves no time for a 60% spike to materialize and settle"
       ],
-      "crowd_signal": "Market at 2.5% YES is correctly pricing this near-impossible — 113 bettors, M$54K volume, anomaly_flagged but no real disagreement.",
-      "bias_check": "Could be tempted to take NO at ~98% confidence, but absolute edge is only 2pp on the NO side. Below 4% floor; risk-adjusted EV near zero.",
-      "final_reasoning": "NO edge is only 2pp — market already prices this near zero; below the 4% edge floor and per failure_log commodity-strike lesson, short-window strikes default to skip."
+      "crowd_signal": "Market at 2.5% correctly reflects near-impossibility; residual probability is Hormuz-shutdown tail risk.",
+      "bias_check": "Could be wrong if Hormuz fully closes AND major refinery outage AND OPEC+ shock all converge within five days — multi-shock conjunction probability remains <1%.",
+      "final_reasoning": "Direction correct (NO) but edge only 2pp on a short-window commodity strike — failure-log rule explicitly forbids trading these without a specific calendar catalyst."
     },
-    "sources_used": 19,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge 2pp below 4% floor; short-window commodity strike with no actionable edge"
+    "skip_reason": "Short-window (<5d) commodity strike, edge 2pp below noise floor; failure-log gas $4.30 lesson forbids commodity-strike trades without named calendar catalyst."
   },
   {
     "market_id": "q6yS8PUSOq",
     "question": "Will the WTI Crude Oil Spot Price be above $98.50 on May 28, 2026?",
-    "p_model": 0.2,
-    "p_market": 0.508,
-    "edge": 0.308,
+    "p_model": 0.12,
+    "p_market": 0.4406,
+    "edge": 0.32,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Base rate for WTI gaining +5% in any given 2-day window: ~15-20% historically, higher in geopolitical regimes.",
+      "base_rate": "Daily 1-SD move for WTI ~1.5-2%; a 5.9% one-day jump from $93 to $98.50 is a ~3-4 SD event historically. But Hormuz-closure tail conditions inflate vol meaningfully.",
       "key_evidence_for": [
-        "Brent crude +4% over weekend on US strikes in Iran (Reuters May 25)",
-        "Brent crossed $100 on Iran retaliation vows (CNBC May 26)",
-        "Hormuz risk premium being actively repriced — Tokenist reports +3% spike on Trump-Iran escalation",
-        "WTI vol-spike=5.1x on Manifold scan — market sees genuine flux"
+        "Strait of Hormuz effectively closed to shipping — any escalation could spike WTI sharply",
+        "Geopolitical tape is twitchy; vol_spike anomaly flagged on this market"
       ],
       "key_evidence_against": [
-        "Current WTI $93.83 (tradingeconomics May 26), down 2.87% day-over-day",
-        "Near 5-week low — current tape direction is DOWN, not up",
-        "24/7 Wall St headline: Oil prices fall on Iran war deal optimism",
-        "US-Iran framework being negotiated; would suppress price spikes if announced"
+        "Current WTI $93-94/bbl, down >10% on the week",
+        "Iran-US ceasefire negotiations active and pushing oil DOWN",
+        "LiteFinance forecast for May 28: $84.72 (midpoint), max $88.96 — below strike",
+        "Front-month futures and spot trading near five-week LOW, not breaking out"
       ],
-      "crowd_signal": "Market 50.8% is well above my fundamental ~20% — likely integrating heavy two-day Hormuz tail risk the model can't size precisely.",
-      "bias_check": "Apparent 30pp NO edge is exactly the trap the 2026-05-01 gas-price failure described: short-window commodity strike where the crowd is integrating path-dependent geopolitical signal I can't enumerate. Iran could re-escalate or de-escalate on a single news headline within the 36h window. Edge looks fat but is below the noise floor of a geopolitical shock.",
-      "final_reasoning": "30pp model-vs-market gap on a <2-day commodity strike with active geopolitical catalyst — exact pattern flagged in failure_log 2026-05-01 gas-price lesson; skip regardless of direction."
+      "crowd_signal": "Manifold at 44% looks wildly mispriced vs Vegas-equivalent ~5-15%; thin pool (35 bettors, M$1k 24h vol) — likely retail confusion about what the spot price actually is or a stale anchor.",
+      "bias_check": "Failure-log gas $4.30 incident was the inverse pattern: model at 2.5% on a 30-day strike the market priced 8% — model wrong, lost M$55. Here model at 12%, market at 44%, opposite direction but same hazard: crowd may be integrating a Hormuz-escalation signal the model cannot price.",
+      "final_reasoning": "Direction NO with apparent 32pp edge — but exactly the trap the failure log warned against on short-window commodity strikes. No specific 24h calendar catalyst; SKIP."
     },
-    "sources_used": 19,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity strike with active geopolitical catalyst; per failure_log gas-strike lesson, default VERY_LOW + skip"
+    "skip_reason": "Short-window (1d) commodity strike near active geopolitical tail event (Hormuz); failure-log rule forbids commodity strikes without named catalyst. Apparent edge is exactly the pattern that burned the gas $4.30 trade."
   },
   {
     "market_id": "u8UuypuNzQ",
     "question": "Will Bitcoin reach $90K USD in May 2026?",
-    "p_model": 0.005,
-    "p_market": 0.0145,
-    "edge": 0.0095,
+    "p_model": 0.003,
+    "p_market": 0.0115,
+    "edge": 0.0085,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC making a +17% move in any given 5-day window from a downtrending tape: ~1-2%.",
-      "key_evidence_for": [
-        "BTC is volatile — historical 5-day +17% moves do occur during regime shifts",
-        "Geopolitical/Fed surprises could drive a flight-to-crypto bid"
-      ],
+      "base_rate": "BTC May 2026 high to date ~$78-82K (ATH May 17 = $78,135). Hitting $90K in 5 remaining days requires ~17-18% upward move with no current catalyst.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Current BTC $76,754-$77,400 (Fortune, BlockchainReporter May 26) — needs ~+17% move in 5 days",
-        "May 2026 high so far: $82,305 on May 6 (Statista) — BTC has not even touched $84K, let alone $90K",
-        "Weekly tape: open $77,200, brief $78,300 high May 20-21, sold off to $74,500 low May 22-23",
-        "Bitcoin sees largest weekly ETF outflow of 2026: $1.4B (Crypto Briefing May 26) — directional pressure is DOWN",
-        "11% YTD decline from October 2025 peak of $126,198"
+        "Current BTC ~$76,643 (May 26)",
+        "Month-high only $78,135 — never within 12% of $90K all month",
+        "End-month consensus forecasts $79-90K, with most at $80-84K (NOT $90K+)",
+        "Technical outlook described as bearish; no catalyst-driven rally signal"
       ],
-      "crowd_signal": "Market at 1.45% YES is correctly pricing near impossible — 62 bettors, M$24K volume.",
-      "bias_check": "Could take NO at ~99% confidence but edge is only 0.95pp. Below 4% floor.",
-      "final_reasoning": "NO edge only 0.95pp — market correctly prices BTC at $77K hitting $90K in 5 days as near-impossible; below floor."
+      "crowd_signal": "Market at 1.15% correctly reflects near-impossibility; residual is tail-event risk of a five-day melt-up.",
+      "bias_check": "Could spike on macro shock (Fed surprise, ETF flow surge) but five-day window leaves almost no path to clear $90K.",
+      "final_reasoning": "Direction NO correct but edge only ~0.9pp — far below any actionable threshold for a short-window crypto strike."
     },
-    "sources_used": 20,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge <1pp far below 4% floor; short-window crypto strike per failure_log commodity-strike lesson"
+    "skip_reason": "Crypto strike short window, edge <1pp; failure-log rule on commodity/strike markets extends to crypto path-dependent strikes."
   },
   {
     "market_id": "5s8n6Zn8qd",
     "question": "Thunder vs Spurs, NBA Western Conference Final Series Winner",
-    "p_model": 0.595,
-    "p_market": 0.622,
-    "edge": 0.027,
-    "side": "NO",
+    "p_model": 0.56,
+    "p_market": 0.57,
+    "edge": 0.01,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "2-2 series with the higher-seed team holding 2-of-3 remaining games at home — historical series-win prob ~58-62% for the home-court team.",
+      "base_rate": "Series tied 2-2, OKC holds home-court for G5 and G7. Pre-series Thunder were heavy favorites (#1 seed, best record), but Spurs have negated that with a healthy roster and Wembanyama playing huge.",
       "key_evidence_for": [
-        "Thunder is the #1 seed; entered series as Vegas -250 favorite (~71%)",
-        "Game 5 at OKC tonight + Game 7 at OKC if needed — 2-of-3 remaining games at home",
-        "Thunder's overall regular-season and seeding edge still in place"
+        "OKC -4.5 home favorite Game 5 (May 26) — Vegas-implied ~63% G5 win prob",
+        "Thunder retain Game 7 home advantage if series goes the distance",
+        "Top regular-season team in the league with SGA leading scorer"
       ],
       "key_evidence_against": [
-        "Series tied 2-2 after Spurs blowout Game 4 (SAS 103, OKC 82) — Wemby 33pts/8rb/5ast/3blk (Al Jazeera, NBA.com)",
-        "Spurs built 25pt lead — largest of series for either team",
-        "Chet Holmgren explicitly diagnosing Thunder's loss (Bleacher Report) — pattern, not noise",
-        "CBS Sports experts re-picking the series indicates Vegas-implied probability has narrowed significantly"
+        "Series tied 2-2 — pre-series prior fully dissipated",
+        "Jalen Williams (hamstring) questionable; missed G3 and G4",
+        "Ajay Mitchell (calf) ruled out",
+        "Spurs are healthy and won Game 4 by 21 (103-82) decisively",
+        "Wembanyama projected 29.2 ppg, no Spurs injuries"
       ],
-      "crowd_signal": "Manifold 62% YES (assumed Thunder, first team named) — roughly in line with my mathematical home-court model giving Thunder ~59.5%.",
-      "bias_check": "Failure_log Lakers-Rockets lesson: thin-liquidity sports markets within ~5pp of fundamental fair don't offer enough edge. Also: question wording 'Thunder vs Spurs ... Series Winner' is ambiguous on YES/NO mapping — I'm assuming the Manifold convention YES=first-named team. If reversed, my edge flips sign.",
-      "final_reasoning": "2.7pp NO edge is below the 8pp sports-market threshold per failure_log; series is genuinely tossup-ish; skip."
+      "crowd_signal": "Manifold 57% Thunder ≈ Vegas series-price equivalent; market well-calibrated.",
+      "bias_check": "Could over-weight OKC home court if J-Williams sits or plays diminished. Game 4 blowout suggests Spurs may be the better team on the day when healthy. Model probably should be 53-58% Thunder.",
+      "final_reasoning": "Model at 56% Thunder is essentially identical to market 57% — no edge to harvest, and failure log says NBA needs ≥8pp edge to justify a position."
     },
-    "sources_used": 18,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "2.7pp edge below 8pp sports-market threshold per failure_log Lakers-Rockets lesson; series too close to fundamental"
+    "skip_reason": "Edge ~1pp; failure-log NBA rule requires ≥8pp edge vs Vegas-implied for a single sports market."
   },
   {
     "market_id": "zASdLnIEzR",
     "question": "Bitcoin $84K in May?",
-    "p_model": 0.025,
-    "p_market": 0.045,
-    "edge": 0.02,
+    "p_model": 0.015,
+    "p_market": 0.0375,
+    "edge": 0.0225,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC making +9% in any given 5-day window from a downtrending tape with ETF outflows: ~2-4%.",
-      "key_evidence_for": [
-        "BTC has been within ~$2K of $84K earlier this month ($82,305 May 6)",
-        "Reflexive bounces are possible if $74K floor holds (Investing.com)",
-        "Geopolitical Fed-cut surprises could drive sudden upside"
-      ],
+      "base_rate": "BTC May 2026 high ~$78-82K. Reaching $84K requires ~10% move from $76.6K spot, in five days, with no catalyst.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Current BTC $76,754 — needs +9.4% in 5 days to touch $84K",
-        "Weekly tape rejected at $78,300 then sold to $74,500 low — momentum is negative",
-        "$1.4B largest weekly ETF outflow of 2026 (Crypto Briefing May 26)",
-        "May 2026 monthly high so far: $82,305 — has not yet touched $84K in 25 days",
-        "Bitcoin holds despite U.S.-Israel airstrikes — risk-off bid into BTC NOT materializing (Yahoo Finance May 26)"
+        "Current BTC ~$76,643",
+        "Month-high under $82.3K — never within 2% of $84K",
+        "End-month forecasts cluster $79-84K, with most under $82K",
+        "Technical posture described as bearish near-term"
       ],
-      "crowd_signal": "Market 4.5% YES roughly fair; 72 bettors, M$19K volume.",
-      "bias_check": "Tempting NO at high confidence but failure_log 2026-05-01 gas-strike lesson is explicit: short-window commodity/crypto strikes default to skip regardless of how confident the directional view seems. 2pp edge is below 4% floor anyway.",
-      "final_reasoning": "2pp NO edge below 4% floor; short-window crypto strike per failure_log skip rule."
+      "crowd_signal": "Market at 3.75% correctly biased NO; residual is melt-up tail.",
+      "bias_check": "Could be wrong if Fed-pivot or large ETF inflow drives 10% rally in 5 days — uncommon but not impossible.",
+      "final_reasoning": "Direction NO correct, edge ~2.3pp — below threshold for short-window crypto strike per failure-log rule."
     },
-    "sources_used": 20,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge 2pp below 4% floor; short-window crypto strike per failure_log gas-strike lesson"
+    "skip_reason": "Crypto strike short window, edge 2.3pp below noise floor."
   },
   {
     "market_id": "c0LcldPQlL",
     "question": "Bitcoin $85K in May?",
-    "p_model": 0.02,
-    "p_market": 0.043,
-    "edge": 0.023,
+    "p_model": 0.012,
+    "p_market": 0.0298,
+    "edge": 0.0178,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC making +10.7% in any given 5-day window from downtrending tape with ETF outflows: ~1.5-3%.",
-      "key_evidence_for": [
-        "$74K floor still considered structurally strong (Investing.com analysis May 26)",
-        "Strive (NASDAQ: ASST) adding 1,109 BTC suggests some institutional accumulation"
-      ],
+      "base_rate": "Identical setup to $84K market with strike one notch higher: requires ~11% move in 5 days.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Current BTC $76,754 — needs +10.7% in 5 days to touch $85K",
-        "May 2026 high: $82,305 (May 6) — has not touched $85K in 25 days",
-        "Weekly tape rejected at $78,300; sold to $74,500 low May 22-23",
-        "$1.4B largest 2026 ETF outflow week — institutional flows directionally bearish",
-        "BTC failed to bid even on US-Israel airstrike risk-off catalyst (Yahoo Finance May 26)"
+        "BTC ~$76,643 spot, May ATH only ~$78-82K",
+        "Strike sits well above month-to-date high",
+        "No identified catalyst within resolution window"
       ],
-      "crowd_signal": "Market 4.3% YES roughly fair; 56 bettors, M$15K volume.",
-      "bias_check": "Same failure_log gas-strike lesson applies — short-window crypto strike, skip regardless of directional confidence.",
-      "final_reasoning": "2.3pp NO edge below 4% floor; short-window crypto strike per failure_log skip rule."
+      "crowd_signal": "Market at 3.0% correctly reflects near-zero probability.",
+      "bias_check": "Same melt-up tail-risk caveat as $84K market.",
+      "final_reasoning": "Edge ~1.8pp on a 5-day crypto strike — below actionable threshold."
     },
-    "sources_used": 20,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge 2.3pp below 4% floor; short-window crypto strike per failure_log gas-strike lesson"
+    "skip_reason": "Crypto strike short window, edge <2pp; failure-log rule."
   },
   {
     "market_id": "qtzp92hy5Z",
     "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
-    "p_model": 0.45,
-    "p_market": 0.418,
-    "edge": 0.032,
+    "p_model": 0.46,
+    "p_market": 0.4143,
+    "edge": 0.0457,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Defending UCL champions playing the final as favorites win regulation ~45-50% of the time historically; remainder is draws + opponent wins + ET/penalties.",
+      "base_rate": "UCL Final, PSG (defending champions, holders, hot form) vs Arsenal. 90-minute three-way Vegas: PSG +125 / Arsenal +210 / Draw +250 → devigged PSG to win in regulation ≈ 44-48%.",
       "key_evidence_for": [
-        "PSG -152 moneyline (Squawka, BetMGM May 26) implies ~60% full-match PSG win, ~45-46% regulation-only after stripping draw probability",
-        "Polymarket has PSG at 57% full match",
-        "PSG defeated Arsenal both legs in 2025 UCL semis (1-0 + 2-1)",
-        "PSG defending champions, current form, 66% of early bets and 84% of early money backing PSG",
-        "ATS.io and most analysts predict PSG back-to-back"
+        "PSG defending champions, eliminated Arsenal in semis last year",
+        "Model from one source gives PSG 48% to win in regulation vs implied 45.5%",
+        "Public/money skewed PSG (66% bets / 84% money)",
+        "PSG attacking metrics stronger than Arsenal's"
       ],
       "key_evidence_against": [
-        "Arsenal are newly-crowned EPL champions — form team in England",
-        "Single-match knockout finals have enormous outcome variance",
-        "'In regular time' excludes ~10-15% of matches that go to ET/penalties — narrows YES path",
-        "Vegas 3-way: Arsenal +210, Draw +250 imply meaningful Arsenal/draw mass"
+        "Arsenal's defensive record is strongest of any team in tournament",
+        "One-off knockout games on neutral ground have huge variance; draw is plausible at ~25-28%",
+        "Arsenal motivated by first UCL ever",
+        "Puskás Aréna neutral venue removes any home-side bias"
       ],
-      "crowd_signal": "Manifold 42% YES is slightly below Vegas devigged ~45-46% regulation-only — small fade of PSG vs. the betting market.",
-      "bias_check": "Failure_log Atletico-Arsenal lesson is the precise analog: individual soccer matches need >=15pp edge AND a concrete fundamental Vegas hasn't priced. Here I have ~3pp edge and zero novel info Vegas lacks. Knockout-leg variance plus ET-path-exclusion makes a YES bet a clear noise-floor trade.",
-      "final_reasoning": "3.2pp YES edge far below 15pp soccer-match threshold per failure_log Atletico-Arsenal lesson; high outcome variance on a single knockout final."
+      "crowd_signal": "Manifold 41.4% ≈ Vegas-devig 44-48% range; market slightly underprices PSG in 90 min by 3-6pp.",
+      "bias_check": "Could overweight PSG public-money momentum; Arsenal's defensive system has frustrated PSG-style sides before; draw absorbs much of the upside.",
+      "final_reasoning": "YES leans correct but only ~4.6pp edge — failure-log soccer rule requires ≥15pp edge plus concrete fundamental the market hasn't absorbed."
     },
-    "sources_used": 18,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "3.2pp edge far below 15pp soccer-match threshold per failure_log Atletico-Arsenal lesson"
+    "skip_reason": "Single soccer knockout match, edge ~4.6pp; failure-log rule requires ≥15pp on individual soccer matches."
   },
   {
-    "market_id": "R885yIqcqn",
-    "question": "Will MNX hire a quant trader before June?",
-    "p_model": 0.2,
-    "p_market": 0.231,
-    "edge": 0.031,
+    "market_id": "ysuy5Pdnuu",
+    "question": "Bitcoin $67K in May?",
+    "p_model": 0.015,
+    "p_market": 0.035,
+    "edge": 0.020,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Niche private-firm hiring within ~5 days: ambiguous — no public hiring-pipeline data accessible.",
-      "key_evidence_for": [
-        "Market at 23% reflects creator's local knowledge possibly not available publicly"
-      ],
+      "base_rate": "BTC May range ~$76.6K-$82.3K; $67K is ~12% BELOW current spot and ~18% below month high. Touching $67K in five days requires a 12% crash from current levels.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "No authoritative public source for MNX hiring decisions; no LinkedIn/press release findable from external research",
-        "Question resolution depends on a private-firm employment decision visible only to insiders"
+        "BTC has not traded below $76K at any point in May 2026",
+        "No identified bearish catalyst in next five days",
+        "End-month forecasts cluster $79-84K — well above strike",
+        "Crypto vol does not typically deliver 12% drops in 5 days absent named macro shock"
       ],
-      "crowd_signal": "Manifold 23% YES with 72 bettors — likely dominated by people with insider knowledge of MNX.",
-      "bias_check": "Failure_log 'forks vs spoons' lesson: any question whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped, regardless of how elegant the a priori argument seems. This is exactly that pattern.",
-      "final_reasoning": "Insufficient authoritative sources (<8) on a private-firm hiring question; per failure_log unresolvable-question lesson, default VERY_LOW + skip."
+      "crowd_signal": "Market at 3.5% correctly reflects near-impossibility; residual is crash-tail risk.",
+      "bias_check": "Could be wrong on a sudden macro/regulatory shock — historically possible but not currently signaled.",
+      "final_reasoning": "Direction NO correct but edge ~2pp — below threshold for short-window crypto strike."
     },
-    "sources_used": 3,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Insufficient authoritative public sources (<8) on niche private-firm hiring question; per failure_log forks-vs-spoons lesson, default VERY_LOW + skip"
+    "skip_reason": "Crypto strike short window, edge 2pp below noise floor."
   }
 ]
