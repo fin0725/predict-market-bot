@@ -13,13 +13,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-04-27T18:27:00.007567+00:00"
   },
-  "PsqCA9pzyd": {
-    "reason": "STRUCTURAL_IMPOSSIBILITY \u2014 GTA VI delayed from May 26 to Nov 19, 2026; release won't happen in the May 26\u2013Jun 9 resolution window. Resolution likely N/A or NO but mechanism-uncertain; matches do_not_trade structural-skip pattern.",
-    "skip_type": "structural",
-    "until": "2026-05-27T03:51:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-19T00:08:35.460429+00:00"
-  },
   "ZtEgquQ2In": {
     "reason": "Single soccer match, edge ~5pp far below the >=15pp + concrete-fundamental threshold my failure log requires; resolution wording ambiguous.",
     "skip_type": "structural",
@@ -138,5 +131,12 @@
     "until": "2026-06-01T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-26T06:09:04.869182+00:00"
+  },
+  "usCZylAAE8": {
+    "reason": "Unresolvable / ambiguous: market close time (May 28) doesn't match the documented UFC Freedom 250 event (June 14), resolution criteria ('end early') undefined, thin liquidity. Failure_log lesson #2 (unresolvable questions default skip).",
+    "skip_type": "structural",
+    "until": "2026-05-28T01:32:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-27T06:09:05.782542+00:00"
   }
 }
