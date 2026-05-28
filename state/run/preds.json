@@ -1,210 +1,225 @@
 [
   {
-    "market_id": "SZ9UOEEd5P",
-    "question": "Oklahoma City Thunder vs San Antonio Spurs, game 6 May 28th",
-    "p_model": 0.42,
-    "p_market": 0.416,
-    "edge": 0.004,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "NBA road teams win ~40-45% of playoff games when down 2-3 facing elimination; Thunder are top seed but on road in San Antonio for elimination Game 6.",
-      "key_evidence_for": [
-        "Thunder are 1-seed and have already won 3 games in this series, including Game 5 127-114 to take 3-2 lead.",
-        "Thunder have closeout pedigree from 2025 deep playoff run; SGA-led offense matched up well in Game 5."
-      ],
-      "key_evidence_against": [
-        "Spurs are 2.5-3.5 point home favorites at Frost Bank Center per DraftKings/FanDuel; -142 ML implies ~58.7% Spurs win.",
-        "Wembanyama at home plus elimination desperation typically lifts home teams; Spurs evened series previously when at home."
-      ],
-      "crowd_signal": "Manifold YES 41.6% aligns almost exactly with Vegas-implied 41.3% Thunder win probability — no information asymmetry.",
-      "bias_check": "No recency bias to flag; Vegas and prediction market agree within 0.5pp, suggesting the price already integrates all available info.",
-      "final_reasoning": "Skip — <1pp edge vs Vegas on a single NBA game; failure_log requires ≥8pp edge or specific fundamental Vegas missed."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge ~0.4pp below the 4pp floor and well below the ≥8pp NBA-single-game threshold from failure_log (Lakers-Rockets 2026-04-25 lesson)."
-  },
-  {
-    "market_id": "TeB8Z7GvhUdx2tB48bbO",
-    "question": "Will Germany recognize Palestine within 2 years of Ireland, Norway and Spain?",
-    "p_model": 0.005,
-    "p_market": 0.01,
-    "edge": 0.005,
+    "market_id": "g2lE0I6Etq",
+    "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
+    "p_model": 0.002,
+    "p_market": 0.0108,
+    "edge": 0.0088,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Germany has historically declined to unilaterally recognize Palestine, conditioning recognition on direct Israel-PA negotiations; G7 stance unchanged for decades.",
-      "key_evidence_for": [
-        "No credible source indicates Germany is about to announce recognition before May 28-29, 2026 close.",
-        "Chancellor Friedrich Merz (Dec 2025) publicly stated Berlin would not recognize a Palestinian state in the foreseeable future.",
-        "German FM (Sept 2025 UN statement) reaffirmed recognition belongs at end of peace process, not the start.",
-        "Closes in ~33 hours; sudden policy reversal on 2-year anniversary would require leaked cabinet decision — none reported."
-      ],
+      "base_rate": "WTI has not closed above $150/bbl since record highs of ~$147 in July 2008. A 60%+ move in 3 days has never happened outside of major supply shocks.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Two-year anniversary of Spain/Ireland/Norway recognition (May 28, 2024) could symbolically prompt action — but no signal of this."
+        "WTI currently trading $90-91/bbl on May 28, 2026 with intraday range $89-$92",
+        "Would need ~65% rally in ~3 trading days to reach $150",
+        "No imminent catalyst: no OPEC+ surprise cut announced, no Strait of Hormuz closure, no large refinery outage",
+        "Renewed US-Iran tensions are already partly priced; modest +$1-2 reaction not $60"
       ],
-      "crowd_signal": "Market priced at 1% YES with 47 unique bettors is a strong, stable consensus NO.",
-      "bias_check": "No contrarian angle worth taking; market and reality agree on near-certain NO.",
-      "final_reasoning": "Skip — market correctly prices near-certain NO; my edge of ~0.5pp is below the 4pp execution floor."
+      "crowd_signal": "Market at 1.08% YES correctly prices a near-impossible move with appropriate residual.",
+      "bias_check": "Always check if a geopolitical tail risk could materialize in 3 days; even a Strait of Hormuz closure historically moves WTI $20-30, not $60.",
+      "final_reasoning": "WTI at ~$91 needs to gap +$59 (65%) in 3 days to hit $150 — physically implausible without unprecedented shock."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.5pp on NO side; market priced at near-certainty already. Below 4pp edge floor."
+    "skip_reason": "Edge 0.9pp below 4pp threshold; market already prices direction correctly. Also per failure_log commodity-strike lesson: short-window commodity-price strikes default to skip absent specific named catalyst."
   },
   {
     "market_id": "q6yS8PUSOq",
     "question": "Will the WTI Crude Oil Spot Price be above $98.50 on May 28, 2026?",
-    "p_model": 0.5,
-    "p_market": 0.5,
-    "edge": 0.0,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "p_model": 0.01,
+    "p_market": 0.0411,
+    "edge": 0.0311,
+    "side": "NO",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Short-window commodity-strike markets are dominated by path-dependent shocks (OPEC, geopolitics, refinery outages) that the model cannot enumerate.",
+      "base_rate": "Intraday WTI moves of 8%+ in <10 hours occur in ~1-2% of trading days, typically only on geopolitical shock or surprise OPEC announcements.",
       "key_evidence_for": [],
-      "key_evidence_against": [],
-      "crowd_signal": "Market at 50/50 with vol_spike 9.2x — bettors are themselves uncertain; no edge to extract.",
-      "bias_check": "Failure_log entry 2026-05-01 (US gas-price strike, M$55 loss) explicitly forbids trading short-window commodity strikes absent a named catalyst and supply/demand mechanic.",
-      "final_reasoning": "Skip per failure_log policy on short-window commodity strikes — no nameable catalyst within window."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Short-window commodity-strike market — failure_log (2026-05-01 gas-strike loss) mandates VERY_LOW + skip absent a named catalyst within the resolution window."
-  },
-  {
-    "market_id": "UtAp0z5PhC",
-    "question": "UEFA Champions League 2025/26 final [Genuine Prediction]",
-    "p_model": 0.59,
-    "p_market": 0.593,
-    "edge": 0.003,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Final is PSG vs Arsenal on May 30 at Puskás Aréna; Vegas favors PSG to lift (-152 to -175 ML, ~60% implied) with Arsenal +120 to +136.",
-      "key_evidence_for": [
-        "If YES means PSG-to-lift, market price 59.3% aligns with Vegas-implied ~60%."
-      ],
       "key_evidence_against": [
-        "Question text '[Genuine Prediction]' is ambiguous — cannot verify which team/outcome YES resolves to from the question alone.",
-        "Without confirmed resolution criteria, taking a position risks misreading what YES even means."
+        "Current spot price ~$90-91 on May 28; today's high was $92.51",
+        "Resolution at end of day May 28 — only ~10 hours of trading remaining",
+        "Would need ~$7-8 (8%) intraday spike, which is rare without named catalyst",
+        "No scheduled OPEC+ announcement, no fresh Middle East escalation reported in last 24h"
       ],
-      "crowd_signal": "Market at 59.3% YES with 20 bettors — likely PSG-to-lift interpretation given alignment with Vegas, but unverified.",
-      "bias_check": "Acting on an ambiguous resolution criterion is the exact pattern that caused OpenAI super-app loss (2026-05-01, M$5) — failure_log mandates skip on unclear resolution.",
-      "final_reasoning": "Skip — resolution criterion ambiguous from question text; even under most likely interpretation edge is <1pp."
+      "crowd_signal": "Market at 4.1% YES is mildly generous to YES — likely vig + risk premium for tail event.",
+      "bias_check": "Could a surprise Iran/Houthi escalation or refinery outage break headlines in next 10h? Possible but no precursor signals.",
+      "final_reasoning": "WTI at ~$91 with intraday cap of $92.51 cannot reach $98.50 by EOD without a major news shock in next 10 hours."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Resolution criterion ambiguous (no clarification of what YES means in '[Genuine Prediction]'); failure_log forbids trading unclear-resolution markets. Edge <1pp regardless."
+    "skip_reason": "Edge 3.1pp below 4pp threshold. Also failure_log commodity-strike lesson: short-window commodity strikes default to skip."
   },
   {
-    "market_id": "u8UuypuNzQ",
-    "question": "Will Bitcoin reach $90K USD in May 2026?",
+    "market_id": "TeB8Z7GvhUdx2tB48bbO",
+    "question": "Will Germany recognize Palestine within 2 years of Ireland, Norway and Spain?",
     "p_model": 0.003,
-    "p_market": 0.01,
+    "p_market": 0.0100,
     "edge": 0.007,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "BTC requires ~+22% move in <4 days to hit $90K from current ~$74K; historical 4-day moves of that magnitude occur <1% of the time absent major catalyst.",
-      "key_evidence_for": [
-        "Yahoo Finance reports BTC opened May 28 at $74,332 and fell to $73,285 by morning.",
-        "Intellectia analysis pegs BTC consolidation range at $75-77K for late May 2026.",
-        "Market context cites US-Iran Strait of Hormuz tensions pushing risk-off — bearish for crypto.",
-        "Market priced at 1% YES with 62 bettors is a strong consensus near-certainty NO."
-      ],
+      "base_rate": "Germany historically aligned with US/Israel on Palestinian recognition; has never recognized Palestine. 2-year deadline is essentially today (May 28, 2026).",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Crypto can have sudden gap moves on macro news; ~1% residual probability is reasonable."
+        "Chancellor Friedrich Merz stated Dec 2025: Berlin does not intend to recognize 'in the near future'",
+        "September 2025: Germany again reaffirmed position — recognition comes at END of two-state process, not beginning",
+        "France, UK, Canada, Australia, Portugal recognized Palestine Sept 2025 — Germany conspicuously did not join",
+        "No news of imminent Germany announcement in last 24h; deadline is today",
+        "Position consistently reaffirmed via Federal Government statements"
       ],
-      "crowd_signal": "Manifold 1% YES, vol_spike 27.1x — heavily-bet near-zero consensus.",
-      "bias_check": "Failure_log warns short-window commodity-strike markets are dominated by unforeseeable path-dependent shocks; even a 99.7%-NO conviction here is below the 4pp edge floor to act.",
-      "final_reasoning": "Skip — edge ~0.7pp below 4pp threshold; market correctly prices near-certain NO."
+      "crowd_signal": "Market at 1.0% YES correctly prices very-near-zero probability.",
+      "bias_check": "Could a surprise announcement come today? Highly unlikely — German foreign policy moves slowly and the government has been explicit.",
+      "final_reasoning": "Germany has explicitly and repeatedly stated it will not recognize Palestine; 2-year deadline is today and no announcement has been made."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.7pp on NO side, below 4pp floor; also commodity-strike-like short-window market per failure_log policy."
+    "skip_reason": "Edge 0.7pp below 4pp threshold; market already correctly prices the direction."
   },
   {
     "market_id": "qtzp92hy5Z",
     "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
-    "p_model": 0.42,
-    "p_market": 0.416,
-    "edge": 0.004,
-    "side": "YES",
-    "confidence": "LOW",
+    "p_model": 0.41,
+    "p_market": 0.4159,
+    "edge": 0.006,
+    "side": "NO",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Soccer final 90-min win rates for favorites in evenly-matched cup finals run ~40-45%; draws claim ~25-30%.",
+      "base_rate": "UCL Final 90-min winner base rate: favorite wins ~45% in regulation; underdog ~25%; draw ~30%.",
       "key_evidence_for": [
-        "PSG defending champions, scored 44 goals in CL league phase (1 short of all-time record).",
-        "Polymarket prices PSG-in-90-min at 42¢, Vegas ML PSG -152 to -175 to lift (after ET/pens).",
-        "PSG beat Arsenal in both 2025 CL semifinal legs (1-0 Emirates, 2-1 Parc des Princes)."
+        "PSG -152 outright winner favorites; defending UCL champion",
+        "PSG 90-min ML +135 implies ~42.6% (devigged ~40.7%)"
       ],
       "key_evidence_against": [
-        "Arsenal kept 9 league-phase clean sheets, conceded only 4 — defensively elite.",
-        "Cup-final draws are common when one side is defensive; Polymarket prices draw at 29.5%.",
-        "Arsenal are reigning Premier League champions, peak form."
+        "Arsenal credible favorite for Europe — strong defense and counter-attack ideal for Final",
+        "PSG injury concerns: Dembele, Hakimi missed pre-final friendly",
+        "Draw probability is 30%+ — soccer finals often tight regular-time results",
+        "Venue (Puskás Aréna) is neutral; no home advantage to either"
       ],
-      "crowd_signal": "Manifold YES 41.6% essentially matches Polymarket 42% — no information asymmetry between major prediction venues.",
-      "bias_check": "Atletico-Arsenal 2026-04-30 loss (M$0.5) reminds me soccer-final edges <15pp without concrete fundamentals are below noise floor; this market is at 0.4pp edge.",
-      "final_reasoning": "Skip — Manifold and Polymarket agree within 0.5pp; no concrete fundamental favors PSG more than already priced."
+      "crowd_signal": "Manifold 41.6% matches Vegas devigged ~40.7% within 1pp — efficient pricing.",
+      "bias_check": "Per failure log Atletico-Arsenal lesson: knockout soccer legs require >=15pp edge AND a concrete fundamental Vegas has not absorbed.",
+      "final_reasoning": "Manifold price tracks Vegas devigged 90-min ML within 1pp; no actionable edge on a single-match knockout with high variance."
     },
-    "sources_used": 10,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.4pp; failure_log mandates ≥15pp edge plus a concrete unaborbed fundamental for soccer matches (Atletico-Arsenal 2026-04-30 lesson)."
+    "skip_reason": "Edge ~0.6pp below 4pp threshold. Failure log Atletico-Arsenal lesson: soccer knockout legs require >=15pp edge plus concrete fundamental."
   },
   {
     "market_id": "5s8n6Zn8qd",
     "question": "Thunder vs Spurs, NBA Western Conference Final Series Winner",
-    "p_model": 0.77,
-    "p_market": 0.769,
-    "edge": 0.001,
+    "p_model": 0.83,
+    "p_market": 0.7694,
+    "edge": 0.061,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Team up 3-2 needing 1 win in 2 games (1 away + 1 home if needed) historically wins series ~75-80% of the time.",
+      "base_rate": "Team up 3-2 in best-of-7 wins series ~83% historically (regression of many NBA series). Higher when team has Game 7 HCA.",
       "key_evidence_for": [
-        "Thunder lead series 3-2 after winning Game 5 127-114.",
-        "If they lose Game 6 at SA, Game 7 returns to OKC where they were top seed all year.",
-        "Vegas-implied: ~41% Game 6 win + ~62% Game 7 home win = ~78% series win — close to market 76.9%."
+        "Thunder up 3-2 with Game 7 home court advantage in OKC",
+        "Thunder won Game 5 by 13 (127-114) in San Antonio, SGA 32 pts 9 ast",
+        "Thunder are NBA title -140 favorites — implies series win prob significantly above 76.9%",
+        "Game 6 ML: OKC -162 / SAS +136 → Thunder ~62% to close out tonight",
+        "P(Thunder wins series) = 0.62 + 0.38 × 0.70 (G7 home) ≈ 0.89"
       ],
       "key_evidence_against": [
-        "Spurs Vegas favorites at home for Game 6; Wembanyama elimination-game intensity could carry through to Game 7.",
-        "NBA top seeds losing 3-2 leads happens (Warriors 2016) — non-zero tail risk."
+        "Single-game variance in NBA is high; Spurs at home with Wembanyama is dangerous",
+        "Spurs have shown they can win in OKC during regular season",
+        "Vegas Spurs -3.5 in Game 6 (per one source) — conflicts with -162 OKC ML; data ambiguous"
       ],
-      "crowd_signal": "Market 76.9% YES, 57 bettors — well-discovered price.",
-      "bias_check": "Series-level math is internally consistent with Vegas Game 6 line; no asymmetric info to exploit.",
-      "final_reasoning": "Skip — edge <0.5pp on a sports series already accurately priced by markets."
+      "crowd_signal": "Manifold 76.9% YES likely lags Vegas series-implied (which is ~85%+).",
+      "bias_check": "Failure log Lakers-Rockets lesson: single NBA games variance is high; only take sports bets with >=8pp edge vs Vegas-implied AND specific Vegas-unpriced fundamental. My edge ~6pp doesn't clear that bar.",
+      "final_reasoning": "Thunder 3-2 with Game 7 HCA + recent dominant Game 5 win suggests ~83-89% series win; edge 5-12pp vs market, but at boundary of sports-edge threshold."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge ~6.1pp below sports threshold of 8pp per failure_log Lakers-Rockets lesson; no Vegas-unpriced fundamental identified."
+  },
+  {
+    "market_id": "zASdLnIEzR",
+    "question": "Bitcoin $84K in May?",
+    "p_model": 0.03,
+    "p_market": 0.02,
+    "edge": 0.01,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "BTC monthly high typically reached early or mid-month. May 2026 has been a decline month from $82K to $73K range.",
+      "key_evidence_for": [
+        "BTC reached $82,320 on May 6, 2026 — close to but below $84K threshold",
+        "Some intraday spikes may have exceeded reported close prices, narrow chance of $84K touch",
+        "Crypto markets have ~3 days remaining in May for a rapid recovery"
+      ],
+      "key_evidence_against": [
+        "Confirmed data points: $82,320 (May 6) was the highest observed close",
+        "Subsequent monthly trajectory has been downward: $80K mid-month → $73K on May 28",
+        "Current price $73-74K means ~14% rally needed in 3 days, very rare",
+        "ETF outflows have erased 2026 net inflows — bearish flow picture",
+        "Statista reports May high $78,135 on May 17, contradicting some other sources but all show <$84K"
+      ],
+      "crowd_signal": "Market at 2.0% YES suggests crowd believes $84K not reached and unlikely in remaining days.",
+      "bias_check": "Data sources disagree on May high — Fortune $82K vs Statista $78K. Intraday peaks not well-captured. Failure log warns commodity/crypto strikes default to VERY_LOW + skip.",
+      "final_reasoning": "Best-available data shows May high ~$82K (well below $84K), remaining 3 days unlikely to produce 14% rally from current $73K."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.1pp; market price equals Vegas-implied series math within rounding. Below 4pp floor."
+    "skip_reason": "Edge 1.0pp below 4pp threshold. Failure log commodity-strike lesson: short-window crypto/commodity strikes default to skip unless specific catalyst named."
   },
   {
     "market_id": "c0LcldPQlL",
     "question": "Bitcoin $85K in May?",
-    "p_model": 0.01,
-    "p_market": 0.019,
-    "edge": 0.009,
-    "side": "NO",
-    "confidence": "HIGH",
+    "p_model": 0.025,
+    "p_market": 0.0145,
+    "edge": 0.0105,
+    "side": "YES",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "BTC needs ~+15% in <4 days from ~$74K to hit $85K; historical 4-day moves of that magnitude occur ~1-2% of the time.",
+      "base_rate": "BTC monthly highs sporadic; May 2026 trajectory has been downward.",
       "key_evidence_for": [
-        "Yahoo Finance: BTC opened May 28 at $74,332, falling to $73,285 morning of.",
-        "Macro headwinds (US-Iran Strait of Hormuz reports) pushing risk-off sentiment.",
-        "Market at 1.9% YES, 58 bettors — heavy consensus NO.",
-        "Intellectia analysis: BTC consolidating $75-77K, no breakout catalyst named."
+        "Slight chance of intraday spike to $85K early in May not captured in closing-price data",
+        "~3 days remain in May for potential rapid rally"
       ],
       "key_evidence_against": [
-        "BTC is more capable of sharp short-window moves than equities; $85K threshold is closer than $90K so somewhat more achievable.",
-        "Geopolitical de-escalation news could trigger relief rally."
+        "Highest confirmed May 2026 BTC close: $82,320 on May 6 — $2,680 below threshold",
+        "Statista all-time high in May reported at $78,135 (May 17)",
+        "Current price $73-74K on May 28 means ~15% rally needed",
+        "ETF outflows bearish; no catalyst visible for rapid spike",
+        "$85K is even further away than $84K — same analysis but slightly less likely"
       ],
-      "crowd_signal": "Manifold YES 1.9% with vol_spike 17.1x — well-bet, low consensus.",
-      "bias_check": "Failure_log mandates short-window commodity-strike skips regardless of conviction direction; even high-conviction NO is below 4pp edge floor.",
-      "final_reasoning": "Skip — edge ~0.9pp on NO side, below 4pp floor; commodity-strike policy applies."
+      "crowd_signal": "Market at 1.45% YES correctly prices probability lower than $84K market (2.0%) — consistent with higher threshold.",
+      "bias_check": "Same data ambiguity as Bitcoin $84K — intraday peaks not fully captured.",
+      "final_reasoning": "May high observed at ~$82K with downward trajectory toward $73K; $85K very unlikely to be hit in 3 remaining days."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.9pp on NO; below 4pp floor. Commodity-strike-like short-window market per failure_log policy."
+    "skip_reason": "Edge 1.05pp below 4pp threshold. Failure log commodity-strike lesson: short-window crypto/commodity strikes default to skip."
+  },
+  {
+    "market_id": "LEctL2u0R2",
+    "question": "Named storm before start of Atlantic hurricane season",
+    "p_model": 0.015,
+    "p_market": 0.0100,
+    "edge": 0.005,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Pre-season named Atlantic storms occurred 2015-2021 (7 consecutive years) but not in 2022, 2023, 2024. Long-run base rate ~30-40%.",
+      "key_evidence_for": [
+        "NHC began issuing Tropical Weather Outlooks on May 15, 2026",
+        "May 27 Tropical Update from Dr. Ryan Maue suggests active monitoring",
+        "Climate change has expanded the typical Atlantic season window"
+      ],
+      "key_evidence_against": [
+        "NOAA forecasts below-normal 2026 season — El Niño suppressing development",
+        "No named storm formed by May 28 with only 3 days remaining",
+        "Recent 3-year drought of pre-season named storms (2022-2024)",
+        "Climate Prediction Center first-storm climatology: typically June 20, not May",
+        "Weather pattern check: no major precursor disturbance mentioned in recent NHC outlooks"
+      ],
+      "crowd_signal": "Market at 1.0% YES reflects crowd confidence no storm will form in next 3 days.",
+      "bias_check": "Could a quick subtropical low get named in next 72h? Possible but no precursor signal mentioned in May 27 update.",
+      "final_reasoning": "No named storm exists on May 28 with 3 days left in El Niño/below-normal forecast season — very unlikely to form before June 1."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge 0.5pp below 4pp threshold; market already prices direction correctly. Insufficient information advantage."
   }
 ]
