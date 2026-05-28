@@ -117,5 +117,12 @@
     "until": "2026-06-01T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-26T06:09:04.869182+00:00"
+  },
+  "UtAp0z5PhC": {
+    "reason": "Resolution criterion ambiguous (no clarification of what YES means in '[Genuine Prediction]'); failure_log forbids trading unclear-resolution markets. Edge <1pp regardless.",
+    "skip_type": "structural",
+    "until": "2026-05-30T15:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-28T12:08:21.690932+00:00"
   }
 }
