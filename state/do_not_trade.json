@@ -117,12 +117,5 @@
     "until": "2026-06-01T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-26T06:09:04.869182+00:00"
-  },
-  "usCZylAAE8": {
-    "reason": "Unresolvable / ambiguous: market close time (May 28) doesn't match the documented UFC Freedom 250 event (June 14), resolution criteria ('end early') undefined, thin liquidity. Failure_log lesson #2 (unresolvable questions default skip).",
-    "skip_type": "structural",
-    "until": "2026-05-28T01:32:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-27T06:09:05.782542+00:00"
   }
 }
