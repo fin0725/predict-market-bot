@@ -20,13 +20,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-21T18:10:40.461280+00:00"
   },
-  "222UC5Eh0E": {
-    "reason": "Edge below floor (~2pp): market's 7.25% already prices the Senate 60-vote obstacle; legislative resolution timing ambiguous.",
-    "skip_type": "structural",
-    "until": "2026-05-29T10:51:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-21T18:10:40.692483+00:00"
-  },
   "vrIjqFtYiDPpIlgcWY0e": {
     "reason": "Edge below floor (~2pp): 15.1% already reflects the low appellate base rate; broad 'any conviction or sentence' criterion and timing are ambiguous.",
     "skip_type": "structural",
