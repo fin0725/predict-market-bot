@@ -1,226 +1,225 @@
 [
   {
-    "market_id": "qtzp92hy5Z",
-    "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
-    "p_model": 0.41,
-    "p_market": 0.416,
-    "edge": 0.006,
-    "side": "YES",
+    "market_id": "g2lE0I6Etq",
+    "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
+    "p_model": 0.003,
+    "p_market": 0.0106,
+    "edge": 0.0076,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "UCL finals winners in 90 min ~50% across history; favorite-wins-in-regulation base rate ~40-45% in two-way moneyline markets.",
+      "base_rate": "WTI has never spiked 72% in 2 days outside of black-swan supply shocks (1990 Kuwait invasion +30% over weeks; 2022 Russia invasion +30% over weeks). The 60-day path-dependent probability of touching $150 from $87 with 2 days remaining is functionally zero.",
       "key_evidence_for": [
-        "PSG are reigning UCL champions (5-0 vs Inter in 2025 final)",
-        "PSG beat this same Arsenal side 3-1 on aggregate in 2024-25 UCL semi",
-        "PSG more rested (last played May 17) vs Arsenal (two matches since)",
-        "Vegas devigged 90-min PSG ML ~41%"
+        "Geopolitical tail risk (Iran nuclear, Houthi strait closure) is always nonzero",
+        "Hurricane season starting June 1 — Gulf refinery disruption is a theoretical catalyst"
       ],
       "key_evidence_against": [
-        "Arsenal won first Premier League title in 22 years (peak form)",
-        "Single-leg knockout has enormous variance; draw at 90' (~30%) resolves NO",
-        "Multiple sportsbooks split on regulation winner pick"
+        "WTI is at $87.00 on 2026-05-29, down 17% on the month",
+        "Trading Economics reports easing Middle East tensions and a holding ceasefire",
+        "Needs +72% in <53 hours — no precedent absent active war shock",
+        "Market is open and liquid at 1.06% YES, integrating all known catalysts"
       ],
-      "crowd_signal": "Manifold 41.6% YES aligns within 1pp of Vegas devigged PSG 90-min ML (~41%). Markets are aligned.",
-      "bias_check": "Recency bias from PSG 25-26 dominance is already in the price; failure log shows Atletico-Arsenal semi loss for taking 14pp soccer fade on Vegas-confirmed market.",
-      "final_reasoning": "Zero edge vs Vegas-aligned Manifold price on a one-leg knockout; per failure_log soccer rule require >=15pp edge + concrete catalyst — skip."
+      "crowd_signal": "Manifold price 1.06% YES (essentially NO consensus). Polymarket WTI May price ladder shows $150 strike at well under 1%. The pool is wildly YES-tilted (13194 YES vs 423 NO) which holds the AMM price near zero.",
+      "bias_check": "Anti-tail-event bias risk: the lesson from gas-$4.30 (2026-05-01, M$55 loss) was that short-window commodity strikes are dominated by path-dependent shocks the model cannot enumerate. Even though the structural case here is far stronger (72% spike in 2 days vs 8% gas spike in 30 days), the failure-log rule defaults this to VERY_LOW + skip on principle.",
+      "final_reasoning": "WTI at $87 needs +72% in 2 days to hit $150 — structurally near-zero, but per failure-log lesson short-window commodity strikes always skip."
     },
-    "sources_used": 5,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.6pp below 15pp soccer-knockout threshold; market aligned with Vegas; no fundamental Vegas hasn't priced."
+    "skip_reason": "Short-window commodity strike (<60d) per 2026-05-01 failure-log rule — default VERY_LOW + skip. Edge of 0.76pp on NO is also well below the 4% floor."
   },
   {
     "market_id": "5s8n6Zn8qd",
     "question": "Thunder vs Spurs, NBA Western Conference Final Series Winner",
-    "p_model": 0.6,
-    "p_market": 0.619,
-    "edge": 0.019,
-    "side": "NO",
+    "p_model": 0.62,
+    "p_market": 0.59,
+    "edge": 0.03,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Game 7 home favorite (-150) win rate ~60% historically.",
+      "base_rate": "NBA series tied 3-3 with Game 7 at home: home team historically wins ~62-65% of Game 7s. The series question collapses to the Game 7 outcome.",
       "key_evidence_for": [
-        "Series 3-3 means series winner = Game 7 winner",
-        "Thunder Game 7 -150 at DraftKings (~60% implied)",
-        "Kalshi has Thunder at 60 cents",
-        "Thunder #1 seed in West, home-court advantage in Game 7"
+        "Thunder is the reigning champion and won 2 do-or-die Game 7s in 2025 playoff run",
+        "Game 7 at Paycom Center (Thunder home) on May 30",
+        "BetMGM/Vegas opens Thunder as 3.5-point home favorite (~63% implied)",
+        "SGA's experience advantage over Wembanyama's first career Game 7"
       ],
       "key_evidence_against": [
-        "Spurs forced Game 7 from 3-2 down — momentum is real",
-        "Single-game variance amplifies in elimination",
-        "Thunder championship odds still favor them at 45c (Kalshi)"
+        "Spurs routed Thunder 118-91 in Game 6 — momentum signal",
+        "Wembanyama has 20+ points and multiple blocks in all 6 games — historic conference-finals run tying Olajuwon 1995",
+        "Spurs covered as Game 6 home favorite, validating their form"
       ],
-      "crowd_signal": "Manifold 61.9% sits ~2pp above Vegas implied 60% — within noise.",
-      "bias_check": "Lakers-Rockets failure log lesson: a 5pp edge on a single sports game (here a series tied 3-3) is below noise floor; Manifold is even closer to Vegas than that case.",
-      "final_reasoning": "Sub-2pp NO edge vs Vegas-confirmed Game 7 line — far below 8pp sports threshold."
+      "crowd_signal": "Manifold 59% YES Thunder. Vegas-implied ~63%. Manifold sits ~4pp below Vegas — modest discount, possibly from late Spurs money after the G6 rout but not enough to overwrite Vegas.",
+      "bias_check": "2026-04-25 Lakers-vs-Rockets lesson: for individual sports games, require >=8pp edge vs Vegas-implied OR a specific fundamental Vegas hasn't priced. Here the edge vs Vegas is ~1pp; the edge vs Manifold is only 3pp. The 2026-04-30 Atletico-Arsenal lesson reinforces: a 10-15pp gap on a single high-variance match is insufficient absent a fundamental the market hasn't absorbed.",
+      "final_reasoning": "Thunder at home in Game 7 as reigning champ — modest YES lean, but ~3pp edge vs Manifold and ~1pp vs Vegas is below the 8pp sports threshold. Skip."
     },
-    "sources_used": 5,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge 1.9pp below 8pp sports threshold; market within noise floor of Vegas."
+    "skip_reason": "Edge of 3pp YES is below the 8pp sports-game floor per 2026-04-25 Lakers-Rockets lesson. Manifold price already aligned with Vegas; no fundamental Vegas hasn't priced."
   },
   {
     "market_id": "pLNn80n9Ap",
     "question": "Oklahoma City Thunder vs San Antonio Spurs, game 7 May 30th",
-    "p_model": 0.6,
-    "p_market": 0.6,
-    "edge": 0.0,
+    "p_model": 0.62,
+    "p_market": 0.587,
+    "edge": 0.033,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Home favorite at -4.5 / -150 ML ~60% historical win rate in NBA Game 7s.",
+      "base_rate": "NBA Game 7 home team wins ~62-65% historically. Reigning champion with Game 7 experience: slight additional lift.",
       "key_evidence_for": [
-        "Thunder -4.5 home favorite at DraftKings",
-        "Thunder -150 / Spurs +138 moneyline at Kalshi",
-        "Total set at 213.5 (-110 each way)",
-        "Thunder #1 seed all season with home-court advantage"
+        "Game 7 hosted at Paycom Center (Thunder home) on May 30 8pm ET",
+        "Thunder won 2 do-or-die Game 7s during 2025 championship run",
+        "BetMGM/Vegas Thunder -3.5 home favorite (~63% implied moneyline)",
+        "Spurs are a young core in their first career Game 7"
       ],
       "key_evidence_against": [
-        "Spurs won 3 of last 4 to force Game 7",
-        "Tied 3-3 series implies high parity"
+        "Spurs blew out Thunder 118-91 in Game 6 — large margin signals scheme/matchup edge",
+        "Wembanyama at 20+pts and multiple blocks in every WCF game — first player since Olajuwon '95 to do so",
+        "Game 6 in San Antonio went 118-91 — Spurs offense found rhythm against OKC defense"
       ],
-      "crowd_signal": "Manifold 59.98% = Vegas implied 60% within rounding.",
-      "bias_check": "Failure log Lakers-Rockets: never bet sub-noise-floor edge on single NBA game.",
-      "final_reasoning": "Manifold price is identical to Vegas devigged — zero edge."
+      "crowd_signal": "Manifold 58.7% YES Thunder. Vegas implied ~63% — Manifold ~4pp below Vegas. Modest crowd discount post-G6 rout.",
+      "bias_check": "Same lesson as the series market: 2026-04-25 Lakers-Rockets rule requires >=8pp edge vs Vegas for sports games. Here ~1pp vs Vegas, ~3pp vs Manifold — below noise floor. G6 blowout can mislead momentum thinking; rest-rotation patterns mean blowouts often don't predict next-game performance.",
+      "final_reasoning": "Thunder at home in Game 7 — reasonable favorite, but ~3pp Manifold edge is below the 8pp sports threshold. Skip per Lakers-Rockets lesson."
     },
-    "sources_used": 5,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Zero edge vs Vegas; well below 8pp sports threshold."
+    "skip_reason": "Edge of 3.3pp YES is below the 8pp sports-game floor per 2026-04-25 Lakers-Rockets lesson. No fundamental Vegas hasn't priced."
   },
   {
     "market_id": "c0LcldPQlL",
     "question": "Bitcoin $85K in May?",
-    "p_model": 0.01,
-    "p_market": 0.015,
-    "edge": 0.005,
+    "p_model": 0.005,
+    "p_market": 0.0131,
+    "edge": 0.0081,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "BTC needs to rally 15% in 2-3 days to touch $85K; historical 2-day >15% BTC rallies <2% of time.",
+      "base_rate": "BTC at $73,751 on 2026-05-29 (CoinMarketCap, Yahoo). Reaching $85K requires +15.3% in 2 days. BTC has only had 5-7 days of >15% single-day moves in its history; in 2 days the joint probability is well under 1%.",
       "key_evidence_for": [
-        "BTC currently ~$73,750 on May 29",
-        "Question requires touching $85K by May 31",
-        "ATH was $126K but BTC has declined since"
+        "Crypto volatility is fat-tailed — black-swan rallies do happen",
+        "Manifold price 1.3% — non-zero acknowledgement of tail"
       ],
       "key_evidence_against": [
-        "Short-window commodity strikes dominated by path-dependent shocks model cannot enumerate",
-        "Failure log gas-strike lesson: <60d commodity strikes default VERY_LOW + skip"
+        "Current price $73.75K is 15% below the strike",
+        "BTC trended sideways in late May per CoinDesk",
+        "Resolution criterion ambiguity (touch vs close vs high) makes the market unreliable for fading"
       ],
-      "crowd_signal": "Manifold 1.5% — already very low, near the model.",
-      "bias_check": "Per failure_log $4.30 gas strike loss (M$55), short-window commodity strikes are not the bot's edge zone.",
-      "final_reasoning": "Tiny 0.5pp edge on a commodity-strike question explicitly forbidden by failure-log rule — skip."
+      "crowd_signal": "Manifold pool wildly YES-tilted (8685 YES vs 115 NO), forcing the AMM near zero. Price 1.3% YES.",
+      "bias_check": "2026-05-01 gas-$4.30 commodity-strike loss (M$55) established the rule: short-window commodity/crypto strike markets default to VERY_LOW + skip absent a named calendar catalyst AND concrete supply/demand mechanic. None present here. Resolution criterion (touch vs close vs monthly high) is also ambiguous from the question text — inversion in the price ladder ($67K at 2.5% < $69K at 6.1%) suggests pinpoint-close resolution, not 'touch'.",
+      "final_reasoning": "BTC at $73.7K, needs +15% in 2 days — near-zero probability, but skip per the commodity-strike rule and resolution-criterion ambiguity."
     },
     "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Commodity strike <60d window — failure_log rule mandates VERY_LOW + skip; edge 0.5pp below 4pp floor anyway."
+    "skip_reason": "Short-window crypto strike + ambiguous resolution criterion (the $67K/$69K/$84K/$85K price ladder shows non-monotone YES probabilities, suggesting pinpoint-close resolution that the bot cannot reliably model). Default to VERY_LOW + skip per 2026-05-01 lesson."
+  },
+  {
+    "market_id": "zASdLnIEzR",
+    "question": "Bitcoin $84K in May?",
+    "p_model": 0.006,
+    "p_market": 0.0165,
+    "edge": 0.0105,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "BTC at $73,751 on 2026-05-29. Reaching $84K requires +13.9% in 2-3 days. Same low base-rate territory as the $85K market.",
+      "key_evidence_for": [
+        "Crypto fat tails — non-trivial tail probability of a +14% short-window rally",
+        "Manifold price 1.7% — modestly higher than $85K strike, consistent with closer threshold"
+      ],
+      "key_evidence_against": [
+        "Current price 14% below strike",
+        "BTC in 17% May drawdown trend (similar context to WTI)",
+        "Resolution criterion ambiguous as in the broader Predyx ladder"
+      ],
+      "crowd_signal": "Pool 7719 YES vs 130 NO. AMM price ~1.7%. Same Predyx batch pattern.",
+      "bias_check": "Same lesson as $85K market — 2026-05-01 commodity-strike rule defaults VERY_LOW + skip for short-window strikes lacking a named catalyst.",
+      "final_reasoning": "BTC at $73.7K, needs +14% in 2-3 days — near-zero, but skip per commodity-strike rule plus resolution ambiguity."
+    },
+    "sources_used": 4,
+    "skip_trade": true,
+    "skip_reason": "Short-window crypto strike + ambiguous resolution criterion across the Predyx price ladder. Default to VERY_LOW + skip per 2026-05-01 lesson."
   },
   {
     "market_id": "IZc29NLhzS",
     "question": "Bitcoin $69K in May?",
-    "p_model": 0.1,
-    "p_market": 0.083,
-    "edge": 0.017,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "BTC dropping 6.4% in 2-3 days (to touch $69K from $73,750): ~8-12% historical frequency.",
-      "key_evidence_for": [
-        "BTC down ~3.3% recently after US airstrikes catalyst",
-        "Crypto volatility elevated; sub-7% drawdown is plausible in 3 days",
-        "Question interpretation: BTC must touch $69K by June 1"
-      ],
-      "key_evidence_against": [
-        "Path-dependent commodity strike rule applies",
-        "Failure log forbids these without named calendar catalyst within window"
-      ],
-      "crowd_signal": "Manifold 8.3% is plausible; thin pool (32 bettors).",
-      "bias_check": "Failure log: BTC strikes are the canonical short-window-commodity case to skip.",
-      "final_reasoning": "Sub-2pp edge on a strike that the failure_log explicitly identifies as a default-skip class."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Commodity strike <60d window — failure_log mandate to skip; edge also below 4pp floor."
-  },
-  {
-    "market_id": "UNsOOIL0LE",
-    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.3,
-    "p_market": 0.649,
-    "edge": 0.349,
+    "p_model": 0.061,
+    "p_market": 0.061,
+    "edge": 0.0,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Colombian first-round needs >50% to win outright (rare); runoff required ~95% of recent elections.",
+      "base_rate": "BTC at $73,751 on 2026-05-29 — already ABOVE $69K. If the question is 'touch $69K at some point in May', BTC dropping to $69K from $73.7K is a -6.4% move in 2-3 days, modestly probable. If 'monthly close $69K', it's near-zero. Inversion in the Predyx price ladder ($67K=2.5% < $69K=6.1%) confirms resolution criterion is opaque.",
       "key_evidence_for": [
-        "Polling: Cepeda leads ~30%, Abelardo at 21-28%, has lost momentum since March",
-        "Runoff polling: Cepeda beats Abelardo 45-36",
-        "Question close date is May 31 (first round) yet runoff is June 21 — timing ambiguity",
-        "AS/COA poll tracker shows Cepeda narrowly losing to Valencia, tying Abelardo in runoff"
+        "BTC down 17% on the month per WTI-context reporting — momentum is negative",
+        "Crypto can move 5-10% in a day, $69K reachable from $73.7K"
       ],
       "key_evidence_against": [
-        "Manifold is thin (M$1000 liquidity, 36 bettors) and creator comment endorses Abelardo",
-        "Right-wing 'outsider Milei-style' candidates have surprised pollsters before (Argentina, US)",
-        "Resolution criterion unclear: if creator resolves on first-round leader, dynamics differ"
+        "Resolution criterion fundamentally unclear (the price-ladder probabilities are non-monotone)",
+        "Without knowing whether 'touch' or 'close' or 'high', no defensible p_model"
       ],
-      "crowd_signal": "Manifold 64.9% YES vs polling implication ~25-35% — 30pp gap on a thin politically-biased market is the canonical 'thin market with creator bias' signal.",
-      "bias_check": "Failure log political fades (Virginia referendum, Massie, Trump-Powell, OpenAI super-app) all lost taking big market fades with resolution-criterion ambiguity — exact pattern here.",
-      "final_reasoning": "Apparent 35pp NO edge looks juicy but thin pool + creator bias + first-round-vs-runoff timing ambiguity matches every recent political-fade failure — skip per overconfidence and unresolvable rules."
+      "crowd_signal": "Manifold 6.1% YES. Predyx ladder ordering is inverted vs strike — $67K at 2.5% < $69K at 6.1% — proves this is NOT 'touch above X' nor 'touch below X'. Likely pinpoint-resolution market.",
+      "bias_check": "The 2026-04-24 forks-vs-spoons lesson is operative: 'any question whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped, regardless of how elegant the a priori argument seems'. The Predyx ladder has no published resolution criterion in the question title, and the AMM probabilities are internally inconsistent with any 'touch $X' interpretation.",
+      "final_reasoning": "Resolution criterion is fundamentally ambiguous — the $67K/$69K probability inversion proves no simple 'touch' interpretation works. Skip as unresolvable."
     },
-    "sources_used": 6,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Thin market + creator bias + resolution-timing ambiguity (close May 31 / runoff June 21); failure_log forbids large political fades without resolution clarity."
+    "skip_reason": "Resolution criterion ambiguous — Predyx price ladder shows non-monotone probabilities that contradict any 'touch above X' or 'touch below X' interpretation. Skip per 2026-04-24 forks-vs-spoons unresolvable-question rule."
   },
   {
     "market_id": "ysuy5Pdnuu",
     "question": "Bitcoin $67K in May?",
-    "p_model": 0.05,
-    "p_market": 0.041,
-    "edge": 0.009,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "BTC dropping 9% in 2-3 days (to touch $67K from $73,750): ~3-6% historical frequency.",
-      "key_evidence_for": [
-        "BTC down 3.3% recently on geopolitical catalyst",
-        "Crypto volatility elevated; deep drawdowns possible",
-        "Question interpretation: BTC must touch $67K by June 1"
-      ],
-      "key_evidence_against": [
-        "Short-window commodity strike rule",
-        "No specific named calendar catalyst within window"
-      ],
-      "crowd_signal": "Manifold 4.1%; thin pool (21 bettors).",
-      "bias_check": "Same commodity strike rule applies as $85K/$69K markets.",
-      "final_reasoning": "Sub-1pp edge on a forbidden short-window commodity strike."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Commodity strike <60d window — failure_log mandate to skip; edge below 4pp floor."
-  },
-  {
-    "market_id": "LEctL2u0R2",
-    "question": "Named storm before start of Atlantic hurricane season",
-    "p_model": 0.005,
-    "p_market": 0.011,
-    "edge": 0.006,
+    "p_model": 0.025,
+    "p_market": 0.025,
+    "edge": 0.0,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Pre-season named storms occur ~25% of years overall, but conditional on 2 days remaining with NHC '7-day no formation expected' explicit outlook, near-term probability collapses to <1%.",
+      "base_rate": "BTC at $73,751 on 2026-05-29, already above $67K. Same resolution-criterion ambiguity as the $69K market — and the price-ladder inversion ($67K at 2.5% < $69K at 6.1%) confirms the criterion is not 'touch above X'.",
       "key_evidence_for": [
-        "NHC Atlantic Tropical Weather Outlook May 29: 'Tropical cyclone formation is not expected during the next 7 days'",
-        "Only tropical waves noted near 51W and 70W — no significant convection",
-        "NOAA below-normal 2026 forecast with El Nino developing",
-        "Just 2 days remaining before June 1"
+        "BTC trending down 17% on the month",
+        "Reaching $67K from $73.7K is a -9% move, plausible in 2-3 days"
       ],
       "key_evidence_against": [
-        "Pre-season subtropical storms have formed last-minute historically",
-        "Vol_spike 11.3x anomaly flag — someone is betting on this market for a reason"
+        "Inverted Predyx ladder — $67K < $69K probability — invalidates touch-above and touch-below interpretations",
+        "Pinpoint-close resolution would give ~near-zero probability for any specific strike",
+        "No published resolution criterion in question title"
       ],
-      "crowd_signal": "Manifold 1.1% — already very low, near model.",
-      "bias_check": "Edge below 4pp floor on a short-window weather event with NHC-confirmed no-formation outlook; classic 'too small to size' situation.",
-      "final_reasoning": "Real NO probability ~99.5% vs market NO ~98.9% = sub-1pp edge, well below the 4pp floor."
+      "crowd_signal": "Manifold 2.5% YES. The fact that $67K is at 2.5% but $69K is at 6.1% is internally inconsistent under any monotone resolution, signaling either pinpoint-close or creator-judgment resolution.",
+      "bias_check": "Same as $69K: 2026-04-24 forks-vs-spoons lesson — unresolvable/ambiguous questions skip regardless of how clean the underlying price data appears.",
+      "final_reasoning": "Resolution criterion ambiguous (non-monotone Predyx ladder). Skip as unresolvable."
     },
     "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge 0.6pp below 4pp floor; short-window weather event with NHC-confirmed no-formation outlook leaves no exploitable signal."
+    "skip_reason": "Resolution criterion ambiguous — same Predyx ladder inversion as $69K market. Skip per 2026-04-24 forks-vs-spoons unresolvable-question rule."
+  },
+  {
+    "market_id": "UNsOOIL0LE",
+    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
+    "p_model": 0.40,
+    "p_market": 0.63,
+    "edge": 0.23,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Colombian presidential election first round May 31 2026; runoff June 21 if no majority. Polling per AS/COA and Bloomberg as of mid-May 2026: de la Espriella at 32.9% (surging from 21.5% in April), Cepeda at 44.3% earlier and reportedly 42-44% in recent polls. AtlasIntel runoff scenario: Espriella 44.2% vs Cepeda 34.9%; weighted runoff average closer to tied.",
+      "key_evidence_for": [
+        "Espriella surged +11pp April→May, momentum candidate",
+        "AtlasIntel runoff poll has Espriella ahead 44.2% vs 34.9%",
+        "Far-right outsider playbook (Milei analog) has succeeded in recent Latin America cycles",
+        "Polymarket and Kalshi prediction markets price Espriella as plurality favorite"
+      ],
+      "key_evidence_against": [
+        "Cepeda leads first-round polls 42-44% — likely to top first round",
+        "Runoff dynamics in Colombia historically consolidate left-of-center vote against right candidate",
+        "First-round May 31 18:15 UTC market close is BEFORE polls close (~21:00 UTC) — market closes mid-election",
+        "Resolution date uncertain — likely won't resolve until late June post-runoff, locking capital"
+      ],
+      "crowd_signal": "Manifold 63% YES, Polymarket roughly 44% Espriella head-to-head, Kalshi tracking similar. Manifold's 63% appears HIGH versus other prediction venues — possibly thin-liquidity overshoot. Pool 1305 NO vs 766 YES.",
+      "bias_check": "2026-05-20 Massie-primary lesson (M$54 loss): on contested partisan races where the market is reasonably priced and resolution is >14 days out, cap edge at ~3pp. The 23pp gap Manifold-vs-model is large, but Polymarket and Kalshi show closer-to-50% pricing — Manifold's 63% may already reflect a Latin-American market efficiency the model is questioning. Worse, the close-time-before-polls-close structural issue means trading stops mid-election; the bot cannot react to first-round news.",
+      "final_reasoning": "Espriella runoff probability is highly uncertain (~40-50%); Manifold's 63% is plausibly miscalibrated vs Polymarket/Kalshi but structural risk (market closes before polls close, capital locked through June runoff) makes this untradeable."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Contested 2-candidate partisan race with structural close-time issue (Manifold close 18:15 UTC May 31 is BEFORE Colombia polls close ~21:00 UTC, and resolution likely awaits June 21 runoff). Per 2026-05-20 Massie-primary lesson, cap edge at 3pp on contested races — and the resolution-timing mismatch makes capital lockup unattractive."
   }
 ]
