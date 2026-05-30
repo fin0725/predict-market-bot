@@ -152,5 +152,12 @@
     "until": "2026-05-31T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-30T00:07:05.697571+00:00"
+  },
+  "i7MP3oGFn6nUnrHe9aG5": {
+    "reason": "Resolution criterion ambiguous \u2014 userland exploit already exists but no CFW; creator's interpretation unknown. Per 2026-04-24 forks-spoons lesson, default VERY_LOW + skip on ambiguous-resolution markets.",
+    "skip_type": "structural",
+    "until": "2026-06-04T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-30T06:09:46.264446+00:00"
   }
 }
