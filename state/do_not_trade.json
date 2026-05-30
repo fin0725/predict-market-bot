@@ -97,13 +97,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-26T06:09:04.869182+00:00"
   },
-  "UtAp0z5PhC": {
-    "reason": "Resolution criterion ambiguous (no clarification of what YES means in '[Genuine Prediction]'); failure_log forbids trading unclear-resolution markets. Edge <1pp regardless.",
-    "skip_type": "structural",
-    "until": "2026-05-30T15:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-28T12:08:21.690932+00:00"
-  },
   "c0LcldPQlL": {
     "reason": "Short-window crypto strike + ambiguous resolution criterion (the $67K/$69K/$84K/$85K price ladder shows non-monotone YES probabilities, suggesting pinpoint-close resolution that the bot cannot reliably model). Default to VERY_LOW + skip per 2026-05-01 lesson.",
     "skip_type": "structural",
@@ -152,5 +145,12 @@
     "until": "2026-06-04T22:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-30T06:09:46.264446+00:00"
+  },
+  "lR8AP6cUps": {
+    "reason": "Self-referential / unresolvable market per failure_log 2026-04-24 \u2014 default to VERY_LOW + skip regardless of edge.",
+    "skip_type": "structural",
+    "until": "2026-06-01T03:55:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-30T18:06:45.466606+00:00"
   }
 }
