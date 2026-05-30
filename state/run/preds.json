@@ -3,219 +3,214 @@
     "market_id": "g2lE0I6Etq",
     "question": "Will WTI crude oil cost more than $150/barrel before June? (According to investing.com)",
     "p_model": 0.005,
-    "p_market": 0.0106,
-    "edge": 0.0056,
+    "p_market": 0.01,
+    "edge": 0.005,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "WTI has never doubled in 42 hours absent OPEC supply shock or major Middle East war; spot ~$60-70 vs $150 strike = 100%+ move needed.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "WTI spot trades in the $60-70 range",
-        "No active geopolitical catalyst priced for 42h window",
-        "Market liquidity priced this at 1.06% YES (already near-zero)"
-      ],
-      "crowd_signal": "Market at 1.06% YES — crowd already prices ~zero probability; minimal residual edge on NO side.",
-      "bias_check": "Failure log explicitly warns: short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless a specific calendar catalyst exists.",
-      "final_reasoning": "Commodity strike with no catalyst, market already at floor — skip per failure-log rule."
-    },
-    "sources_used": 1,
-    "skip_trade": true,
-    "skip_reason": "Short-window commodity-strike market with no calendar catalyst; market already at 1% so no meaningful edge available — per 2026-05-01 gas-strike lesson, default VERY_LOW + skip."
-  },
-  {
-    "market_id": "qtzp92hy5Z",
-    "question": "UEFA Champions league, PSG beat Arsenal in regular time?",
-    "p_model": 0.42,
-    "p_market": 0.406,
-    "edge": 0.014,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "UCL finals: favorite wins in regulation ~40-45% of the time historically; ~22-25% go to extra time/penalties.",
+      "base_rate": "WTI has never reached $150/bbl historically; record close was $145.29 in July 2008. Reaching $150 from current levels in <2 days is unprecedented absent a major geopolitical shock.",
       "key_evidence_for": [
-        "PSG -150/+130 favorite across major books — devigged ~44% PSG-in-regulation",
-        "PSG defending champions, beat Inter 5-0 in 2024-25 final",
-        "Hakimi recovered from hamstring, Dembele back from calf — full strength expected",
-        "PSG beat Arsenal 3-1 on aggregate in last year's semifinal"
+        "Closes May 31 19:59 UTC, only ~36 hours away",
+        "WTI at $87.51/bbl on May 29 per Trading Economics (would need +71% jump)",
+        "US-Iran ceasefire extension talks reduce near-term shock probability"
       ],
       "key_evidence_against": [
-        "Arsenal arrives healthy (only Ben White out), Timber doubtful",
-        "Finals often cagey — Arsenal could pack midfield and force ET",
-        "Nuno Mendes touch-and-go could weaken PSG's left side",
-        "~22-25% chance of draw at 90min sending to ET (auto-NO)"
+        "No known imminent catalyst (no OPEC+ emergency meeting, no Strait of Hormuz closure)",
+        "WTI fell 17% in May 2026 — trend is opposite direction"
       ],
-      "crowd_signal": "Manifold 40.6% vs Vegas-devigged ~42-44%; ~2-4pp Manifold under Vegas.",
-      "bias_check": "Failure log Atletico-Arsenal 2026-04-30 lesson: soccer matches require >=15pp edge AND a concrete fundamental Vegas hasn't seen; 1.4pp gap is far below that floor.",
-      "final_reasoning": "PSG fair-priced vs Vegas; 1.4pp edge is noise on a single soccer match — skip per Atletico-Arsenal failure-log rule."
+      "crowd_signal": "Market at 1.0% YES reflects near-zero probability; 114 bettors and M$61k volume suggests efficient pricing on this tail.",
+      "bias_check": "Even with HIGH conviction NO, the 4pp gap between p_model=0.5% and p_market=1.0% is below the 4% edge floor — paying near 99 cents for 1 cent profit is poor EV.",
+      "final_reasoning": "Direction is right (NO is near-certain) but market already prices this — edge of 0.5% is below the 4% floor and well within the commodity-strike skip rule from the failure log."
     },
-    "sources_used": 5,
+    "sources_used": 2,
     "skip_trade": true,
-    "skip_reason": "Edge only 1.4pp on a single knockout soccer match; 2026-04-30 failure-log lesson requires >=15pp + concrete fundamental Vegas missed. Skip."
+    "skip_reason": "Edge below 4% floor; commodity strike at extreme tail per 2026-05-01 gas-price lesson — VERY_LOW + skip."
   },
   {
     "market_id": "5s8n6Zn8qd",
     "question": "Thunder vs Spurs, NBA Western Conference Final Series Winner",
-    "p_model": 0.62,
-    "p_market": 0.596,
-    "edge": 0.024,
+    "p_model": 0.60,
+    "p_market": 0.57,
+    "edge": 0.03,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Series tied 3-3, Thunder are home for Game 7 → series-winner equals Game-7 winner; NBA home favorites in Game 7 historically ~60-65%.",
+      "base_rate": "Series tied 3-3 going to Game 7 at OKC. Home teams in NBA Game 7s win ~78% historically; Vegas Game 7 line implies ~60% Thunder.",
       "key_evidence_for": [
-        "Thunder are -3.5 home favorites at FanDuel (~62% implied)",
-        "Thunder were 64-18 (1 seed), defending champions",
-        "SGA stated 'biggest game of my career, I'm ready'",
-        "Jalen Williams returned from hamstring (even if non-factor in Game 6)"
+        "Game 7 played at Paycom Center, Thunder home arena",
+        "Thunder -3.5 favorites at -155 ML per DraftKings/Kalshi",
+        "Kalshi prediction market: Thunder 60¢ favorites"
       ],
       "key_evidence_against": [
-        "Wembanyama dropped 28-10 in 28 min in Game 6 blowout (118-91)",
-        "Spurs have momentum after dominant Game 6",
-        "Wembanyama's defensive presence has been the series-flipper",
-        "Spurs forced Game 7 despite being 2 seed → real toughness"
+        "Spurs dominated Game 6 118-91, momentum shifted",
+        "Series winner = Game 7 winner; single-game variance is enormous"
       ],
-      "crowd_signal": "Manifold 59.6% vs Vegas ~62% Thunder; ~2.4pp Manifold-under-Vegas.",
-      "bias_check": "Failure log Lakers-Rockets 2026-04-25: single NBA games require >=8pp edge vs Vegas OR a specific fundamental Vegas hasn't priced.",
-      "final_reasoning": "Thunder marginally undervalued by 2.4pp vs Vegas — below the 8pp NBA-game floor in failure log. Skip."
+      "crowd_signal": "Manifold at 57% vs Vegas devig ~58-60%; market slightly under Vegas but within noise.",
+      "bias_check": "2026-04-25 Lakers vs Rockets lesson: NBA games need >=8pp edge vs Vegas. Here edge is ~2-3pp.",
+      "final_reasoning": "Single NBA game edge of 2-3pp is below the 8pp noise floor for sports markets — skip per failure log."
     },
-    "sources_used": 4,
+    "sources_used": 3,
     "skip_trade": true,
-    "skip_reason": "Edge only 2.4pp vs Vegas-implied on a single Game-7; 2026-04-25 lesson requires >=8pp. Skip."
+    "skip_reason": "Edge ~2-3pp on single-game series finale; below the 8pp NBA threshold from 2026-04-25 Lakers/Rockets lesson."
   },
   {
     "market_id": "pLNn80n9Ap",
     "question": "Oklahoma City Thunder vs San Antonio Spurs, game 7 May 30th",
-    "p_model": 0.62,
+    "p_model": 0.60,
     "p_market": 0.586,
-    "edge": 0.034,
+    "edge": 0.014,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "NBA home favorites at -3.5 in Game 7 historically win ~60-65%; functionally identical to the series-winner market.",
+      "base_rate": "NBA Game 7 home teams win ~78% historically; modern era closer to 70%. Series competitiveness lowers this.",
       "key_evidence_for": [
-        "Thunder -3.5 home favorite at FanDuel (~62% implied)",
-        "Reigning champions, top seed (64-18) at home in OKC",
-        "SGA in MVP form, healthy roster",
-        "Game-7 home court historically dominant"
+        "Thunder home court advantage at Paycom Center",
+        "Vegas Thunder -3.5, -155 ML implies ~60.8% (devigged ~58-60%)"
       ],
       "key_evidence_against": [
-        "Wembanyama 28pts in 28min in Game 6 blowout",
-        "Spurs hot off 27-point win, momentum-wise advantage",
-        "Wemby anchors elite Spurs defense matchup-wise",
-        "Single-game variance is huge"
+        "Spurs blew out Thunder 118-91 in Game 6",
+        "Kalshi Thunder at 60¢ matches Manifold's 58.6% closely — no obvious crowd error"
       ],
-      "crowd_signal": "Manifold 58.6% vs Vegas ~62% Thunder; ~3.4pp Manifold-under-Vegas.",
-      "bias_check": "Lakers-Rockets 2026-04-25 lesson directly applies: NBA game edge floor is 8pp vs Vegas.",
-      "final_reasoning": "Same logic as series-winner — 3.4pp under Vegas, below 8pp NBA floor. Skip."
+      "crowd_signal": "Manifold 58.6% essentially equals Vegas-implied probability; crowd and book are aligned.",
+      "bias_check": "Anchoring on home-court alone would ignore Game 6 momentum; the 1.4pp gap is well within noise.",
+      "final_reasoning": "Manifold and Vegas agree within ~1.4pp; no fundamental edge — single NBA game variance dominates."
     },
-    "sources_used": 4,
+    "sources_used": 3,
     "skip_trade": true,
-    "skip_reason": "Edge only 3.4pp vs Vegas-implied; 2026-04-25 lesson requires >=8pp on single NBA games. Skip."
+    "skip_reason": "Edge 1.4pp ~ matches Vegas; well below the 8pp NBA threshold from the failure log."
   },
   {
     "market_id": "pO05OquEIc",
     "question": "Will canadian dollars drop below $0.70 usd before June 2026",
     "p_model": 0.005,
-    "p_market": 0.0218,
+    "p_market": 0.022,
     "edge": 0.017,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "CAD/USD currently trades around 0.72-0.73; dropping to 0.70 in 42h requires ~3-4% FX move which is rare absent crisis (BoC emergency cut, oil collapse).",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No scheduled BoC meeting or major data release in window",
-        "Spot ~0.72-0.73, ~3% buffer to strike",
-        "Market priced 2.2% YES — already reflects low base rate"
+      "base_rate": "USDCAD was 1.3812 on May 26 (CAD ≈ $0.7240). For CAD < $0.70, USDCAD must exceed 1.4286 — a ~3.4% USD jump in 1.5 days is extremely rare without a macro shock.",
+      "key_evidence_for": [
+        "Only ~36 hours to close",
+        "No known imminent BoC/Fed surprise, no commodity shock pinning CAD lower",
+        "CAD generally tracks oil; WTI sliding helped weaken CAD but not by 3.4% in 1.5 days"
       ],
-      "crowd_signal": "Manifold 2.2% YES; minimal residual NO edge.",
-      "bias_check": "FX strikes are analogous to commodity strikes (2026-05-01 gas lesson) — short-window path-dependent shocks dominate, default to skip.",
-      "final_reasoning": "FX strike with no catalyst, edge below noise floor — skip by commodity-strike analogy."
+      "key_evidence_against": [
+        "Currency markets can gap on weekend headlines",
+        "BoC dovish surprise theoretically possible"
+      ],
+      "crowd_signal": "Market at 2.2% reflects near-tail probability; 37 bettors, M$15k volume.",
+      "bias_check": "Even with high conviction NO, edge of 1.7pp is below the 4% floor.",
+      "final_reasoning": "Direction (NO) is right but market already priced this; 1.7pp edge is below floor — same pattern as commodity strike."
     },
     "sources_used": 1,
     "skip_trade": true,
-    "skip_reason": "Short-window FX-strike market with no catalyst; market already priced 2.2% leaves no meaningful edge. Skip per commodity-strike rule."
-  },
-  {
-    "market_id": "i7MP3oGFn6nUnrHe9aG5",
-    "question": "Will the Nintendo Switch 2 be hacked within 12 months of its release date?",
-    "p_model": 0.05,
-    "p_market": 0.0366,
-    "edge": 0.013,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Switch 2 launched June 5, 2025; deadline ~June 5, 2026 (~5 days). 'Hacked' is ambiguous — userland exploit (David Buchanan day-1) already exists, but no full jailbreak/CFW.",
-      "key_evidence_for": [
-        "David Buchanan day-1 userland exploit on firmware 20.1.1",
-        "Super Animal Royale YouTube workaround exists",
-        "Active scene with MIG Flash being banned by Nintendo"
-      ],
-      "key_evidence_against": [
-        "No full CFW or jailbreak in 12 months",
-        "Nintendo actively banning consoles using exploits",
-        "5 days left, scene shows no imminent breakthrough",
-        "Market at 3.66% suggests crowd interprets 'hacked' strictly"
-      ],
-      "crowd_signal": "Manifold 3.66% YES, the creator (retr0id) is a known security researcher — likely strict resolution criteria.",
-      "bias_check": "2026-04-24 forks-vs-spoons lesson: ambiguous resolution criteria warrant VERY_LOW + skip. 'Hacked' could resolve YES if creator counts userland exploit; could resolve NO if creator requires CFW.",
-      "final_reasoning": "Ambiguous resolution + market already at floor — skip per ambiguous-resolution rule."
-    },
-    "sources_used": 3,
-    "skip_trade": true,
-    "skip_reason": "Resolution criterion ambiguous — userland exploit already exists but no CFW; creator's interpretation unknown. Per 2026-04-24 forks-spoons lesson, default VERY_LOW + skip on ambiguous-resolution markets."
+    "skip_reason": "Edge 1.7pp below 4% floor; currency-strike near tail behaves like commodity strike — VERY_LOW + skip."
   },
   {
     "market_id": "LEctL2u0R2",
     "question": "Named storm before start of Atlantic hurricane season",
-    "p_model": 0.02,
+    "p_model": 0.005,
     "p_market": 0.01,
-    "edge": 0.01,
+    "edge": 0.005,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Pre-season named storms in Atlantic occur ~30% of years recently, but conditional on no current disturbance in late May, the 1.75-day window probability is very low.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No active NHC disturbance currently flagged",
-        "Sea surface temps insufficient for organized storm in 42h",
-        "Market priced 1.0% YES — at floor"
+      "base_rate": "5 of last 12 Atlantic seasons had a May named storm but none in 2026 so far. No active disturbances per NHC as of May 27 update.",
+      "key_evidence_for": [
+        "Closes May 31 (effectively before June 1, when season starts)",
+        "No active NHC-flagged disturbances on May 27 (Dr. Ryan Maue's tropical update)",
+        "First storm name would be 'Arthur'; not yet used"
       ],
-      "crowd_signal": "Manifold 1.0% YES; essentially priced at zero.",
-      "bias_check": "Weather is inherently path-dependent random news event over short windows — outside the model's enumerable-catalyst capability.",
-      "final_reasoning": "1pp edge on a random weather event over 42h is noise — skip."
+      "key_evidence_against": [
+        "Models suggesting possible stationary front around June 1 — but that's at/after season start, not pre-season",
+        "Tropical Atlantic can spin up small systems in ~48h"
+      ],
+      "crowd_signal": "Market at 1.0% with 22 bettors aligns with NHC observation of no active systems.",
+      "bias_check": "Even with high conviction NO, edge of 0.5pp is below floor.",
+      "final_reasoning": "Outcome is near-certain NO but already priced — edge below 4% floor, skip."
     },
     "sources_used": 1,
     "skip_trade": true,
-    "skip_reason": "Random weather event over 42h window; market already at 1% floor leaves no meaningful edge. Skip."
+    "skip_reason": "Edge 0.5pp below 4% floor; tail event already priced — VERY_LOW + skip."
+  },
+  {
+    "market_id": "5PdRtRcA59",
+    "question": "Will ChatGPT or another AI tool be officially integrated into WhatsApp by May 2026?",
+    "p_model": 0.85,
+    "p_market": 0.661,
+    "edge": 0.189,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Meta AI has been officially integrated in WhatsApp since 2024. ChatGPT had a 1-800-ChatGPT WhatsApp integration from Dec 2024 to Jan 15 2026 (then blocked by Meta's policy).",
+      "key_evidence_for": [
+        "Meta AI is officially integrated in WhatsApp app today (May 2026)",
+        "OpenAI launched 1-800-ChatGPT on WhatsApp in Dec 2024 with 50M+ users",
+        "Question says 'ChatGPT OR another AI tool' — Meta AI clearly qualifies"
+      ],
+      "key_evidence_against": [
+        "Meta banned third-party AI assistants on WhatsApp from Jan 15 2026",
+        "Market at 66% suggests the crowd reads the resolution criterion more strictly than face-value",
+        "Resolution may require something specific (e.g., a particular new integration) not visible from the question text"
+      ],
+      "crowd_signal": "34 bettors held the price at 66% despite plainly visible Meta AI integration — crowd likely sees a strict resolution detail not in the public question.",
+      "bias_check": "2026-05-01 OpenAI super-app lesson: strict-criterion gaps where market < model AND interpretation is ambiguous → crowd has read resolution correctly, model has not.",
+      "final_reasoning": "Plain reading says YES, but a persistent 19pp market discount on visibly-true facts is a strong signal the crowd knows a resolution wrinkle I can't see — skip per strict-criterion lesson."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "Strict-interpretation ambiguity per 2026-05-01 OpenAI super-app lesson — 19pp gap on visibly-true facts means crowd is reading resolution detail I lack visibility into."
   },
   {
     "market_id": "lR8AP6cUps",
     "question": "Will this market get between 50-100 unique traders?",
-    "p_model": 0.5,
-    "p_market": 0.4466,
-    "edge": 0.053,
-    "side": "YES",
+    "p_model": 0.50,
+    "p_market": 0.505,
+    "edge": 0.005,
+    "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Currently 38 unique traders; needs 12-62 more in 1.91 days. Growth pace from creation suggests trajectory ~48-55 by close — right on the boundary.",
+      "base_rate": "Self-referential market: outcome depends on betting activity itself, not external facts. Market currently at 40 traders, needs 50-100 by close.",
       "key_evidence_for": [
-        "Created 7 days ago, 38 traders → ~5/day pace",
-        "Linear extrapolation lands ~48-55 traders, inside the 50-100 band",
-        "Market mentioned by Mochi (active creator) likely draws more interest"
+        "Already at 40 traders, only 10 more needed to reach 50",
+        "Self-referential markets are inherently manipulable / reflexive"
       ],
       "key_evidence_against": [
-        "Self-referential meta market — traders may avoid",
-        "Upper bound 100 is rarely hit on Mochi markets",
-        "5pp edge is below typical meta-market noise floor"
+        "Could exceed 100 if it goes viral",
+        "Resolution depends on creator/platform interpretation of 'between'"
       ],
-      "crowd_signal": "Manifold 44.7% YES — crowd uncertain.",
-      "bias_check": "Meta markets have no information asymmetry the model can exploit; the crowd literally is the resolution source.",
-      "final_reasoning": "Meta market — crowd is the resolution; no info edge available. Skip."
+      "crowd_signal": "Market at 50.5% reflects pure uncertainty about reflexive outcome.",
+      "bias_check": "2026-04-24 forks-vs-spoons lesson: any question whose resolution depends on creator judgment / non-external-truth should be skipped regardless of analysis elegance.",
+      "final_reasoning": "Self-referential market with reflexive outcome — explicitly the skip case from the failure log."
     },
     "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Meta market where the crowd's behavior IS the resolution criterion — no exploitable information asymmetry. Skip."
+    "skip_reason": "Self-referential / reflexive market — per 2026-04-24 forks-vs-spoons lesson, default to VERY_LOW + skip."
+  },
+  {
+    "market_id": "3e8XS9XJFH8QrdvbbjgD",
+    "question": "Will OpenAI release a model referred to as \"GPT-6\" before June 1st, 2026?",
+    "p_model": 0.003,
+    "p_market": 0.018,
+    "edge": 0.015,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "OpenAI released GPT-5.5 ('Spud') on April 23, 2026. No GPT-6 architecture paper, parameter count, pricing, or launch date announced as of late April 2026.",
+      "key_evidence_for": [
+        "OpenAI explicitly branded their April 2026 release as GPT-5.5, not GPT-6",
+        "Analysts now place real GPT-6 in Q3-Q4 2026 base case",
+        "<3 days to close (closes June 2 06:59 UTC)"
+      ],
+      "key_evidence_against": [
+        "OpenAI could theoretically announce a surprise model anytime"
+      ],
+      "crowd_signal": "Market at 1.8% with 85 bettors reflects near-certain NO; well-traded for a tail outcome.",
+      "bias_check": "Edge 1.5pp is below 4% floor — same anti-pattern as the WTI / CAD / storm markets.",
+      "final_reasoning": "Outcome is near-certain NO but already priced; edge of 1.5pp is below the 4% floor."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "Edge 1.5pp below 4% floor; near-tail outcome already priced — VERY_LOW + skip."
   }
 ]
