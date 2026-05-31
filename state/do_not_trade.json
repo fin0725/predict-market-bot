@@ -1,11 +1,4 @@
 {
-  "DVMPNEQtyh65n2RniWPM": {
-    "reason": "Unresolvable/ambiguous: no date in question (open-ended multi-year horizon), deleted creator, case still in district court.",
-    "skip_type": "structural",
-    "until": "2026-05-31T07:00:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-21T18:10:41.081752+00:00"
-  },
   "ghI9lZO0CP": {
     "reason": "Resolution criterion ('permanent peace deal') is ambiguous vs the ceasefire MOU actually being negotiated; news-sensitive 9-day window. Unresolvable edge.",
     "skip_type": "structural",
@@ -173,5 +166,12 @@
     "until": "2026-06-05T16:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-31T06:07:26.692506+00:00"
+  },
+  "uQUS0ZAnSy": {
+    "reason": "Creator-judgment / subjective resolution criterion with adversarial pose-a-problem standard; VERY_LOW confidence per failure-log rule on unresolvable opinion-style questions.",
+    "skip_type": "structural",
+    "until": "2026-05-31T22:20:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T12:07:48.812711+00:00"
   }
 }
