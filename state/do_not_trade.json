@@ -1,18 +1,4 @@
 {
-  "ZtEgquQ2In": {
-    "reason": "Single soccer match, edge ~5pp far below the >=15pp + concrete-fundamental threshold my failure log requires; resolution wording ambiguous.",
-    "skip_type": "structural",
-    "until": "2026-05-30T20:00:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-21T12:09:02.516431+00:00"
-  },
-  "lZ0tchC5N0": {
-    "reason": "Military-conflict timing market; thin (~4pp) edge below floor given variance and ambiguous 'full-scale' resolution criterion.",
-    "skip_type": "structural",
-    "until": "2026-05-30T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-21T18:10:40.461280+00:00"
-  },
   "DVMPNEQtyh65n2RniWPM": {
     "reason": "Unresolvable/ambiguous: no date in question (open-ended multi-year horizon), deleted creator, case still in district court.",
     "skip_type": "structural",
@@ -152,5 +138,26 @@
     "until": "2026-06-01T03:55:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-30T18:06:45.466606+00:00"
+  },
+  "5PdRtRcA59": {
+    "reason": "Resolution criterion ambiguous per market comments (uncapped resolver discretion); edge ~1.5pp below 4pp floor; cannot price resolver-call risk asymmetry.",
+    "skip_type": "structural",
+    "until": "2026-05-31T19:49:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T00:09:57.414921+00:00"
+  },
+  "Gk0rSk3vqy1RvqQn9smz": {
+    "reason": "Question is unresolvable: Russia-Ukraine war is not concluded as of close in 25h; will likely resolve N/A or MKT.",
+    "skip_type": "structural",
+    "until": "2026-06-01T00:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T00:09:57.615264+00:00"
+  },
+  "jGdlezOiR3OCuRiImQir": {
+    "reason": "Question is unresolvable: no Ukrainian presidential election has occurred or been scheduled; market closes in 25h. Will likely resolve N/A or MKT.",
+    "skip_type": "structural",
+    "until": "2026-06-01T00:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T00:09:58.118785+00:00"
   }
 }
