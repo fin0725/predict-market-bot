@@ -153,13 +153,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-31T00:09:58.118785+00:00"
   },
-  "lLCNddqdOz": {
-    "reason": "Unresolvable: fictional manga reveal with judgment-based resolution within 9h, no public source can predict Oda's panel-by-panel choices",
-    "skip_type": "structural",
-    "until": "2026-05-31T15:38:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-31T06:07:25.176438+00:00"
-  },
   "OnNO5ZzNOE": {
     "reason": "Unresolvable: meta-market with circular self-referential resolution criterion (resolves to side with most holders), only 6 bettors, no underlying truth to predict",
     "skip_type": "structural",
@@ -173,5 +166,19 @@
     "until": "2026-05-31T22:20:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-31T12:07:48.812711+00:00"
+  },
+  "PdTdGbYMCaUFvHZydFNM": {
+    "reason": "Question premise broken \u2014 war has not ended at market close; resolution is ambiguous (N/A risk or creator-judgment interpretation). Structural skip per failure log lesson on ambiguous-resolution markets.",
+    "skip_type": "structural",
+    "until": "2026-06-01T00:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T18:11:00.674935+00:00"
+  },
+  "wcjqRgGKIGUnYfhTMIpQ": {
+    "reason": "Sources < 8 (not researched) AND resolution criterion 'popular' is subjective/ambiguous with no canonical authoritative source \u2014 structural skip per failure log lesson on unresolvable questions.",
+    "skip_type": "structural",
+    "until": "2026-06-01T06:29:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T18:11:01.518719+00:00"
   }
 }

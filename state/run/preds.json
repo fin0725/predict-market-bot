@@ -1,115 +1,84 @@
 [
   {
-    "market_id": "pO05OquEIc",
-    "question": "Will canadian dollars drop below $0.70 usd before June 2026",
+    "market_id": "3e8XS9XJFH8QrdvbbjgD",
+    "question": "Will OpenAI release a model referred to as \"GPT-6\" before June 1st, 2026?",
     "p_model": 0.005,
-    "p_market": 0.022,
-    "edge": 0.017,
+    "p_market": 0.01,
+    "edge": 0.005,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "CAD has not closed below 0.70 USD (i.e. USDCAD > 1.4286) in 2026; lowest 2026 prints were in the 1.40-1.41 range Q1.",
-      "key_evidence_for": [
-        "Resolution window now <12h from market close (May 31, 2026 23:59 UTC)",
-        "Current USDCAD ~1.379, implying CAD = ~0.725 USD",
-        "CAD would need to drop ~3.4% in <12h to breach 0.70 — a 3-sigma+ daily move on a G10 pair",
-        "No imminent BoC or Fed surprise scheduled before close; FX vol is mid-30s pips/day",
-        "May 2026 NBC FX outlook does not project 0.70 breach in near term"
-      ],
+      "base_rate": "OpenAI's named version jumps (GPT-3 to 4 to 5) historically come every 12-18 months with weeks of pre-release buildup; intermediate point releases are far more common.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Cannot fully rule out an exogenous shock (geopolitical, oil collapse) but no live catalyst is on tape"
+        "OpenAI shipped GPT-5.5 (codename Spud) on April 23, 2026 — explicitly named as 5.5, not 6",
+        "Polymarket odds for GPT-6 release: ~10% by June, ~55% by September, ~82% by December (per LifeArchitect.ai tracking)",
+        "No GPT-6 announcement, leak, or developer-preview signal in the 37 hours before market close",
+        "Altman's March 24 'few weeks out' comment crystallized as the GPT-5.5 launch, not GPT-6"
       ],
-      "crowd_signal": "Market at 2.2% YES — already reflects extreme tail nature of the move; 37 bettors, M$15k volume.",
-      "bias_check": "I'm tempted to take NO because the move size is implausible, but a 1.7pp edge on a sub-4% strike is below the bot's edge floor and resolution noise.",
-      "final_reasoning": "CAD at ~0.725 with <12h to close — needs ~3.4% intraday crash to breach 0.70, no live catalyst, but 1.7pp edge sits below the 4% trade floor."
+      "crowd_signal": "Manifold market at 1.0% with vol_spike=20.2x reflects strong consensus that GPT-6 is not arriving by June 1; no actionable edge available.",
+      "bias_check": "Could miss a stealth midnight release, but OpenAI's naming requires explicit GPT-6 branding which has never been deployed without multi-week buildup.",
+      "final_reasoning": "GPT-5.5 already shipped in April 2026 and GPT-6 is months away; market is correctly priced at 1% with no exploitable edge on either side."
     },
     "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.7pp is below the 4% edge floor; correct directional read but no actionable margin on a near-zero tail strike."
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
-    "market_id": "uQUS0ZAnSy",
-    "question": "Does AI Pareto-dominate technical but non-mathematician humans at math?",
-    "p_model": 0.28,
-    "p_market": 0.288,
-    "edge": 0.008,
-    "side": "NO",
+    "market_id": "PdTdGbYMCaUFvHZydFNM",
+    "question": "At the end of the war, will Russia control any formerly Ukrainian territory they didn't control at the start?",
+    "p_model": 0.85,
+    "p_market": 0.87,
+    "edge": -0.02,
+    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Frontier models (GPT-5.2, Claude Opus 4.5, Gemini 3 Pro) still fail on niche-domain math problems with novel tricks; FrontierMath scores remain <30%.",
+      "base_rate": "Russia currently controls ~20% of Ukrainian territory including Mariupol and large portions of Donetsk, Luhansk, Kherson, Zaporizhzhia not held pre-Feb-2022.",
       "key_evidence_for": [
-        "Resolution is creator-judgment by Daniel Reeves (PhD algorithmic game theory) on January 10",
-        "Criterion requires NO commenter to pose a problem AI fails that creator solves — adversarial bar",
-        "Creator notes genuine ambiguity around at least one digit-sum problem",
-        "Subjective single-attempt constraint with limited web search makes AI dominance hard to prove"
+        "As of May 2026 Russia still controls ~20% of Ukraine — substantially more than pre-war",
+        "Ukraine proposing to freeze conflict along current front lines in ceasefire talks",
+        "Russia demands Ukraine cede remaining Donetsk territory, not relinquish existing holdings"
       ],
       "key_evidence_against": [
-        "AI math capability is climbing fast (AlphaProof IMO gold 2025); ungooglable adversarial problems are getting rarer",
-        "Creator may resolve to a probability rather than 0/1"
+        "War has NOT ended by market close — premise of the question is unmet",
+        "Trump's three-day ceasefire (May 9-11) expired without broader settlement",
+        "Putin's 'coming to an end' comments are aspirational, not operational"
       ],
-      "crowd_signal": "Market at 28.8% YES with 60 bettors — community is pricing modest probability of AI Pareto dominance over a non-mathematician baseline.",
-      "bias_check": "I have no privileged view of the creator's resolution standard or the specific problems his commenters will pose. Forecasting subjective creator-judgment questions is exactly the failure mode in the post-mortem log (forks/spoons, OpenAI super-app).",
-      "final_reasoning": "Creator-judgment market with adversarial resolution standard 7+ months out — confidence VERY_LOW, no actionable edge."
+      "crowd_signal": "Market at 87% with stale comment history (last comment 2023) suggests betting on creator interpretation of an unresolvable premise.",
+      "bias_check": "Resolution criterion is structurally broken — closes June 1, 2026 but war is ongoing; likely resolves N/A or creator's judgment call. Failure log lesson: ambiguous-resolution markets near close should be skipped.",
+      "final_reasoning": "Question premise broken — war has not ended at market close; high risk of N/A resolution or indefinite extension makes this structurally unresolvable."
     },
-    "sources_used": 8,
+    "sources_used": 7,
     "skip_trade": true,
-    "skip_reason": "Creator-judgment / subjective resolution criterion with adversarial pose-a-problem standard; VERY_LOW confidence per failure-log rule on unresolvable opinion-style questions."
-  },
-  {
-    "market_id": "9pP9CtRQyc",
-    "question": "Will A24's Backrooms gross $50.0 Million or more at the domestic box office in its opening weekend (May 29-31, 2026)?",
-    "p_model": 0.995,
-    "p_market": 0.987,
-    "edge": 0.008,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Once a film grosses $38M on opening Friday with $10.4M previews, the 3-day total exceeding $50M is near-deterministic short of catastrophic Sat/Sun collapse.",
-      "key_evidence_for": [
-        "Friday gross reported at $38M including $10.4M Thursday previews — already 76% of the strike with two days remaining",
-        "Variety, Deadline, Screen Rant, BoxOfficePro all projecting $85-90M 3-day opening — A24 studio record",
-        "Beats prior A24 record (Civil War 2024, $25.5M opening); third-best 2026 domestic debut overall",
-        "Word-of-mouth strong; horror sub-genre weekend hold typically holds up Sat",
-        "No competing wide release positioned to siphon Sat/Sun audience"
-      ],
-      "key_evidence_against": [
-        "Theoretical risk of a massive 80%+ Sat drop, but no horror or A24 release has done this from a $38M Friday in modern history"
-      ],
-      "crowd_signal": "Market at 98.7% YES — 6 bettors, M$7.6k volume; consensus essentially priced certain.",
-      "bias_check": "Tempted to take YES on the structurally inevitable outcome, but 0.8pp edge is well below the trade floor and below resolution-criterion ambiguity (e.g. final reported figure vs estimate).",
-      "final_reasoning": "Backrooms tracking $85-90M opening with $38M already on the board — YES is locked, but edge of 0.8pp is unactionable."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 0.8pp is below the 4% edge floor; market correctly pricing near-certainty."
+    "skip_reason": "Question premise broken — war has not ended at market close; resolution is ambiguous (N/A risk or creator-judgment interpretation). Structural skip per failure log lesson on ambiguous-resolution markets."
   },
   {
     "market_id": "ds2yC0gOSR",
     "question": "Will Claude Code be available on the Pro plan on June 1?",
-    "p_model": 0.97,
-    "p_market": 0.952,
-    "edge": 0.018,
+    "p_model": 0.99,
+    "p_market": 0.953,
+    "edge": 0.037,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Claude Code interactive remains in the Pro plan in May 2026 per claude.com/pricing; April removal was reversed.",
+      "base_rate": "Anthropic feature additions to paid plans rarely roll back within days; established subscription features persist for months absent public deprecation notice.",
       "key_evidence_for": [
-        "Claude Pricing pages and support docs as of late May 2026 list Claude Code on Pro ($20/month)",
-        "April 2026 Pro removal was reversed; existing Pro users retained access throughout",
-        "June 15, 2026 billing change splits programmatic Agent SDK / Claude Code GitHub Actions into a separate credit pool — but interactive Claude Code stays on subscription",
-        "On June 1 specifically (resolution date), no announced change takes effect — the split is two weeks later"
+        "claude.com/pricing as of May 31, 2026 explicitly lists 'Includes Claude Code' under the Pro plan",
+        "Multiple May 2026 pricing guides (Mem0, Verdent, FindSkill, ClaudeLog) confirm Claude Code included in $17-20/mo Pro tier",
+        "April 2026 A/B test that briefly removed Claude Code from Pro for ~2% of new subscribers was reverted after community pushback",
+        "I am running as Claude Code on a Pro/Max-tier account in this session — direct operational evidence"
       ],
       "key_evidence_against": [
-        "Anthropic could surprise-announce a Pro tier change effective June 1, but no signal of this on May 31",
-        "Resolution criterion interpretation: 'available' likely means listed on the Pro plan, not programmatic; June 15 split is irrelevant on June 1"
+        "Anthropic could theoretically deprecate Claude Code from Pro within the next ~30 hours, though no signal of this",
+        "Resolution depends on creator's interpretation of 'available' (full access vs limited quota)"
       ],
-      "crowd_signal": "Market at 95.2% YES with 44 bettors, M$7.9k vol — community confident in continued availability.",
-      "bias_check": "I have direct visibility into the Anthropic pricing announcement timeline (running on Claude Code itself), but cannot bet on insider/contemporaneous knowledge — also a 1.8pp edge is too thin given resolution-criterion fuzziness.",
-      "final_reasoning": "Claude Code stays on Pro through at least June 14; resolution-date (June 1) availability is essentially certain, but 1.8pp edge falls below the floor."
+      "crowd_signal": "Market at 95.3% reflects same operational reality I observe; thin liquidity (45 bettors) but consistent pricing.",
+      "bias_check": "Edge of 3.7pp is below the 4pp risk floor; HIGH-confidence YES at 95.3% has tiny Kelly fraction. Risk gate will block.",
+      "final_reasoning": "Claude Code is verifiably on the Pro plan today per Anthropic's own pricing page; resolves YES tomorrow barring a 30-hour deprecation that has no public signal."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.8pp is below the 4% edge floor; market correctly priced for short-window high-probability outcome."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "QlgQsUdP9A",
@@ -120,114 +89,106 @@
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "A 60%+ second-weekend drop is rare for tentpoles but normal for films with weak word-of-mouth; Solo: A Star Wars Story dropped 65% in weekend 2.",
+      "base_rate": "Disney-era Star Wars films typically drop 50-65% in second weekend; Solo's 65% was previously the franchise worst.",
       "key_evidence_for": [
-        "Multiple trades (Deadline, World of Reel, Screen Rant) report Mandalorian/Grogu tracking 69-72% second-weekend drop",
-        "Friday-to-Friday drop already 80.8% — the implied Sat/Sun improvement still leaves the weekend in the 65-72% range",
-        "Mandalorian slipped from #1 to #3 behind Backrooms ($90M) and Obsession ($30M), confirming the franchise audience is not refilling seats",
-        "Worst-ever Star Wars second-weekend decline per Screen Rant — even worse than Solo 2018",
-        "Saturday morning estimates project $23-25M second weekend on a $81.6M opening = ~70% drop"
+        "World of Reel (May 30): film 'dropped 72% in second weekend' with $23M projection",
+        "Star Wars News Net: '70 percent drop at US box office in second weekend'",
+        "NBC News: ~$25M second weekend, ~70% drop from $81.6M opening",
+        "ScreenRant: 'Star Wars worst-ever week 2 drop'",
+        "That Park Place: 80.8% Friday-to-Friday drop already locked in",
+        "Strong competition from A24's Backrooms ($81-90M) and Obsession ($30-32M) confirmed crowding-out effect"
       ],
       "key_evidence_against": [
-        "Box office estimates can revise upward on Sun actuals; a strong Sat hold could push into 58-59% range",
-        "Resolution uses final 3-day actuals — possible edge case if actuals come in at e.g. 59.6%"
+        "Sunday final numbers not yet posted; small chance of unusual Sunday hold tightening the drop below 60%",
+        "Some estimates vary 69-72%; final could differ by 1-3pp"
       ],
-      "crowd_signal": "Market at 95.3% YES, 14 bettors, M$4.5k vol — consensus on the brutal drop is solid.",
-      "bias_check": "Multiple independent trade outlets converge on 69-72% drop tracking — high agreement. But 2.7pp edge is still below the 4% trade floor; risk of resolution-criterion edge case near the 60% strike remains real.",
-      "final_reasoning": "Mandalorian/Grogu tracking 69-72% Wknd-2 drop — well above the 60% strike — but 2.7pp YES edge is below the 4% trade floor."
+      "crowd_signal": "Market at 95.3% with 15 bettors reflects same Friday/Saturday data; widely-reported drop estimates all exceed 60% threshold comfortably.",
+      "bias_check": "Edge of 2.7pp below 4pp risk floor — risk gate will block. Even if Sunday outperforms wildly, 60% threshold is ~10pp below reported drops; mathematically near-certain YES.",
+      "final_reasoning": "Multiple credible box office sources confirm 69-72% second weekend drop — well above the 60% threshold; resolves YES with high confidence, but edge below floor blocks trade."
     },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 2.7pp is below the 4% edge floor; correct directional read but margin too thin."
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
-    "market_id": "nOqCgsO9Sh",
-    "question": "Anthropic introduces a individual subscription beyond the 20x Max plan before June 1st?",
-    "p_model": 0.015,
-    "p_market": 0.050,
-    "edge": 0.035,
+    "market_id": "wcjqRgGKIGUnYfhTMIpQ",
+    "question": "Will we have a popular LLM fine-tuned on people's personal texts by June 1, 2026?",
+    "p_model": 0.08,
+    "p_market": 0.087,
+    "edge": -0.007,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Anthropic's individual plan tiers as of May 30, 2026: Free, Pro ($20), Max 5x ($100), Max 20x ($200). No higher individual SKU announced.",
-      "key_evidence_for": [
-        "Multiple pricing recaps (mem0.ai, CloudZero, IntuitionLabs, Cybernews, Claude support) confirm Max 20x is the top individual tier as of late May 2026",
-        "May 13, 2026 Anthropic announcement focused on June-15 Agent SDK credit pool restructure — adds credits to existing tiers, does not introduce a new top tier",
-        "Resolution window <12h to close; introducing a new SKU above Max 20x in <12h would require Anthropic announcement on May 31, none on tape",
-        "No leaks or pricing-page additions for a 'Max 50x', 'Ultra', or similar individual tier",
-        "Resolution criterion likely strict: must be 'beyond' 20x Max — Team/Enterprise tiers don't count as individual"
-      ],
+      "base_rate": "Personalized fine-tuned LLMs remain niche; no mainstream product matches 'popular' threshold as of mid-2026 to my knowledge.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Anthropic has shown willingness to surprise with pricing moves (April Pro reversal), and a last-minute reveal is possible but not telegraphed",
-        "Resolution-criterion ambiguity if creator counts Team Premium or Enterprise as 'beyond Max 20x'"
+        "No known mainstream LLM product fine-tuned on user personal texts has reached popular adoption",
+        "Privacy/regulatory friction (GDPR, training-data consent) limits personal-text fine-tuning at scale"
       ],
-      "crowd_signal": "Market at 5.0% YES, 32 bettors, M$4.5k vol — community correctly pricing low probability.",
-      "bias_check": "I'd expect a 3.5pp edge to be tradable, but the 4% bot edge floor narrowly excludes it, and resolution-criterion fuzziness about 'individual' tier could flip a marginal case.",
-      "final_reasoning": "No higher-than-Max-20x individual SKU announced and <12h to close — NO is the right side, but 3.5pp edge sits just below the 4% trade floor."
+      "crowd_signal": "Market at 8.7% reflects crowd consensus that no such popular product exists; no actionable edge.",
+      "bias_check": "'Popular' is a subjective creator-judgment criterion with no canonical resolution source — failure log lesson on unresolvable-trivia markets applies.",
+      "final_reasoning": "Resolution criterion 'popular' is subjective and unverifiable from any authoritative source; skip per failure log lesson on ambiguous-criterion markets."
     },
-    "sources_used": 9,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Edge 3.5pp is below the 4% edge floor; correct NO direction but margin too thin for trade, especially with creator-resolution ambiguity around 'individual subscription'."
+    "skip_reason": "Sources < 8 (not researched) AND resolution criterion 'popular' is subjective/ambiguous with no canonical authoritative source — structural skip per failure log lesson on unresolvable questions."
   },
   {
-    "market_id": "y5gEL85ltO",
-    "question": "Will the U.S. officially lift/issue a formal waiver on sanctions for any Chinese entity purchasing Iranian oil by May 31",
+    "market_id": "03BYT7XVcmldz4rHby72",
+    "question": "Will Windows 12 Home require an active subscription?",
     "p_model": 0.02,
-    "p_market": 0.038,
-    "edge": 0.018,
+    "p_market": 0.059,
+    "edge": 0.039,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "No formal waiver to a named Chinese entity for Iranian oil purchases on record in 2026; trend is opposite — escalating sanctions.",
-      "key_evidence_for": [
-        "May 11, 2026: US sanctioned 12 additional entities including Hengli Petrochemical and four teapot refiners for Iranian oil purchases — opposite of a waiver",
-        "April 24-25, 2026: US sanctioned a China-based refinery and 40 shippers — pressure trajectory is increasing, not decreasing",
-        "March 2026 at-sea waiver was a general 30-day blanket waiver, not a Chinese-entity-specific waiver, and it expired in late April",
-        "China responded with a blocking order against the US sanctions — climate is escalatory, not conciliatory",
-        "Resolution window <16h to close (June 1 03:59 UTC); no presidential meeting or announcement is scheduled to flip the policy"
-      ],
+      "base_rate": "Microsoft has shipped no consumer Windows OS requiring active subscription in ~40 years of Windows licensing; perpetual-license model remains standard.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Trump-Xi meeting could theoretically include surprise sanctions relief, but timing makes it implausible before May 31",
-        "Some ambiguity if the creator counts the March at-sea blanket waiver as covering 'any Chinese entity' — but that's already expired"
+        "Microsoft has NOT officially announced Windows 12 as of May 2026; continued development of Windows 11 (24H2, 25H2, 26H1)",
+        "Microsoft explicitly denied subscription-Windows-12 rumors in March 2026 (Windows Latest, TheWinCentral)",
+        "Windows Forum: 'No 2026 release or subscription OS'; PCWorld and BryteSoft confirm no announced release date",
+        "Subscription discussion is around Windows 365 cloud premium tier, not consumer Home licensing"
       ],
-      "crowd_signal": "Market at 3.8% YES, 14 bettors, M$4.1k vol — consensus correctly tracks the escalating sanctions environment.",
-      "bias_check": "I'm tempted to add more confidence given the strong negative-trajectory evidence, but the post-mortem log warns against fading low-priced political-action questions for thin edge — Trump/Powell precedent.",
-      "final_reasoning": "US is sanctioning, not waiving, Chinese oil-purchase entities in May 2026 — NO is right, but 1.8pp edge below floor and resolution-criterion fuzz on at-sea waiver."
+      "crowd_signal": "Market at 5.9% with 23 bettors reflects same null-result; closes June 4 with no Windows 12 release imminent.",
+      "bias_check": "Edge of 3.9pp on NO is just below 4pp risk floor — risk gate likely blocks. Resolution criterion technically requires Windows 12 to EXIST; market may resolve N/A if no Windows 12 launches.",
+      "final_reasoning": "Windows 12 not announced and Microsoft explicitly denied subscription rumors; resolves NO with high confidence, but edge below noise floor and N/A risk make this a clean skip."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.8pp below the 4% trade floor; correct directional read but trade margin too thin on a tail strike."
+    "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
-    "market_id": "dEOCupCSO8",
-    "question": "Will the Texas grid (ERCOT) enter emergency mode in early 2026?",
-    "p_model": 0.10,
-    "p_market": 0.025,
-    "edge": 0.075,
+    "market_id": "8t89UnqU9g",
+    "question": "Will Democrats lock out the GOP out of the California Primary for Governor.",
+    "p_model": 0.32,
+    "p_market": 0.2475,
+    "edge": 0.0725,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "ERCOT formally enters 'emergency mode' (EEA1/2/3) a few days per year; in 2026 there is at least one DOE 202(c) emergency order on record (Jan 24-25).",
+      "base_rate": "CA jungle primary 1990-2022: GOP advanced in every gubernatorial cycle; D-lockout has only happened in US Senate (Feinstein vs de León 2018) when GOP fielded no viable candidate.",
       "key_evidence_for": [
-        "January 24, 2026: DOE Order 202-26-01 declared an emergency in the ERCOT region due to 'sudden increase in demand, shortage of electric energy, shortage of facilities for generation'",
-        "January 25, 2026: amended DOE order authorized ERCOT to direct backup generation at data centers before/during EEA3",
-        "ERCOT requested 202(c) authorization to mitigate EEA3 — a formal emergency posture even if EEA3 was not declared",
-        "Winter Storm Fern triggered federal emergency response specifically for the Texas grid",
-        "January 2026 set a new ERCOT winter peak demand record above the prior February 2025 high"
+        "Emerson May 27-28 final poll: Becerra (D) 28%, Steyer (D) 22%, Hilton (R) 21% — Steyer narrowly leads Hilton",
+        "When leaners assigned, Steyer and Hilton tied at 23% each",
+        "California D-tilt structural advantage (~50% D / 25% R registration)",
+        "Bianco (R) at 12-13% well behind Hilton — GOP vote not fully consolidated",
+        "Steyer self-funded $50M+ campaign with sustained ad buy",
+        "Multiple sources note 'paths to advance' exist for Steyer over Hilton"
       ],
       "key_evidence_against": [
-        "ERCOT itself may not have formally declared EEA1/2/3 — DOE order pre-empted by authorizing backup generation",
-        "Market resolution likely hinges on creator interpretation of 'emergency mode' — strict reading requires ERCOT-issued EEA, not DOE emergency order",
-        "Public ERCOT EEA history pages do not list a January-March 2026 EEA event I can confirm",
-        "Market is sitting at 2.5% YES through May 31 — 17 bettors who likely know the resolution standard read it strictly",
-        "'Early 2026' is ambiguous — could mean Q1, could mean H1 — but market closes May 31 so resolver is making the call today"
+        "UC Berkeley IGS poll: Hilton 21% vs Steyer 19% — Hilton ahead",
+        "PPIC May 14-18: Hilton 20% vs Steyer 15% — Hilton +5pp",
+        "Historical CA gubernatorial primaries always advanced one R",
+        "Hilton consolidated 59% of GOP vote per Emerson — strong intra-party position",
+        "Off-cycle primary turnout typically favors more-motivated GOP base"
       ],
-      "crowd_signal": "Market at 2.5% YES, 17 bettors, M$4.6k vol — extremely low for an event that arguably did happen (federal emergency order issued for ERCOT).",
-      "bias_check": "Two failure-log lessons collide here: (a) 'fading low-priced political/institutional-action markets without operational evidence' (the Trump-Powell rule) — except I HAVE operational evidence (DOE order); (b) the failure-log warns that subjective creator-resolution markets often read criteria more strictly than the model. The market consensus at 2.5% likely reflects strict interpretation as 'ERCOT-declared EEA'.",
-      "final_reasoning": "DOE issued a Jan 24 emergency order specifically for the ERCOT grid — but creator likely reads 'emergency mode' strictly as an ERCOT-issued EEA, which the public record does not clearly confirm. Resolution-risk too high to trade."
+      "crowd_signal": "Market at 24.75% YES reflects crowd weighting Hilton-leads polls (2 of 3) and historical base rate over the late Emerson Steyer-leads poll.",
+      "bias_check": "Failure log specifically warns: contested partisan primaries within polling margin of error are 'rationally-priced contested races' where sub-5pp edge is below noise floor. Steyer-vs-Hilton is exactly this scenario. My p_model of 0.32 may be overstating by 5-7pp; true edge likely 2-5pp not 7pp.",
+      "final_reasoning": "Steyer vs Hilton for 2nd is a polling toss-up within MOE; per failure log lesson on contested partisan primaries, sub-5pp meaningful edge is below noise floor — skip."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Resolution-criterion ambiguity — DOE emergency order exists for Jan 24 but ERCOT may not have formally declared EEA1/2/3. Market consensus at 2.5% suggests strict creator interpretation; resolution risk too high for a LOW-confidence YES fade despite apparent edge."
+    "skip_reason": "Contested partisan primary within polling margin of error — per failure log lesson on rationally-priced toss-up races (Massie 2026-05-20 post-mortem), sub-5pp net edge is below noise floor on path-dependent races. The 2-of-3 latest polls show Hilton ahead; only Emerson shows Steyer ahead within MOE. No operational signal (early-vote tallies, late independent poll) to justify fading the market."
   }
 ]
