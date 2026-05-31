@@ -1,226 +1,226 @@
 [
   {
-    "market_id": "5s8n6Zn8qd",
-    "question": "Thunder vs Spurs, NBA Western Conference Final Series Winner",
-    "p_model": 0.62,
-    "p_market": 0.5557,
-    "edge": 0.064,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "NBA Game 7 home teams win ~75-78% historically; series collapses to G7 outcome.",
-      "key_evidence_for": [
-        "Thunder is home team in Paycom Center (6-1 at home in 2026 playoffs)",
-        "Vegas line: OKC -3.5, implied ~62% Thunder probability",
-        "Defending champion Thunder with two-time MVP Shai Gilgeous-Alexander",
-        "FanDuel and SportsLine experts favor Thunder to cover"
-      ],
-      "key_evidence_against": [
-        "Spurs won Game 6 by 27 points (118-91) on the road, indicating momentum",
-        "Wembanyama on a tear: 28 pts/10 reb/3 blk in G6, 28.2 PPG/11.5 RPG series",
-        "SGA struggled in G6: 15 pts on 6-of-18 shooting",
-        "Spurs completed a 20-0 run in G6, largest postseason allowed by OKC since franchise relocation"
-      ],
-      "crowd_signal": "Manifold at 55.6% YES (Thunder) with M$29k volume and 74 bettors; sits ~6.4pp below Vegas-implied 62%.",
-      "bias_check": "Single-game NBA outcome is high-variance; G7 just tipped off and result cannot be observed. Failure log warns: 5pp edge below noise floor on single sports games; require >=8pp vs Vegas.",
-      "final_reasoning": "Vegas edge of only 6.4pp vs Manifold is below 8pp threshold for NBA single-game markets per failure-log rule; G7 in progress and unobservable; Spurs momentum from G6 supports key_evidence_against, dropping confidence further."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge vs Vegas (6.4pp) below 8pp sports-game threshold per failure log; Spurs G6 momentum contradicts Vegas prior; Game 7 in progress and cannot observe result."
-  },
-  {
-    "market_id": "5PdRtRcA59",
-    "question": "Will ChatGPT or another AI tool be officially integrated into WhatsApp by May 2026?",
-    "p_model": 0.93,
-    "p_market": 0.9153,
-    "edge": 0.0147,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Question creator left description empty; resolution depends on whether pre-existing integrations count.",
-      "key_evidence_for": [
-        "Meta AI has been natively built into WhatsApp since April 2024 with 'Ask Meta AI' buttons",
-        "OpenAI launched ChatGPT on WhatsApp via 1-800-CHATGPT in December 2024 (50M+ users)",
-        "EU rival-chatbot Business API opened March 2026, partially restoring third-party AI",
-        "Manifold market at 91.5% YES with 49 bettors reflects broad-interpretation consensus"
-      ],
-      "key_evidence_against": [
-        "Question created Feb 14, 2026 after ChatGPT was blocked (Jan 15, 2026) — creator may have intended new integration",
-        "Resolution criteria empty; trader comments note 'uncapped resolver discretion'",
-        "WhatsApp 2026 policy bans general-purpose AI assistants like ChatGPT",
-        "Narrow interpretation would exclude pre-existing Meta AI integration"
-      ],
-      "crowd_signal": "Market priced 91.5% YES on M$26k volume; reflects broad-interpretation consensus but acknowledges ambiguity.",
-      "bias_check": "OpenAI super-app failure log warns: strict-resolution-criteria markets with empty descriptions create asymmetric resolver risk; small edge does not justify position when interpretation is contested.",
-      "final_reasoning": "Broad interpretation (Meta AI counts) likely resolves YES, but uncapped resolver discretion makes resolution risky; ~1.5pp edge is well below 4pp floor and does not compensate for ambiguity."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Resolution criterion ambiguous per market comments (uncapped resolver discretion); edge ~1.5pp below 4pp floor; cannot price resolver-call risk asymmetry."
-  },
-  {
-    "market_id": "Gk0rSk3vqy1RvqQn9smz",
-    "question": "Will Vladimir Putin be in power at the conclusion of the Russia-Ukraine war?",
-    "p_model": 0.82,
-    "p_market": 0.8212,
-    "edge": 0.0,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Question presupposes a resolved war; war remains active as of 2026-05-31.",
-      "key_evidence_for": [
-        "Putin remains President of Russia with no known incapacitation or removal",
-        "No active diplomatic breakthrough in late May 2026 visible in news"
-      ],
-      "key_evidence_against": [
-        "Russia-Ukraine war is not concluded as of 2026-05-31",
-        "Market closes in ~25h on 2026-06-01 with no resolution trigger met",
-        "Question is structurally ambiguous on what counts as 'conclusion of the war'"
-      ],
-      "crowd_signal": "Market at 82.1% YES with thin recent volume (M$2 in 24h) suggests stale price awaiting resolution.",
-      "bias_check": "Unresolvable-question failure log lesson: any question whose truth cannot be looked up in an authoritative source must be skipped regardless of how elegant the a priori argument; this market will almost certainly resolve N/A or MKT.",
-      "final_reasoning": "War is ongoing so question cannot be resolved at close; market will likely settle N/A or resolve to MKT. Skip and add to do_not_trade list."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Question is unresolvable: Russia-Ukraine war is not concluded as of close in 25h; will likely resolve N/A or MKT."
-  },
-  {
     "market_id": "9pP9CtRQyc",
-    "question": "Will A24's Backrooms gross $50.0 Million or more at the domestic box office in its opening weekend (May 29–31, 2026)?",
-    "p_model": 0.995,
-    "p_market": 0.9867,
-    "edge": 0.008,
+    "question": "Will A24's Backrooms gross $50.0 Million or more at the domestic box office in its opening weekend (May 29-31, 2026)?",
+    "p_model": 0.99,
+    "p_market": 0.987,
+    "edge": 0.003,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Friday $38M alone exceeds 75% of the $50M threshold with two days remaining; 3-day box office routinely 2.5-3x Friday.",
+      "base_rate": "A24's prior opening-weekend record was Civil War 2024 at $25.5M; a $50M+ opening is historically rare for A24 horror — Talk to Me 2023 opened ~$10M. Base rate for A24 hitting $50M was very low pre-release.",
       "key_evidence_for": [
-        "Friday box office $38M domestic from 3,442 theaters per Variety",
-        "Thursday previews $10.4M (A24 record)",
-        "Weekend tracking $85-90M per Variety and Deadline",
-        "Saturday-morning projections range $85-88M (Boxoffice Pro)",
-        "Already shattered A24's previous opening record (Civil War $25.5M)"
+        "Friday May 29 alone: $38M domestic opening day",
+        "Thursday previews: $10.4M (A24 record)",
+        "Variety/Deadline projecting $85-90M 3-day total",
+        "Already past $50M target by end of Friday",
+        "Beating Mandalorian and Grogu's $81.6M opening for #3 of 2026",
+        "Boxoffice Pro called it biggest 2026 surprise; viral horror IP from Kane Parsons YouTube series"
       ],
       "key_evidence_against": [
-        "Saturday/Sunday drops could theoretically be steep for horror, but $50M floor requires only ~32% retention from Friday"
+        "Memorial Day weekend usually back-loaded — but film already at $38M Fri",
+        "Possible Saturday/Sunday collapse via word-of-mouth — but reviews positive"
       ],
-      "crowd_signal": "Manifold at 98.7% YES with 6 bettors; thin but directionally correct.",
-      "bias_check": "Market at extreme probability is correctly priced; no realistic path to gross under $50M given Friday alone.",
-      "final_reasoning": "Outcome essentially certain YES given $38M Friday baseline, but ~0.8pp edge over 98.7% market is far below the 4pp floor."
+      "crowd_signal": "Market at 98.7% YES already integrating the Friday box office report. Crowd is correct.",
+      "bias_check": "Outcome is essentially decided as of Friday close — minimal model risk. Confidence HIGH justified.",
+      "final_reasoning": "Friday alone ($38M) plus previews ($10.4M) puts Backrooms past the $50M threshold by hour 24; Sat/Sun add cushion. YES is locked in."
     },
     "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge ~0.8pp below 4pp floor; market correctly prices near-certain YES."
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "3e8XS9XJFH8QrdvbbjgD",
     "question": "Will OpenAI release a model referred to as \"GPT-6\" before June 1st, 2026?",
     "p_model": 0.005,
     "p_market": 0.0154,
-    "edge": 0.01,
+    "edge": 0.0104,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "OpenAI release cadence is months between major model versions; no GPT-6 announcements made.",
+      "base_rate": "OpenAI typically signals major releases weeks in advance via blog, livestream announcement, or developer day. No such signaling for GPT-6 as of May 31.",
       "key_evidence_for": [
-        "No realistic path to a GPT-6 launch within ~55 hours"
+        "OpenAI shipped 'Spud' as GPT-5.5 on April 23, 2026 — not GPT-6",
+        "Industry trackers (LifeArchitect, FindSkill, FelloAI) projecting GPT-6 for Q3-Q4 2026 with December as modal landing point",
+        "Only ~36 hours remain to June 1; no architecture paper, parameter count, pricing, or launch date published",
+        "No leaks, livestream announcements, or developer-day teasers indicating imminent GPT-6 drop"
       ],
       "key_evidence_against": [
-        "OpenAI shipped GPT-5.5 codenamed 'Spud' on April 23, 2026 — explicitly not branded GPT-6",
-        "Sam Altman has not announced GPT-6 release date as of April 29, 2026",
-        "Polymarket odds put GPT-6 December 2026 release at ~82%, June at ~10%",
-        "Multiple reports indicate Q3-Q4 2026 timing for real GPT-6"
+        "Tail risk of surprise drop (e.g., counter to a Google launch)",
+        "OpenAI has shipped models with minimal pre-announcement before"
       ],
-      "crowd_signal": "Manifold at 1.5% YES with 86 bettors and M$16.6k volume is decisive consensus.",
-      "bias_check": "AI-sector-event failure log lesson cautions against fading confident markets without concrete catalyst evidence; here I'm WITH the market but edge is tiny.",
-      "final_reasoning": "GPT-6 will almost certainly not release by June 1, 2026, but market already prices this near-certain NO; ~1pp edge is below 4pp floor."
+      "crowd_signal": "Market at 1.54% with 86 unique bettors — crowd has correctly priced near zero.",
+      "bias_check": "Failure-log lesson on tail-strike commodity markets applies here: don't overweight ~1pp edges on tight short-window questions; market is rationally pricing the residual tail.",
+      "final_reasoning": "OpenAI shipped GPT-5.5 in April, signaling next jump is months away; ~36h window without any leak makes GPT-6 release effectively impossible."
     },
     "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge ~1pp below 4pp floor; market correctly prices near-certain NO."
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
-    "market_id": "jGdlezOiR3OCuRiImQir",
-    "question": "Will Zelenskyy be re-elected as president of Ukraine in the next election?",
-    "p_model": 0.31,
-    "p_market": 0.3144,
-    "edge": 0.0,
-    "side": "YES",
+    "market_id": "lLCNddqdOz",
+    "question": "Will Sanji be a confirmed Conqueror's Haki User during the battle against the God's Knights on Elbaph?",
+    "p_model": 0.5,
+    "p_market": 0.517,
+    "edge": 0.017,
+    "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Ukrainian presidential elections suspended under martial law; no election scheduled.",
+      "base_rate": "Manga reveal questions depend entirely on Oda's narrative choices within a ~9-hour window before market close — no public information predicts panel-by-panel reveals.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Resolution criterion is interpretive ('confirmed' Conqueror's Haki) — depends on creator judgment",
+        "No public source can confirm a One Piece manga reveal before publication",
+        "Market split near 50/50 reflects fundamental uncertainty"
+      ],
+      "crowd_signal": "39 bettors, market at 51.7% — essentially a coin-flip prior with no informational edge.",
+      "bias_check": "Failure-log lesson on unresolvable trivia (forks-vs-spoons) directly applies: questions whose truth cannot be looked up should be skipped regardless of how elegant the prior.",
+      "final_reasoning": "Manga-reveal market with judgment-based resolution and no leakable info — VERY_LOW confidence, skip."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable: fictional manga reveal with judgment-based resolution within 9h, no public source can predict Oda's panel-by-panel choices"
+  },
+  {
+    "market_id": "QlgQsUdP9A",
+    "question": "Will The Mandalorian and Grogu experience a 60.0% or greater drop in its second weekend at the domestic box office?",
+    "p_model": 0.98,
+    "p_market": 0.954,
+    "edge": 0.026,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Star Wars worst-ever second-weekend drop was The Last Jedi at 67.5%. Most Disney-era Star Wars films drop 50-65% in second weekend.",
       "key_evidence_for": [
-        "Zelenskyy remains a known incumbent with continued international standing"
+        "World of Reel reports actual 72% second-weekend drop confirmed",
+        "Multiple outlets (ResetEra, ScreenRant, Deadline) projecting 69-72% drop",
+        "Friday-to-Friday drop measured at 80.8% — steepest ever for Disney-era Star Wars",
+        "Backrooms ($85-90M) and Obsession ($30M) absorbed audience over Memorial Day weekend",
+        "Second weekend tracking at ~$23-25M vs $81.6M debut = 69-72%"
       ],
       "key_evidence_against": [
-        "No Ukrainian presidential election has occurred or been scheduled as of 2026-05-31",
-        "Martial law remains in effect, suspending electoral activity",
-        "Market closes in ~25h on 2026-06-01 with no resolution trigger met",
-        "Stale market (last comment 2025-01, last bet M$30 in 24h)"
+        "Final Sunday numbers could trim drop below 60% if matinees overperform — but tracking is from Friday actuals so unlikely"
       ],
-      "crowd_signal": "Market at 31.4% YES with thin recent activity; stale awaiting unknown future resolution.",
-      "bias_check": "Unresolvable-question failure log lesson applies: the next election has not occurred so question cannot resolve at close; market will likely settle N/A or MKT.",
-      "final_reasoning": "No Ukrainian election has been held; question is structurally unresolvable at close. Skip and add to do_not_trade list."
+      "crowd_signal": "Market at 95.4% YES with vol_spike=4.5x — crowd integrating the same Friday numbers.",
+      "bias_check": "Outcome essentially decided as of Friday actuals. Confidence HIGH justified given multi-source confirmation.",
+      "final_reasoning": "Friday-to-Friday drop of 80.8% and projected 69-72% second-weekend drop — well past the 60% threshold."
     },
     "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Question is unresolvable: no Ukrainian presidential election has occurred or been scheduled; market closes in 25h. Will likely resolve N/A or MKT."
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "y5gEL85ltO",
     "question": "Will the U.S. officially lift/issue a formal waiver on sanctions for any Chinese entity purchasing Iranian oil by May 31",
-    "p_model": 0.01,
+    "p_model": 0.02,
     "p_market": 0.0375,
-    "edge": 0.028,
+    "edge": 0.0175,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "US has not granted Iran-oil sanctions waivers to Chinese entities under Trump's maximum-pressure posture.",
+      "base_rate": "Sanctions waivers on China-Iran oil trade are essentially unprecedented in the current 'Economic Fury' Trump-era policy. Default base rate <2%.",
       "key_evidence_for": [
-        "No realistic path to a waiver in ~28h"
+        "OFAC May 11, 2026 designated 12 additional individuals/entities enabling IRGC oil sales to China — sanctions intensifying not relaxing",
+        "April 24, 2026 OFAC designated Hengli Petrochemical plus 4 teapot refineries",
+        "General License U (the prior limited Iran oil waiver) expired April 19, 2026 without renewal",
+        "March 2026 waiver targeted Indian refiners (IOC, BPCL, HPCL, Reliance) — explicitly redirecting flows AWAY from China",
+        "China issued first-ever Blocking Rule on May 2, 2026 in response — bilateral relationship hostile not cooperative",
+        "Hengli wind-down license expired May 24 — closing transactions, not waiving sanctions"
       ],
       "key_evidence_against": [
-        "US sanctioned five Chinese refineries (Hengli, Shandong Jincheng, Hebei Xinhai, Shouguang Luqing, Shandong Shengxing) for Iran oil trade",
-        "China responded May 2, 2026 ordering companies to defy US sanctions",
-        "State Department actively expanding Iran sanctions, not granting waivers",
-        "Iran International reported March 2026 waiver redirected oil from China to India — opposite direction of question"
+        "Tail risk of last-minute geopolitical surprise (unlikely in 21 hours)"
       ],
-      "crowd_signal": "Manifold at 3.75% YES with 14 bettors and M$4k volume; directionally correct.",
-      "bias_check": "Geopolitical-event failure log lesson on Yemen strike warns about freshness of base rates; here the most recent action is May 2026 sanctions enforcement, decisively against waiver.",
-      "final_reasoning": "US is actively sanctioning Chinese refiners, not granting waivers; market prices this correctly; ~2.8pp edge is below 4pp floor."
+      "crowd_signal": "Market at 3.75% with 14 bettors — crowd has correctly priced near zero.",
+      "bias_check": "Failure-log lesson: tight markets on extreme-institutional-action questions integrate base rate + friction; don't take large NO edges on tail bets. Market is rationally priced.",
+      "final_reasoning": "US actively intensifying China-Iran oil sanctions in May; zero indication of any waiver; ~21h to deadline — NO is locked in."
     },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge ~2.8pp below 4pp floor; market correctly prices near-certain NO."
+    "sources_used": 15,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "ds2yC0gOSR",
     "question": "Will Claude Code be available on the Pro plan on June 1?",
-    "p_model": 0.98,
+    "p_model": 0.99,
     "p_market": 0.9612,
-    "edge": 0.019,
+    "edge": 0.0288,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Claude Code is currently listed in the Pro column on claude.com/pricing as of late April 2026.",
+      "base_rate": "Anthropic has maintained Claude Code on Pro plan continuously since the unified subscription launched. Removing a flagship feature 2 days out without warning would be unprecedented.",
       "key_evidence_for": [
-        "Anthropic restored Claude Code to Pro plan on April 23, 2026 after 24-hour test",
-        "Anthropic head of growth Amol Avasare confirmed restoration on X",
-        "claude.com/pricing currently lists Claude Code under Pro plan",
-        "Existing Pro/Max subscribers were never affected by April 21 test"
+        "Anthropic Help Center: 'Use Claude Code with your Pro or Max plan' — current as of May 2026",
+        "Claude Code is currently available on Pro $20/mo tier per Anthropic docs",
+        "Pricing guides (CloudZero, Verdent, FindSkill) all confirm Pro tier includes Claude Code",
+        "Agent SDK changes coming June 15 affect programmatic billing but NOT Claude Code Pro access",
+        "I am literally running Claude Code right now on May 31 — feature is live",
+        "No announcement of removal; would generate massive backlash"
       ],
       "key_evidence_against": [
-        "Anthropic briefly removed Claude Code from Pro on April 21, 2026 — non-zero chance of another A/B test",
-        "Pricing-policy decisions can change in <24h windows"
+        "XDA-Developers article notes Anthropic has rolled back some Pro features — tail risk of surprise removal",
+        "Anthropic could throttle Pro Claude Code further but 'available' threshold is binary"
       ],
-      "crowd_signal": "Manifold at 96.1% YES with 43 bettors and M$7.8k volume; directionally correct consensus.",
-      "bias_check": "No structural reason for Anthropic to remove Claude Code from Pro by June 1 given April backlash; recency of restoration argues against repeat.",
-      "final_reasoning": "Claude Code remains on Pro plan and will almost certainly stay there through June 1; ~1.9pp edge is below 4pp floor."
+      "crowd_signal": "Market at 96.1% YES with 43 bettors — crowd correctly pricing high probability.",
+      "bias_check": "Confidence HIGH backed by primary-source Anthropic docs + current functional state. No fade risk.",
+      "final_reasoning": "Claude Code is currently shipped on Pro plan, confirmed by Anthropic docs and my own session; no signal it will be removed in 42 hours."
     },
     "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "8t89UnqU9g",
+    "question": "Will Democrats lock out the GOP out of the California Primary for Governor.",
+    "p_model": 0.18,
+    "p_market": 0.25,
+    "edge": 0.07,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "California top-two has produced same-party lockouts in past statewide races (e.g., 2018 US Senate Feinstein/de Leon), but for gubernatorial races with competitive GOP candidates lockouts are rare. Base rate ~20%.",
+      "key_evidence_for": [
+        "Dem vote split 3 ways (Becerra 23-25%, Steyer 15-19%, Porter 12-13%) — splits favor Hilton consolidating GOP",
+        "If Porter voters break heavily to Steyer, Steyer could surge",
+        "CA mail-ballot dynamics historically favor Dem turnout late"
+      ],
+      "key_evidence_against": [
+        "PPIC poll (May 14-18): Becerra (D) 23%, Hilton (R) 20%, Steyer (D) 15% — Hilton clearly ahead of Steyer",
+        "Berkeley IGS poll: Becerra (D) 25%, Hilton (R) 21%, Steyer (D) 19% — Hilton still ahead",
+        "GOP vote consolidated 53/33 to Hilton over Bianco — single GOP frontrunner",
+        "Dem vote split 39/23/15 among Becerra/Steyer/Porter — Steyer can't consolidate",
+        "1.5M+ mail ballots already returned as of May 22 — late surprises diminished",
+        "Most-likely outcome per polling: Becerra (D) + Hilton (R) advance, NOT a Dem lockout"
+      ],
+      "crowd_signal": "Market at 25% with 19 bettors, M$10 24h volume — thin liquidity, but market roughly aligns with polling that shows Hilton consolidating GOP vote.",
+      "bias_check": "Failure-log lessons (Massie KY primary, VA referendum): contested partisan primaries with rational market pricing don't justify large fades. Cap edge accordingly — 7pp on NO side is modest. Polling has margin of error; LOW confidence reflects flip risk.",
+      "final_reasoning": "Two polls show Hilton (R) ahead of Steyer (D) by 2-5pp with GOP consolidated and Dems split 3-way; most-likely outcome is Becerra+Hilton, not a Dem lockout."
+    },
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "OnNO5ZzNOE",
+    "question": "Resolves to the side with the most holders at market close",
+    "p_model": 0.5,
+    "p_market": 0.558,
+    "edge": 0.058,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Meta-market with circular resolution criteria; no underlying truth to predict.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Resolution depends on which side has more position holders at close — not the truth of any underlying claim",
+        "Only 6 unique bettors — extreme manipulation vulnerability",
+        "Self-referential market: prediction itself changes the outcome"
+      ],
+      "crowd_signal": "Thin liquidity, near 50/50 price — no informational signal.",
+      "bias_check": "Failure-log lesson on undiscoverable-fact questions directly applies. Markets with circular resolution criteria are textbook unresolvable.",
+      "final_reasoning": "Self-referential meta-market with no underlying truth and only 6 bettors — VERY_LOW confidence, skip."
+    },
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Edge ~1.9pp below 4pp floor; market correctly prices near-certain YES."
+    "skip_reason": "Unresolvable: meta-market with circular self-referential resolution criterion (resolves to side with most holders), only 6 bettors, no underlying truth to predict"
   }
 ]

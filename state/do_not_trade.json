@@ -159,5 +159,19 @@
     "until": "2026-06-01T00:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-31T00:09:58.118785+00:00"
+  },
+  "lLCNddqdOz": {
+    "reason": "Unresolvable: fictional manga reveal with judgment-based resolution within 9h, no public source can predict Oda's panel-by-panel choices",
+    "skip_type": "structural",
+    "until": "2026-05-31T15:38:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T06:07:25.176438+00:00"
+  },
+  "OnNO5ZzNOE": {
+    "reason": "Unresolvable: meta-market with circular self-referential resolution criterion (resolves to side with most holders), only 6 bettors, no underlying truth to predict",
+    "skip_type": "structural",
+    "until": "2026-06-05T16:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-05-31T06:07:26.692506+00:00"
   }
 }
