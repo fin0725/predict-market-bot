@@ -1,46 +1,4 @@
 {
-  "ghI9lZO0CP": {
-    "reason": "Resolution criterion ('permanent peace deal') is ambiguous vs the ceasefire MOU actually being negotiated; news-sensitive 9-day window. Unresolvable edge.",
-    "skip_type": "structural",
-    "until": "2026-05-31T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-22T00:18:11.000671+00:00"
-  },
-  "dlydgnEP59": {
-    "reason": "Cannot verify the daily national-average series for May 1-21 (event may have already triggered). Gas-strike category flagged in failure log. Unresolvable from available data.",
-    "skip_type": "structural",
-    "until": "2026-05-31T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-22T00:18:17.094278+00:00"
-  },
-  "Lzh2g9PINy": {
-    "reason": "Resolution criterion ambiguous: a Trump-Xi tariff truce already exists yet the market prices only 10.9%, signalling a strict definition I cannot pin down. OpenAI-superapp lesson: do not read news as confirmation.",
-    "skip_type": "structural",
-    "until": "2026-05-31T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-22T00:18:17.474322+00:00"
-  },
-  "EgPqNEQq89": {
-    "reason": "Geopolitical event market with ambiguous wording and a fragile, fast-moving situation; ~6pp edge is below the threshold the failure log requires for confident geopolitical fades.",
-    "skip_type": "structural",
-    "until": "2026-05-31T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-22T12:13:34.915514+00:00"
-  },
-  "OoV1VLIGNMqu9mywrvii": {
-    "reason": "Unresolvable/ambiguous: resolves only at the undefined end of the war with contested death-toll sourcing; cannot be scored on this horizon.",
-    "skip_type": "structural",
-    "until": "2026-06-01T05:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-22T12:13:35.320249+00:00"
-  },
-  "on6DF1JpPTw9enrPfHwm": {
-    "reason": "Question resolution depends on 'end of war' which has not occurred and is not expected before market close 2026-06-01. Structurally unresolvable/ambiguous resolves N/A or MKT \u2014 skip per failure_log lesson 2026-04-24.",
-    "skip_type": "structural",
-    "until": "2026-06-01T00:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-23T12:11:25.934621+00:00"
-  },
   "Kz9ITBnFwToAe6j5mfRM": {
     "reason": "Subjective/unresolvable question with no authoritative ground truth ('many advocates', 'agree' undefined). Skip per failure_log lesson 2026-04-24 (forks vs spoons).",
     "skip_type": "structural",
@@ -55,33 +13,12 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-23T18:08:30.616641+00:00"
   },
-  "PHBrieoPxIS6nmTIbiiL": {
-    "reason": "Structurally unresolvable in the close window \u2014 war is not ending by June 1, 2026 and the question requires 'conclusion of the war' to evaluate.",
-    "skip_type": "structural",
-    "until": "2026-06-01T00:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-24T18:12:34.414612+00:00"
-  },
-  "S18wAeUdYs": {
-    "reason": "UNRESOLVABLE \u2014 subjective/meta-joke market with no external resolution criterion. Failure log 2026-04-24 + 2026-05-21 forbid trading these regardless of apparent edge. Adding to do_not_trade.",
-    "skip_type": "structural",
-    "until": "2026-05-31T19:43:23.471000+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-25T00:17:52.765530+00:00"
-  },
   "S8g9zQdL9g": {
     "reason": "Crypto strike with ambiguous resolution criterion and <1pp edge \u2014 fails both the commodity-strike lesson and the unresolvable-question lesson.",
     "skip_type": "structural",
     "until": "2026-06-01T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-26T06:09:04.869182+00:00"
-  },
-  "c0LcldPQlL": {
-    "reason": "Short-window crypto strike + ambiguous resolution criterion (the $67K/$69K/$84K/$85K price ladder shows non-monotone YES probabilities, suggesting pinpoint-close resolution that the bot cannot reliably model). Default to VERY_LOW + skip per 2026-05-01 lesson.",
-    "skip_type": "structural",
-    "until": "2026-05-31T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-29T18:09:16.707601+00:00"
   },
   "zASdLnIEzR": {
     "reason": "Short-window crypto strike + ambiguous resolution criterion across the Predyx price ladder. Default to VERY_LOW + skip per 2026-05-01 lesson.",
@@ -104,20 +41,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-29T18:09:17.780496+00:00"
   },
-  "UNsOOIL0LE": {
-    "reason": "Contested partisan election, <3pp edge per failure log threshold; resolution timing ambiguous (first round vs June 21 runoff).",
-    "skip_type": "structural",
-    "until": "2026-05-31T18:15:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-30T00:07:05.388050+00:00"
-  },
-  "R885yIqcqn": {
-    "reason": "Unresolvable from public sources (private firm hiring decision); per failure log skip unresolvable questions with VERY_LOW.",
-    "skip_type": "structural",
-    "until": "2026-05-31T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-30T00:07:05.697571+00:00"
-  },
   "i7MP3oGFn6nUnrHe9aG5": {
     "reason": "Resolution criterion ambiguous \u2014 userland exploit already exists but no CFW; creator's interpretation unknown. Per 2026-04-24 forks-spoons lesson, default VERY_LOW + skip on ambiguous-resolution markets.",
     "skip_type": "structural",
@@ -125,54 +48,12 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-30T06:09:46.264446+00:00"
   },
-  "lR8AP6cUps": {
-    "reason": "Self-referential / unresolvable market per failure_log 2026-04-24 \u2014 default to VERY_LOW + skip regardless of edge.",
-    "skip_type": "structural",
-    "until": "2026-06-01T03:55:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-30T18:06:45.466606+00:00"
-  },
-  "5PdRtRcA59": {
-    "reason": "Resolution criterion ambiguous per market comments (uncapped resolver discretion); edge ~1.5pp below 4pp floor; cannot price resolver-call risk asymmetry.",
-    "skip_type": "structural",
-    "until": "2026-05-31T19:49:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-31T00:09:57.414921+00:00"
-  },
-  "Gk0rSk3vqy1RvqQn9smz": {
-    "reason": "Question is unresolvable: Russia-Ukraine war is not concluded as of close in 25h; will likely resolve N/A or MKT.",
-    "skip_type": "structural",
-    "until": "2026-06-01T00:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-31T00:09:57.615264+00:00"
-  },
-  "jGdlezOiR3OCuRiImQir": {
-    "reason": "Question is unresolvable: no Ukrainian presidential election has occurred or been scheduled; market closes in 25h. Will likely resolve N/A or MKT.",
-    "skip_type": "structural",
-    "until": "2026-06-01T00:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-31T00:09:58.118785+00:00"
-  },
   "OnNO5ZzNOE": {
     "reason": "Unresolvable: meta-market with circular self-referential resolution criterion (resolves to side with most holders), only 6 bettors, no underlying truth to predict",
     "skip_type": "structural",
     "until": "2026-06-05T16:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-31T06:07:26.692506+00:00"
-  },
-  "uQUS0ZAnSy": {
-    "reason": "Creator-judgment / subjective resolution criterion with adversarial pose-a-problem standard; VERY_LOW confidence per failure-log rule on unresolvable opinion-style questions.",
-    "skip_type": "structural",
-    "until": "2026-05-31T22:20:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-31T12:07:48.812711+00:00"
-  },
-  "PdTdGbYMCaUFvHZydFNM": {
-    "reason": "Question premise broken \u2014 war has not ended at market close; resolution is ambiguous (N/A risk or creator-judgment interpretation). Structural skip per failure log lesson on ambiguous-resolution markets.",
-    "skip_type": "structural",
-    "until": "2026-06-01T00:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-31T18:11:00.674935+00:00"
   },
   "wcjqRgGKIGUnYfhTMIpQ": {
     "reason": "Sources < 8 (not researched) AND resolution criterion 'popular' is subjective/ambiguous with no canonical authoritative source \u2014 structural skip per failure log lesson on unresolvable questions.",
