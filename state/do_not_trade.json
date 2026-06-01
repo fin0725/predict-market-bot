@@ -13,34 +13,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-23T18:08:30.616641+00:00"
   },
-  "S8g9zQdL9g": {
-    "reason": "Crypto strike with ambiguous resolution criterion and <1pp edge \u2014 fails both the commodity-strike lesson and the unresolvable-question lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-01T06:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-26T06:09:04.869182+00:00"
-  },
-  "zASdLnIEzR": {
-    "reason": "Short-window crypto strike + ambiguous resolution criterion across the Predyx price ladder. Default to VERY_LOW + skip per 2026-05-01 lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-01T06:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-29T18:09:17.252031+00:00"
-  },
-  "IZc29NLhzS": {
-    "reason": "Resolution criterion ambiguous \u2014 Predyx price ladder shows non-monotone probabilities that contradict any 'touch above X' or 'touch below X' interpretation. Skip per 2026-04-24 forks-vs-spoons unresolvable-question rule.",
-    "skip_type": "structural",
-    "until": "2026-06-01T06:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-29T18:09:17.637387+00:00"
-  },
-  "ysuy5Pdnuu": {
-    "reason": "Resolution criterion ambiguous \u2014 same Predyx ladder inversion as $69K market. Skip per 2026-04-24 forks-vs-spoons unresolvable-question rule.",
-    "skip_type": "structural",
-    "until": "2026-06-01T06:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-29T18:09:17.780496+00:00"
-  },
   "i7MP3oGFn6nUnrHe9aG5": {
     "reason": "Resolution criterion ambiguous \u2014 userland exploit already exists but no CFW; creator's interpretation unknown. Per 2026-04-24 forks-spoons lesson, default VERY_LOW + skip on ambiguous-resolution markets.",
     "skip_type": "structural",
@@ -54,12 +26,5 @@
     "until": "2026-06-05T16:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-05-31T06:07:26.692506+00:00"
-  },
-  "wcjqRgGKIGUnYfhTMIpQ": {
-    "reason": "Sources < 8 (not researched) AND resolution criterion 'popular' is subjective/ambiguous with no canonical authoritative source \u2014 structural skip per failure log lesson on unresolvable questions.",
-    "skip_type": "structural",
-    "until": "2026-06-01T06:29:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-31T18:11:01.518719+00:00"
   }
 }
