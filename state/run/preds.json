@@ -2,224 +2,211 @@
   {
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.97,
-    "p_market": 0.955,
-    "edge": 0.015,
+    "p_model": 0.96,
+    "p_market": 0.956,
+    "edge": 0.004,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Iran qualified (4th consecutive WC, 7th overall). Once teams are drawn into groups and visa logistics begin, last-minute non-participation is rare.",
+      "base_rate": "Once a national team qualifies for the World Cup and announces a squad, withdrawal is extraordinarily rare (≤2% historically, even under sanctions).",
       "key_evidence_for": [
-        "FIFA Chief Infantino publicly confirmed in May 2026 that Iran will participate",
-        "Iran officially drawn into Group G with New Zealand, Belgium, Egypt; opener vs NZ June 15 in Los Angeles",
-        "Iran's own football federation publicly said it will participate, conditional on logistics being addressed",
-        "Time, ESPN, NBC, Al Jazeera, FoxNews/OutKick, beIN all report participation confirmed"
+        "FIFA president Infantino confirmed in April 2026: 'The Iranian team is coming, for sure.'",
+        "Iran officially announced 26-player squad for 2026 World Cup.",
+        "Iranian FA president said team 'definitely' will participate, raised travel concerns separately.",
+        "Trump publicly said 'Let them play' after meeting with FIFA's Infantino.",
+        "Visa applications underway in Ankara since May 21, 2026; officials' visas already approved for draw ceremony.",
+        "Iran scheduled to play June 15 vs New Zealand (Inglewood) — only 5 days after market closes."
       ],
       "key_evidence_against": [
-        "Iran issued 10 conditions on visas/security/flag treatment to US-Mexico-Canada hosts; substantial violation could trigger withdrawal",
-        "Ongoing US-Iran geopolitical tension creates tail risk of an incident between now and June 15",
-        "Market close date is June 10, before Iran's first match — resolution interpretation could vary"
+        "Trump travel ban applies to Iranian fans (but players exempted).",
+        "2026 Iran-US crisis (Feb 2026 missile exchanges) raised geopolitical risk.",
+        "Player visas not yet fully confirmed at time of writing."
       ],
-      "crowd_signal": "Market priced 95.5% — already integrates the FIFA confirmation",
-      "bias_check": "Confirmation bias risk; tail probability of geopolitical disruption is non-zero but very small",
-      "final_reasoning": "Direction is correct (YES) but the 1.5pp edge is well below the 4pp execute floor — not actionable."
+      "crowd_signal": "Market priced at 95.6% on a 8-day-to-close question. Liquid (M$100k volume, 242 bettors). Crowd appropriately pricing tail risk.",
+      "bias_check": "Risk of overconfidence: visa issue could in theory hit by June 10 close. But weight of evidence (FIFA + Trump + squad + visa progress) far outweighs this.",
+      "final_reasoning": "Iran squad announced, FIFA + Trump publicly committed, visas progressing — market at 95.6% is fair; edge below floor."
     },
-    "sources_used": 8,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge 1.5pp on YES below 4pp execute floor; market already prices the confirmed outcome."
-  },
-  {
-    "market_id": "l2UcqtzuPZ",
-    "question": "Will Gemma 4 124B be released?",
-    "p_model": 0.02,
-    "p_market": 0.031,
-    "edge": 0.011,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Google released Gemma 4 in April 2026 with sizes E2B, E4B, 26B MoE, 31B Dense — no 124B variant announced. Market closes in ~1 day.",
-      "key_evidence_for": [
-        "Google blog, InfoQ, Android Developers Blog, ai.google.dev all confirm only four Gemma 4 sizes; no 124B mentioned",
-        "Google Cloud and AICore preview docs list the released sizes; no signaling of an additional 124B variant",
-        "No leaks, model cards, or HF repos referencing a Gemma 4 124B"
-      ],
-      "key_evidence_against": [
-        "Google could in theory drop a surprise model within 24 hours",
-        "Closed-source training runs sometimes finalize without prior signaling"
-      ],
-      "crowd_signal": "Market at 3.1% — already prices a no-show; tiny YES residual likely reflects surprise-launch optionality",
-      "bias_check": "Absence of leaks isn't proof of absence; but historic base rate for unannounced model drops in a 24h window is very low",
-      "final_reasoning": "Direction is right but only ~1pp edge on NO — well below the 4pp floor."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.1pp on NO below 4pp floor; market already prices the negative outcome."
+    "skip_reason": "Edge ≤1pp; market 95.6% appropriately prices residual visa/geopolitical tail risk."
   },
   {
     "market_id": "lEccCzg5Q9",
     "question": "NY Knicks vs SA Spurs, NBA final game 1 June 3rd",
-    "p_model": 0.36,
+    "p_model": 0.34,
     "p_market": 0.361,
-    "edge": 0.0,
+    "edge": -0.021,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Vegas has Spurs -4.5 at home in Game 1; FanDuel/ESPN moneyline implies Knicks ~33-36% to win outright. Manifold market matches Vegas almost exactly.",
+      "base_rate": "NBA home favorite of 5 points covers spread ~52% historically; moneyline win probability ~67-70% for the favorite.",
       "key_evidence_for": [
-        "Knicks have 9 days rest and a historic 11-game win streak entering the Finals",
-        "Brunson/Towns/Anunoby core comes in healthy"
+        "Spurs are 5-point home favorites per FanDuel; Vegas-implied Spurs ML ≈ 67-68%.",
+        "Spurs 62-20 regular season vs Knicks 53-29 — Spurs the better team.",
+        "Spurs 7-3 SU and ATS this postseason when -4.5+ favorites.",
+        "Game in Frost Bank Center (San Antonio home court advantage)."
       ],
       "key_evidence_against": [
-        "Spurs are home favorites at Frost Bank Center with Wembanyama (25/11.5/3.1)",
-        "Spurs' continuity under Popovich's system; Castle/Fox in form",
-        "Vegas line is sharp; Manifold market price matches devigged Vegas implied probability"
+        "Knicks healthy; single-game variance in NBA is enormous.",
+        "Spurs at rest-disadvantage scenario (Over hits 63% in those games hints at coin-flip outcome).",
+        "Manifold thin liquidity (4 bettors, M$386 vol) — pricing may be slightly off Vegas."
       ],
-      "crowd_signal": "Market at 36.1% essentially equals Vegas devigged probability",
-      "bias_check": "Sports-game variance is enormous; no novel info the market has not absorbed",
-      "final_reasoning": "Zero edge vs Vegas. Failure-log Lakers/Rockets lesson explicitly forbids individual sports trades with <8pp Vegas edge."
+      "crowd_signal": "Market at 36.1% YES (Knicks win) ~= Vegas-implied 32-34% for Knicks moneyline. ~3pp above Vegas, but thin liquidity makes this noise.",
+      "bias_check": "Sports-game lesson: thin-liquidity sports markets within 5pp of Vegas have edge below noise floor; require 8pp+ edge or specific fundamental.",
+      "final_reasoning": "Edge ≈ 2pp NO vs Vegas — below 4pp noise floor on a single-game sports market; skip per hard-won lesson."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Zero edge vs Vegas line; failure-log rule requires >=8pp edge OR a fundamental Vegas hasn't priced on individual sports games."
-  },
-  {
-    "market_id": "OhuZtq6n6R",
-    "question": "Will the Nintendo Switch 2 be softmodded before June 5, 2026?",
-    "p_model": 0.015,
-    "p_market": 0.022,
-    "edge": 0.007,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Switch 2 modding still in infancy; only David Buchanan's userland ROP from June 2025 (no root, no kernel exit, no CFW). HorizonOS reportedly remains exploit-free a year later. ~3 days to close.",
-      "key_evidence_for": [
-        "GBAtemp community threads report no public softmod progress past userland",
-        "isswitch2jailbroken.com tracker shows no jailbreak status",
-        "No modchip or payload injection confirmed",
-        "Nintendo significantly hardened security vs original Switch"
-      ],
-      "key_evidence_against": [
-        "Private exploits can exist before public disclosure",
-        "Sometimes scene drops happen unannounced around hardware anniversaries"
-      ],
-      "crowd_signal": "Market at 2.2% — already prices the negative outcome",
-      "bias_check": "Reading absence of news as evidence of absence is usually right here, but private-exploit tail is non-zero",
-      "final_reasoning": "Edge 0.7pp on NO is well below the 4pp floor."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Sub-floor edge (0.7pp); market already prices the negative outcome."
-  },
-  {
-    "market_id": "03BYT7XVcmldz4rHby72",
-    "question": "Will Windows 12 Home require an active subscription?",
-    "p_model": 0.02,
-    "p_market": 0.058,
-    "edge": 0.038,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Microsoft has NOT formally announced Windows 12 as of June 2026. March 2026 'subscription Win12' rumors were widely debunked as AI-amplified hallucinations. ~1.5 days to close.",
-      "key_evidence_for": [
-        "WindowsLatest, WindowsForum, TheWinCentral all report Microsoft has not announced subscription-based Win12",
-        "PCWorld, Microsoft Q&A also debunk the $99/month claim",
-        "No product even exists; YES condition cannot be met before close"
-      ],
-      "key_evidence_against": [
-        "Theoretical surprise announcement before June 4 — extremely unlikely given silence",
-        "Resolution criterion may be ambiguous if Win12 never ships before close — could resolve N/A or get extended"
-      ],
-      "crowd_signal": "Market at 5.8% reflects residual uncertainty plus possible N/A resolution risk",
-      "bias_check": "Treating absence of announcement as evidence of absence is usually right; resolution-ambiguity risk caps confidence",
-      "final_reasoning": "Edge 3.8pp on NO is just below the 4pp execute floor. Plus resolution ambiguity if Win12 never even ships makes outcome unclear."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge 3.8pp on NO sub-floor; resolution ambiguity if Win12 never announced makes outcome uncertain."
+    "skip_reason": "Single-game sports market with thin liquidity; <4pp edge vs Vegas line; per Lakers/Rockets and Atletico/Arsenal lessons require ≥8pp."
   },
   {
     "market_id": "RZ5ZAsSL5P",
     "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.1,
-    "p_market": 0.124,
-    "edge": 0.024,
-    "side": "NO",
+    "p_model": 0.09,
+    "p_market": 0.069,
+    "edge": 0.021,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "US has not directly kinetically attacked Cuba in the modern era. But May 2026 brought concrete activation signals not present in prior pressure campaigns.",
+      "base_rate": "Base rate for US conducting acknowledged military strike on a country within any specific 30-day window is ~1-3% absent active conflict; ~5-15% with visible buildup.",
       "key_evidence_for": [
-        "POLITICO May 27 reports Pentagon has 'positioned warships and weapons' ready to strike if Trump orders",
-        "USS Nimitz carrier strike group entered Caribbean May 20 (Gridley DDG + Patuxent oiler)",
-        "P-8A Poseidon and MQ-4C Triton surveillance flights ramped up near Cuban maritime corridors",
-        "May 2026 indictment of Raul Castro for 1996 Cessna shoot-down provides legal pretext",
-        "Trump and Rubio repeatedly raised 'military options' publicly"
+        "USS Nimitz carrier group + guided missile destroyers positioned in Caribbean per Pentagon.",
+        "DOJ unsealed indictment of Raul Castro for murder (1996 shootdowns) — classic casus belli setup.",
+        "Active fuel blockade against Cuba in place.",
+        "Trump + Rubio publicly threatening military action; Trump said he is 'likely to be the president to take action'.",
+        "Cuban Civil Defense circulated 'family guide on how to act during a hypothetical military aggression'."
       ],
       "key_evidence_against": [
-        "No Pentagon spokesperson confirmation of a named operation or executive order",
-        "Public framing remains Venezuela-model max-pressure/regime-change via sanctions",
-        "Ongoing diplomatic back-channels (CIA visits, Oman-style 'deal' rhetoric)",
-        "Carrier deployment can be coercive posture without kinetic activation"
+        "US officials explicitly told reporters 'no invasion is planned or imminent'.",
+        "Forces positioned for 'pressure campaign' not invasion; strategy 'economic and political' per Axios reporting.",
+        "Trump historical pattern: stated deadlines (border, China, NATO) slip or get walked back (per Powell-firing lesson).",
+        "No named operational target, no leaked strike orders, no force structure for invasion."
       ],
-      "crowd_signal": "12.4% with vol_spike=10.7x reflects elevated but not panic pricing — crowd is integrating both deployment signal and diplomatic ceiling",
-      "bias_check": "Yemen 2026-05 failure-log lesson cuts BOTH ways: don't aggressively go YES on military markets without ops evidence, AND don't aggressively fade YES when fresh ops evidence (force deployment) is present. Cuba has the deployment signal Yemen lacked.",
-      "final_reasoning": "Pentagon force-positioning is a concrete activation signal that justifies most of the market's 12.4% price. p_model 0.10 leaves only 2.4pp edge on NO — sub-floor."
+      "crowd_signal": "Market at 6.9% YES with vol_spike=11.8x and 80 bettors — crowd already integrating buildup AND friction.",
+      "bias_check": "Yemen lesson explicit: require 'sub-30-day kinetic evidence' before pricing >15% on 'will US strike X in 30 days'; we don't have actual strikes, only buildup.",
+      "final_reasoning": "Real buildup but no kinetic evidence yet; market integrating buildup + Trump-bluster pattern; edge ~2pp below noise floor."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Per Yemen/Powell lessons: military-action markets <15% without sub-30-day kinetic evidence cap edge at 5pp YES; ours is 2pp."
+  },
+  {
+    "market_id": "O2gppIzEgn",
+    "question": "Will the New York Knicks cover the +4.5 point spread in Game 1 of the NBA Finals?",
+    "p_model": 0.50,
+    "p_market": 0.478,
+    "edge": 0.022,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Vegas point spreads are devigged to ~50/50 cover by definition; closing line efficiency is high in NBA Finals (heaviest betting volume of the year).",
+      "key_evidence_for": [
+        "Vegas spread Spurs -4.5/-5; if -4.5 was the line that closed, YES (Knicks +4.5 cover) is exactly 50% by construction.",
+        "Sportsbooks split 4.5 vs 5 suggests true line is in between — slight Knicks-cover lean."
+      ],
+      "key_evidence_against": [
+        "Manifold pool is M$1000 with 7 bettors — pricing is noise vs. multi-million-dollar Vegas books.",
+        "If Vegas line moves to -5 by tipoff, NO becomes ~52-53%.",
+        "Single-game spread variance is enormous (any one possession swings cover)."
+      ],
+      "crowd_signal": "Manifold 47.8% YES on a market with effectively zero informed flow; not a meaningful signal.",
+      "bias_check": "Spread markets are coin-flip by design; an exploitable edge requires either a specific late-breaking lineup change or a Vegas line-move opportunity, neither of which I can verify.",
+      "final_reasoning": "Spread market is 50/50 by Vegas construction; 2pp Manifold deviation is noise on a 7-bettor pool — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Spread markets are coin-flip by Vegas construction; 2pp deviation is below 4pp floor on M$1k thin pool."
+  },
+  {
+    "market_id": "QphyzgpUny",
+    "question": "Will the California Governor runoff be Xavier Becerra vs Tom Steyer?",
+    "p_model": 0.40,
+    "p_market": 0.30,
+    "edge": 0.10,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "In CA's top-2 jungle primary, when one candidate has a 6+ point lead and two others tie within MOE, the top finisher advances ~90% of the time; the 2nd-place coin flip is ~50/50.",
+      "key_evidence_for": [
+        "Final Emerson poll (last pre-election): Becerra 28%, Steyer 22%, Hilton 21% — Steyer +1 over Hilton.",
+        "Berkeley IGS poll: Becerra 25%, Hilton 21%, Steyer 19% — Hilton +2.",
+        "PPIC poll: Becerra 23%, Hilton 20%, Steyer 15% — Hilton +5.",
+        "Berkeley poll director publicly said 'it's going to be Becerra, Hilton and Steyer, and two of them will advance'.",
+        "Becerra's lead is ~5-6pp over 2nd; locks in P(Becerra advances) ≈ 92%.",
+        "Manifold market is M$240 vol with only 6 bettors — likely uninformed pricing."
+      ],
+      "key_evidence_against": [
+        "Hilton supporters most committed (73% definitely voting per Emerson) → Hilton may overperform polls.",
+        "Trump endorsement of Hilton mobilizes GOP base in low-turnout primary.",
+        "Polling is within MOE; per Massie lesson, narrow polling leads are not exploitable signal.",
+        "Existing bot position 8t89UnqU9g (NO on 'Dems lock out GOP') already bets opposite direction — adding YES here partially unwinds it.",
+        "Thin Manifold liquidity (M$1k) → slippage risk."
+      ],
+      "crowd_signal": "Market at 30% on a 6-bettor pool; not meaningful crowd signal vs. ~40% implied by polling averages.",
+      "bias_check": "Hilton-overperformance risk acknowledged; cap p_model conservatively at 0.40 (not 0.45). Existing portfolio position is the bigger concern but it's already taken.",
+      "final_reasoning": "Polling implies ~0.92 × ~0.45 ≈ 0.41 joint; thin-liquidity Manifold at 0.30 underprices Becerra+Steyer combo; ~10pp YES edge."
     },
     "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Pentagon force positioning (USS Nimitz May 20) is the kind of concrete activation signal the Yemen lesson said justifies elevated YES pricing; edge on NO compresses to 2.4pp, sub-floor."
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
-    "market_id": "EZpqgdlqzO",
-    "question": "Will Steve Hilton, Tom Steyer and Xavier Becerra finish Top 3 in California Governor primary?",
-    "p_model": 0.6,
-    "p_market": 0.9,
-    "edge": 0.3,
+    "market_id": "hZznzZSuPq",
+    "question": "The Five Proud Boys Leaders get one dollar or more compensatory or punitive damages.",
+    "p_model": 0.20,
+    "p_market": 0.44,
+    "edge": 0.24,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "California open jungle primary with many strong candidates: Becerra, Steyer, Hilton, plus Kounalakis, Villaraigosa, Atkins, Porter. The question requires ALL THREE named candidates to finish in top 3 by vote count.",
+      "base_rate": "Active civil suit reaching damages judgment within 5 days when complaint was just dismissed for amendment is extremely rare (<5%).",
       "key_evidence_for": [
-        "Pre-election polling shows Becerra, Hilton, Steyer as the leading three contenders heading into primary day"
+        "Proud Boys ($100M suit vs DOJ over Jan 6 prosecutions) was dismissed by FL federal judge in April 2026 to be amended for technical issues.",
+        "DC Attorney General's civil suit against Proud Boys/Oath Keepers was dropped by DC OAG in 2025.",
+        "Tarrio's 'tens of millions' anti-weaponization-fund claim is administrative not litigation damages.",
+        "Market closes June 7 — only 5 days to court action."
       ],
       "key_evidence_against": [
-        "Several other major candidates are within polling margin of error",
-        "Market has only 5 unique bettors — pricing may not reflect informed consensus",
-        "Pool NO:1000/YES:1000 with stated p=0.9 looks like a creator-set prior, not market discovery",
-        "Live results not yet available; resolution within hours"
+        "There was a 2023 DC Superior Court default judgment ($36k compensatory + $1M punitive) against four Proud Boys — if market reads 'get damages' as 'have damages assessed' (passive) the answer is already YES from that prior judgment.",
+        "Resolution criterion ambiguous: 'get' could mean award FOR them or assessment AGAINST them; question phrasing is unclear.",
+        "Market created June 2025 likely referred to a specific case I cannot conclusively identify."
       ],
-      "crowd_signal": "90% market with only 5 bettors is suspicious — likely creator's prior, not informed trading",
-      "bias_check": "Failure log warns about taking large fades in thin political markets where the model has confident opinions vs. crowd; Massie KY-04 lesson is the prototype",
-      "final_reasoning": "Nominal 30pp edge on NO looks juicy but the market is essentially un-traded and California jungle-primary top-3 has genuine variance — declining the fade per VERY_LOW confidence guidance."
+      "crowd_signal": "Market at 44% on M$650 vol with 6 bettors — pricing is uninformed; not actionable.",
+      "bias_check": "Forks-vs-spoons lesson: questions whose resolution criterion cannot be looked up authoritatively should default to VERY_LOW + skip_trade regardless of how confident the analysis feels.",
+      "final_reasoning": "Resolution criterion fundamentally ambiguous (sue FOR vs sue AGAINST framing); skip per unresolvable lesson."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Thin (5-bettor) market with creator-set prior; primary outcome inherently uncertain; VERY_LOW confidence per failure-log lesson on thin political markets."
+    "skip_reason": "Resolution criterion ambiguous; per forks/spoons lesson default to VERY_LOW + skip on unresolvable questions."
   },
   {
-    "market_id": "zLzR6Q5pIy",
-    "question": "Will SF Prop B, June 2026, pass?",
-    "p_model": 0.55,
-    "p_market": 0.63,
-    "edge": 0.08,
-    "side": "NO",
+    "market_id": "N2QyptQPA2",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
+    "p_model": 0.75,
+    "p_market": 0.644,
+    "edge": 0.106,
+    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "SF Prop B = lifetime term limits for mayor and Board of Supervisors. Term-limit measures historically pass in CA cities, but Prop B faces unusual establishment opposition. No public polling available.",
+      "base_rate": "Short-window commodity strike outcomes are dominated by path-dependent geopolitical shocks; even strong consensus moves 20pp+ within 8-day windows.",
       "key_evidence_for": [
-        "Term-limit measures generally pass with broad voter support",
-        "BeyondChron preview said Prop B 'seemed headed for easy victory'"
+        "Polymarket implies ~85% for >$94 in June 2026 (interpolated from >$90 at 100% and >$100 at 65%).",
+        "EIA forecasts Brent around $106/b in May-June 2026 due to inventory drawdowns.",
+        "Strait of Hormuz tensions persist (Iran-US-Israel crisis ongoing).",
+        "Existing portfolio short Hormuz-normalcy NO position confirms supply-disruption thesis.",
+        "Forecasts project June 2026 WTI high of $94.61."
       ],
       "key_evidence_against": [
-        "SF Chronicle, SPUR, League of Women Voters, and former Gov Jerry Brown all came out against — significant elite opposition",
-        "Only 5 unique bettors on Manifold — market unreliable",
-        "No public polling data to anchor on"
+        "Path-dependent: OPEC+ surprise, Iran deal breakthrough, Atlantic storm pivots, or Hormuz normalization could swing $5+ in days.",
+        "Spot price ≠ futures; Manifold may resolve on a specific source (EIA spot, NYMEX cash) different from forecast aggregators.",
+        "Hard-won April 2026 gas-price lesson: short-window (<60d) commodity-strike markets default to VERY_LOW + skip."
       ],
-      "crowd_signal": "63% market with 5 bettors is essentially noise — likely reflects pre-opposition baseline",
-      "bias_check": "Without poll data and with elite endorsement environment muddled, this is guesswork; no clear info edge",
-      "final_reasoning": "Closes in 12 hours, no polling, thin market, ambiguous endorsement landscape — not enough edge to trade."
+      "crowd_signal": "Manifold 64.4% vs Polymarket-implied 85% is a 20pp gap, suggesting Manifold is underpricing — but explicit lesson is not to fade commodity strikes.",
+      "bias_check": "Gas $4.30 lesson is unambiguous: short-window commodity strikes need named calendar catalyst + concrete supply mechanic to deviate from skip-default; Hormuz tension is too generic.",
+      "final_reasoning": "Polymarket-Manifold gap looks tradeable but explicit gas-strike lesson forbids commodity-strike fades without named catalyst; skip."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Thin (5-bettor) market, no public polling, ambiguous endorsement signals; VERY_LOW confidence."
+    "skip_reason": "Per April 2026 gas-strike lesson: short-window commodity strikes default to VERY_LOW + skip absent named catalyst within window."
   }
 ]
