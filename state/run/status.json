@@ -3,7 +3,7 @@
   "markets_count": 8,
   "postmortems_count": 0,
   "resolve_summary": {
-    "newly_resolved": 2,
+    "newly_resolved": 0,
     "still_open": 14,
     "skipped": 0,
     "metrics": {
@@ -11,15 +11,15 @@
       "win_rate": 0.6875,
       "brier_score": 0.14776041666666667,
       "open_count": 13,
-      "skipped_count": 178,
-      "generated_at": "2026-06-02T06:03:41.035858+00:00"
+      "skipped_count": 181,
+      "generated_at": "2026-06-02T12:04:01.526312+00:00"
     }
   },
   "bankroll_sync": {
     "synced": true,
-    "previous_bankroll": 1109.0758193982138,
+    "previous_bankroll": 998.1758193982138,
     "new_bankroll": 998.1758193982138,
-    "delta": -110.9,
+    "delta": 0.0,
     "peak_bumped": false,
     "new_peak": 1173.4858193982138
   },
@@ -28,5 +28,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-06-02T06:03:41.448073+00:00"
+  "run_start": "2026-06-02T12:04:01.960787+00:00"
 }
