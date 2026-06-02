@@ -48,5 +48,25 @@
     "p_model_at_entry": 0.7,
     "entered_at": "2026-05-24T18:12:35.640501+00:00",
     "expires_at": ""
+  },
+  "8t89UnqU9g": {
+    "market_id": "8t89UnqU9g",
+    "question": "Will Democrats lock out the GOP out of the California Primary for Governor.",
+    "side": "NO",
+    "entry_price": 0.3,
+    "size": 55.45,
+    "p_model_at_entry": 0.04,
+    "entered_at": "2026-06-02T00:12:22.710938+00:00",
+    "expires_at": ""
+  },
+  "AOZL5hNLN0": {
+    "market_id": "AOZL5hNLN0",
+    "question": "Will Russia gain more territory than it loses in May 2026?",
+    "side": "NO",
+    "entry_price": 0.17251279617820808,
+    "size": 55.45,
+    "p_model_at_entry": 0.08,
+    "entered_at": "2026-06-02T00:12:23.998591+00:00",
+    "expires_at": ""
   }
 }
