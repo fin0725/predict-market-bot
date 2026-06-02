@@ -2,250 +2,231 @@
   {
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.94,
-    "p_market": 0.925,
-    "edge": 0.015,
+    "p_model": 0.96,
+    "p_market": 0.941,
+    "edge": 0.019,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Qualified national teams that have announced rosters within two weeks of kickoff participate >99% historically. Iran has participated in every World Cup they have qualified for.",
+      "base_rate": "Qualified national teams almost always show up at FIFA WCs once they have qualified (>98% historical participation rate after qualification confirmed).",
       "key_evidence_for": [
-        "Iran finalized 26-man squad with 17 home-based players on June 1, 2026, announced by coach Amir Ghalenoei",
-        "FIFA approved Iran's base camp move from Tucson, Arizona to Tijuana, Mexico (Centro Xoloitzcuintle) as a visa workaround",
-        "Iran's group games scheduled June 15 in Inglewood vs New Zealand, June 21 vs Belgium, June 26 in Seattle vs Egypt",
-        "Iranian Sports Minister Donyamali confirmed key delegation members received US visa approval for the draw",
-        "Iran squad members attended visa appointments at the US embassy in Turkey where they have been training",
-        "Tournament starts June 11, only 9 days from market close - little time for total breakdown"
+        "Iran clinched qualification via AFC Group A, drawn into Group G with Belgium/Egypt/NZ",
+        "26-man squad announced June 1, 2026 (one day before now)",
+        "Team began US visa appointments at US Embassy in Ankara on May 21",
+        "US waived athlete visa bond for the tournament",
+        "Tournament kicks off June 11; market closes June 10 (after which non-participation requires an overt withdrawal in the next ~8 days)"
       ],
       "key_evidence_against": [
-        "Iran squad still lacks US visas as of late May 2026 per Al Jazeera and HITC",
-        "Trump administration blanket travel ban includes Iran nationals (12 countries with full denial)",
-        "Iran Ambassador publicly complained team is 'not competing on equal terms'",
-        "Visa dispute remains unresolved with FIFA mediation ongoing; Iran demanding multiple-entry visas",
-        "Market closes June 10, one day before tournament starts - first match June 15, after close"
+        "Captain Mehdi Taremi at risk of US visa denial (mandatory IRGC service in his background)",
+        "FFIRI issued a 10-point ultimatum to FIFA over visa/host treatment — small probability of withdrawal",
+        "US-Iran tensions could spike via unrelated regional event in the next 8 days"
       ],
-      "crowd_signal": "Market at 92.5% with 240 unique bettors and ~M$98k cumulative volume reflects strong consensus they will play; M$9.7k in last 24h shows active repricing as visa resolution progresses.",
-      "bias_check": "Risk of anchoring on the confirmed squad announcement as proof of participation while underweighting the asymmetric downside of last-minute visa denial. The market price has held steady at 92.5% despite weeks of visa-row headlines, suggesting the crowd has already priced in that risk.",
-      "final_reasoning": "Skip: 1.5pp edge below 4pp floor; market closes one day before first match creating resolution ambiguity; tail risk from unresolved US visa situation."
+      "crowd_signal": "Market 94.1% with 241 bettors, M$98K volume — liquid and converged near my model. Vol spike 71x reflects late-stage qualification news, not new dispute.",
+      "bias_check": "Lesson from 2026-04-22 (Virginia referendum): do not fade liquid >85% markets without strong contrary mechanical evidence. Here I am agreeing with the market, just barely above it. Small upside.",
+      "final_reasoning": "Iran has qualified, named a 26-man squad, and is processing visas — withdrawal in 8 days would be a black swan. Skipping because my 1.9pp YES edge is below the 4% floor."
     },
-    "sources_used": 10,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Edge below 4pp floor (1.5pp); market closes June 10, one day before first match June 15, creating resolution ambiguity; real visa tail risk - Iran moved training base to Tijuana due to US visa complexities, squad still lacks US visas as of late May."
+    "skip_reason": "Edge below 4% floor (1.9pp YES); market already prices reality correctly."
   },
   {
-    "market_id": "8t89UnqU9g",
-    "question": "Will Democrats lock out the GOP out of the California Primary for Governor.",
-    "p_model": 0.04,
-    "p_market": 0.30,
-    "edge": 0.26,
+    "market_id": "l2UcqtzuPZ",
+    "question": "Will Gemma 4 124B be released?",
+    "p_model": 0.015,
+    "p_market": 0.031,
+    "edge": 0.016,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "California top-two primary historical pattern since 2010: Republicans have advanced to the gubernatorial general election in 2014 (Kashkari), 2018 (Cox) and 2022 (Dahle). Even in deep-blue CA, a credible GOP candidate consistently captures one of two spots when fielded against splintered Democratic field.",
+      "base_rate": "Specific-SKU AI-model releases in a final 24-hour window without prior official roadmap signal: <2% historically.",
       "key_evidence_for": [
-        "CA Democratic voter registration ~46% vs Republican ~25% gives Dems structural advantage",
-        "Three competitive Democratic candidates (Becerra, Steyer, Porter) could split the Dem vote"
+        "Google released Gemma 4 on April 2, 2026 in official sizes E2B/E4B/26B-MoE/31B-Dense — no 124B SKU",
+        "Community speculation about a '124B parent of 128-expert MoE' explicitly addressed by Google as a misinterpretation; weights not released",
+        "No Google blog post, DeepMind announcement, or HuggingFace listing for a Gemma-4-124B model exists with <24h to close",
+        "No leaks or insider posts on r/LocalLLaMA pointing to imminent release"
       ],
       "key_evidence_against": [
-        "Steve Hilton (R) polls 17-22% across Emerson, PPIC and Berkeley IGS - firmly in #2 position",
-        "Chad Bianco (R) adds 11-16% bringing combined GOP vote to 28-37%",
-        "Becerra (D) leads at 23-28%, well ahead of #2 in every poll",
-        "Hilton's #2 position has been stable across three independent pollsters over multiple weeks",
-        "PPIC May poll: Becerra 23, Hilton 20, Steyer 15, Bianco 13, Porter 12 - Hilton clearly second",
-        "Emerson late-May: Becerra 28, Steyer 22, Hilton 21, Bianco 12 - Hilton still in top 2",
-        "Berkeley IGS: Becerra 25, Hilton 21, Steyer 19, Bianco 16 - Hilton in #2",
-        "For Dem lockout, BOTH Hilton AND Bianco would have to drop below #2 Dem - requires GOP vote collapse not signaled in any poll"
+        "Google can surprise-ship checkpoints on Hugging Face with minimal pre-announcement",
+        "Market is already at 3.1% YES — a non-trivial residual probability reflecting that small surprise risk"
       ],
-      "crowd_signal": "Market at 30% YES with 38 bettors and M$3.6k volume; 24h volume M$906 (3.6x normal) shows late-cycle attention. Crowd is overpricing a low-probability outcome relative to consistent polling consensus.",
-      "bias_check": "Could be over-confident if anchored on polling that misses late shifts. However, Hilton's #2 position is unusually stable across three different pollsters using different methodologies (RDD, online panels, registered-voter list), and a Dem lockout requires the combined GOP vote (~28-37%) to fall below the third-place Democrat - a mathematical near-impossibility given current spread.",
-      "final_reasoning": "NO: Hilton (R) firmly in top 2 across all polls with stable 17-22% support; mathematically the GOP cannot be locked out given Hilton's polling lead over both Steyer and Porter for the #2 spot."
+      "crowd_signal": "Liquid, 25 bettors, low volume but tight pricing at 3.1%. Crowd has converged on near-zero.",
+      "bias_check": "No bias to fade — model and market agree on the direction.",
+      "final_reasoning": "Gemma 4 shipped April 2 in four sizes, none 124B; Google has called the '124B' label a misread. Tiny NO edge below 4% floor — skip."
     },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4% floor (1.6pp NO); market efficient."
   },
   {
     "market_id": "lEccCzg5Q9",
     "question": "NY Knicks vs SA Spurs, NBA final game 1 June 3rd",
-    "p_model": 0.37,
+    "p_model": 0.38,
     "p_market": 0.367,
-    "edge": 0.003,
+    "edge": 0.013,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "NBA Finals home Game 1 winners win ~62% historically. Spurs at home in San Antonio. Resolution: YES = Knicks win, NO = Spurs win.",
+      "base_rate": "Single NBA Finals game outcome variance is large; a +158/-188 moneyline implies ~37% no-vig probability for the underdog.",
       "key_evidence_for": [
-        "Knicks swept Cavaliers in ECF, well-rested coming in",
-        "Brunson/Towns scoring duo elite in playoffs"
+        "Game 1 confirmed June 3 at San Antonio, 8:30 PM ET on ABC",
+        "Knicks on best 11-game playoff point-differential streak in NBA history",
+        "Wembanyama is healthy but coming back from earlier injury — quality-of-form uncertainty"
       ],
       "key_evidence_against": [
-        "Vegas has Spurs as 4.5 to 5 point home favorites",
-        "Knicks moneyline +168 implies ~37.3% win probability",
-        "Wembanyama was named Western Conference Finals MVP - dominant defensive presence",
-        "Series odds -205/+170 indicate market consensus Spurs better team",
-        "Knicks have not been in Finals since 1999 - inexperience"
+        "Vegas pegs Spurs -188 / Knicks +158 (no-vig Knicks ~36-39%)",
+        "Knicks lose backup C Mitchell Robinson to broken pinky",
+        "Series price Spurs -210 / Knicks +170 also points to Spurs as deserved favorites"
       ],
-      "crowd_signal": "Market at 36.7% YES with only 3 bettors and M$202 24h volume - thin liquidity. Probability matches Vegas implied almost exactly.",
-      "bias_check": "Risk of emotional weighting on Knicks return-to-Finals narrative. Vegas has integrated all team-level information; sub-1pp edge is well below noise floor on a single high-variance game.",
-      "final_reasoning": "Skip: market matches Vegas almost exactly (36.7% vs ~37.3% implied); per failure-log rule for single sports games, no edge worth taking without 8pp+ vs Vegas or a fundamental Vegas missed."
+      "crowd_signal": "Market 36.7% essentially matches Vegas no-vig — efficient pricing.",
+      "bias_check": "2026-04-25 lesson (Lakers vs Rockets): require >=8pp edge vs Vegas-implied OR a specific fundamental Vegas hasn't priced on single sports games. Neither condition met here.",
+      "final_reasoning": "Market sits at the Vegas no-vig line; no fundamental edge to exploit. Skip — 1.3pp edge well below the 8pp single-game sports threshold."
     },
-    "sources_used": 8,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "No edge - market at 36.7% YES matches Vegas Knicks +168 moneyline (~37.3% implied) almost exactly. Per Lakers vs Rockets failure log: single sports games require >=8pp edge vs Vegas-implied OR a specific fundamental Vegas has not priced. Neither condition met."
-  },
-  {
-    "market_id": "6g096PCUNc",
-    "question": "sub 10",
-    "p_model": 0.12,
-    "p_market": 0.121,
-    "edge": 0.001,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Cannot determine - market title 'sub 10' has no discoverable public resolution criterion.",
-      "key_evidence_for": [],
-      "key_evidence_against": [],
-      "crowd_signal": "Thin market: 5 bettors, M$7 24h volume, at 12.1% YES suggests crowd treats outcome as almost certainly NO or follows a private resolution criterion not externally researchable.",
-      "bias_check": "Risk of treating ambiguous title as having a definable answer; mandatory skip on unresolvable markets per fork-vs-spoons failure log.",
-      "final_reasoning": "Skip: market title 'sub 10' is uninterpretable without creator context; unresolvable per fork-vs-spoons failure log rule on questions with no reputable public source."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Unresolvable joke/private-context market. Market title 'sub 10' has no discoverable resolution criterion researchable from public sources. Per fork-vs-spoons failure log: questions whose truth cannot be looked up in a reputable source must be classified as unresolvable and skipped. Default to VERY_LOW + skip_trade."
+    "skip_reason": "Sports single-game edge below 8pp threshold (2026-04-25 lesson)."
   },
   {
     "market_id": "RZ5ZAsSL5P",
     "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.06,
-    "p_market": 0.11,
-    "edge": 0.05,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "US has not conducted overt kinetic strikes on Cuban territory since the 1961 Bay of Pigs - 65 year base rate near zero. However, current posture (carrier in Caribbean, drone surveillance, indictments) is unprecedented since end of Cold War.",
-      "key_evidence_for": [
-        "USS Nimitz entered Caribbean Sea on May 20, 2026",
-        "P-8A Poseidon and MQ-4C Triton drone flights increased around Cuba in May 2026",
-        "Trump publicly stated 'it looks like I'll be the one that does it' regarding Cuba intervention",
-        "Pentagon has positioned troops, ships, aircraft for rapid military option",
-        "US administration unveiled new charges related to 1996 Brothers to the Rescue shootdown"
-      ],
-      "key_evidence_against": [
-        "US officials told CBS News current policy is 'gradual erosion not sudden invasion'",
-        "Rubio statement focused on doubt about diplomacy, not on imminent strike",
-        "No named operation, no leaked draft order, no force-deployment movement specific to strike",
-        "Historical pattern: Trump deadlines and threats (China tariffs, NATO ultimatums, border emergencies) frequently slip",
-        "Market closes June 11 - only 10 days for any strike to occur",
-        "Strike on Cuba would trigger massive diplomatic/economic blowback the administration has not signaled willingness to absorb"
-      ],
-      "crowd_signal": "Market at 11% YES with 77 bettors and M$10.7k volume; vol_spike 10.7x reflects late-cycle attention to the buildup. Crowd already pricing significant tail probability above historical base rate.",
-      "bias_check": "Per Yemen failure-log lesson: military markets need date-stamped kinetic evidence within 60 days OR a concrete activation signal before pricing >50% on 'will US strike X'. Here the model side is NO, but the lesson also says 'cap edge at 5pp on YES side regardless of historical campaigns' - the 5pp edge on NO is at the floor.",
-      "final_reasoning": "Skip: 5pp edge on NO is at the floor; LOW confidence given unprecedented US-Cuba military posture; market closes in 10 days but real escalation risk from carrier deployment makes the model's NO prediction itself uncertain."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge marginal (5pp on NO) and confidence LOW. Per Yemen failure-log: military-action markets default to LOW confidence absent operational receipts; unprecedented Cuba buildup (USS Nimitz deployed, increased ISR flights, presidential rhetoric) makes the NO call itself uncertain even though strikes remain unlikely in next 10 days."
-  },
-  {
-    "market_id": "AOZL5hNLN0",
-    "question": "Will Russia gain more territory than it loses in May 2026?",
     "p_model": 0.08,
-    "p_market": 0.1725,
-    "edge": 0.0925,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Since spring 2023 Russia has had positive net territorial gains every single month per ISW/DeepState/Black Bird Group. Default monthly base rate for 'Russia gains net territory' was ~95% pre-2026.",
-      "key_evidence_for": [
-        "Russia has had positive monthly gains every month since 2023",
-        "Resolution requires 2 of 3 named sources to confirm net gain - pro-Russian tilted Telegram sources (AMK Mapping, Divgen) may report differently from Western OSINT"
-      ],
-      "key_evidence_against": [
-        "DeepState reported Russian monthly gains slipped into NEGATIVE for first time since 2023 in May 2026 (Kyiv Independent)",
-        "ISW data: Russian forces recorded net loss of 100 square miles April 28-May 26, 2026",
-        "ISW: net loss of 38 square miles in week of May 19-26 (largest weekly loss this year)",
-        "Black Bird Group (a named resolution source) confirmed slowed/negative Russian gains",
-        "Russia Matters War Report Cards May 13/20/27 all describe Russian advance contraction",
-        "War Mapper showed -25 km² Russian-controlled area in April 2026",
-        "Ukrainian forces liberated Odradne and cleared Stepnohirsk during May",
-        "Multiple Russian withdrawals from positions in Donbas reported by independent OSINT"
-      ],
-      "crowd_signal": "Market at 17.25% YES with 49 bettors, M$6.2k volume, vol_spike 9.9x - heavy late attention. The dramatic asymmetric pool (NO 93.78 vs YES 1753.5) with current LP weight produces 17% probability. Crowd has clearly absorbed the negative-gains narrative.",
-      "bias_check": "Risk: AMK Mapping and Divgen are Russian-tilted Telegram OSINT - their methodology may show Russian gains where Western OSINT shows losses. Black Bird Group (independent Finnish OSINT) is the only Western source in the 3-source resolution panel. There is real void risk if AMK or Divgen fail to publish monthly summaries. Counter: the magnitude of independent OSINT consensus (4+ sources, multiple weeks) suggests even Russian-tilted accounts will have difficulty claiming net gains in May.",
-      "final_reasoning": "NO: Independent OSINT (ISW, DeepState, Black Bird Group, War Mapper) unanimously report Russia LOST net territory in May 2026; first month of net Russian losses since 2023. Black Bird Group as named resolution source secures at least one NO vote in the 3-source panel."
-    },
-    "sources_used": 11,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "zlSR0gdEAp",
-    "question": "Will SF Prop D, June 2026, pass?",
-    "p_model": 0.62,
-    "p_market": 0.65,
-    "edge": 0.03,
+    "p_market": 0.124,
+    "edge": 0.044,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "SF tax measures requiring simple majority pass about 55-65% of the time when SF Chronicle endorses; lower when Chronicle opposes. 2020 Prop L (CEO compensation tax) passed with 65% YES. Recent SF voter trend has shifted moderate post-Lurie election.",
+      "base_rate": "Base rate for the US conducting a kinetic strike on a sovereign nation in any random 30-day window is ~1-2%; current escalation elevates that materially but well short of coin-flip.",
       "key_evidence_for": [
-        "Speaker Emerita Nancy Pelosi endorsed the measure",
-        "Supermajority of SF Board of Supervisors supports it",
-        "Bernie Sanders endorsement",
-        "Tom Steyer and Katie Porter (gubernatorial candidates) support",
-        "Campaign internal poll 4 months ago showed 60% support",
-        "Frames as 'eat the rich' moment with strong populist resonance in SF",
-        "Generates $250-300M annually for general fund"
+        "Trump repeatedly said 'Cuba is next' through May 2026 after Venezuela actions",
+        "USS Nimitz strike group entered the Caribbean May 20",
+        "P-8A / Triton ISR surge over the Florida Straits",
+        "Raul Castro indicted; energy blockade tightening; island in semi-collapse"
       ],
       "key_evidence_against": [
-        "Mayor Daniel Lurie publicly opposes",
-        "SF Democratic County Central Committee voted 14-17 to oppose",
-        "SF Chronicle editorial board opposes",
-        "SF Examiner editorial board opposes",
-        "More than $6M raised for 'No on D' campaign vs much smaller YES war chest",
-        "Billionaire donors (Moritz, Larsen, Brin) and major corporations (Williams Sonoma, PG&E, Amazon, Visa, Gap) funding opposition",
-        "SF Chief Economist Ted Egan warned of >900 job losses if measure passes",
-        "Insiders report the race has tightened in final weeks per SF Standard"
+        "AP reporting (late May 2026) explicitly says US 'is not looking at imminent military action'",
+        "Rubio strategy framed as gradual regime erosion, not invasion",
+        "Trump's June 1 walkback: 'I think it's just going to fall. I don't think we need any action.'",
+        "9-day window to market close — short and Trump's most recent comment was de-escalatory"
       ],
-      "crowd_signal": "Market at 65% YES with only 5 bettors and M$150 24h volume - extremely thin. Market price likely anchored on 4-month-old internal poll showing 60% support.",
-      "bias_check": "Could be over-anchored on either the institutional opposition (Chronicle, Lurie, Dem Party) OR the populist resonance narrative. Insiders report tightening, but no public polling since campaign's own February release. Election today resolves into either side; without late polling, hard to claim asymmetric information.",
-      "final_reasoning": "Skip: 3pp edge below 4pp floor; very thin liquidity (5 bettors) makes price stale; election today integrates last-week telemetry (ad-spend surge, GOTV data, late polling) the model has no access to."
+      "crowd_signal": "Market 12.4% with 77 bettors and M$10.7K volume — well above base rate, reflects credible tail-risk pricing of saber-rattling.",
+      "bias_check": "Strong 2026-05-02 Yemen lesson — military-action markets need very recent kinetic evidence before pricing high YES, but the inverse (going NO) is exactly the base-rate-respecting bet here. Still, lesson cautions LOW confidence on 'will X strike Y' markets given Trump impulsivity.",
+      "final_reasoning": "Trump's June 1 walkback and 'not imminent' AP sourcing put true probability ~5-9%, edge of ~4.4pp on NO is right at floor — skipping for caution on a fluid 9-day military-action question per failure-log default."
     },
-    "sources_used": 10,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Edge 3pp below 4pp floor; very thin liquidity (5 bettors); election today integrates late-week telemetry (final ad spending, GOTV data, internal polls) the model cannot see. Per Virginia Redistricting failure-log: when market is liquid and >80% confident in one direction, only fade with multiple independent post-market-move polls disagreeing - here there is no recent public polling at all."
+    "skip_reason": "Military-action question: per 2026-05-02 Yemen lesson default to LOW confidence and skip when edge is marginal."
+  },
+  {
+    "market_id": "zLzR6Q5pIy",
+    "question": "Will SF Prop B, June 2026, pass?",
+    "p_model": 0.65,
+    "p_market": 0.63,
+    "edge": 0.02,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "SF good-government / term-limit measures historically pass at ~60-70% rates when endorsed by Mayor and SPUR.",
+      "key_evidence_for": [
+        "Endorsed YES by Mayor Lurie, Nancy Pelosi, GrowSF, Blueprint SF, SPUR, majority of supervisors",
+        "Reform framing: closes a loophole only used once in 36 years (Peskin)",
+        "Lifetime two-term limits poll well in moderate-coalition SF measures"
+      ],
+      "key_evidence_against": [
+        "SF Examiner endorsed NO",
+        "Jerry Brown publicly called it 'Trumpian'",
+        "Progressive Pissed-Off Voter Guide opposed",
+        "No specific Prop B polling surfaced; uncertainty band wide"
+      ],
+      "crowd_signal": "Market 63%, only 4 bettors, M$335 volume — thin liquidity.",
+      "bias_check": "Thin-market local prop with no public polling. 2026-04-22 lesson warns against treating mid-range markets as informative when public polls don't exist.",
+      "final_reasoning": "Endorsement-weight points slightly YES but with real opposition; thin Manifold liquidity and no polling. 2pp edge below floor — skip."
+    },
+    "sources_used": 6,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4% floor (2pp YES); no specific polling, thin Manifold liquidity."
   },
   {
     "market_id": "EZpqgdlqzO",
     "question": "Will Steve Hilton, Tom Steyer and Xavier Becerra finish Top 3 in California Governor primary?",
-    "p_model": 0.82,
+    "p_model": 0.85,
     "p_market": 0.888,
-    "edge": 0.068,
+    "edge": 0.038,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Top-three polling leaders by mid-single-digit polling margins finish in actual top 3 about 80% of the time historically when surveyed within 2 weeks of election.",
+      "base_rate": "When 4 independent late polls converge on the same top-3 ordering, the historical hit rate is ~80-90%.",
       "key_evidence_for": [
-        "All three named candidates lead all three major final-week polls (Emerson, PPIC, Berkeley IGS)",
-        "Becerra commanding lead at 23-28% across all polls - virtually certain top 3",
-        "Hilton stable at 17-22% as #2 across all polls",
-        "Steyer at 15-22% as #2 or #3 across all polls",
-        "Bianco showed 5pp DROP since March in Berkeley IGS poll",
-        "No surge candidates outside the top 3 in any tracking poll"
+        "Emerson, PPIC, UC Berkeley IGS, 270toWin average all show Becerra/Steyer/Hilton as the top 3 in some order",
+        "Becerra polling 23-28% — comfortable lock for top 3",
+        "Hilton consolidating Republican vote at 20-23% — also likely top 3",
+        "Steyer at 15-22% — closest to threshold but ahead of next competitors"
       ],
       "key_evidence_against": [
-        "PPIC poll shows Steyer-Bianco gap of only 2pp (15% vs 13%) - within margin of error",
-        "Berkeley IGS shows Bianco at 16% vs Steyer at 19% (3pp gap)",
-        "GOP turnout could surge if Hilton voters also turn out for Bianco down-ballot",
-        "Porter at 12-13% only one swing event away from displacing Steyer",
-        "California has had top-three polling upsets before (2018 LG primary)"
+        "Chad Bianco (R sheriff) competing with Hilton/Steyer for #3 slot — R-consolidation could displace Steyer",
+        "Late Porter or Villaraigosa surge could split rankings",
+        "61 candidates total — ballot crowding adds noise to final tallies"
       ],
-      "crowd_signal": "Market at 88.8% YES with 5 bettors and M$316 24h volume - thin but active. Pricing reflects the polling consensus that these three are clearly the top tier.",
-      "bias_check": "Per Massie/Trump failure-log lesson: contested partisan primaries with markets rationally priced 65-90% should not be faded by >3-5pp on the favorite side absent operational receipts the market hasn't seen. Polls AGREE with market direction, and no mechanical reason exists for crowd miscalibration. Fading 7pp here would be exactly the kind of overconfident fade the failure log warns against.",
-      "final_reasoning": "Skip: 6.8pp edge against a rationally-priced contested primary that aligns with three independent polls; per Massie failure-log, do not fade >3-5pp on the favorite side absent concrete fundamental the crowd has missed; election today, no operational edge."
+      "crowd_signal": "Market 88.8% with only 5 bettors and M$316 volume — very thin liquidity.",
+      "bias_check": "2026-04-22 lesson cautions against fading >85% markets on political questions without strong contrary mechanical signal. Edge is only 3.8pp on NO, just below floor.",
+      "final_reasoning": "Polls converge on the top 3, but Steyer is vulnerable to Bianco displacement. NO edge of 3.8pp is below the 4% floor — skip."
     },
-    "sources_used": 10,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Rationally-priced contested primary; market at 88.8% aligns with three independent polls (Emerson, PPIC, Berkeley IGS) all showing these three as top 3. Per Massie failure-log: do not fade >3-5pp on the favorite side of a contested primary absent operational receipts the crowd has missed. Steyer's gap over Bianco (#4) varies 2-10pp across polls but stays positive in every one. No public catalyst to justify a 7pp fade."
+    "skip_reason": "Edge below 4% floor (3.8pp NO); thin Manifold liquidity, polls support YES."
+  },
+  {
+    "market_id": "O2gppIzEgn",
+    "question": "Will the New York Knicks cover the +4.5 point spread in Game 1 of the NBA Finals?",
+    "p_model": 0.43,
+    "p_market": 0.452,
+    "edge": 0.022,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Spreads at major sportsbooks are highly efficient; deviation from posted line cover-probability is typically <3pp.",
+      "key_evidence_for": [
+        "Vegas line drifted from Spurs -4.5 to Spurs -5 at FanDuel — makes +4.5 a slightly stale (better-for-cover) number than market line",
+        "Knicks on best 11-game point-differential run in playoff history",
+        "Mitchell Robinson plans to play despite pinky surgery"
+      ],
+      "key_evidence_against": [
+        "Yahoo quant model has Spurs -6.5 pre-rest-adjustment — implies +4.5 covers only ~38-42% of the time",
+        "Spurs at home, Wembanyama healthy",
+        "Series moneyline (Spurs -210) confirms Spurs as deserved favorites"
+      ],
+      "crowd_signal": "Market 45.2% is right between the +4.5 retail line probability and Yahoo's model — efficiently aggregated.",
+      "bias_check": "2026-04-25 Lakers/Rockets lesson: thin-liquidity single-game spreads need >=8pp edge vs Vegas.",
+      "final_reasoning": "Market essentially matches Vegas + quant model. 2.2pp edge way below 8pp single-game threshold — skip."
+    },
+    "sources_used": 4,
+    "skip_trade": true,
+    "skip_reason": "Sports single-game edge below 8pp threshold (2026-04-25 lesson)."
+  },
+  {
+    "market_id": "0U50zR0C2h",
+    "question": "Steve Hilton AND Spencer Pratt Both Advance to November?",
+    "p_model": 0.20,
+    "p_market": 0.609,
+    "edge": 0.409,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Joint-event 'both advance to November' depends entirely on which races and which top-N criterion — ambiguous resolution criteria are unresolvable.",
+      "key_evidence_for": [
+        "If interpreted loosely (Hilton in CA Gov + Pratt in LA Mayor), both could plausibly advance — Hilton ~95%, Pratt ~40-50%",
+        "Hilton consistently polls #2 in CA Gov, near-lock to make top-two"
+      ],
+      "key_evidence_against": [
+        "CRITICAL: Spencer Pratt is running for LOS ANGELES MAYOR, not California Governor (confirmed via Ballotpedia, mayorpratt.com, Hollywood Reporter, KPBS, NBC LA)",
+        "If market literally requires both in CA Gov top-two, P(YES) ~ 0%",
+        "Resolution criteria are ambiguous — creator intent unknown",
+        "Failure log 2026-04-24 lesson: any question whose truth depends on creator interpretation must be skipped"
+      ],
+      "crowd_signal": "Market 60.9% with 6 bettors, M$230 — thin and likely confused about resolution semantics.",
+      "bias_check": "Massive 41pp model-vs-market gap is the exact red flag from 2026-04-24 (forks/spoons lesson) — when a market that price-implies a definition the model rejects, the crowd usually knows the resolution criterion the model doesn't.",
+      "final_reasoning": "Structural ambiguity — Pratt is running for LA Mayor not Governor; resolution semantics unclear. Cannot trade rationally. Skip and flag structural."
+    },
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Ambiguous resolution criteria — Spencer Pratt is running for LA Mayor not Governor; question is structurally unresolvable on its face."
   }
 ]

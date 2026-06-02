@@ -1,11 +1,4 @@
 {
-  "Kz9ITBnFwToAe6j5mfRM": {
-    "reason": "Subjective/unresolvable question with no authoritative ground truth ('many advocates', 'agree' undefined). Skip per failure_log lesson 2026-04-24 (forks vs spoons).",
-    "skip_type": "structural",
-    "until": "2026-06-02T03:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-05-23T12:11:26.527470+00:00"
-  },
   "i7MP3oGFn6nUnrHe9aG5": {
     "reason": "Resolution criterion ambiguous \u2014 userland exploit already exists but no CFW; creator's interpretation unknown. Per 2026-04-24 forks-spoons lesson, default VERY_LOW + skip on ambiguous-resolution markets.",
     "skip_type": "structural",
@@ -33,5 +26,12 @@
     "until": "2026-06-02T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-02T00:12:23.333275+00:00"
+  },
+  "0U50zR0C2h": {
+    "reason": "Ambiguous resolution criteria \u2014 Spencer Pratt is running for LA Mayor not Governor; question is structurally unresolvable on its face.",
+    "skip_type": "structural",
+    "until": "2026-06-03T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-02T06:19:26.455192+00:00"
   }
 }
