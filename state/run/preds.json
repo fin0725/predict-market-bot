@@ -1,206 +1,169 @@
 [
   {
-    "market_id": "zlSR0gdEAp",
-    "question": "Will SF Prop D, June 2026, pass?",
-    "p_model": 0.04,
-    "p_market": 0.165,
-    "edge": 0.125,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "SF business-tax increase measures pass roughly 50-55% of the time when backed by labor unions in low-turnout primaries; the comparable 2020 'Overpaid CEO Tax' passed 65-35 in a high-turnout (86%) general election. June 2026 is a low-turnout primary, which historically depresses progressive tax measures.",
-      "key_evidence_for": [
-        "Labor unions spent $3.3M backing the measure",
-        "The original 2020 Overpaid CEO Tax passed 65-35 establishing political precedent",
-        "Late mail ballots in SF historically lean ~2-4pp more progressive than election-day"
-      ],
-      "key_evidence_against": [
-        "Wikipedia 2026 SF Prop D page reports 44.63% YES, 55.37% NO with 97% of votes counted as of 2026-06-03 02:09 PDT",
-        "Opponents outspent supporters 2:1 ($6.6M vs $3.3M)",
-        "Mission Local at 11:45 PM 2026-06-02 reports 45-55 NO with 12,000-vote NO lead",
-        "SF chief economist Ted Egan released analysis warning of ~900 job losses, breaking the typical pro-tax narrative",
-        "SF Democratic County Central Committee voted to oppose in April 2026",
-        "Competing Prop C already 'decisively defeated at 64% no', signaling voter rejection of business-tax restructuring across the board",
-        "With 97% counted, remaining 3% of ballots would need to break ~75% YES to flip a 10pp deficit — mathematically near-impossible"
-      ],
-      "crowd_signal": "Manifold market sits at 16.5% YES, reflecting the early-vote drift but still pricing meaningful flip risk (~17pp NO probability gap from the actual vote count). Bettors appear to be hedging against late-mail-ballot surge that the math does not support at 97% counted.",
-      "bias_check": "Could late mail ballots flip a 10pp gap with only 3% of ballots left? No: even a 100% YES break in remaining ballots only adds ~3pp. Could the question resolve N/A or MKT? Question is a clean binary on certified passage; SF certifies within ~30 days, but the directional outcome is locked in. Could the bot's force-close at 15 days lose the position? Possible if certification slips past June 18, but the market itself closes today (2026-06-03 23:59 UTC) and Manifold creators typically resolve within days of official call.",
-      "final_reasoning": "Prop D failing 44.63% YES vs 55.37% NO with 97% of ballots counted; math precludes a flip and market at 16.5% YES overprices the residual uncertainty by ~12pp."
-    },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.98,
-    "p_market": 0.956,
-    "edge": 0.024,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Qualified national teams withdraw from World Cups <1% of the time once squads are named and group fixtures are 12 days out. Historical withdrawals (Yugoslavia 1992) required UN-sanctioned bans, not standing geopolitical tension.",
-      "key_evidence_for": [
-        "FIFA Chief Gianni Infantino formally announced Iran's participation at the FIFA Congress in Vancouver",
-        "Iran's federation has stated they 'definitely will' participate",
-        "Iran drawn into Group G with Belgium, Egypt, New Zealand; opener vs New Zealand confirmed for June 15 in Los Angeles",
-        "FIFA confirmed all Iran group-stage matches will be played on US soil",
-        "Squad announced and visa processing reportedly underway",
-        "Tournament begins June 11, 2026, only 8 days from now — withdrawal at this stage is operationally unprecedented absent a hot conflict"
-      ],
-      "key_evidence_against": [
-        "Iran's federation set 10 conditions including visas, anthem respect, security — any unresolved condition could be used as a withdrawal pretext",
-        "Background US-Iran tension; market may be pricing residual escalation risk (Iran proxy strikes, US sanctions enforcement) in the 8-day window",
-        "Group G first match June 15, market closes June 10 — the close timing means resolution depends on whether players physically take the field within 5 days of close"
-      ],
-      "crowd_signal": "Market at 95.6% YES is high but leaves notable tail mass (~4.4%) for collapse scenarios. Volume spike of 72.7x suggests recent buying interest, possibly reacting to either FIFA confirmation or new geopolitical news; without ability to inspect bet direction, the residual price level itself suggests crowd is integrating real low-probability risks.",
-      "bias_check": "Failure log lesson on Anthropic-OpenAI valuation warns against fading static-snapshot evidence on velocity-pricing markets — but this is the inverse: confirmation evidence on an event 8 days from execution. Risk is overweighting confirmation and underweighting black-swan US-Iran kinetic escalation. Edge is real (~2.4pp) but below the bot's 4pp threshold; not worth Kelly-sized risk on a market with ~$5 max upside per $100 staked.",
-      "final_reasoning": "Iran's participation is virtually locked in but the 2.4pp edge on the YES side falls below the bot's 4pp execution threshold."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge of ~2.4pp on the YES side is below the 4pp execution threshold; ceiling on YES price (95-99%) caps upside at ~M$4-5 per M$100 staked, insufficient EV for a Kelly position."
-  },
-  {
-    "market_id": "lEccCzg5Q9",
-    "question": "NY Knicks vs SA Spurs, NBA final game 1 June 3rd",
-    "p_model": 0.37,
-    "p_market": 0.373,
-    "edge": 0.003,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "NBA Finals home favorites at -4.5 win ~63% of the time per long-run Vegas back-tested data. Knicks come in with an 11-game winning streak (swept both prior series) which marginally tightens the implied probability vs a vanilla -4.5 line.",
-      "key_evidence_for": [
-        "Knicks' historic 11-game playoff win streak suggests form/momentum the market may underprice slightly",
-        "FanDuel numberFire model puts Spurs at 63% win probability, implying Knicks at 37% — Manifold is at 37.3%, essentially identical"
-      ],
-      "key_evidence_against": [
-        "Spurs are home -4.5 favorites at Frost Bank Center per multiple sportsbooks (FanDuel, ESPN, BetMGM, Pickswise)",
-        "Vegas-implied Knicks moneyline win prob is ~37%, matching Manifold exactly",
-        "Wembanyama-era Spurs roster matches up well against the Knicks' interior; no public injury news favoring NY",
-        "Failure log lesson (Lakers vs Rockets, Atletico vs Arsenal): on single sports games require >=8pp edge vs Vegas-implied OR a concrete fundamental Vegas hasn't priced"
-      ],
-      "crowd_signal": "Manifold sits at 37.3% YES, within 0.3pp of FanDuel's 37% Knicks-win implied probability. Crowd is fully aligned with Vegas — no edge to exploit.",
-      "bias_check": "Tempting to take a small NO position on 'Spurs home favorite + crowd-aligned with Vegas' but the failure log explicitly forbids sports bets with <8pp Vegas-edge. No fundamental (injury, lineup change, late line move) signals an exploitable mispricing.",
-      "final_reasoning": "Manifold price (37.3%) matches Vegas implied (37%) within noise; sub-1pp edge fails the bot's 8pp sports threshold and is below the 4pp floor regardless."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Manifold price (37.3% YES) is within 0.3pp of Vegas-implied (37% Knicks win); zero exploitable edge. Failure log requires >=8pp edge vs Vegas on single sports games."
-  },
-  {
-    "market_id": "cuNu5thLls",
-    "question": "NY Knicks vs SA Spurs, NBA final game 2 June 5th",
-    "p_model": 0.38,
-    "p_market": 0.371,
+    "p_model": 0.97,
+    "p_market": 0.961,
     "edge": 0.009,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Same Spurs -4.5 home favorite structure expected for Game 2 (FanDuel pre-priced ~63% Spurs). NBA Finals Game 2 favorites win ~58% of the time historically when up 1-0; the line typically widens or tightens by 0-1pt based on Game 1 result, but no Game 1 result yet exists at scan time.",
+      "base_rate": "Qualified national teams almost always show up: well over 95% across modern WC history. Withdrawals are rare (Yugoslavia 1992 ban being the canonical exception).",
       "key_evidence_for": [
-        "Game 2 line not yet finalized — could open more favorable to either side after Game 1 plays out",
-        "Knicks bring genuine 11-game playoff momentum (swept both prior rounds) which Vegas may underprice if Spurs win Game 1"
+        "Iran qualified for 2026 in March 2025 via 2-2 home draw vs Uzbekistan in AFC third round.",
+        "FIFA President Gianni Infantino on April 16, 2026 confirmed Iran is expected to participate.",
+        "Iran football federation publicly said the team will 'definitely' participate (April 22, 2026).",
+        "Iran's 2026 squad list has been formally announced; opener June 15 vs New Zealand in Inglewood is on the schedule."
       ],
       "key_evidence_against": [
-        "Game has not yet been played — outcome is path-dependent on Game 1 result and any injury news in next 36 hours",
-        "Vegas line will adjust between now and tip-off; current Manifold price (37.1%) tracks the same pre-series ~37% Knicks implied",
-        "Failure log lesson: sports games require >=8pp Vegas edge OR a concrete fundamental Vegas can't yet see",
-        "Resolution is still 2.5 days away; multiple price-moving events (Game 1 outcome, injury reports, line adjustments) will fire before close"
+        "Iran has previously floated a 'boycott' and asked FIFA to move matches from US to Mexico; FIFA refused.",
+        "Visa concerns specifically for players/staff with IRGC military service are unresolved per federation president.",
+        "Market closes June 10, but Iran's first match is June 15 — so 'actually participate' may not be resolvable by close, introducing N/A or creator-discretion risk."
       ],
-      "crowd_signal": "Manifold at 37.1% YES essentially mirrors pre-Game-1 Vegas implied for an away dog in this series. No directional signal beyond market echoing Vegas.",
-      "bias_check": "Sub-1pp edge on a path-dependent future game is not actionable; this is exactly the noise band the failure log warns against. Even if I felt strongly about Knicks, I have no information advantage over the line.",
-      "final_reasoning": "Future game with no information advantage over Vegas; Manifold price (37.1%) matches Vegas implied for the home favorite scenario."
+      "crowd_signal": "Market at 96.1% YES with high volume (101k) and 243 unique bettors — strong consensus YES; vol_spike 73x suggests recent activity around squad announcement.",
+      "bias_check": "Anomaly-flag (extreme prob + vol spike) is a red flag per past lessons. Resolution timing mismatch (close before tournament begins) means even a 'definitely-participating' state may not resolve cleanly YES on June 10. Tiny edge offers no cushion against this.",
+      "final_reasoning": "Iran is confirmed-qualified with squad named, but market closes June 10 (before June 15 first match), so 'actually participate' has resolution-mechanic risk; 1pp edge below 4pp floor — skip."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Game 2 has not happened, line will adjust on Game 1 outcome and injury news; current Manifold price matches Vegas implied with sub-1pp edge."
+    "skip_reason": "Edge ~1pp below 4pp min_edge floor. Market closes June 10 but tournament/Iran's first match is June 11/15 — resolution mechanic for 'actually participate' is ambiguous before kickoff. Anomaly flag adds further pricing risk."
   },
   {
-    "market_id": "zLzR6Q5pIy",
-    "question": "Will SF Prop B, June 2026, pass?",
-    "p_model": 0.82,
-    "p_market": 0.781,
-    "edge": 0.039,
+    "market_id": "lEccCzg5Q9",
+    "question": "NY Knicks vs SA Spurs, NBA final game 1 June 3rd",
+    "p_model": 0.373,
+    "p_market": 0.359,
+    "edge": 0.014,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "SF charter amendments require simple majority. Charter amendments with bipartisan elite backing (Mayor + Pelosi + half of supervisors) pass ~75-80% of the time in SF when leading by 8-12pp on election night.",
+      "base_rate": "NBA Finals home team in Game 1 wins ~65-70% historically. Spurs are #1 seed hosting Game 1 in San Antonio.",
       "key_evidence_for": [
-        "Mission Local / The Frisc / NBC Bay Area report ~55-56% YES with ~23.4% of ballots counted (~125K ballots)",
-        "Endorsed by Mayor Daniel Lurie, Nancy Pelosi, and over half the current Board of Supervisors",
-        "55.5% YES with 12pp NO deficit on remaining ballots needs ~48% YES break to flip — a 7.5pp shift from current pace, historically uncommon in SF mail-ballot late count",
-        "Term-limits framing typically polarizes 'reform vs incumbent', and reform side wins in low-turnout primaries"
+        "FanDuel/CBS expert picks lean Knicks to cover the +4.5 (close game).",
+        "SportsLine model gives Knicks the cover in 52% of simulations.",
+        "Knicks have been hot recently (over 4-1 last 5)."
       ],
       "key_evidence_against": [
-        "Former Governor Jerry Brown headlines opposition, calling the measure 'Trumpian' — provides progressive cover for a NO swing in late ballots",
-        "Late-arriving SF mail ballots historically lean ~2-5pp more progressive, and progressive establishment (Brown side) opposed",
-        "Only 23.4% of ballots counted; final tally still has meaningful variance",
-        "The Examiner editorial board endorsed NO on B, breaking the elite-endorsement consensus"
+        "Vegas: Spurs -4.5, Spurs ML -188, Knicks ML +158 — devigged Knicks ~37%, almost exactly the Manifold price.",
+        "Spurs are home, #1 seed, in first Finals game since 1999 with momentum and home crowd.",
+        "Single-game NBA variance is enormous; 1.4pp edge is well below noise floor."
       ],
-      "crowd_signal": "Manifold at 78.1% YES correctly integrates the 55-56% lead and roughly accounts for late-ballot drift risk. Crowd appears well-calibrated.",
-      "bias_check": "Failure log lesson on Virginia Redistricting Referendum warns against fading liquid political markets above 80%; here I would be siding WITH the market (same direction) but only a 4pp edge means no real bet. The Anthropic-valuation lesson also cautions about over-trusting a static snapshot — and a 23%-counted snapshot is exactly that.",
-      "final_reasoning": "Currently leading 55-56% YES with 23% counted; market price (78.1%) and model (~82%) within 4pp, below the 4pp edge threshold by a hair given late-mail-ballot variance."
+      "crowd_signal": "Manifold at 35.9% Knicks (mod liquidity M$10k, 21 bettors) — converges with Vegas devig ~37%.",
+      "bias_check": "Per Lakers-vs-Rockets lesson: thin-liquidity sports markets within ~5pp of Vegas don't offer enough edge for MEDIUM+ position. Require >=8pp edge OR specific fundamental Vegas hasn't priced. Have neither.",
+      "final_reasoning": "Vegas-devigged Knicks ~37% vs Manifold 35.9% = 1.4pp edge, far under 8pp sports floor; skip."
     },
-    "sources_used": 10,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "YES edge of ~3.9pp is below the 4pp execution threshold; late-ballot mail-vote variance (only 23% counted) widens the credible interval enough to remove confidence in a Kelly-sized position."
+    "skip_reason": "Vegas-devigged Knicks ~37.3% essentially matches Manifold 35.9% — 1.4pp edge is well below the 8pp sports-edge floor mandated by 2026-04-25 Lakers-vs-Rockets lesson."
+  },
+  {
+    "market_id": "OhuZtq6n6R",
+    "question": "Will the Nintendo Switch 2 be softmodded before June 5, 2026? [read description]",
+    "p_model": 0.03,
+    "p_market": 0.021,
+    "edge": 0.009,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Original Switch took ~16 months to receive a true software exploit (Fusee Gelee). Switch 2 hardware/OS hardened. Year-one softmod historically rare for first-party Nintendo consoles.",
+      "key_evidence_for": [
+        "Day-1 (June 6, 2025) userland ROP demo from David Buchanan on firmware 20.1.1.",
+        "Active homebrew/hacking research community on Switch 2."
+      ],
+      "key_evidence_against": [
+        "Userland ROP demo did NOT escape sandbox, modify firmware, load homebrew, or break kernel — strictly insufficient as a softmod by typical Switch-scene definition.",
+        "No true CFW or kernel exploit reported as of June 2026.",
+        "Title '[read description]' implies strict resolution criteria — exact definition of 'softmodded' may exclude userland-only demos."
+      ],
+      "crowd_signal": "Market at 2.1% YES with 30 bettors, vol_spike 15.3x flagged. Crowd strongly believes NO.",
+      "bias_check": "Per OpenAI super-app lesson: strict-resolution-criterion markets where evidence is borderline mean the crowd has read criteria correctly. Sub-1pp edge is meaningless and 'read description' is a flashing skip-signal absent reading that description.",
+      "final_reasoning": "Userland ROP exploit exists but no kernel/CFW; market correctly pricing near-zero; <1pp edge below floor; strict criterion adds resolution risk — skip."
+    },
+    "sources_used": 7,
+    "skip_trade": true,
+    "skip_reason": "Edge <1pp below 4pp floor. '[read description]' indicates strict resolution criteria I have not fetched. Userland ROP demo does not satisfy standard softmod definition; no kernel/CFW exploit exists. Market at 2.1% looks correctly priced."
+  },
+  {
+    "market_id": "cuNu5thLls",
+    "question": "NY Knicks vs SA Spurs, NBA final game 2 June 5th",
+    "p_model": 0.40,
+    "p_market": 0.380,
+    "edge": 0.02,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Game 2 is also in San Antonio (NBA 2-2-1-1-1 format). Home-team Game 2 win rate similar to Game 1 (~63%). If Game 1 loser, road team often bounces back with ~40-45% win rate in Game 2.",
+      "key_evidence_for": [
+        "Knicks expected to play tight in Game 1; if they lose narrowly, Game 2 bounce-back plausible.",
+        "Knicks have stronger regular-season-to-playoff scoring efficiency lately."
+      ],
+      "key_evidence_against": [
+        "Game 2 is also at Frost Bank Center (Spurs home).",
+        "No Vegas line published yet for Game 2; my p_model is interpolated from Game-1 pricing.",
+        "Outcome depends heavily on Game 1 result and any injury developments — high path-dependence."
+      ],
+      "crowd_signal": "Manifold at 38% Knicks, only 7 unique bettors — thin information.",
+      "bias_check": "Per Lakers-vs-Rockets and Atletico-vs-Arsenal lessons: single-game sports markets without a concrete catalyst the crowd missed require >=8pp edge. I have ~2pp.",
+      "final_reasoning": "Future game with no published Vegas line, path-dependent on Game 1; thin liquidity; 2pp edge below 8pp sports floor — skip."
+    },
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Game 2 outcome highly path-dependent on Game 1 result; no Vegas line published yet; 2pp edge below 8pp sports floor."
   },
   {
     "market_id": "2nLRcQNL0n",
     "question": "NY Knicks vs SA Spurs, NBA final game 3 June 8th",
-    "p_model": 0.53,
-    "p_market": 0.529,
-    "edge": 0.001,
+    "p_model": 0.55,
+    "p_market": 0.530,
+    "edge": 0.02,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "NBA Finals Game 3 home-team win rate is ~60% historically; Knicks host Game 3 at MSG. Path-dependent on Games 1 and 2 results.",
+      "base_rate": "Game 3 shifts to NYC (Madison Square Garden), Knicks home — home-team Game 3 wins ~60%. Market at 53% suggests crowd integrating both home-court bump and Spurs being the favored team overall.",
       "key_evidence_for": [
-        "Knicks host Game 3 at MSG — home court advantage typically worth ~3-4pp",
-        "11-game playoff win streak entering finals suggests strong form"
+        "Knicks home at MSG for Game 3.",
+        "MSG crowd notoriously hostile; Knicks have strong home record."
       ],
       "key_evidence_against": [
-        "Game has not been played; outcome depends on Games 1 and 2 results, injury status, and line movements over 5 days",
-        "Manifold price (53%) already reflects expected home-court bump",
-        "Failure log lesson: sports games need >=8pp Vegas-edge or concrete fundamental Vegas hasn't seen"
+        "Series outcome to that point is unknown — if Spurs are up 2-0, momentum effects could flatten home-court edge.",
+        "Two games' worth of injury/foul/fatigue news between now and Game 3 is unknowable.",
+        "No published Vegas line."
       ],
-      "crowd_signal": "Manifold at 53% YES is exactly where a Knicks-home moneyline would price absent series momentum signal; no meaningful gap.",
-      "bias_check": "Future-game path dependence is noise; sub-1pp 'edge' is rounding error.",
-      "final_reasoning": "5-day-out game with no information advantage and sub-1pp market gap."
+      "crowd_signal": "53% YES with 8 unique bettors — thin information.",
+      "bias_check": "Per repeated sports lessons: a 2pp edge five days out on a single basketball game is below noise floor.",
+      "final_reasoning": "Path-dependent on Games 1-2; 5 days out; 2pp edge below sports floor — skip."
     },
-    "sources_used": 8,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Game 3 is 5 days out and path-dependent on prior games; sub-1pp market gap, no information advantage over Vegas."
+    "skip_reason": "Game 3 is 5 days out and outcome is path-dependent on Games 1-2; no Vegas line; 2pp edge below 8pp sports floor."
   },
   {
     "market_id": "O2gppIzEgn",
     "question": "Will the New York Knicks cover the +4.5 point spread in Game 1 of the NBA Finals?",
-    "p_model": 0.5,
-    "p_market": 0.5,
-    "edge": 0.0,
+    "p_model": 0.52,
+    "p_market": 0.476,
+    "edge": 0.044,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Spread bets at the closing line price to exactly 50/50 once Vegas-juice is removed (historically 52.4% / 47.6% with vig). A Manifold market at exactly 50% on the same spread Vegas is offering is the market's no-information equilibrium.",
+      "base_rate": "Spread covers regress to ~50% by design. NBA Finals home favorites cover at ~52% historically (slight 'home cover' bias). +4.5 dog covering corresponds to that ~48-52% range.",
       "key_evidence_for": [
-        "Knicks have been competitive entering the finals (11-game streak suggests upside variance)"
+        "SportsLine model: Knicks cover the +4.5 in 52% of simulations.",
+        "FanDuel projection (Spurs 115-112) has Knicks covering by 1.5pts.",
+        "Multiple expert picks recommend Knicks +4.5 (-105)."
       ],
       "key_evidence_against": [
-        "Vegas spread is exactly -4.5 Spurs; Knicks +4.5 is by construction a ~50/50 proposition with juice",
-        "Manifold price (50%) matches the Vegas devigged probability essentially exactly",
-        "Failure log lesson: sports bets need >=8pp edge — zero edge here",
-        "Thin Manifold liquidity (M$1000) means execution slippage would eat any sub-2pp edge anyway"
+        "Vegas line itself implies Knicks cover at -105 = ~51.2% — Manifold price 47.6% under-prices the cover by only ~3.6pp.",
+        "Thin liquidity (M$1k pool, 9 bettors).",
+        "Single-game variance large for cover-vs-not."
       ],
-      "crowd_signal": "Market at exact 50% indicates either no information or a deliberately balanced book — either way no exploitable edge.",
-      "bias_check": "No model edge to argue; this is by design a coin-flip market.",
-      "final_reasoning": "Spread market at exact 50% matches Vegas-devigged probability; zero exploitable edge by design."
+      "crowd_signal": "Manifold 47.6%, Vegas implied 51%, expert consensus 52%.",
+      "bias_check": "Per Lakers-Rockets lesson — sports cap is 8pp edge. I have 4.4pp. Per Atletico-Arsenal lesson, knockout single-game variance is enormous. Thin-liquidity market amplifies.",
+      "final_reasoning": "4.4pp edge marginal vs 8pp sports floor; thin liquidity; high single-game variance — skip."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Manifold at exactly 50% on the same spread Vegas is pricing -4.5; zero edge, and failure log requires >=8pp on sports bets."
+    "skip_reason": "4.4pp edge below the 8pp sports floor; thin-liquidity market (M$1k); single-game variance dominates per Lakers-Rockets and Atletico-Arsenal lessons."
   },
   {
     "market_id": "RZ5ZAsSL5P",
@@ -209,30 +172,54 @@
     "p_market": 0.065,
     "edge": 0.015,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Historical base rate for US kinetic strikes on Cuba within any rolling 30-day window since 1962 is effectively 0%. Even during the 2026 escalation (Maduro capture, Castro indictment, naval positioning), no actual strike has occurred.",
+      "base_rate": "US has not militarily attacked Cuba since Bay of Pigs (1961). Modern instances of unilateral US military attack on a Western-hemisphere nation are rare (~once a decade or less); 30-day window makes it rare-event.",
       "key_evidence_for": [
-        "USS Nimitz carrier group entered Caribbean on May 20, 2026",
-        "P-8A Poseidon and MQ-4C Triton drone overflights increased in May 2026",
-        "May 20, 2026 DOJ indictment of Raul Castro raises diplomatic temperature",
-        "CNBC May 22 piece characterizes situation as 'pre-conflict playbook'",
-        "Cuban Civil Defense issued 'family guide for hypothetical military aggression'",
-        "Diaz-Canel May Day rhetoric 'ready to give our lives for the revolution' suggests Cuban government takes threat seriously"
+        "May 16, 2026 CNN: 'Cubans prepare for invasion' as US escalates tensions.",
+        "May 20, 2026 US indictment of Raul Castro; rhetoric of 'military options on the table.'",
+        "Visible US naval and aircraft movements in the Caribbean.",
+        "Post-Maduro-capture (Jan 2026) US has been on offensive in region."
       ],
       "key_evidence_against": [
-        "No strike has occurred despite months of buildup",
-        "Trump administration messaging frames pressure as 'economic and diplomatic', with carrier as 'contingency'",
-        "Ongoing US-Cuba talks per recent reporting suggest diplomatic track is live",
-        "Failure log lesson (Yemen 2026-05-02): on military-action markets without sub-30-day kinetic evidence, cap edge at 5pp on YES side; historical base rate of US-Cuba strikes is effectively zero",
-        "30-day window expires ~July 3; major catalyst calendar is empty (no UN session, no Trump speech, no fiscal deadline)"
+        "Trump administration emphasizing economic/diplomatic pressure (sanctions, secondary tariffs, oil blockade) — not kinetic.",
+        "Talks with Cuban officials still ongoing; force-positioning called 'contingency' not 'imminent.'",
+        "No named operation, leaked draft order, force-movement to invasion staging, named replacement government — operational receipts absent.",
+        "Per Yemen-strike post-mortem: military-action markets without sub-30-day kinetic evidence require cap at 5pp edge on YES side."
       ],
-      "crowd_signal": "Manifold at 6.5% YES (vol_spike 11.9x) shows the market integrating escalation but pricing in the historical/institutional friction (Congressional authorization needed, OAS reaction risk, base-rate near zero). Vol spike suggests headline-driven retail interest but the equilibrium price stays low.",
-      "bias_check": "Failure log Yemen 2026-05-02 lesson is directly applicable: I felt the same 'mechanical certainty' about Yemen strikes based on naval positioning and lost M$5 going HIGH at 88% YES. The lesson is to cap YES-side edge at 5pp absent dated kinetic evidence within last 60 days. Here I have escalation atmospherics but no kinetic act; per lesson, cap edge at 5pp YES, meaning max model YES is ~11.5%. Even taking that, 1.5pp edge is below the bot's 4pp execution floor.",
-      "final_reasoning": "Strong escalation signal but failure log Yemen lesson caps military-strike YES edge at 5pp absent dated kinetic evidence; sub-2pp realized edge is below the 4pp threshold."
+      "crowd_signal": "Market 6.5% with vol_spike 11.9x — crowd integrating recent escalation rhetoric while pricing institutional/diplomatic friction.",
+      "bias_check": "This is the exact failure mode of the Yemen strike: 'campaign rhetoric and posture' translated into YES bet without operational receipts. Lesson explicitly caps such edges at 5pp YES; mine is 1.5pp.",
+      "final_reasoning": "Per Yemen lesson, military-action markets without operational receipts cap edge at 5pp YES; my 1.5pp edge is below floor — skip."
     },
-    "sources_used": 8,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Failure log lesson on 'will US strike X in 30 days' markets caps YES edge at 5pp absent kinetic evidence in last 60 days; effective edge after applying cap is ~1.5pp, below the 4pp execution floor."
+    "skip_reason": "Per 2026-05-02 Yemen-strike lesson: military-action markets without operational receipts (named operation, force movement, executive order) cap edge at 5pp YES. My 1.5pp edge well below that. Tensions high but no kinetic-action signal within 30 days."
+  },
+  {
+    "market_id": "62RSPQdccy",
+    "question": "Will blinded study participants be able to detect indica vs sativa?",
+    "p_model": 0.40,
+    "p_market": 0.390,
+    "edge": 0.01,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Recent chemotaxonomic literature consistently finds indica/sativa distinction is unreliable at chemical level (cannabinoid+terpene profiles overlap heavily). Blinded human detection of nominal indica vs sativa is generally near chance (~50%) absent reliance on specific terpene cues.",
+      "key_evidence_for": [
+        "Strain-naming culture trains consumers to feel a difference; expectation/placebo effects can drive above-chance reports.",
+        "Some terpene differences (myrcene-dominant vs limonene-dominant) are smellable."
+      ],
+      "key_evidence_against": [
+        "Modern chemotaxonomy literature (Schwabe & McGlaughlin 2019, etc.) finds indica/sativa labels weakly correlated with chemical profile.",
+        "Question creator likely has specific study in mind — without reading study protocol (sample size, what counts as 'detect', strain-pair selection), p_model is essentially a guess.",
+        "Single-study outcomes have high variance."
+      ],
+      "crowd_signal": "Market 39% YES with 7 bettors, thin information.",
+      "bias_check": "Per 'forks vs spoons' lesson: questions where ground truth depends on a specific study/source I haven't read must default to VERY_LOW + skip. I have not read the linked study protocol or any sample-size detail.",
+      "final_reasoning": "No primary research on the specific study; <2pp edge; per forks-vs-spoons lesson default to VERY_LOW + skip when ground truth requires reading creator-specified source."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Have not read the specific study or its protocol; chemotaxonomic literature suggests blinded distinction is near-chance, but creator's specific study sample/criterion is unknown. Per forks-vs-spoons lesson, default to skip when ground truth requires reading creator's source."
   }
 ]
