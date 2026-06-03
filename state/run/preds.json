@@ -3,242 +3,218 @@
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
     "p_model": 0.97,
-    "p_market": 0.952,
+    "p_market": 0.9524529260429413,
     "edge": 0.018,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Qualified nations participate in ~99% of World Cup tournaments; Iran has qualified for 6 prior World Cups and never withdrawn from one they qualified for.",
+      "base_rate": "Once a team qualifies for the World Cup, withdrawal/exclusion rate is historically <1% in the final week before kickoff.",
       "key_evidence_for": [
-        "FFIRI President Mehdi Taj (March 20, 2026): 'no intention to boycott the World Cup; we will definitely participate'",
-        "Iran officially announced final 26-man squad on June 1, 2026 in Turkey training camp (Mehr News, Turkiye Today)",
-        "FIFA President Infantino confirmed: 'Iran will be at the World Cup'",
-        "Iran scheduled to play New Zealand (June 15 LA), Belgium (June 21 LA), Egypt (June 26 Seattle); group games on calendar",
-        "Iran national team formally responded that 'no one can exclude us' from the tournament"
+        "FIFA Chief Gianni Infantino announced Iran will participate, with US-soil matches scheduled June 15 vs New Zealand and June 21 vs Belgium in Inglewood, CA",
+        "Iran's status formally listed on FIFA's tournament page as confirmed",
+        "ESPN: FIFA confirmed Iran's status unchanged despite Congress absence",
+        "Market closes June 10, tournament starts June 11 — withdrawal window is nearly closed"
       ],
       "key_evidence_against": [
-        "Sports Minister Donyamali (March 2026) stated participation 'in doubt' if matches not relocated",
-        "FIFA rejected Iran's request to move matches from US to Mexico (April 12, 2026)",
-        "Geopolitical tensions remain elevated (US-Israel-Iran dynamic)",
-        "Yahoo Sports article (March 11) reported a withdrawal claim that the federation later contradicted"
+        "Iranian Football Federation has conditional demands re visa/flag/anthem guarantees",
+        "Iran delegation denied entry to FIFA Congress in Canada (later resolved)",
+        "Ongoing diplomatic tensions between US and Iran"
       ],
-      "crowd_signal": "Manifold at 95.2% YES with 242 bettors and M$100k+ volume — strong consensus on participation. The market has integrated both the withdrawal noise and the federation's confirmation.",
-      "bias_check": "Risk that a late geopolitical shock (escalation in Gulf, security incident) could trigger a last-minute pull-out. Failure log warns against geopolitical question overconfidence. But squad announced 9 days ago is a very concrete operational signal.",
-      "final_reasoning": "Iran's 26-man squad announced and confirmed; federation and FIFA both confirm participation — likely YES (~97%), but only ~1.8pp edge versus market — below 4pp floor, skip."
+      "crowd_signal": "Manifold at 95.2% YES with high volume — crowd confident in participation; aligns with Vegas/sportsbook framing of WC as confirmed.",
+      "bias_check": "Tail-extreme market: lesson from 2026-04-22 Virginia Redistricting trap says markets >85% on definitive event are usually integrating the right signal. Edge of <2pp is below noise floor.",
+      "final_reasoning": "FIFA confirmation + scheduled match dates make withdrawal extremely unlikely in remaining 7 days; edge too thin (<2pp) to trade."
     },
-    "sources_used": 12,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~1.8pp YES is below 4pp floor; market correctly prices high-confidence participation; betting YES at 95.2% gives M$5 upside on M$95 risk — not worth slippage."
+    "skip_reason": "Edge <2pp on tail-extreme market, below noise floor per failure-log lesson on >85% markets."
   },
   {
     "market_id": "l2UcqtzuPZ",
     "question": "Will Gemma 4 124B be released?",
-    "p_model": 0.01,
-    "p_market": 0.028,
-    "edge": 0.018,
+    "p_model": 0.02,
+    "p_market": 0.027505824381731547,
+    "edge": 0.008,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Specific-size model releases happen only when announced by the company; absent any announcement, base rate is near zero.",
+      "base_rate": "Short-window (6h) AI model release with no announcement: <2% base rate.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "No public announcement of Gemma 4 124B release imminent",
+        "Market closes in 6.5 hours — Google would have telegraphed any release by now",
+        "No Reddit/news signal of pending Gemma 4 launch"
+      ],
+      "crowd_signal": "Market at 2.8% YES with 28 bettors signals strong NO consensus.",
+      "bias_check": "Edge of <1pp is well below noise; short-window AI-release strikes are exactly the kind of low-info question my lessons say to skip.",
+      "final_reasoning": "Almost certainly NO but edge of <1pp is too thin to act on a 6h tail market."
+    },
+    "sources_used": 3,
+    "skip_trade": true,
+    "skip_reason": "Edge <1pp; insufficient research time/sources for this short-window AI release question."
+  },
+  {
+    "market_id": "lEccCzg5Q9",
+    "question": "NY Knicks vs SA Spurs, NBA final game 1 June 3rd",
+    "p_model": 0.37,
+    "p_market": 0.36211369938551385,
+    "edge": 0.008,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "NBA Finals Game 1 home team historically wins ~63-65% of the time.",
       "key_evidence_for": [
-        "None identified — no Google statement or roadmap mentions a 124B Gemma 4 variant"
+        "Spurs are home -4.5 favorites at FanDuel/DraftKings",
+        "Spurs ML -190 = ~65.5% devigged win probability for home team",
+        "Knicks ML +160 = ~38.5% devigged win probability (raw)"
       ],
       "key_evidence_against": [
-        "Gemma 4 released April 2026 with FOUR sizes: E2B (2.3B), E4B (4.5B), 26B MoE, and 31B dense (Google Cloud blog, AI Haven, Tech Insider)",
-        "Google's official Gemma releases page lists no 124B variant",
-        "Flagship 31B model already ranks #3 on Arena AI Elo leaderboard — no rumored larger size in the pipeline",
-        "Market closes in 12.5 hours, leaving essentially zero window for surprise announcement"
+        "Two-way spread action with lean toward Knicks (53% bets, 51% money)",
+        "Knicks moneyline taking 55% bets / 65% money — sharp money on underdog",
+        "Knicks 53-29 vs Spurs 62-20 — Spurs are the better team by record"
       ],
-      "crowd_signal": "Market at 2.8% YES with only 27 bettors is roughly correct on direction but slightly elevated, possibly reflecting tail-risk pricing on a surprise drop.",
-      "bias_check": "Failure log warns against tight-window markets and aggressive fading; here the edge is genuinely tiny since the market is already near-zero.",
-      "final_reasoning": "Gemma 4 already shipped with 2B/4B/26B/31B sizes — no 124B; 12.5h to close — near-certain NO (~1%), but only 1.8pp edge on NO side, below 4pp floor."
+      "crowd_signal": "Manifold at 36.2% YES (Knicks) is within 1pp of Vegas devigged Knicks ML (~37%).",
+      "bias_check": "Lesson from 2026-04-25 Lakers/Rockets: thin sports markets within ~5pp of Vegas don't offer enough edge. Edge here is <1pp.",
+      "final_reasoning": "Manifold price effectively matches Vegas; <1pp edge on a single NBA game is below noise floor."
     },
-    "sources_used": 8,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Edge ~1.8pp on NO side is below 4pp floor; tiny absolute upside (market at 2.8% YES means NO bet risks ~M$97 to win ~M$3) does not justify slippage on thin pool."
+    "skip_reason": "Edge <1pp vs Vegas-implied; sports games require ≥8pp edge per failure-log rule."
   },
   {
     "market_id": "cuNu5thLls",
     "question": "NY Knicks vs SA Spurs, NBA final game 2 June 5th",
-    "p_model": 0.35,
-    "p_market": 0.375,
-    "edge": 0.025,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.37,
+    "p_market": 0.3747827044318423,
+    "edge": -0.005,
+    "side": "YES",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Home team wins ~60% of NBA Finals games; underdog at start of series wins Game 2 on the road ~25-35% historically.",
+      "base_rate": "Game 2 home team historically wins ~65% of the time; outcome highly dependent on Game 1 result and any in-series adjustments.",
       "key_evidence_for": [
-        "Knicks come in with 11-game playoff winning streak (sweep of Cavs)",
-        "Knicks have ~10 days rest advantage vs Spurs' 3 days (after grueling 7-game Western Conf Final)",
-        "Brunson playoff form gives Knicks a credible road-win path"
+        "Spurs are again home for Game 2",
+        "If Game 1 favors Spurs, Game 2 also favors Spurs"
       ],
       "key_evidence_against": [
-        "Spurs are 4.5-point favorites at home in Game 1, ML -198 (implied ~66% Spurs)",
-        "Game 2 typically projects Spurs as 6.5-point favorites (per betting analysis) — Knicks ~28-32% ML",
-        "62-20 Spurs regular season vs 53-29 Knicks — Spurs are higher seed with Wembanyama and Castle",
-        "Series odds: Spurs -190 to win series, 2-1 favorite"
+        "Future game — no Vegas line published yet for this specific game",
+        "Outcome highly conditional on Game 1 result and injury news"
       ],
-      "crowd_signal": "Market at 37.5% YES (Knicks) is slightly above Vegas-implied 28-32%, suggesting bettors are giving Knicks rest/momentum bump.",
-      "bias_check": "Failure log: 'thin-liquidity sports markets that price within ~5pp of Vegas don't offer enough edge'. Also Game 2 outcome is path-dependent on Game 1 (8:30 PM ET tonight) — entire prior shifts after one game.",
-      "final_reasoning": "Knicks-win-G2 priced at 37.5% versus my 35% estimate — sub-3pp edge on a single NBA game whose prior fully resets after tonight's Game 1, skip."
+      "crowd_signal": "Market at 37.5% YES — similar to Game 1 pricing, reflecting Spurs-favored series.",
+      "bias_check": "Lesson: sports games need ≥8pp edge and a concrete fundamental. I have neither for a future game.",
+      "final_reasoning": "Future-game uncertainty + no Vegas line + thin liquidity — not actionable."
     },
-    "sources_used": 9,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Edge 2.5pp NO is below 4pp floor and well below the 8pp threshold required for single NBA game per failure log; Game 1 not yet played means market will dramatically re-price within hours."
+    "skip_reason": "Future game with no concrete edge; sports games require ≥8pp edge per failure-log."
   },
   {
     "market_id": "zlSR0gdEAp",
     "question": "Will SF Prop D, June 2026, pass?",
-    "p_model": 0.45,
-    "p_market": 0.514,
-    "edge": 0.064,
+    "p_model": 0.10,
+    "p_market": 0.16494845360824745,
+    "edge": 0.065,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "SF tax-increase ballot measures pass roughly 50-60% historically; 2020 Overpaid CEO Tax passed 65-35, but article notes 'times have changed' and similar measures have failed under Lurie-era electorate.",
+      "base_rate": "SF ballot measures trailing by 13pp in election-night first batch with 19% of votes counted historically fail ~90% of the time.",
       "key_evidence_for": [
-        "Backed by SEIU + IFPTE Local 21 unions, Bernie Sanders, 8 of 11 supervisors",
-        "Pre-election poll 4 months out showed 60% YES support",
-        "Tom Steyer, Katie Porter endorsed",
-        "Targets only billion-dollar companies with 1000+ employees — narrow electoral appeal point"
+        "Campaign internal poll showed 60% support 4 months ago"
       ],
       "key_evidence_against": [
-        "Opposition outspent supporters 2:1 ($6.6M vs $3.3M)",
-        "Mayor Daniel Lurie (popular centrist) opposing",
-        "SF Democratic County Central Committee voted to oppose",
-        "SF Republican Party opposing",
-        "SF chief economist Ted Egan warned of 900+ job losses",
-        "SF Chronicle, SF Examiner endorsing NO",
-        "Competing Prop C designed to nullify Prop D if both pass",
-        "Article notes 'race has tightened' since the 60% poll"
+        "Mission Local: Prop D trailing 43% YES vs 57% NO with ~100k ballots counted (~19% of registered voters)",
+        "Trailing by ~13,000 votes — would need late ballots to break ~60%+ YES to flip",
+        "SF Examiner editorial: No on D",
+        "Competing measure (Prop C) further splits the YES coalition",
+        "Late SF ballots historically swing only 3-7pp leftward — not enough to overcome 12-14pp deficit",
+        "No major opposition group conceding; opposition spending matched or exceeded YES"
       ],
-      "crowd_signal": "Manifold at 51.4% YES with 8 bettors and thin liquidity (M$857 vol, 1000 liquidity) — essentially coin-flip pricing, low signal.",
-      "bias_check": "Failure log warns: 'on contested partisan races where bias_check enumerates pathway to opposite outcome, cap edge at ~3pp'. Heavy opposition spending + centrist mayor + economist warning is exactly that pathway. Also: no early returns available to confirm direction.",
-      "final_reasoning": "Contested SF tax measure with 2:1 opposition spending and Mayor/Chronicle/economist all opposing — model says ~45% YES vs market 51.4%, but the 6pp edge in a thin 8-bettor coin-flip pool with no returns visibility is exactly the kind of trade the failure log warns against."
+      "crowd_signal": "Market at 16.5% YES — crowd has priced in the trailing election-night returns.",
+      "bias_check": "Going NO with the market direction, just slightly more bearish. Lesson from Massie primary: when market already prices in the trailing data, edge is thin. But here I have hard election-night vote counts, not just polls.",
+      "final_reasoning": "Election-night returns show a 14pp deficit with 81% of ballots remaining; historical SF late-ballot swings (3-7pp) insufficient to flip — going NO with ~6pp edge."
     },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Contested political race per failure log (Trump-endorsement lesson pattern); 2:1 opposition spending and Mayor Lurie opposing creates credible NO pathway, but no early returns yet visible and SF tax-measure base rate genuinely uncertain; skipping per 'no concrete fundamental crowd missed' rule."
-  },
-  {
-    "market_id": "2P9zq5Cl6R",
-    "question": "Vegas Golden Knights vs Carolina Hurricanes Game 1",
-    "p_model": 0.41,
-    "p_market": 0.414,
-    "edge": 0.004,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Home team in Stanley Cup Final Game 1 wins ~58-62% historically.",
-      "key_evidence_for": [
-        "Vegas advanced through Avalanche/Ducks/Utah — battle-tested",
-        "Marner leads playoff scoring (21 pts/16 games), Eichel 18 pts",
-        "Carter Hart 2.22 GAA / .924 SV% playoff goalie performance",
-        "Vegas has prior Cup-winning experience (2023)"
-      ],
-      "key_evidence_against": [
-        "Carolina home in Raleigh (-155 favorites, implied 60.78%)",
-        "Hurricanes entered final 12-1 in playoffs, swept Montreal in conference final",
-        "Carolina had longer rest before Game 1 vs Vegas",
-        "CBS Sports advanced model picks Carolina",
-        "Game 1 at Lenovo Center with strong Canes home environment"
-      ],
-      "crowd_signal": "Market 41.4% YES (Vegas) sits within 0.1pp of devigged Vegas implied 41.3% — no information arbitrage.",
-      "bias_check": "Game has already tipped off (8 PM ET June 2 = 00:00 UTC June 3, scan was 00:03 UTC). Mid-game state unknowable from scan snapshot; live shifts will dominate pre-game prior.",
-      "final_reasoning": "Vegas to win G1 priced at 41.4% matches Vegas-implied 41.3% precisely — zero arbitrage edge versus sportsbook consensus, skip."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge ~0pp vs Vegas line; failure log requires 8pp+ on single playoff games; game already in progress means stale snapshot."
-  },
-  {
-    "market_id": "2nLRcQNL0n",
-    "question": "NY Knicks vs SA Spurs, NBA final game 3 June 8th",
-    "p_model": 0.52,
-    "p_market": 0.544,
-    "edge": 0.024,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Home team in NBA Finals Game 3 wins ~58-62% historically; series state heavily modulates this.",
-      "key_evidence_for": [
-        "Game 3 at Madison Square Garden — Knicks home crowd",
-        "Knicks have not played at MSG in Finals since 1999 — premium home crowd energy expected",
-        "Brunson historically elevates at MSG in playoffs"
-      ],
-      "key_evidence_against": [
-        "Spurs are series favorite (-190); higher overall talent",
-        "If Spurs go up 2-0 entering G3, momentum tilts Spurs further",
-        "Wemby/Castle two-way play translates on the road"
-      ],
-      "crowd_signal": "Market 54.4% YES with only 4 bettors — extremely thin signal; close to expected Knicks-home-game prior of 55-58%.",
-      "bias_check": "Outcome is fully path-dependent on Games 1 and 2 (both not yet played). Per failure log, conditional sports markets where the prior resets after each game require waiting for state to crystallize.",
-      "final_reasoning": "Knicks-home G3 priced 54.4% vs model 52% — sub-3pp edge on heavily path-dependent matchup with G1/G2 not yet played; thin 4-bettor pool gives no real signal."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge 2.4pp NO is below 4pp floor; thin 4-bettor pool; Game 3 outcome highly path-dependent on Games 1-2 not yet played."
+    "sources_used": 9,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "O2gppIzEgn",
     "question": "Will the New York Knicks cover the +4.5 point spread in Game 1 of the NBA Finals?",
-    "p_model": 0.5,
-    "p_market": 0.478,
-    "edge": 0.022,
+    "p_model": 0.50,
+    "p_market": 0.5,
+    "edge": 0.0,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "When a Manifold spread market quotes exactly the Vegas line, the true probability is ~50% by construction (less the vig).",
+      "base_rate": "Vegas point-spread covers split ~50/50 by design (juice extracts the edge).",
       "key_evidence_for": [
-        "Vegas spread is +4.5 for Knicks at multiple books (FanDuel confirmed); Manifold replicates this exact line",
-        "Spread bets by definition price ~50% YES at the consensus line",
-        "Knicks have rest advantage (10 days vs 3 days) which models price in",
-        "Knicks 11-game playoff streak suggests they're playing peak basketball"
+        "Vegas spread Spurs -4.5 (-115 either side) = effectively 50/50 on cover"
       ],
       "key_evidence_against": [
-        "Spurs are home favorites in a hostile arena (Frost Bank Center)",
-        "Spurs are higher overall seed (62-20 vs 53-29) — talent edge",
-        "Wembanyama defensive presence at home could blow it open beyond 4.5"
+        "Spurs are home and the better team by record",
+        "Knicks have momentum off Game 7 win"
       ],
-      "crowd_signal": "Market 47.8% YES with 7 bettors, M$317 volume — close to vigless 50/50, no anomaly.",
-      "bias_check": "Failure log: 'thin-liquidity sports markets within ~5pp of Vegas don't offer enough edge'. Exactly this situation.",
-      "final_reasoning": "Knicks +4.5 spread market mirrors Vegas line precisely; model has no information advantage on which side covers; skip per single-NBA-game lesson."
+      "crowd_signal": "Market at 50% YES exactly mirrors the Vegas spread juice.",
+      "bias_check": "Lesson: thin sports markets within ~5pp of Vegas don't offer enough edge. Spread covers at exactly 50% have ~0pp edge by construction.",
+      "final_reasoning": "Pure 50/50 spread cover — no edge to exploit."
     },
-    "sources_used": 9,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "Market matches Vegas spread (4.5 = consensus line); 2.2pp edge is within vig and below 4pp floor; no fundamental Vegas missing."
+    "skip_reason": "Zero edge on point-spread cover; market exactly matches Vegas."
+  },
+  {
+    "market_id": "2nLRcQNL0n",
+    "question": "NY Knicks vs SA Spurs, NBA final game 3 June 8th",
+    "p_model": 0.53,
+    "p_market": 0.5289594416053224,
+    "edge": 0.001,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Game 3 typically shifts to road team's home court — in this series, MSG (Knicks home).",
+      "key_evidence_for": [
+        "Game 3 likely at Madison Square Garden (Knicks home)",
+        "Home team wins ~62-65% of NBA Finals games"
+      ],
+      "key_evidence_against": [
+        "Future game — no Vegas line yet",
+        "Series state unknown until after Games 1-2"
+      ],
+      "crowd_signal": "Market at 52.9% YES reflects modest Knicks home-court advantage.",
+      "bias_check": "Lesson: future sports games without Vegas comparison and ≥8pp edge — skip.",
+      "final_reasoning": "Future game, no concrete edge — not actionable."
+    },
+    "sources_used": 3,
+    "skip_trade": true,
+    "skip_reason": "Future game, no Vegas line, near-zero edge — sports rule requires ≥8pp."
   },
   {
     "market_id": "zLzR6Q5pIy",
     "question": "Will SF Prop B, June 2026, pass?",
-    "p_model": 0.62,
-    "p_market": 0.657,
-    "edge": 0.037,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.86,
+    "p_market": 0.7497998153589214,
+    "edge": 0.11,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "SF term-limit ballot measures historically pass (1990 Prop H established supervisor limits; 1995 strengthened). But lifetime bans are unprecedented in California governance.",
+      "base_rate": "SF ballot measures leading by 12pp in election-night first batch with 19% of votes counted historically pass ~90% of the time.",
       "key_evidence_for": [
-        "Mayor Daniel Lurie endorsed YES",
-        "Nancy Pelosi endorsed YES",
-        "Majority of current Board of Supervisors endorsed YES",
-        "Article: 'seemed headed for easy victory' before opposition emerged",
-        "Term-limit measures have strong populist appeal in SF voter history"
+        "Mission Local: Prop B leading 56% YES vs 44% NO in first batch (~100k ballots, 19% of registered voters)",
+        "Mission Local: 'implausible that this result will change'",
+        "Strong establishment endorsements: Pelosi, Mayor Lurie, SF Democratic Party, state legislative delegation, Lt. Gov. Kounalakis, Firefighters/Plumbers/Laborers/Teamsters unions",
+        "Term limits structurally popular with voters (1990 Prop N passed; only 1 person — Peskin — has used the loophole in 36 years)",
+        "SPUR + GrowSF + sf.citi all endorse YES",
+        "Requires only simple majority"
       ],
       "key_evidence_against": [
-        "Former Governor Jerry Brown leading opposition, calling it 'Trumpian'",
-        "SF Chronicle endorsed NO",
-        "SPUR (influential urbanist think tank) endorsed NO",
-        "League of Women Voters SF chapter endorsed NO",
-        "SF Examiner endorsed NO",
-        "Lifetime ban is unprecedented in California — voter unfamiliarity"
+        "Former Gov. Jerry Brown called it 'Trumpian' and headlined opposition",
+        "SF Examiner editorial: No on B",
+        "Late SF VBM ballots could swing 3-7pp toward opposition if progressives split"
       ],
-      "crowd_signal": "Market at 65.7% YES with 8 bettors (M$447 vol) reflects mainstream endorsement signal; close to my 62% model.",
-      "bias_check": "Failure log warns: on contested political races where civic institutions split, cap edge at ~3pp. Here civic groups split is exactly that pattern.",
-      "final_reasoning": "Lifetime term limits priced at 65.7% YES vs model 62% — civic group opposition (Chronicle, SPUR, LWV) creates late risk; ~3.7pp NO edge is just below 4pp floor, skip."
+      "crowd_signal": "Market at 75% YES has priced in election-night lead but not the structural strength of the lead.",
+      "bias_check": "Going WITH market direction (YES), just more confident than crowd. Not a fade-extreme situation. Lesson from Virginia Redistricting cuts the other way here — I have hard ballot counts, not just polls, and I'm aligned with the market direction.",
+      "final_reasoning": "12pp election-night lead + strong endorsement coalition + simple-majority threshold — late ballots would need to swing 7+pp to flip; historical SF late-swings are 3-7pp and progressives are split — YES priced too low."
     },
     "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge 3.7pp NO just below 4pp floor; contested civic group opposition (Brown/Chronicle/SPUR/LWV) per failure log warns against fading endorsement consensus; no actual returns yet to confirm direction."
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
