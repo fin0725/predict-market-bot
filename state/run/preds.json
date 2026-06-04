@@ -1,87 +1,173 @@
 [
   {
+    "market_id": "OhuZtq6n6R",
+    "question": "Will the Nintendo Switch 2 be softmodded before June 5, 2026? [read description]",
+    "p_model": 0.01,
+    "p_market": 0.02,
+    "edge": 0.01,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Switch 1 took ~1 year to get a qualifying softmod (Fusee Gelee). Switch 2 launched mid-2025; one year would be mid-2026, but the market closes in ~17h on 2026-06-05.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "June 2025 ROP userland exploit by David Buchanan does NOT satisfy the strict resolution criteria - cannot escape to OS/kernel or run arbitrary native code (e.g., a Doom port)",
+        "Switch 2 uses Tegra T239 with DRAM encryption + hardened secure boot, materially harder than Switch 1's Fusee Gelee surface",
+        "GBAtemp community consensus: no working homebrew/CFW solution as of June 2026; hackers expect months-to-years",
+        "Resolution criteria explicitly require 'publicly available, hobbyist-usable, arbitrary native code execution' - bar is high"
+      ],
+      "crowd_signal": "Market at 2% YES - already prices in near-zero probability",
+      "bias_check": "Could a release drop in next 17h? Theoretically possible but no public chatter, no leaked exploit demos. Market and reality aligned.",
+      "final_reasoning": "No qualifying softmod exists; market correctly priced at ~2%; edge ~1pp on NO is below tradable floor."
+    },
+    "sources_used": 6,
+    "skip_trade": true,
+    "skip_reason": "Edge ~1pp on NO is below 4% floor; market correctly reflects near-zero probability"
+  },
+  {
     "market_id": "cuNu5thLls",
     "question": "NY Knicks vs SA Spurs, NBA final game 2 June 5th",
     "p_model": 0.34,
-    "p_market": 0.333,
-    "edge": 0.007,
+    "p_market": 0.332,
+    "edge": 0.008,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "NBA road underdogs in Finals Game 2 after winning Game 1 win ~30-35% of the time historically; home team in Finals Game 2 wins ~65-70%.",
+      "base_rate": "NBA road-team win rate in playoffs ~36%. Game 2 is in San Antonio; Spurs are home and the higher seed.",
       "key_evidence_for": [
-        "Knicks won Game 1 105-95 in San Antonio, showing they can compete on the road",
-        "Brunson 30pts and clutch late-game execution suggests Knicks have answers vs Spurs defense",
-        "Wembanyama shot 6/21 in Game 1, indicating Knicks defensive scheme is working"
+        "Knicks just won Game 1 on the road 105-95 with momentum and 14-point comeback",
+        "Brunson scoring 30 (13 in Q4), Wemby looked gassed late in Game 1",
+        "Knicks shooters (Towns 18, Anunoby DD) hitting their stride"
       ],
       "key_evidence_against": [
-        "Spurs are home -5.5 Vegas favorites, devigged moneyline implies Knicks ~34%",
-        "Game 1 losers in Finals tend to make defensive adjustments at home (Game 2 bounce-back is well-documented)",
-        "Wembanyama's regression to mean would tilt Game 2 toward Spurs"
+        "Vegas: Spurs -5.5, Knicks +180 ML → devigged Knicks ~33%",
+        "numberFire pegs Spurs at 63.1% win probability",
+        "Spurs historically respond strongly after Game 1 losses at home",
+        "Wemby motivated to bounce back after subpar Game 1 (6/21 shooting)"
       ],
-      "crowd_signal": "Manifold market at 33.3% YES is within 1pp of Vegas devigged 34%, indicating market has already integrated all public information.",
-      "bias_check": "Recency bias toward Game 1 winner is real - need to weight Vegas spread (which incorporates injury reports + lineup data) as the prior rather than extrapolating Game 1 momentum.",
-      "final_reasoning": "Market at 33.3% essentially matches Vegas devigged 34% Knicks ML - edge well below 8pp sports threshold from failure log."
+      "crowd_signal": "Manifold 33.2% Knicks aligns precisely with Vegas-implied probability - efficient pricing.",
+      "bias_check": "Tempted to overweight Knicks momentum after Game 1 comeback, but Vegas already integrates that.",
+      "final_reasoning": "Market at Vegas-implied probability; edge <1pp far below 8pp sports threshold per failure_log 2026-04-25 Lakers lesson."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge ~1pp vs Vegas devigged; below 8pp sports threshold per 2026-04-25 Lakers/Rockets lesson. Thin-liquidity Finals game pricing in line with Vegas means no exploitable edge."
+    "skip_reason": "Edge <1pp; well below 8pp threshold for individual NBA games per failure_log 2026-04-25"
   },
   {
     "market_id": "pch50lngIc",
     "question": "Will Tom Steyer finish top 2 in the California governor primary?",
-    "p_model": 0.18,
-    "p_market": 0.277,
-    "edge": 0.097,
-    "side": "NO",
+    "p_model": 0.30,
+    "p_market": 0.294,
+    "edge": 0.006,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "California jungle primaries are decided by the final batch of mail-in ballots; trailing candidates 5+pts back with 60% counted rarely overtake. Historical CA primary catch-up rate from 3rd to 2nd at this stage: ~15-20%.",
+      "base_rate": "Top-two primary structure: the leading two regardless of party advance. Steyer is currently 3rd by 8pp behind Hilton (R).",
       "key_evidence_for": [
-        "Steyer was actively campaigning with substantial Climate-PAC funding into the final weeks",
-        "Late-counted ballots in CA skew more Democratic, and Steyer is the Democratic alternative to Becerra"
+        "Latest count (54-56% reported): Hilton 28%, Becerra 25%, Steyer 20%, Bianco 11% - Steyer needs to overtake Hilton",
+        "CA historically sees late mail ballots break Democratic by 5-10pp in tight races",
+        "Pre-election Emerson poll (May 27-28): Becerra 28%, Steyer 22%, Hilton 21% - polled order had Steyer #2",
+        "Registered Dems outnumber Rs by ~5M; Steyer + Becerra both stand to gain in late count",
+        "Bianco (R) at 11% means R vote isn't going entirely to Hilton if it consolidates"
       ],
       "key_evidence_against": [
-        "Current results June 4: Hilton 28%, Becerra 25-26%, Steyer 20% with ~60% counted",
-        "Becerra is also a Democrat - late mail-in lean does not specifically benefit Steyer over Becerra",
-        "CEPP poll release June 1 had Becerra 29% / Hilton 23% / Steyer 18%, and election results match that ordering",
-        "5-6pt gap to Becerra with 40% remaining requires a 10pt+ swing in remaining ballots"
+        "8pp deficit is substantial; ~44% of vote remaining, needs ~18pp swing in remaining count to close",
+        "Press Democrat headline today: 'Does Tom Steyer still have a path to the November runoff?' - framing implies doubt",
+        "Hilton expanded lead from 'neck-and-neck' on election night to 3pp over Becerra; momentum direction unclear for Steyer",
+        "Becerra (D) gaining from late mail would not help Steyer; the two split Dem vote",
+        "Sophisticated Manifold market likely already integrating late-ballot Dem skew at 29%"
       ],
-      "crowd_signal": "Market at 27.7% reflects modest remaining catch-up odds; crowd has integrated the partial results.",
-      "bias_check": "Failure log 2026-05-20 Massie primary lesson: rationally-priced contested partisan primaries deserve skip - cap edge at 3pp. This market is rationally priced given current vote totals.",
-      "final_reasoning": "Steyer 5-6pts behind Becerra with 40% left to count - market 27.7% is roughly fair; lesson says skip rationally-priced primaries."
+      "crowd_signal": "29% YES is below pre-election poll implications but above what current count alone would suggest - market appears to be weighting late-ballot Dem skew rationally.",
+      "bias_check": "Failure_log Massie lesson (2026-05-20): contested partisan primaries with rational market pricing → cap edge at ~3pp. My edge here is <1pp.",
+      "final_reasoning": "Market efficiently priced between current count and late-ballot expectation; edge ~1pp insufficient."
     },
-    "sources_used": 10,
+    "sources_used": 18,
     "skip_trade": true,
-    "skip_reason": "Failure log 2026-05-20 lesson: contested partisan primaries near rationally-priced market price warrant skip. Edge ~10pp NO is below the noise floor for a fast-evolving vote-count situation where remaining ballots have wide variance."
+    "skip_reason": "Edge <1pp on a contested partisan primary; per failure_log 2026-05-20 Massie lesson, cap edge at 3pp on such races"
   },
   {
     "market_id": "2nLRcQNL0n",
     "question": "NY Knicks vs SA Spurs, NBA final game 3 June 8th",
     "p_model": 0.55,
-    "p_market": 0.544,
-    "edge": 0.006,
+    "p_market": 0.541,
+    "edge": 0.009,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "NBA Finals home teams win Game 3 ~62% historically; first MSG Finals game in 27 years adds crowd factor.",
+      "base_rate": "Home team NBA playoff win rate ~60%. Game 3 is in NY (Knicks home after taking Game 1 in SA).",
       "key_evidence_for": [
-        "Game 3 is at MSG in New York - home court advantage",
-        "Knicks have proven they can beat this Spurs roster (Game 1 win)",
-        "Brunson playing at home, MSG energy is a known force multiplier"
+        "Knicks home court advantage at MSG ~3-4 points worth",
+        "Knicks took Game 1 on road, momentum entering Game 3",
+        "Brunson playing at peak form; Wemby looked gassed in Game 1"
       ],
       "key_evidence_against": [
-        "Outcome conditional on Game 2 - if Spurs win Game 2, momentum/series state affects Game 3 odds",
-        "No Vegas line for Game 3 available yet (Game 2 hasn't been played)",
-        "Wembanyama could have breakout performance after Game 1 struggles"
+        "Spurs are higher seed and series favorites overall; will adjust schemes",
+        "Game 3 outcome depends on Game 2 state - if Spurs even the series at home in Game 2 (~67% likely), Game 3 dynamics shift",
+        "No Vegas line yet posted for Game 3; betting market not yet formed"
       ],
-      "crowd_signal": "Market at 54.4% is slightly above 50/50, suggesting modest home-court premium - typical for Finals home games.",
-      "bias_check": "Cannot validate against Vegas because Game 3 line will not exist until after Game 2 plays out. Without Vegas reference, sports forecasting is unreliable per failure log.",
-      "final_reasoning": "Game 3 in NY at 54.4% YES is reasonable home-court premium - no fundamental edge without post-Game-2 Vegas line."
+      "crowd_signal": "54% Knicks reflects modest home favorite premium; consistent with series-state expectations.",
+      "bias_check": "Hard to handicap a future game whose context depends on Game 2. Forward variance high.",
+      "final_reasoning": "Future-game with high state dependence; edge ~1pp below 8pp sports threshold."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Sports lesson: no Vegas anchor for Game 3 yet (depends on Game 2 outcome). Market pricing is reasonable home-court premium with no exploitable fundamental."
+    "skip_reason": "Edge ~1pp on a future NBA game; below 8pp sports threshold; state-dependent on Game 2 outcome"
+  },
+  {
+    "market_id": "RRyLNl9AOp",
+    "question": "Will MNX hire a backend developer before Manifest?",
+    "p_model": 0.22,
+    "p_market": 0.255,
+    "edge": 0.035,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Small crypto startup (mnx.fi - off-chain orderbook derivatives exchange). Hiring a senior backend dev in <8 days is hard for any small team.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Internal hiring decisions are not publicly verifiable",
+        "Creator Ian Shea comment 'manifest is coming up soon, could step up efforts' suggests no current hire",
+        "Manifest 2026 is June 12-14 in Berkeley; only 8 days remain",
+        "Senior backend hiring cycles typically span weeks for interviews + offers"
+      ],
+      "crowd_signal": "25.5% market reflects insider knowledge from MNX-adjacent traders; without insider info I cannot beat it.",
+      "bias_check": "Tempted to go NO on base-rate-low hiring time, but market may know about active offers in pipeline.",
+      "final_reasoning": "Insufficient verifiable sources for an internal hiring decision; deferring to market."
+    },
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Fewer than 8 quality sources; internal hiring decisions unverifiable from public web information"
+  },
+  {
+    "market_id": "RZ5ZAsSL5P",
+    "question": "Will the US attack Cuba in the next 30 days?",
+    "p_model": 0.05,
+    "p_market": 0.065,
+    "edge": 0.015,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "US has not militarily attacked Cuba since the Bay of Pigs (1961). Last 65 years: 0 incidents. Modern base rate <1% per 30d window absent acute crisis.",
+      "key_evidence_for": [
+        "USS Nimitz carrier strike group entered Caribbean May 20, 2026",
+        "Pentagon positioning for rapid military option per CBS reporting",
+        "May 20 indictment of Raúl Castro raises diplomatic temperature",
+        "P-8A Poseidon + MQ-4C Triton drone flights increased around Cuba"
+      ],
+      "key_evidence_against": [
+        "No kinetic action yet despite 2+ months of positioning",
+        "Trump administration references possible 'deals' alongside military rhetoric",
+        "Per failure_log Yemen lesson 2026-05-02: military-strike markets need date-stamped strike evidence within 60d",
+        "Cuba's defense posture and lack of clear casus belli; international blowback risks high",
+        "Force positioning often is signaling, not pre-strike preparation"
+      ],
+      "crowd_signal": "6.5% reflects credible escalation but appropriately discounted for diplomatic alternatives.",
+      "bias_check": "Tempted to dismiss as 'will never happen' but Trump-era foreign policy contains genuine kinetic risk. Conversely, tempted to bid up YES on naval positioning - but Yemen-style overconfidence is a documented prior failure.",
+      "final_reasoning": "Per Yemen lesson, default to skip on 'will US strike X' absent recent kinetic evidence. Edge tiny anyway."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Per failure_log 2026-05-02 Yemen lesson, military-action markets default to skip without recent strike evidence; edge ~1.5pp negligible"
   },
   {
     "market_id": "C0sAnhhLt0",
@@ -92,139 +178,54 @@
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Game 1 already played - Knicks won. 'Tied 1-1' now means Spurs win Game 2. Vegas has Spurs at -218 ML which devigs to ~66% Spurs win probability.",
+      "base_rate": "Series is 1-0 Knicks; tied 1-1 requires Spurs to win Game 2. Home favorite -5.5 typically wins 65-68% of NBA playoff games.",
       "key_evidence_for": [
-        "Spurs are home in Game 2 as -5.5 favorites",
-        "Spurs have rest-day defensive adjustment time after losing Game 1",
-        "Wembanyama 6/21 shooting in Game 1 likely to regress upward"
+        "Spurs are -5.5 at home, ML -218 (implied ~68.6%)",
+        "numberFire Spurs win prob 63.1%",
+        "Devigged Vegas: Spurs ~66-67% Game 2 win",
+        "Wemby motivated bounce-back after subpar Game 1",
+        "Spurs historically protect home in Finals"
       ],
       "key_evidence_against": [
-        "Knicks proved they can win in San Antonio in Game 1",
-        "Brunson playing at elite level (30pts Game 1)"
+        "Knicks have Game 1 momentum",
+        "Brunson scoring at elite level"
       ],
-      "crowd_signal": "Market at 66% YES exactly matches Vegas devigged 66% Spurs ML - the two markets are arbitrage-aligned.",
-      "bias_check": "Tied 1-1 question is fully determined by Game 2 outcome since Game 1 result is known. Same edge analysis as Game 2 market.",
-      "final_reasoning": "Market price 66% matches Vegas devigged 66% for Spurs Game 2 win - zero edge by definition."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Zero edge - market pricing exactly matches Vegas devigged Spurs Game 2 ML. Same fundamental as the Knicks Game 2 market in reverse."
-  },
-  {
-    "market_id": "N2QyptQPA2",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
-    "p_model": 0.68,
-    "p_market": 0.758,
-    "edge": 0.078,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Oil spot at $95 on June 3 means $1 buffer above $94 strike. Implied 7-day volatility on WTI is ~$3-5 in current environment. Probability of staying above $94 for 7 days from $95 starting point is ~60-70% in normal vol.",
-      "key_evidence_for": [
-        "WTI at $95 currently, above the $94 strike",
-        "US crude inventories fell 7.97M barrels last week, sixth consecutive decline (bullish)",
-        "Middle East tensions and US-Iran peace talks failing both support higher prices"
-      ],
-      "key_evidence_against": [
-        "Resolution of US-Iran talks could trigger sharp downside ($5-10 drop is plausible)",
-        "OPEC+ supply increases planned for July could prompt early selling",
-        "$1 buffer above strike is thin - one bearish session can flip it"
-      ],
-      "crowd_signal": "Market at 75.8% reflects current spot premium plus continued geopolitical risk pricing.",
-      "bias_check": "Failure log 2026-05-01 gas-price lesson: short-window commodity strikes default to VERY_LOW + skip unless I can name a specific calendar catalyst AND a concrete supply/demand mechanic. I cannot enumerate which way Iran talks break in 7 days.",
-      "final_reasoning": "Short-window commodity strike with $1 buffer and binary geopolitical catalyst - failure log explicitly warns against pricing these."
+      "crowd_signal": "Market at 66% precisely matches Vegas-implied Spurs Game 2 win probability.",
+      "bias_check": "Market is efficient at Vegas-implied probability.",
+      "final_reasoning": "Edge zero; market perfectly priced at Vegas devig."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Failure log 2026-05-01 gas-price lesson: short-window (<60d) commodity strikes default to VERY_LOW + skip unless I can name a specific catalyst within the window and a concrete supply/demand mechanic. Iran talks could break either way."
+    "skip_reason": "Edge effectively 0; market priced at Vegas-implied Spurs Game 2 win probability"
   },
   {
     "market_id": "UNs2RugIuU",
     "question": "Will Scary Movie hold a Rotten Tomatoes score of 45% or higher?",
-    "p_model": 0.22,
-    "p_market": 0.297,
-    "edge": 0.077,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Scary Movie franchise RT history: SM1 53%, SM2 14%, SM3 36%, SM4 36%, SM5 5%. Average 29%. Only the first installment exceeded 45%.",
-      "key_evidence_for": [
-        "Original Wayans brothers writing/producing (return to franchise roots)",
-        "Anna Faris and Regina Hall returning from beloved early films",
-        "Release date moved up one week due to positive teaser reception"
-      ],
-      "key_evidence_against": [
-        "Parody films systematically underperform with critics",
-        "Kalshi predictions market estimates RT in low 30s",
-        "5 of 5 previous sequels failed to clear 45%",
-        "Genre has fallen out of critical favor since 2010s"
-      ],
-      "crowd_signal": "Market at 29.7% YES roughly matches franchise base rate, with mild premium for nostalgia/early-positive-reception signal.",
-      "bias_check": "Critic-aggregate scores are high-variance in opening week with limited review count - a small early sample of 10-15 reviews can swing 20pp. Market closes June 9 (4 days after release).",
-      "final_reasoning": "Modest 8pp NO edge but high variance from small early review sample - not enough margin for a thin-liquidity market."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge ~8pp NO is modest but early-release RT score is high variance with small initial review samples. Market closes only 4 days post-release. Below noise floor for confident position."
-  },
-  {
-    "market_id": "6SCZ0tALSE",
-    "question": "Will Apple announce the M5 Mac mini during the WWDC Keynote?",
     "p_model": 0.25,
-    "p_market": 0.53,
-    "edge": 0.28,
+    "p_market": 0.312,
+    "edge": 0.062,
     "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Historical base rate for Mac mini at WWDC keynote 2020-2024 is near zero. Mac mini typically gets press-release launches in October/November, not WWDC keynote slots. WWDC 2024 was zero hardware; WWDC 2022/2023 had Macs but not Mac mini.",
-      "key_evidence_for": [
-        "Mark Gurman confirms M5/M5 Pro Mac mini on Apple's 2026 roadmap",
-        "Geeky Gadgets and some aggregator blogs predict M5 Mac mini at WWDC 2026",
-        "Mac mini popular with developers - WWDC is developer-focused"
-      ],
-      "key_evidence_against": [
-        "Newsweek (June 2026): 'no Mac hardware is expected to be announced at the keynote on June 8'",
-        "MacRumors: M5 Mac mini listed under 'Products With Unknown Release Dates', timing unclear",
-        "Newsweek/Macworld: global RAM shortages could push M5 launches to later in 2026",
-        "WWDC 2026 keynote focus is software (iOS 27, macOS 27, Siri/Gemini integration)",
-        "Apple already completed a major spring hardware cycle in March 2026"
-      ],
-      "crowd_signal": "Market at 53% YES is well above the historical base rate for Mac mini at WWDC and contradicts top-tier reporting (MacRumors, Newsweek, Gurman timing). Crowd appears overweighting aggregator hype.",
-      "bias_check": "Failure log 2026-05-01 OpenAI super-app lesson warned about strict-criterion product release questions where evidence FOR comes from aggregator blogs - here the asymmetry is reversed: top-tier sources (MacRumors, Newsweek summarizing Gurman) say NOT expected, only aggregators say yes. Strict resolution: must be during the Monday keynote specifically, not anywhere else during WWDC week.",
-      "final_reasoning": "MacRumors + Newsweek + Gurman all say M5 Mac mini timing uncertain and NOT expected at WWDC keynote; market at 53% is significantly overweight on hype-driven aggregator predictions."
-    },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "yQ565yCAc8",
-    "question": "Will the May 2026 US Core CPI be reported at 0.3% or higher (MoM)?",
-    "p_model": 0.55,
-    "p_market": 0.394,
-    "edge": 0.156,
-    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Recent Core CPI MoM prints: Mar 2026 0.2%, Apr 2026 0.4% (above 0.3% forecast). Base rate of Core CPI >=0.3% MoM during tariff passthrough period (2025-2026): ~55-60%.",
+      "base_rate": "Scary Movie franchise RT history: SM1 52%, SM2 14%, SM3 36%, SM4 34%, SM5 4%. Reboot/sequels tend to land 25-40%.",
       "key_evidence_for": [
-        "April 2026 Core CPI MoM was 0.4%, sharpest since Jan 2025",
-        "RBC Economics forecasts Core CPI peak in Q2 2026 at 3% YoY as tariff passthrough materializes",
-        "Goldman estimates 72% of tariff costs pass through to consumer prices within 12 months",
-        "Energy spike from Middle East tensions could spill into core via airfares/transport"
+        "Slapstick + returning cast (Wayans, Faris, Hall) - some critics enjoy the nostalgia",
+        "Director Michael Tiddes has prior comedy experience",
+        "1 review currently shows 2/5 (40%) - close to 45% threshold"
       ],
       "key_evidence_against": [
-        "One ML forecaster: 'core holds in +0.2-0.3% MoM range unless second-round effects emerge'",
-        "Goldman expects core trending down to 2.1% by end-2026, implying softer monthly prints ahead",
-        "Used vehicles deflating -3.2% YoY, shelter slowing - core component pressures contained",
-        "Single-month CPI prints have ~0.1-0.15pp standard error"
+        "Pundits' pre-release predictions: 'low 30s' (Comingsoon, Kalshi)",
+        "Early reviews characterize comedy as 'lukewarm', 'not edgy'",
+        "Spotlight Report review describes as 'few brilliant jokes trapped in disappointing reboot'",
+        "Franchise sequels SM3/SM4 sat at 36%/34% - below 45%",
+        "Late-cycle franchise comedies historically underperform"
       ],
-      "crowd_signal": "Market at 39.4% YES seems to underweight the April 0.4% print and tariff Q2 peak narrative - could reflect mean-reversion expectation from analysts.",
-      "bias_check": "Failure log 2026-05-01 gas-strike lesson: short-window single-shot macro prints have high variance. Cannot find a clean published consensus forecast for May Core CPI MoM specifically - reasoning is structural inference from April print + tariff timing.",
-      "final_reasoning": "April Core CPI 0.4% MoM and RBC Q2-peak thesis suggests May likely 0.3%+; market at 39.4% looks low but single-print variance is too high for confident position."
+      "crowd_signal": "31% YES (i.e., 69% NO) - market expects below 45% RT",
+      "bias_check": "Only 1 review currently on RT; aggregate volatile until ~10 reviews drop on release weekend. Could swing either way.",
+      "final_reasoning": "Only 1 critic review currently - source quality insufficient to confidently fade market. RT score volatile pre-release."
     },
-    "sources_used": 11,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "LOW confidence single-shot macro print - high single-month variance and no clean published consensus forecast. Failure log warns against confident bets on commodity-like high-variance short-window data."
+    "skip_reason": "Only 1 RT review currently; aggregate score volatile pre-release; <8 quality review sources"
   }
 ]

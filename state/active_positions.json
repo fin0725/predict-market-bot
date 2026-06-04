@@ -48,15 +48,5 @@
     "p_model_at_entry": 0.04,
     "entered_at": "2026-06-02T00:12:22.710938+00:00",
     "expires_at": ""
-  },
-  "AOZL5hNLN0": {
-    "market_id": "AOZL5hNLN0",
-    "question": "Will Russia gain more territory than it loses in May 2026?",
-    "side": "NO",
-    "entry_price": 0.17251279617820808,
-    "size": 55.45,
-    "p_model_at_entry": 0.08,
-    "entered_at": "2026-06-02T00:12:23.998591+00:00",
-    "expires_at": ""
   }
 }
