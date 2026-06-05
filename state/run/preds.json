@@ -1,232 +1,230 @@
 [
   {
-    "market_id": "OhuZtq6n6R",
-    "question": "Will the Nintendo Switch 2 be softmodded before June 5, 2026? [read description]",
-    "p_model": 0.005,
-    "p_market": 0.020,
-    "edge": 0.015,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Switch 2 modding is in its infancy. Only minor userland exploit (Buchanan, FW 20.1.1) exists — doesn't break kernel or load homebrew. No working softmod has been published in the ~12 months since launch. Modders themselves estimate first jailbreak '1-1.5 years from launch'.",
-      "key_evidence_for": [
-        "Userland exploit exists (proof some attack surface)",
-        "Active interest in the modding community"
-      ],
-      "key_evidence_against": [
-        "No full softmod has been released to date",
-        "Market closes in 10.9 hours — vanishingly short window",
-        "Nintendo actively banning MIG-Flash cart users (error 2134-4508)",
-        "GBAtemp threads as of 2026 report 'nothing available'",
-        "Modders publicly state release would be 'limited until more consoles in the wild'"
-      ],
-      "crowd_signal": "Market at 2.0% with only 30 bettors — already prices the answer correctly. Anomaly_flagged extreme_prob=2.0% is a signal of consensus not mispricing.",
-      "bias_check": "Could fade further to NO at p_model=0.005, but absolute edge is ~1.5pp on a market already deep in the tail. Per failure-log gas-strike lesson: when market sits in the tail and model agrees directionally, the residual gap is noise, not edge.",
-      "final_reasoning": "Market correctly priced at 2%; my disagreement is sub-2pp on NO — well below noise floor. Skip."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Edge ~1.5pp on NO below noise floor; market already deep in tail; 10.9h resolution window leaves no upside catalyst possible"
-  },
-  {
     "market_id": "cuNu5thLls",
     "question": "NY Knicks vs SA Spurs, NBA final game 2 June 5th",
-    "p_model": 0.345,
-    "p_market": 0.356,
-    "edge": 0.011,
+    "p_model": 0.34,
+    "p_market": 0.354,
+    "edge": 0.014,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "NBA Game 2 home team after losing Game 1 historically wins ~62-65% — Spurs need to defend home court or fall into a 0-2 deficit. Vegas Spurs -5.5 / -218 ML implies ~68% Spurs win (~32% Knicks).",
+      "base_rate": "Road favorite in NBA Finals Game 2 after winning Game 1: ~30-35% win rate (Spurs at home should be slight favorite; Vegas -5.5 = ~66% Spurs).",
       "key_evidence_for": [
-        "Knicks won Game 1 105-95 on the road (12th straight playoff win)",
-        "Brunson 30pts/13 in Q4 — proven Finals closer",
-        "Wembanyama played poorly in G1 — possible to repeat"
+        "Knicks won Game 1 105-95 in San Antonio with Brunson 30 pts, 12-game playoff win streak intact.",
+        "Knicks have full series-winning momentum and confidence."
       ],
       "key_evidence_against": [
-        "Spurs are 5.5-point home favorites (Vegas implied 65-68%)",
-        "Polymarket has Spurs 65.5% to win G2",
-        "numberFire model: Spurs 63.1% win probability",
-        "Spurs historically respond well after home G1 loss",
-        "Single-game variance is huge"
+        "Vegas line: Spurs -5.5, ML Spurs -225 / Knicks +185 (devigged ~33-34% Knicks).",
+        "Wembanyama poor G1 shooting (6/21) likely regresses upward.",
+        "Spurs at home almost always respond after dropping G1 — historical ~70%."
       ],
-      "crowd_signal": "Manifold 35.5% YES (Knicks win) aligns tightly with Polymarket 34.5%, Vegas-implied 32%, and numberFire 36.9%. Four independent estimators within 5pp of each other = strongly consensus price.",
-      "bias_check": "Could lean NO (Spurs) at p_model=0.32 for ~3.5pp edge, but failure-log Lakers-vs-Rockets lesson: thin Manifold sports markets within ~5pp of Vegas don't offer enough edge to clear noise floor; need ≥8pp.",
-      "final_reasoning": "Market price hugs Vegas/Polymarket consensus; edge sub-4pp below failure-log 8pp sports threshold. Skip."
+      "crowd_signal": "Manifold 35.4% YES Knicks matches Vegas-devigged 33-34% within 1-2pp; no informational asymmetry.",
+      "bias_check": "Am I anchoring on Vegas line as ground truth? Yes — but for an NBA Finals game with deep market liquidity, Vegas is the gold-standard prior; lessons (Lakers/Rockets 2026-04-25) explicitly demand >=8pp edge vs Vegas on single NBA games.",
+      "final_reasoning": "Aligned with Vegas; no edge for single-game NBA bet."
     },
-    "sources_used": 6,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Single-game sports market priced within 4pp of Vegas/Polymarket consensus; below failure-log 8pp threshold for sports bets"
+    "skip_reason": "Market 35.4% YES Knicks aligned within 1-2pp of Vegas devigged probability; lessons require >=8pp edge on single NBA games."
+  },
+  {
+    "market_id": "SLCLQdChO8",
+    "question": "Will Elisa Balsamo win Stage 7 of the 2026 Giro d'Italia Women?",
+    "p_model": 0.35,
+    "p_market": 0.417,
+    "edge": 0.067,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Single-rider stage win on a hilly stage with reduced-group sprint finish: even named favorites typically win 25-40% of the time given peloton variance.",
+      "key_evidence_for": [
+        "Balsamo named in top-3 favorites alongside Wiebes and Kool.",
+        "Won Stage 6 — in form, leads points jersey.",
+        "Stage 7 has Cat 3 Pietragavina (727m, 7.9km @ 3.2%) — puncheur-friendly, suits Balsamo over pure sprinters Kool/Wiebes."
+      ],
+      "key_evidence_against": [
+        "Multiple credible favorites (Kool, Wiebes) plus breakaway risk on 159km hilly route.",
+        "Cycling stage variance is enormous — crashes, mechanicals, attacks.",
+        "Climb is shallow enough that Wiebes/Kool may survive."
+      ],
+      "crowd_signal": "Market 41.7% YES is in the reasonable range for one of three named sprint favorites on a mixed stage.",
+      "bias_check": "Am I overweighting recency bias from her Stage 6 win? Possibly — but field still has multiple strong sprinters.",
+      "final_reasoning": "Reasonable spread of probability across 2-3 sprint favorites — edge ~7pp below noise floor for single-rider stage outcome."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Single-rider win on hilly stage with multiple favorites — high variance, ~7pp edge insufficient given outcome dispersion."
   },
   {
     "market_id": "pch50lngIc",
     "question": "Will Tom Steyer finish top 2 in the California governor primary?",
-    "p_model": 0.250,
-    "p_market": 0.300,
-    "edge": 0.050,
+    "p_model": 0.20,
+    "p_market": 0.376,
+    "edge": 0.176,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "California's June 2 jungle primary advances the top-2 finishers regardless of party. Pre-election polling: Emerson Becerra 28 / Steyer 22 / Hilton 21; Berkeley IGS Becerra 25 / Hilton 21 / Steyer 19 — Steyer vs Hilton was a coin-flip going in.",
+      "base_rate": "Candidate trailing by 6-8pp in third place with ~44% of votes left, in a state where late ballots typically shift 2-5pp toward the trailing Democrat: rough win probability 15-25%.",
       "key_evidence_for": [
-        "Late CA mail-in ballots typically lean Democratic — Steyer is the Dem in the #2 race",
-        "Reports note Becerra and Steyer 'improved in nearly every county that reported'",
-        "Democratic ballots returning slower than past elections — more late-Dem upside remaining"
+        "CA late mail-in ballots historically favor Democrats (Steyer is D).",
+        "Steyer is more progressive than Becerra; some late-ballot lean toward progressives.",
+        "Steyer did not concede on election night.",
+        "Hilton (R) is at 28% — exposed to late-Dem-ballot erosion."
       ],
       "key_evidence_against": [
-        "Current returns (56% in): Hilton 28 / Becerra 26 / Steyer 20 — Steyer trails Hilton by 8pp",
-        "For Steyer to overtake Hilton with 44% remaining, late vote must break ~+18pp toward Steyer over Hilton — large but not impossible",
-        "Hilton consolidated GOP base — single Republican vs split Democratic field",
-        "Market at 30% YES already prices the late-Dem-swing optionality"
+        "With 56% of votes counted: Hilton 28%, Becerra 26%, Steyer 20%, Bianco 11% — Steyer 6pp behind Becerra, 8pp behind Hilton.",
+        "To overtake Becerra (fellow Dem), Steyer needs to win remaining 44% by ~14pp — historically late-ballot intra-Dem shift is 3-5pp, not 14pp.",
+        "Most news outlets (CalMatters, ABC7, KTLA, NBC) frame it as Becerra/Hilton holding top 2.",
+        "Bianco (R) also competing for late conservative ballots."
       ],
-      "crowd_signal": "Market at 30% — actively integrating live county-by-county returns and CA mail-in dynamics that I can only see indirectly. Volume spike 14.0x and 41 bettors suggest informed flow.",
-      "bias_check": "Failure-log Massie-vs-Gallrein lesson: contested partisan primaries with multiple credible pathways are 'rationally priced' — sub-5pp edges are below noise. Market may also be reading specific county-precinct data not in my sources.",
-      "final_reasoning": "Live election count with bidirectional CA mail-in dynamics — true probability likely 20-30%, edge ~5pp on NO sits at the failure-log cap for contested primaries. Skip."
+      "crowd_signal": "Market 37.6% YES seems high relative to a 6-8pp deficit with diminishing vote pool — market may be over-weighting CA late-ballot lore and Steyer's refusal to concede.",
+      "bias_check": "Am I underestimating CA's documented late-ballot Democratic skew? CalMatters explicitly notes Dem gains in late counts — but the gap Steyer must close is ~14pp on Becerra, far exceeding typical late shifts. Resolution risk: market closes June 9 before final certification July 3; AP may not have called race, but consensus reporting will likely make outcome clear.",
+      "final_reasoning": "Steyer trails by 6-8pp with most votes already counted; closing that gap on a fellow Democrat exceeds typical CA late-ballot dynamics."
     },
-    "sources_used": 5,
-    "skip_trade": true,
-    "skip_reason": "Live election count integrating CA late-mail dynamics; market at 30% is within failure-log 'rationally-priced contested race' band; edge ~5pp at cap"
+    "sources_used": 11,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "2nLRcQNL0n",
     "question": "NY Knicks vs SA Spurs, NBA final game 3 June 8th",
-    "p_model": 0.570,
-    "p_market": 0.539,
-    "edge": 0.031,
+    "p_model": 0.57,
+    "p_market": 0.538,
+    "edge": 0.032,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Game 3 is in NYC (Knicks home). NBA home teams in Finals G3 win ~60% historically. Outcome is also conditional on the unresolved Game 2.",
+      "base_rate": "NBA home team in Finals: ~60% win rate. Knicks host G3 at MSG.",
       "key_evidence_for": [
-        "Game 3 at MSG (home court advantage)",
-        "Knicks already up 1-0; 12-game playoff win streak indicates form",
-        "If Knicks win G2 (~34%) and go up 2-0, Spurs face desperation but Knicks have huge series leverage"
+        "Knicks host Game 3 at MSG (home crowd advantage).",
+        "Series momentum from G1 win 105-95.",
+        "Brunson dominant playoff form."
       ],
       "key_evidence_against": [
-        "Conditional on G2 result we don't yet know — adds variance",
-        "Spurs likely to be 1-1 entering G3 (65% G2 win prob) with momentum back",
-        "Wembanyama's foul/efficiency profile likely improves G2-onward",
-        "Single-game outcome variance very high"
+        "Outcome depends heavily on G2 result (Spurs likely to win G2 per Vegas, equalizing series).",
+        "Wembanyama variance — could explode after poor G1.",
+        "Game 3 Vegas line not yet set; pricing 4 days out is path-dependent on G2."
       ],
-      "crowd_signal": "Manifold 53.8% YES — close to home-team baseline. No anomalies flagged. Only 15 bettors so price is somewhat thin.",
-      "bias_check": "Failure-log Lakers-vs-Rockets lesson: single NBA games with ≤5pp edge to Vegas-implied or home-baseline don't clear noise. My ~3pp edge on YES is below threshold.",
-      "final_reasoning": "Edge ~3pp on YES well below 8pp sports threshold; outcome also coupled to unknown G2. Skip."
+      "crowd_signal": "Market 53.8% YES roughly matches a generic home-court prior for Knicks at MSG.",
+      "bias_check": "Edge ~3pp is well below noise floor on single NBA game; G2 outcome will reset both Vegas and the market.",
+      "final_reasoning": "Conditional on G2; Vegas line not set; ~3pp edge below noise floor for single NBA game."
     },
-    "sources_used": 4,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Conditional on unresolved G2; edge ~3pp below failure-log 8pp sports threshold; single-game variance high"
+    "skip_reason": "Outcome conditional on Game 2 result 4 days out; no Vegas line yet; edge ~3pp below single-game noise floor."
   },
   {
-    "market_id": "RRyLNl9AOp",
-    "question": "Will MNX hire a backend developer before Manifest?",
-    "p_model": 0.250,
-    "p_market": 0.255,
-    "edge": 0.005,
+    "market_id": "UNs2RugIuU",
+    "question": "Will Scary Movie hold a Rotten Tomatoes score of 45% or higher?",
+    "p_model": 0.05,
+    "p_market": 0.087,
+    "edge": 0.037,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Internal hiring decisions at Manifold Markets (MNX) are private. No external public signal of an active backend job opening / offer letter / Slack announcement that I can find. Manifest 2026 is June 12-14.",
+      "base_rate": "Film at 31% RT with 35 reviews moving to >=45% in 4 days: historically rare (<10%).",
       "key_evidence_for": [
-        "8 days remain — non-zero window for a hiring announcement"
+        "Wayans brothers brand has horror-comedy fan critics who may publish positive late reviews.",
+        "Small sample (35 reviews) means each new review moves the needle.",
+        "Market at 8.7% YES suggests some bettors expect score rebound."
       ],
       "key_evidence_against": [
-        "No public hiring announcement located",
-        "Question is fundamentally non-researchable from external sources",
-        "Resolution depends on internal MNX state — bettors with company contacts have asymmetric info"
+        "Current RT: 31% (35 critics, average rating 4.6/10) — well below 45% threshold.",
+        "Negative critical consensus established; late reviews historically trend with established consensus.",
+        "To reach 45%, would need ~60%+ positive late reviews — implausible given trajectory.",
+        "Comparable franchise entry Scary Movie 5 ended at 4% — base trajectory unfavorable."
       ],
-      "crowd_signal": "Market at 25.4% with 66 bettors over the question's life — relatively informed niche audience. Volume 24h = 2 (stale price). Likely reflects insider/community sentiment.",
-      "bias_check": "Failure-log 'undiscoverable fact' lesson (forks-vs-spoons): when resolution truth lives in a closed system the model can't access, the model should default to VERY_LOW + skip regardless of how the market is priced.",
-      "final_reasoning": "Cannot research private hiring; sources well below 8; informed bettors hold asymmetric edge. Skip."
+      "crowd_signal": "Market 8.7% YES already low; modest 4-5pp edge on NO side.",
+      "bias_check": "Am I underestimating creator-resolution ambiguity (does 'hold' mean closing-day score, or any moment above 45%)? Could be — but current 31% means market hasn't even touched 45% to 'hold'. Failure log lesson (gas $4.30) warns against fading extreme markets without modeling the crowd's information; here the crowd's signal is small enough that edge is marginal.",
+      "final_reasoning": "Currently 31% RT, would need implausible 14pp upswing in 4 days; edge ~4pp on NO is below single-event noise floor."
     },
-    "sources_used": 1,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Private internal hiring decision; unresolvable from external research; insufficient sources (<8); informed bettors hold asymmetric info"
-  },
-  {
-    "market_id": "RZ5ZAsSL5P",
-    "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.020,
-    "p_market": 0.065,
-    "edge": 0.045,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Base rate of US kinetic action against Cuba in any 30-day window is extremely low; no US military strike on Cuban soil since the Bay of Pigs (1961) — 65-year drought.",
-      "key_evidence_for": [
-        "Market anomaly: extreme_prob=6.5% + vol_spike=11.9x (someone is paying attention)",
-        "Created May 12, 2026 — implies some recent trigger I may be missing"
-      ],
-      "key_evidence_against": [
-        "No public Pentagon/White House signal of any kinetic preparation",
-        "No named operation, force-deployment, or executive-order trail",
-        "Cuba is not in current US geopolitical priority list (focus is Iran, Ukraine, Yemen)",
-        "Diplomatic channels (Vatican, EU) still active",
-        "264 NO liquidity + 3785 YES pool indicates very thin two-sided market"
-      ],
-      "crowd_signal": "Last bet was over a month ago (lastBetTime in mid-April equivalents) — price is stale. 81 bettors over question's life but liquidity is dominated by an early YES taker. Not a tight informed price.",
-      "bias_check": "Failure-log US-strike-Yemen lesson: military-action markets require sub-30-day kinetic evidence to act on the YES side AND cap edge at 5pp on either side absent operational receipts. My ~4.5pp NO edge is at the cap. Failure-log multi-month-of-no-strike lesson applies here.",
-      "final_reasoning": "Edge ~4.5pp on NO sits exactly at failure-log military-market cap; no operational signal either direction; stale price. Skip."
-    },
-    "sources_used": 2,
-    "skip_trade": true,
-    "skip_reason": "Military-action market; edge ~4.5pp on NO at failure-log 5pp cap; no kinetic signal; stale liquidity"
+    "skip_reason": "Edge ~4pp on NO is below noise floor for extreme-probability markets; failure log lesson warns against fading sub-10% markets without strong crowd-information thesis."
   },
   {
     "market_id": "C0sAnhhLt0",
     "question": "Will the 2026 NBA Finals be tied 1-1 after Game 2?",
-    "p_model": 0.655,
-    "p_market": 0.660,
-    "edge": 0.005,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "p_model": 0.66,
+    "p_market": 0.67,
+    "edge": 0.010,
+    "side": "NO",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Knicks won G1, so 'tied 1-1 after G2' ≡ 'Spurs win G2'. Vegas-implied Spurs ~65-68%, Polymarket implied 65.5%, numberFire 63.1%.",
+      "base_rate": "Spurs are home favorites G2 (-5.5, ~66% devigged) after dropping G1. Tied 1-1 = Spurs win G2.",
       "key_evidence_for": [
-        "Spurs at home G2 with 5.5-point spread",
-        "Strong revenge motivation after dropping G1 at home",
-        "Wembanyama unlikely to repeat poor G1 performance"
+        "Vegas Spurs -5.5 implies ~66% G2 win, consistent with 1-1 outcome at 66%.",
+        "Home teams after G1 loss historically win G2 at ~70% in NBA Finals.",
+        "Wembanyama poor G1 shooting likely to regress upward."
       ],
       "key_evidence_against": [
-        "Knicks have 12-game playoff win streak",
-        "Brunson in elite Finals form",
-        "Manifold's 66% YES is exactly the cross-source consensus — no mispricing"
+        "Knicks have full momentum and 12-game playoff streak.",
+        "Brunson red-hot, Spurs defensive scheme failed in G1."
       ],
-      "crowd_signal": "Market at 66% is dead-on the Polymarket/Vegas/numberFire average. 12 bettors but volume 24h is 1.4k, suggesting recent informed flow.",
-      "bias_check": "Failure-log lesson: when Manifold sits within 3pp of the multi-source Vegas+Polymarket consensus on a single sports game, the model has no informational edge. Forecast convergence is itself a signal of efficient price.",
-      "final_reasoning": "Zero meaningful edge — market is the consensus price. Skip."
+      "crowd_signal": "Market 67% YES is essentially identical to Vegas devigged probability — no informational gap.",
+      "bias_check": "This bet is the mirror of the G2 Knicks-YES market (same 35%/66% split). No independent edge.",
+      "final_reasoning": "Mirror of G2 market — perfectly aligned with Vegas, 1pp edge below noise floor."
     },
-    "sources_used": 6,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Market priced at consensus of Vegas/Polymarket/numberFire (~65.5%); edge ~0pp, no informational advantage"
+    "skip_reason": "Mirror of G2 NBA market; aligned within 1pp of Vegas-devigged; no edge."
   },
   {
     "market_id": "N2QyptQPA2",
     "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
-    "p_model": 0.620,
-    "p_market": 0.650,
-    "edge": 0.030,
+    "p_model": 0.55,
+    "p_market": 0.65,
+    "edge": 0.100,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Current WTI spot ~$95.50 (June 4). Strike $94 is roughly 1.5% below spot. Six-day commodity move below a tight strike is dominated by path-dependent shocks (OPEC+ surprises, Iran deal news, Strait of Hormuz events, EIA inventory surprises).",
+      "base_rate": "Short-window commodity strike at-the-money: ~50% baseline, dominated by path-dependent shocks model cannot enumerate.",
       "key_evidence_for": [
-        "Current spot already above strike at $95.50",
-        "Bullish inverted-head-and-shoulders technical pattern signaled (per analyst commentary)",
-        "Six straight weeks of US crude stockpile draws (near min operating)",
-        "Fib targets at $97.09 / $97.93 / $98.76 if breakout holds"
+        "WTI near $91-95 in early June 2026, sitting close to $94 threshold.",
+        "EIA Brent forecast ~$106 → WTI ~$98-102 at $4-9 discount.",
+        "OPEC supply tightening: lowest output since June 2020, UAE departure cutting spare capacity."
       ],
       "key_evidence_against": [
-        "Iran nuclear-deal progress could collapse risk premium $3-6 in a single day",
-        "OPEC+ supply surprises possible at any meeting",
-        "$94 strike is only ~1.6% below spot — well within one-day vol on news",
-        "June '26 forecast range $71-107 underscores wide-band uncertainty"
+        "Polymarket parallel WTI markets pricing more uncertainty.",
+        "Mid-East supply recovery could ease prices.",
+        "Stalled peace talks could resolve, dropping price.",
+        "Hurricane / refinery / OPEC surprise risks both directions."
       ],
-      "crowd_signal": "Market at 65% with 27 bettors. Volume spike modest. Price not aligned with simple 'spot above strike' deterministic view (which would suggest ~70-75%), so crowd is integrating the Iran-deal downside option.",
-      "bias_check": "Failure-log April-gas-strike lesson: short-window (<60d) commodity-strike markets default to VERY_LOW + skip unless model can name (a) specific calendar catalyst within window AND (b) concrete supply/demand mechanic. Iran-deal timing is the catalyst — but I cannot name a date.",
-      "final_reasoning": "Per failure-log rule, short-window commodity strike with active geopolitical option-value defaults to skip. Edge ~3pp is below noise on multi-shock-window markets. Skip."
+      "crowd_signal": "Market 65% YES reflects supply-tight prior with current spot near strike.",
+      "bias_check": "Failure log lesson (gas $4.30, 2026-05-01) explicitly mandates VERY_LOW + skip on commodity strikes without a named calendar catalyst within the resolution window AND a concrete supply/demand mechanic. I have neither for the next 5 days.",
+      "final_reasoning": "Commodity strike — lesson-mandated VERY_LOW + skip per failure log policy."
     },
-    "sources_used": 5,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike with Iran-deal optionality; failure-log rule defaults all sub-60d commodity strikes to VERY_LOW + skip absent named catalyst"
+    "skip_reason": "Commodity-strike market — failure log mandates VERY_LOW + skip absent a named calendar catalyst and concrete supply/demand mechanic within resolution window."
+  },
+  {
+    "market_id": "S5AOul8Qph",
+    "question": "Graham Platner wins 50.00%+ in first round of Maine Democratic Senate Primary?",
+    "p_model": 0.88,
+    "p_market": 0.87,
+    "edge": 0.010,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Lead candidate polling 76% in 3-way primary with #2 at 10% and weak third: P(50%+ vote share) ~85-92%.",
+      "key_evidence_for": [
+        "Platner polling 76% in Democratic primary per UNH Survey Center.",
+        "Mills withdrew (now polling only 10%, name may or may not be on ballot).",
+        "Strong general-election momentum (leads Collins 48-43).",
+        "No credible primary opponent above 10%."
+      ],
+      "key_evidence_against": [
+        "Recent controversy / inflammatory comments could depress turnout.",
+        "Mills name on ballot could siphon 10% protest votes.",
+        "Polling-to-votes slippage typically 3-5pp on lead.",
+        "Costello as third Dem may pick up moderate votes."
+      ],
+      "crowd_signal": "Market 87% YES essentially matches polling-implied 50%+ probability.",
+      "bias_check": "Am I underestimating undecided shifting away from Platner? Possible but 76% polling provides huge buffer above 50% threshold.",
+      "final_reasoning": "Market aligned with polling; ~1pp edge below noise floor for contested primary."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Market 87% YES aligned with polling-implied 50%+ probability; <2pp edge below noise floor."
   }
 ]
