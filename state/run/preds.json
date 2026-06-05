@@ -1,242 +1,241 @@
 [
   {
-    "market_id": "cuNu5thLls",
-    "question": "NY Knicks vs SA Spurs, NBA final game 2 June 5th",
-    "p_model": 0.343,
-    "p_market": 0.354,
-    "edge": 0.011,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "NBA Finals home teams in Game 2 win ~63% historically; team that lost Game 1 at home wins Game 2 about 60% of the time",
-      "key_evidence_for": [
-        "Knicks won Game 1 105-95 in San Antonio after rallying from 14-point deficit",
-        "Jalen Brunson scored 30 points (13 in Q4) in Game 1",
-        "Knicks have won 12 straight playoff games"
-      ],
-      "key_evidence_against": [
-        "Spurs are 5.5-point home favorites for Game 2 at Frost Bank Center",
-        "Vegas moneyline Spurs -218 / Knicks +180 implies devigged Knicks win prob ~34.3%",
-        "Wembanyama (DPOY) had a 'bad' Game 1 — regression toward mean expected",
-        "Home favorites coming off Game 1 loss have strong bounce-back history"
-      ],
-      "crowd_signal": "Manifold 35.4% YES (Knicks) matches Vegas devigged 34.3% almost exactly",
-      "bias_check": "Tempting to overweight Knicks momentum from 12-game playoff win streak; Vegas has fully priced both teams' form",
-      "final_reasoning": "Manifold and Vegas agree within 1pp on Knicks win probability — below 8pp sports threshold per failure log."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Manifold (35.4%) vs Vegas devigged (34.3%) only ~1pp gap — below 8pp threshold for individual sports games"
-  },
-  {
     "market_id": "tCPIRt05Iy",
     "question": "Cats: The Jellicle Ball wins 2026 Tony Award for Best Revival of a Musical",
-    "p_model": 0.33,
-    "p_market": 0.353,
-    "edge": 0.023,
+    "p_model": 0.32,
+    "p_market": 0.3585,
+    "edge": 0.0385,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Tony Best Revival of a Musical historically correlates ~70% with Drama League / Drama Desk / OCC sweep; ~25-35% when precursor leader is paired with a 'phenomenon' rival",
+      "base_rate": "Best Revival of a Musical category has 3 nominees this year (Cats: The Jellicle Ball, Ragtime, Rocky Horror Show); naive uniform prior ~33%.",
       "key_evidence_for": [
-        "Cats: The Jellicle Ball received 9 Tony nominations including Best Revival",
-        "Critics call it 'a phenomenon this season' with revolutionary spirit",
-        "Hollywood Reporter math model slightly favors Cats in Best Direction (mirrors revival)",
-        "Multiple critics predict voters will reward Cats' originality"
+        "Cats: The Jellicle Ball received critical acclaim for completely reinventing the source material",
+        "Variety and Broadway Scorecard cite Cats as the obvious frontrunner in director/choreography on the reinvention angle",
+        "Tony voters historically reward bold reinventions over straight revivals in this category"
       ],
       "key_evidence_against": [
-        "Ragtime won Drama League, Drama Desk, and Outer Critics Circle for Best Revival of a Musical",
-        "Ragtime has 11 total Tony nominations vs Cats' 9",
-        "Variety and TheaterMania predict Ragtime to win Best Revival",
-        "Lincoln Center Theater is a Tony-favored producer"
+        "Ragtime swept precursor awards (Drama Desk, Outer Critics Circle) and has 11 Tony nominations including Best Revival of a Musical",
+        "Hollywood Reporter math-based predictions and TheaterMania both pick Ragtime to win this exact category",
+        "Ragtime is described as 'meeting the sociopolitical moment' which historically drives Tony voter sympathy",
+        "Variety's category prediction puts Ragtime ahead in Best Revival of a Musical specifically"
       ],
-      "crowd_signal": "Manifold 35.3% YES — market is pricing Cats roughly as second-favorite behind Ragtime",
-      "bias_check": "Precursor sweeps don't perfectly predict Tonys (e.g., 2023 Drama League gave Into the Woods, Tony went to Parade); Tony voters skew different demographics",
-      "final_reasoning": "Race genuinely close — Ragtime is precursor favorite but Cats has phenomenon energy; market roughly fair, edge <3pp insufficient."
+      "crowd_signal": "Manifold at 35.85% YES on M$10K liquidity (7 bettors) — light but not anomalous. Sits ~3pp above my prior, suggesting modest market enthusiasm for the Cats reinvention narrative beyond precursor data.",
+      "bias_check": "Risk of over-weighting precursor sweep — Tony voters sometimes split from critic-circle consensus, especially on reinventions vs traditional revivals. Entertainment awards are notoriously noisy and ceremony is 2 days out.",
+      "final_reasoning": "Ragtime is the precursor-sweep favorite for Best Revival Musical; Cats is a real second contender but not the leader, so ~32% YES feels right vs market 36%."
     },
     "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge ~2pp; signals genuinely mixed (Ragtime precursors vs Cats phenomenon energy), insufficient conviction"
+    "skip_reason": "Edge (~3.9pp) below the 4pp floor for entertainment-award markets; precursor data already integrated into market price and Tony category outcomes are notoriously noisy."
   },
   {
     "market_id": "pch50lngIc",
     "question": "Will Tom Steyer finish top 2 in the California governor primary?",
-    "p_model": 0.18,
-    "p_market": 0.48,
-    "edge": 0.30,
+    "p_model": 0.1,
+    "p_market": 0.36,
+    "edge": 0.26,
     "side": "NO",
-    "confidence": "MEDIUM",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Candidates trailing by 6-8pp with 45%+ of CA ballots already counted overcome the gap in <15% of races; late mail-in ballots historically shift toward Democrats but distribute across Dem candidates",
+      "base_rate": "CA jungle primary advances top 2 vote-getters regardless of party. Pre-election polling had Steyer in third (~19%) behind Becerra and Hilton.",
       "key_evidence_for": [
-        "California has history of substantial post-Election Day vote shifts as late mail ballots are processed",
-        "Steyer has said he'll 'wait til every ballot is counted'",
-        "Steyer's spending dwarfed rivals' — possible late base mobilization",
-        "Late mail-in ballots historically favor Dems over Reps (could narrow gap with Hilton)"
+        "Late LA-county mail-in ballots historically lean Democratic which could modestly favor Steyer (a Democrat who spent heavily on LA media)",
+        "Steyer self-funded $216M+, the largest CA self-funded campaign in state history, so name-ID is high",
+        "~43% of votes remain uncounted; mathematical comeback path exists"
       ],
       "key_evidence_against": [
-        "Primary was June 2, 2026; with ~56% of votes counted Hilton leads at 27.18%, Becerra 26.03%, Steyer 20.18%",
-        "Steyer trails 2nd place (Hilton) by 7pp — a wide margin to close from 3rd",
-        "Becerra is expected to overtake Hilton with late ballots (also a Dem), benefiting from same late-mail Dem shift Steyer would need",
-        "Multiple outlets (CalMatters, KTLA, Washington Post, The Hill) all report Steyer in 3rd",
-        "Katie Porter and Matt Mahan already conceded — Steyer notably did not, but defiance ≠ math",
-        "Steyer-specific late surge would require above-and-beyond Dem mail-in shift, atypical",
-        "Hill headline: 'Becerra advances... Hilton, Steyer battle for second' but data shows 7pp gap"
+        "As of June 5 with 57% counted: Hilton 27%, Becerra 26%, Steyer 20% — Steyer trails 2nd by ~6pp",
+        "Becerra is also a Democrat, so late Dem-leaning mail-ins split between Becerra and Steyer rather than favoring Steyer alone",
+        "To overtake Becerra (let alone Hilton) for top 2, Steyer must win remaining 43% of vote by ~15pp over Becerra — implausible given current pace",
+        "Final Berkeley IGS pre-election poll had Becerra 25, Hilton 21, Steyer 19 — Steyer trailing throughout count is consistent with polling not noise"
       ],
-      "crowd_signal": "Manifold 48% YES looks stale/anchored on pre-primary polls; liquidity only M$1,033 — likely undertraded since results came in",
-      "bias_check": "Risk: 2018-2022 CA primaries saw 5-8pp late-ballot Dem shifts in some races. But that helps Becerra equally; Steyer needs Hilton overtake specifically. Also: market might know something about ballot batches I don't (e.g., LA County-heavy late returns)",
-      "final_reasoning": "Steyer is 7pp behind 2nd place post-primary with vote count progressing; market at 48% appears to be lagging post-election news — going NO."
+      "crowd_signal": "Manifold at 36% YES on vol 19,346 + 57 bettors (vol_spike 18.7x) — market appears stale or anchored on pre-election polls; not reflecting actual June 5 partial-count standings showing Steyer in clear third.",
+      "bias_check": "Risk of recency bias on partial count; California vote-counting takes weeks and late ballots can shift races. But the math required (overcoming 6pp deficit on 43% remaining) is steep and Steyer would need to outperform Becerra among the SAME Dem-leaning late mail-ins.",
+      "final_reasoning": "Post-event data: Steyer in third with 57% counted, needs ~15pp comeback in remaining ballots against a same-party rival — market at 36% YES is stale, NO has 26pp of edge."
     },
-    "sources_used": 12,
+    "sources_used": 10,
     "skip_trade": false,
     "skip_reason": ""
-  },
-  {
-    "market_id": "2nLRcQNL0n",
-    "question": "NY Knicks vs SA Spurs, NBA final game 3 June 8th",
-    "p_model": 0.55,
-    "p_market": 0.538,
-    "edge": 0.012,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "NBA Finals home teams in Game 3 win ~62% historically; Game 3 outcome partly conditional on Game 2 result which is unknown",
-      "key_evidence_for": [
-        "Game 3 is at MSG with Knicks as the home team",
-        "Knicks have won 12 straight playoff games",
-        "Knicks series winner odds flipped to favorite (-134) after Game 1 win",
-        "First Finals game at MSG in 9,845 days — likely electric home crowd"
-      ],
-      "key_evidence_against": [
-        "No firm Vegas line for Game 3 yet (3 days out)",
-        "Game 3 outcome is partly conditional on unplayed Game 2",
-        "Spurs would have momentum if they win Game 2 (likely given they're home favorites)",
-        "Wembanyama presence still a major matchup challenge"
-      ],
-      "crowd_signal": "Manifold 53.8% YES — modest Knicks home favorite, consistent with home court premium",
-      "bias_check": "Without a firm Vegas Game 3 line and Game 2 unknown, the model has no concrete information edge over the crowd",
-      "final_reasoning": "Market price roughly consistent with home court premium; no information edge over the crowd 3 days out."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "No Vegas Game 3 line yet; Game 2 result unknown — no information edge"
   },
   {
     "market_id": "RZ5ZAsSL5P",
     "question": "Will the US attack Cuba in the next 30 days?",
     "p_model": 0.05,
-    "p_market": 0.077,
-    "edge": 0.027,
+    "p_market": 0.0479,
+    "edge": 0.002,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "US direct military attacks on Cuba: zero in modern era (post-1962); base rate <2% for any 30-day window even amid rhetoric",
+      "base_rate": "Direct US military attack on Cuba in any 30-day window historically near-zero (Bay of Pigs 1961 is the only kinetic incident). Base rate <2%.",
       "key_evidence_for": [
-        "Trump said 'we will deal with Cuba very soon'",
-        "US drones and surveillance planes seen near Cuba recently",
-        "All-oil-shipment blockade against Cuba is unprecedented escalation",
-        "Some Republicans calling for more aggressive Trump approach"
+        "Trump administration has escalated pressure (oil blockade, May 2026 Raul Castro indictment, carrier deployments)",
+        "Cuban Civil Defense has circulated a 'family guide' for hypothetical US military aggression",
+        "CNN May 16 2026 reporting on Cubans preparing for 'invasion'"
       ],
       "key_evidence_against": [
-        "Trump explicitly denied potential military action in Cuba this week, calling it 'a mess'",
-        "No named operation, no force deployment, no Pentagon spokesperson confirmation",
-        "Current pressure campaign is economic (oil blockade), not kinetic",
-        "Failure log: military-action markets need sub-30-day kinetic evidence to justify YES bet",
-        "Historical base rate of US attacking Cuba in any month: near-zero"
+        "US officials have publicly stated no imminent military action is planned",
+        "Current approach is non-kinetic: fuel starvation, indictments, CIA ultimatum, sanctions on third-country oil exporters",
+        "Failure-log precedent (Yemen-strike Apr 2026): militarized rhetoric without dated kinetic activation signals does NOT justify >5% YES on these markets",
+        "Manifold market at 4.8% is already pricing the elevated geopolitical risk"
       ],
-      "crowd_signal": "Manifold 7.7% YES — already pricing in rhetorical noise above base rate, consistent with risk premium for blockade tensions",
-      "bias_check": "Risk: Trump rhetoric escalation could surprise. But failure log Yemen lesson warns against extrapolating rhetoric without operational signals",
-      "final_reasoning": "Market at 7.7% already reflects rhetoric premium; my 5% estimate gives ~3pp edge — below threshold given operational uncertainty."
+      "crowd_signal": "Manifold at 4.79% YES on 82 bettors, M$12.9K volume — well-priced low-base-rate institutional-action market.",
+      "bias_check": "Failure log explicitly warns: 'when a liquid market is below 15% on extreme-institutional-action questions, it integrates base rate + institutional friction; absent operational signals, cap edge at 3-5pp'. My p_model of 5% is within 1pp of market — no actionable edge.",
+      "final_reasoning": "Market at 4.8% is well-priced; my model agrees within noise; no operational signals justify a YES bet and the NO edge is sub-1pp."
     },
-    "sources_used": 8,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Edge ~3pp; market already pricing in rhetorical premium; military-action markets need sub-30-day kinetic evidence per failure log"
+    "skip_reason": "Sources < 8 (only 5 reputable hits); also market is rationally priced — edge ~0.2pp is well below noise floor."
   },
   {
     "market_id": "UNs2RugIuU",
     "question": "Will Scary Movie hold a Rotten Tomatoes score of 45% or higher?",
-    "p_model": 0.06,
-    "p_market": 0.089,
-    "edge": 0.029,
+    "p_model": 0.04,
+    "p_market": 0.0889,
+    "edge": 0.0489,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Films with 31% RT score and 35 reviews rarely climb to 45%+; trajectory typically stays within 5-8pp of initial wide-release score",
+      "base_rate": "RT scores for opening-weekend wide-release horror-comedy reboots typically stabilize within 3-7 days of release; jumps of 15+pp after initial settling are rare.",
       "key_evidence_for": [
-        "Some positive reviews exist (Discussing Film 3/5)",
-        "Wayans brothers' nostalgia factor may drive late positive reviews",
-        "Box office opening could prompt more 'fresh' reviews"
+        "Audience scores reportedly more favorable than critic scores, which could draw late positive critic re-evaluations",
+        "Some early critics flagged 'big laughs' suggesting upside if later reviewers focus on those moments"
       ],
       "key_evidence_against": [
-        "Current RT score is 31% with 35 critics reviews — would need to jump 14pp",
-        "Critics consensus: 'attempts at transgressive humor are juvenile, relies too much on pop culture references'",
-        "Series trajectory mediocre (52%, 13%, 36%, 34%, 4% across prior installments)",
-        "Wide-release films see scores stabilize after first 30 reviews — trend rarely reverses",
-        "Movie opens June 5; market closes June 9 — minimal time for major shift"
+        "Current RT critic score reported 27-32% across multiple aggregator/news sources (CBR, MovieWeb, DraftKings DK Network, Cosmic Book News)",
+        "Critics consistently flag juvenile humor, over-reliance on pop culture references, and 'hollow imitation' of original",
+        "Wayans-helmed reboot has been described as 'aggressively offensive' and 'run out of ideas' — these review themes don't reverse as more reviewers chime in",
+        "Kalshi traders forecast RT at 31.4% — independent prediction-market consensus confirms low ceiling",
+        "For score to hit 45%+, the next batch of reviews would need to be ~70%+ fresh, far above the current ~30% pace"
       ],
-      "crowd_signal": "Manifold 8.9% YES is reasonable given trajectory mathematics and 4-day window",
-      "bias_check": "Could underestimate audience-friendly nostalgia review wave; but RT counts critics not audience score",
-      "final_reasoning": "Market roughly fair at 8.9%; my 6% estimate yields ~3pp edge — below threshold for low-liquidity film market."
+      "crowd_signal": "Manifold at 8.89% YES (extreme_prob flagged) on M$3K volume, 23 bettors. Crowd is appropriately bearish but possibly slightly under-discounting the score-stabilization effect.",
+      "bias_check": "Risk: RT can recalculate scores when N changes (small denominator volatility). But the film is in wide release with substantial review counts — denominator is large enough that single late reviews won't shift the percentage materially.",
+      "final_reasoning": "RT sits at ~30% with critic themes that don't typically reverse; jump to 45%+ in 4 days is ~3-4% probability vs market's 8.9% — modest but real NO edge."
     },
-    "sources_used": 7,
-    "skip_trade": true,
-    "skip_reason": "Edge ~3pp on low liquidity (M$1k); insufficient conviction below 8pp threshold"
+    "sources_used": 9,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "C0sAnhhLt0",
     "question": "Will the 2026 NBA Finals be tied 1-1 after Game 2?",
-    "p_model": 0.658,
+    "p_model": 0.72,
     "p_market": 0.67,
-    "edge": 0.012,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "edge": 0.05,
+    "side": "YES",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "In a 1-0 series after Game 1, Game 2 home team (Spurs) win rate is ~63-65% historically",
+      "base_rate": "For series to be 1-1, Spurs must win Game 2. Knicks won Game 1 on the road 105-95 in San Antonio. Game 2 is back at Frost Bank Center (San Antonio).",
       "key_evidence_for": [
-        "Spurs are Vegas 5.5-point favorites at home in Game 2",
-        "Vegas Spurs ML -218 implies devigged win prob ~65.7%",
-        "Spurs have strong bounce-back motivation after Game 1 loss",
-        "Wembanyama expected to play better than Game 1's 'bad' showing"
+        "Spurs are 5.5 to 6.5-point home favorites in Game 2 per FanDuel/CBS Sports — Vegas-implied win probability ~70-74%",
+        "Home-court desperation after Game 1 loss historically lifts losing-team Game 2 performance",
+        "Wembanyama struggled from field in Game 1 with regression-to-mean upside on shooting efficiency",
+        "Series-history pattern: Game 1 road winners often drop Game 2 due to home adjustment"
       ],
       "key_evidence_against": [
-        "Knicks have 12-game playoff winning streak",
-        "Knicks already proved they can beat Spurs in San Antonio",
-        "Brunson red-hot — averaged 13 fourth-quarter points in Game 1"
+        "Knicks won Game 1 in San Antonio — already proved they can win in that building",
+        "Karl-Anthony Towns 'emerging as Wembanyama stopper' per amNewYork — KAT matchup may be sustainable",
+        "Sports markets have high outcome variance on individual games — favorite covers ~60% of the time, doesn't always win",
+        "Failure log (Lakers vs Rockets): 5pp edge vs Vegas on single sports games is below noise floor; requires >=8pp"
       ],
-      "crowd_signal": "Manifold 67% YES aligns with Vegas devigged Spurs win prob (65.7%) within 1.3pp",
-      "bias_check": "This is essentially the inverse of Game 2 Knicks-win market — market efficient at the same Vegas-implied number",
-      "final_reasoning": "Manifold 67% matches Vegas devigged Spurs win prob within 1.3pp — no edge."
+      "crowd_signal": "Manifold at 67% YES on M$2K vol, 16 bettors — thin but in line with Vegas at 70-74% Spurs ML implied.",
+      "bias_check": "Risk of over-weighting home-court adjustment; Knicks just proved they can win there. Failure log explicitly warned about 5pp sports edges in Lakers-Rockets (April 25 lesson).",
+      "final_reasoning": "Vegas-implied ~72%, market at 67% — 5pp edge on YES is real but below the failure-log-mandated 8pp threshold for sports games; skip per Lakers-Rockets lesson."
     },
-    "sources_used": 8,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Manifold (67%) vs Vegas devigged Spurs win (65.7%) only ~1.3pp gap — below 8pp threshold for sports"
+    "skip_reason": "5pp edge vs Vegas-implied is below the 8pp threshold for single-game sports markets per Apr 25 Lakers vs Rockets failure-log lesson; no concrete fundamental Vegas hasn't already priced."
   },
   {
-    "market_id": "OPdIzg0UQS",
-    "question": "Will this market get between 75-150 unique traders?",
-    "p_model": 0.50,
-    "p_market": 0.65,
-    "edge": 0.15,
+    "market_id": "N2QyptQPA2",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
+    "p_model": 0.55,
+    "p_market": 0.5899,
+    "edge": 0.04,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Manifold meta-markets about own trader count are highly path-dependent on creator promotion, listing position, embedded link traffic; band of 75-150 (a 75-trader window) has no clear base rate",
+      "base_rate": "WTI sat at ~$92-93/bbl on June 5 after losing 3%+ Thursday; needs to cross $94 in 5 days. Short-window spot-strike with high path-dependence.",
       "key_evidence_for": [
-        "Mochi is an active Manifold creator with previous traction",
-        "Question itself drives traders (recursion effect)",
-        "9.6 days remaining could pull in steady new bettors"
+        "LiteFinance forecast range $89.72-$94.91 for June 5 — $94 is within plausible band",
+        "FXLeaders: 'Will triangle support spark move back over $94?' — chart-pattern bullish setup",
+        "US-Iran tension / Strait of Hormuz risk could spike supply concerns within 5-day window",
+        "Q2 2026 inventory draws averaging 8.5M bpd — supply tightening already in market"
       ],
       "key_evidence_against": [
-        "Currently 31 unique bettors — needs to add 44+ more to enter window",
-        "Could overshoot to >150 if market goes viral",
-        "Question is fundamentally meta/unresolvable in classic sense — failure log lesson on undiscoverable trivia"
+        "Just lost 3%+ in Thursday session — short-term momentum bearish",
+        "$94 is ~1.5% above current $92.5 print; requires sustained upside move",
+        "EIA spot price typically lags futures slightly which sit ~$93",
+        "Failure log (Apr 30 gas $4.30): short-window commodity strikes <60d default to VERY_LOW + skip — exact pattern match"
       ],
-      "crowd_signal": "65% YES suggests crowd thinks market lands in window, but low liquidity (M$1k) means signal is weak",
-      "bias_check": "Failure log explicitly warns: any question whose truth cannot be reasoned about with reputable sources must be VERY_LOW + skip",
-      "final_reasoning": "Meta-market on own trader count — path-dependent and effectively unpredictable; skip per failure log discipline."
+      "crowd_signal": "Manifold at 59% YES on M$2.6K vol, 27 bettors — modestly bullish crowd reflecting bullish geopolitical setup but not committed.",
+      "bias_check": "Failure log: 'short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless model can name (a) specific calendar catalyst within resolution window AND (b) concrete supply/demand mechanic.' I cannot name a specific dated catalyst in the next 5 days.",
+      "final_reasoning": "Short-window commodity strike with no dated catalyst — exact failure-log pattern from Apr 30 gas $4.30 skip; cannot beat the market on path-dependent oil moves."
     },
-    "sources_used": 0,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Meta-market on own trader count; path-dependent and unpredictable per failure log unresolvable-question discipline"
+    "skip_reason": "Short-window commodity-strike market with no specific dated catalyst — explicit skip pattern per Apr 30 gas $4.30 failure-log lesson; path-dependent oil moves not predictable from public info."
+  },
+  {
+    "market_id": "yQ565yCAc8",
+    "question": "Will the May 2026 US Core CPI be reported at 0.3% or higher (MoM)?",
+    "p_model": 0.45,
+    "p_market": 0.3189,
+    "edge": 0.13,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "April 2026 Core CPI MoM was 0.4% (highest since January 2025). Headline annual CPI at 3.8%. Recent 12-month average for Core CPI MoM has run 0.3-0.4%.",
+      "key_evidence_for": [
+        "April 2026 print was 0.4% MoM — momentum favors a follow-on print at or above 0.3%",
+        "Annual CPI at 3.8% (May data) indicates broad inflation pressure still elevated above Fed 2% target",
+        "Sticky-prices (services, shelter) typically grind at 0.3-0.4% MoM in current environment",
+        "Tariff pass-through from Q1 2026 trade policy still feeding into goods prices"
+      ],
+      "key_evidence_against": [
+        "Consensus economists often forecast deceleration from peak prints — May could revert to 0.2-0.3% range",
+        "Mean-reversion: after 0.4% in April, 0.2% prints are common (e.g. early 2025 alternated 0.2/0.3)",
+        "Energy weakness in May (WTI dropped from $97 to $92) could flow into core via airfares/transportation",
+        "Failure log: macro data prints difficult to beat market on without explicit nowcast access"
+      ],
+      "crowd_signal": "Manifold at 31.9% YES on M$968 volume, 13 bettors. Thin market. Crowd implies expectation of 0.2% print or deceleration from April's 0.4%.",
+      "bias_check": "Could be over-weighting April's 0.4% momentum. Without Cleveland Fed nowcast access (403 blocked) I lack the standard institutional forecast. Macro prints have ~30-40bp standard deviation of forecast error which on a 0.3% threshold question is huge.",
+      "final_reasoning": "April 0.4% momentum suggests >=0.3% is more likely than market 32% implies, but without Cleveland nowcast access and given macro forecast noise, this is not a confident edge."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Macro data print with insufficient nowcast access (Cleveland Fed page returned 403); cannot beat crowd on macro forecast noise without institutional consensus data."
+  },
+  {
+    "market_id": "EdPREhQRq8",
+    "question": "Will Lindsay Graham get a majority in the South Carolina Republican Primary for Senate?",
+    "p_model": 0.8,
+    "p_market": 0.7294,
+    "edge": 0.07,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Sitting US Senators with presidential endorsement and a fragmented challenger field typically clear majority thresholds at 75-85% rates in primaries.",
+      "key_evidence_for": [
+        "Newsweek poll May 13-14: Graham at 56% — already above 50% majority threshold",
+        "Polling trajectory: March 41% → September 2025 46% → May 2026 56% — clear monotonic upward trend",
+        "President Trump endorsed Graham (the incumbent) early — historically worth 8-15pp in GOP primaries",
+        "Fragmented field (Lynch, Cowen, Herrmann, others) prevents anti-Graham vote consolidation",
+        "More than 60% of poll respondents said Trump endorsement makes them more likely to vote Graham",
+        "Primary is June 9 — only 4 days out, so polling captures near-final voter intent"
+      ],
+      "key_evidence_against": [
+        "March 2026 Breitbart poll showed challenger Mark Lynch surging — anti-Graham sentiment exists",
+        "Some polls (Instagram-reported) suggest 61% of would-be voters ready to dump Graham — selection-effect noisy",
+        "GOP primary turnout can skew toward the most-motivated faction; if Graham's coalition is establishment-leaning, low turnout could compress his lead",
+        "Failure log (Massie May 2026): warned about Trump endorsements moving primaries 8-15pp — but that was Trump endorsing the challenger; here it's the incumbent already polling 56%",
+        "Manifold market very thin: M$1K liquidity, 5 bettors, M$653 volume — slippage risk"
+      ],
+      "crowd_signal": "Manifold at 72.9% YES on extremely thin volume (5 bettors). Market is in line with 'incumbent likely to clear majority' consensus but not pricing the full Trump-endorsement-plus-56%-poll boost.",
+      "bias_check": "Failure-log lesson #10 (Massie): warned to cap edge at ~3pp on contested partisan primaries — BUT that lesson was for Trump endorsing the CHALLENGER vs an incumbent. Here the polarity is reversed: Trump endorsed the INCUMBENT who is already over 50%. Lesson does not apply to this configuration. Still capping confidence at MEDIUM due to thin Manifold liquidity.",
+      "final_reasoning": "Three-week-old poll shows Graham at 56% (above majority) with Trump endorsement and fragmented opposition; market at 73% under-prices a likely 80%+ true rate, but thin Manifold liquidity limits confidence to MEDIUM."
+    },
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
