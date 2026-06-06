@@ -1,32 +1,5 @@
 {
-  "state": "READY",
-  "markets_count": 8,
-  "postmortems_count": 0,
-  "resolve_summary": {
-    "newly_resolved": 0,
-    "still_open": 15,
-    "skipped": 0,
-    "metrics": {
-      "resolved_count": 49,
-      "win_rate": 0.6938775510204082,
-      "brier_score": 0.1447530612244898,
-      "open_count": 15,
-      "skipped_count": 195,
-      "generated_at": "2026-06-05T18:03:50.113505+00:00"
-    }
-  },
-  "bankroll_sync": {
-    "synced": true,
-    "previous_bankroll": 1063.96489353493,
-    "new_bankroll": 1063.96489353493,
-    "delta": 0.0,
-    "peak_bumped": false,
-    "new_peak": 1173.4858193982138
-  },
-  "pending_actions_summary": {
-    "processed": 0,
-    "skipped": 0,
-    "results": []
-  },
-  "run_start": "2026-06-05T18:03:50.476535+00:00"
+  "state": "FAILED",
+  "reason": "Traceback (most recent call last):\n  File \"/home/user/predict-market-bot/scripts/routine_start.py\", line 361, in main\n    markets = _run_scan()\n              ^^^^^^^^^^^\n  File \"/home/user/predict-market-bot/scripts/routine_start.py\", line 301, in _run_scan\n    return run_scan(top=8)\n           ^^^^^^^^^^^^^^^\n  File \"/home/user/predict-market-bot/scripts/../scanner.py\", line 375, in run_scan\n    filtered = filter_markets(raw)\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/predict-market-bot/scripts/../scanner.py\", line 192, in filter_markets\n    close_dt = ms_to_dt(m[\"closeTime\"])\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/predict-market-bot/scripts/../scanner.py\", line 80, in ms_to_dt\n    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: year 10000 is out of range\n",
+  "run_start": "2026-06-06T12:05:09.374714+00:00"
 }
