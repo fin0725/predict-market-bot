@@ -1,11 +1,4 @@
 {
-  "hZznzZSuPq": {
-    "reason": "Resolution criterion ambiguous; per forks/spoons lesson default to VERY_LOW + skip on unresolvable questions.",
-    "skip_type": "structural",
-    "until": "2026-06-07T17:46:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-02T18:12:09.544875+00:00"
-  },
   "zOSd5nE56c": {
     "reason": "Edge ~1pp below 4pp min_edge floor. Market closes June 10 but tournament/Iran's first match is June 11/15 \u2014 resolution mechanic for 'actually participate' is ambiguous before kickoff. Anomaly flag adds further pricing risk.",
     "skip_type": "structural",
