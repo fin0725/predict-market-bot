@@ -2,233 +2,235 @@
   {
     "market_id": "C0sAnhhLt0",
     "question": "Will the 2026 NBA Finals be tied 1-1 after Game 2?",
-    "p_model": 0.62,
-    "p_market": 0.0092,
-    "edge": 0.6108,
-    "side": "YES",
-    "confidence": "MEDIUM",
+    "p_model": 0.005,
+    "p_market": 0.009,
+    "edge": 0.004,
+    "side": "NO",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "NBA Finals G2 at home for team that lost G1 by 10: ~60-65% home team wins (regression + revenge motivation). Vegas pricing G2 with Spurs -6.5 home favorites implies ~67-69% Spurs win = 1-1 series outcome.",
+      "base_rate": "Series tied 1-1 after Game 2 historically ~45% of NBA Finals, but here Game 1 and Game 2 have already been played so this is a deterministic question.",
       "key_evidence_for": [
-        "Vegas: Spurs -6.5 home favorites G2, ML -225 (implied ~67-69% Spurs win = 1-1)",
-        "Wemby was 6-21 in G1 with team noting 'bad' showing — bounce-back expectation strong at home",
-        "Knicks needed 4Q comeback from 14 down — G1 was not a dominant performance, statistically reverts",
-        "Spurs at home in San Antonio at Frost Bank Center, full G2 home court advantage",
-        "FanDuel total 215.5-217.5 with Spurs as moderate favorites consistent across books"
+        "Knicks won Game 1 105-95 on June 3, 2026",
+        "Knicks won Game 2 105-104 on June 5, 2026 — series is 2-0, not 1-1",
+        "ESPN, NBA.com, Yahoo Sports all confirm the 2-0 series state",
+        "Market closes June 8 — outcome cannot change between now and close"
       ],
       "key_evidence_against": [
-        "Knicks riding 12-straight playoff win streak (3rd team in NBA history to hit this)",
-        "Brunson scored 13 points in 4Q clutch, 30 total — championship-level momentum",
-        "Karl-Anthony Towns added 18/12 — Knicks frontcourt creating mismatch problems",
-        "Spurs are young, first-time Finals team — pressure variance could compound",
-        "Anomaly flags (extreme_prob + vol_spike=33x, 26 bettors) — possible insider signal hidden"
+        "None — series state is verified and resolution is determined"
       ],
-      "crowd_signal": "Manifold market at 0.92% is wildly disconnected from Vegas at 67-69% — a 60+pp gap that is far outside normal Vegas-Manifold divergence. Thin liquidity (26 bettors, M$96 NO-pool) and 33x volume spike point to one-sided directional bet rather than informed consensus.",
-      "bias_check": "Failure log warns on illiquid sports markets fading Vegas by 5pp. Here I am AGREEING with Vegas (Spurs -6.5) and the Manifold market is the wildly mispriced outlier. Single-game variance still demands MEDIUM (not HIGH) confidence. Anomaly flags warrant slight discount vs Vegas implied (0.62 vs 0.68).",
-      "final_reasoning": "Vegas has Spurs as solid home favorites in G2 (implied ~67-69% Spurs win → 1-1 series). Manifold at 0.92% is a 60+pp illiquid-market mispricing, not a real signal. Take YES at p_model 0.62 (conservative discount to Vegas)."
+      "crowd_signal": "Market at 0.9% YES is correctly pricing the known 2-0 series state — strong agreement.",
+      "bias_check": "No contrarian read available; this is post-fact pricing of a known outcome.",
+      "final_reasoning": "Knicks lead Spurs 2-0 in 2026 NBA Finals, so 1-1-after-Game-2 question resolves NO; market already at 0.9% leaves no exploitable edge."
     },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge of 0.4% on NO is below the 4% slippage/edge floor — market correctly prices the deterministic outcome."
   },
   {
     "market_id": "tCPIRt05Iy",
     "question": "Cats: The Jellicle Ball wins 2026 Tony Award for Best Revival of a Musical",
     "p_model": 0.55,
-    "p_market": 0.532,
-    "edge": 0.018,
+    "p_market": 0.525,
+    "edge": 0.025,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Tony Best Revival of Musical: 3 nominees → 33% naive base rate, but recent voting trends favor splashier/buzzier productions over traditional revivals.",
+      "base_rate": "Three nominees: Cats: The Jellicle Ball, Ragtime, Rocky Horror — uniform prior ~33% each, but expert consensus skews toward Cats and Ragtime as a two-way race with Rocky Horror at ~1.5%.",
       "key_evidence_for": [
-        "Gold Derby and Variety industry consensus: Cats: The Jellicle Ball at ~55% to win",
-        "Ball-culture reimagining drew major cultural buzz throughout season",
-        "Reviews favorable, strong NY theater press coverage"
+        "Gold Derby combined odds: Cats Jellicle Ball 55.09%, Ragtime 43.36%, Rocky Horror 1.55%",
+        "Cats Jellicle Ball earned 9 Tony nominations — most-nominated of the three",
+        "Likely to win Director/Choreography/Costume, which often correlates with Best Revival",
+        "Artistically daring reimagining (NYC ballroom culture) tends to win voter sentiment for revivals"
       ],
       "key_evidence_against": [
-        "Ragtime at ~43% in betting consensus — sentimental favorite, classic American musical",
-        "Tony voters historically favor traditional revivals in close races",
-        "Rocky Horror Show is a dark horse 1.5%"
+        "Ragtime has best critic reviews of the season per multiple outlets",
+        "Ragtime's Joshua Henry and Caissie Levy are lead-acting frontrunners — acting sweep often signals Best Musical/Revival",
+        "Some predictors think Ragtime is favored by Tony voters as a more traditional musical",
+        "Tony voters skew older/traditional — Ragtime's classical structure may appeal more than ballroom reimagining"
       ],
-      "crowd_signal": "Manifold 53.2% closely matches industry consensus 55% — market is well-informed.",
-      "bias_check": "Awards markets driven by industry betting; both Manifold and consensus aligned suggests fair price. No fundamental I see that the crowd is missing.",
-      "final_reasoning": "Manifold (53%) within 2pp of industry consensus (55%) — edge below 4pp threshold. Tony Awards tomorrow (6/7). No actionable mispricing."
+      "crowd_signal": "Market at 52.5% slightly below Gold Derby's 55% — small disagreement, both pricing it as a near-coinflip favoring Cats.",
+      "bias_check": "Award shows on the day of the ceremony are high-variance; expert consensus has been wrong on Best Revival before. My 55% essentially mirrors Gold Derby — no independent edge.",
+      "final_reasoning": "Cats Jellicle Ball is a slight favorite per Gold Derby (55%) vs market 52.5%, but 2.5pp edge is below the noise floor for a high-variance opinion vote."
     },
-    "sources_used": 5,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge under 4pp threshold (1.8pp); market matches Gold Derby/Variety industry consensus. Sources below 8 threshold further mandates skip."
-  },
-  {
-    "market_id": "chLOlp588s",
-    "question": "Free Lottery (direct distance measurement)",
-    "p_model": 0.5,
-    "p_market": 0.07,
-    "edge": 0.43,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "No discoverable resolution criterion for this market; appears to be a joke/lottery-style market with creator-discretion outcome.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Question title gives no resolution mechanism",
-        "Only 7 bettors, low engagement",
-        "No external news/sources tied to 'direct distance measurement' interpretation"
-      ],
-      "crowd_signal": "Manifold at 7% with 7 bettors — minimal signal, likely no informed traders.",
-      "bias_check": "Per failure log forks/spoons lesson: any question without authoritative resolution source defaults to VERY_LOW + skip_trade regardless of how elegant a priori reasoning seems.",
-      "final_reasoning": "Unresolvable joke market. Default VERY_LOW + skip per failure log doctrine on creator-discretion questions."
-    },
-    "sources_used": 1,
-    "skip_trade": true,
-    "skip_reason": "Unresolvable question with no discoverable resolution criterion. Per failure log lesson on creator-discretion/joke markets, default to VERY_LOW + skip."
-  },
-  {
-    "market_id": "2nLRcQNL0n",
-    "question": "NY Knicks vs SA Spurs, NBA final game 3 June 8th",
-    "p_model": 0.58,
-    "p_market": 0.556,
-    "edge": 0.024,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "NBA Finals home team in G3 wins ~60-65% historically. Knicks home for G3 at MSG.",
-      "key_evidence_for": [
-        "Knicks home for G3 at Madison Square Garden",
-        "Knicks won G1 in San Antonio — strong start to series",
-        "Brunson playing at championship clutch level"
-      ],
-      "key_evidence_against": [
-        "Question wording ambiguous — title doesn't specify YES = Knicks win vs other criterion",
-        "G3 outcome depends heavily on unknown G2 result (G2 hasn't been played yet)",
-        "Spurs likely take G2 (Vegas -6.5 home favorites) → series 1-1 entering G3 changes psychology"
-      ],
-      "crowd_signal": "Market at 55.6% with 30 bettors — moderate liquidity, suggests Knicks slight home favorite read.",
-      "bias_check": "Per failure log Lakers/Rockets lesson — individual NBA games need >8pp edge AND a specific fundamental Vegas hasn't priced. Here edge <3pp, question wording unclear, G2 outcome uncertain.",
-      "final_reasoning": "Ambiguous question wording + dependency on unknown G2 outcome + sub-3pp edge. Skip per Lakers/Rockets failure log lesson."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Question wording ambiguous; edge sub-3pp vs liquid market; G3 outcome depends on G2 result not yet known. Per failure log NBA-game lesson, require >=8pp edge plus specific fundamental — neither present."
+    "skip_reason": "2.5pp edge below 4% floor; award-show outcomes are high-variance opinion votes — failure log advises skipping rather than fading marginal disagreements with expert consensus."
   },
   {
     "market_id": "pch50lngIc",
     "question": "Will Tom Steyer finish top 2 in the California governor primary?",
-    "p_model": 0.16,
-    "p_market": 0.1107,
-    "edge": 0.0493,
-    "side": "YES",
-    "confidence": "LOW",
+    "p_model": 0.06,
+    "p_market": 0.057,
+    "edge": 0.003,
+    "side": "NO",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Primary candidate trailing by 6pp with ~44% of votes uncounted catches up ~10-20% of the time, depending on demographic mix of remaining ballots.",
+      "base_rate": "CA gubernatorial primaries with multiple high-spending candidates rarely see 3rd-place mounting 6pp+ comebacks from late mail-in ballots — typical late-vote shift is 1-3pp.",
       "key_evidence_for": [
-        "Late CA mail-in ballots historically lean Democratic (Steyer is Dem, Hilton is GOP)",
-        "Steyer at 20%, Hilton at 26% — 6pp gap (Becerra 28% likely uncatchable for 1st)",
-        "Steyer self-funded with billionaire budget for late-cycle organization",
-        "Pre-election poll showed Steyer narrowly leading Hilton for 2nd"
+        "Current count (56% reported): Hilton 28%, Becerra 26%, Steyer 20%, Bianco 11%",
+        "Steyer trails Becerra by 6pp with 44% remaining vote — would need late vote to break ~33-27 in his favor",
+        "Pre-election poll (May 23-26) had Becerra 29%, Hilton 23%, Steyer 18% — Steyer was already 3rd",
+        "CA late mail-ins historically track similar to overall partisan vote, not heavily favoring one Democrat over another"
       ],
       "key_evidence_against": [
-        "6pp gap requires Steyer outperforming Hilton by ~14pp in remaining ballots — large ask",
-        "Hilton has held lead consistently as count progressed past 50%",
-        "GOP voters historically file ballots early, less remaining upside for Hilton",
-        "Steyer publicly preparing concession-style 'wait til every ballot' statement"
+        "Steyer spent $216M of personal fortune, has ground game",
+        "Late mail-in ballots in CA do skew younger/more Democratic, slight tailwind for Steyer over Becerra",
+        "20% with 56% counted leaves room for variance",
+        "Market closes June 9 — full count likely not done by then, adds resolution uncertainty"
       ],
-      "crowd_signal": "Manifold at 11.1% with 73 bettors — informed prediction-market consensus reflecting late-vote skew expectation.",
-      "bias_check": "Per failure log Massie lesson — contested races where market prices 65-75% on favored candidate AND model sees only thin polling lead reflect rational pricing; thin edges aren't actionable.",
-      "final_reasoning": "Steyer 6pp behind in CA gov primary 2nd-place race. Late mail-in skew helps but gap is large. p_model 0.16 vs market 0.11 — 5pp edge marginal, below MEDIUM-confidence threshold."
+      "crowd_signal": "Market at 5.7% YES correctly prices the long-shot — bettors integrating live count showing Steyer in 3rd by 6pp.",
+      "bias_check": "I'm not fading the market; I'm aligned with it. Steyer's spending is impressive but Becerra has equally strong machine support and is currently ahead.",
+      "final_reasoning": "Steyer is in 3rd at 20% trailing Becerra by 6pp with 44% counted; market at 5.7% YES already prices the long-shot correctly."
     },
-    "sources_used": 6,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge marginal (~5pp); contested race with high late-count variance; sources <8. Per failure log Massie lesson, skip."
+    "skip_reason": "Edge of 0.3% on NO well below 4% floor — market is correctly pricing the trailing-3rd reality."
+  },
+  {
+    "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
+    "question": "Will Donald Trump turn 80?",
+    "p_model": 0.995,
+    "p_market": 0.987,
+    "edge": 0.008,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "1-week all-cause mortality for an 80-year-old US male is ~0.1-0.2%; baseline YES probability ~99.8%.",
+      "key_evidence_for": [
+        "Trump's birthday is June 14, 1946 — he turns 80 in 7 days",
+        "Trump is alive and active as US President as of June 7, 2026",
+        "No public reports of acute health crisis",
+        "Market closes June 15, the day after his 80th birthday — short window"
+      ],
+      "key_evidence_against": [
+        "Elevated stress of presidency, prior Adderall/diet coke regimen flagged by physicians historically",
+        "Age 80 with documented past health concerns (COVID 2020, statin history)",
+        "Long-tail risk of assassination attempt — non-zero given 2024 Butler shooting and 2024 West Palm Beach attempt"
+      ],
+      "crowd_signal": "Market at 98.7% YES — appropriately near-certain.",
+      "bias_check": "No reason to think the model is dramatically more confident than the crowd on a 7-day mortality bet.",
+      "final_reasoning": "Trump turns 80 on June 14, 2026 — 7-day survival probability ~99.5%, market correctly near-certain at 98.7%."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge of 0.8% on YES below 4% floor — market correctly prices near-certain outcome."
   },
   {
     "market_id": "LppqdEh6NP",
     "question": "Will Elon Musk become a trillionaire before June 16th 2026?",
-    "p_model": 0.7,
-    "p_market": 0.6722,
-    "edge": 0.0278,
-    "side": "YES",
-    "confidence": "LOW",
+    "p_model": 0.10,
+    "p_market": 0.734,
+    "edge": 0.634,
+    "side": "NO",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Net-worth threshold crossings depend on Forbes/Bloomberg update lag from underlying valuation events. SpaceX IPO event expected June 12 is the catalyst.",
+      "base_rate": "Bloomberg has Musk at $735B, Forbes at $834B as of June 2026 — $166-265B short of $1T threshold within a 9-day window. No individual's net worth has ever jumped that fast absent a private-company IPO at extreme multiples.",
       "key_evidence_for": [
-        "SpaceX IPO trading expected to begin June 12, 2026 at $1.8T target valuation",
-        "Forbes already at $835B before IPO; SpaceX IPO would push past $1T",
-        "Fortune reports Musk 'may already be a trillionaire' per leaked SpaceX prospectus ($866.5B SpaceX stake)",
-        "CNBC: 'poised to sail past $1 trillion in SpaceX IPO'"
+        "Resolution clear: $1T per Bloomberg OR Forbes triggers YES",
+        "Static-snapshot math says ~20-36% net worth growth needed in 9 days — historically rare",
+        "Tesla pay package vesting requires milestones not all met yet",
+        "SpaceX has not publicly announced an IPO; private valuation moves typically don't get reflected in Forbes/Bloomberg trackers within days"
       ],
       "key_evidence_against": [
-        "Forbes/Bloomberg may not update tracker before June 16 even after IPO",
-        "IPO could be delayed or price below $1.8T target",
-        "Resolution criterion depends on which tracker creator uses — uncertain",
-        "Trading 'as early as June 12' wording leaves wiggle room"
+        "Market at 73.4% with 316 bettors and M$62K volume — strong crowd signal that something specific is anticipated",
+        "Tesla shareholders approved $1T pay package in November 2025 — milestone-based vesting could trigger marks-to-market",
+        "SpaceX IPO rumors persist; an announced filing could move Forbes/Bloomberg tracker valuations",
+        "Forbes/Bloomberg trackers update on news catalysts, not just fundamentals — single news event could shift estimate by hundreds of billions",
+        "xAI/Tesla revaluation events have moved Musk net worth by $50-100B in a single day in 2026"
       ],
-      "crowd_signal": "Manifold at 67% with 309 bettors — well-informed, reflecting IPO timing risk.",
-      "bias_check": "Per failure log Anthropic/OpenAI valuation lesson — AI/tech sector-event valuation markets are velocity-pricing; static analysis can miss catalyst-driven moves. Here I'm acknowledging catalyst (IPO) but uncertain about timing and tracker-update lag.",
-      "final_reasoning": "SpaceX IPO catalyst June 12 likely pushes Musk over $1T, but tracker-update timing before June 16 is a real risk. Market at 67% reasonable; p_model 0.70 leaves only 3pp edge — below threshold."
+      "crowd_signal": "Market at 73.4% materially above any reasonable static-fundamentals estimate — strong crowd signal of a known catalyst the model is not seeing.",
+      "bias_check": "Failure log explicitly flagged this pattern: 'AI/sector velocity markets where the underlying state variable can move 2-3x in months are velocity-pricing markets'. The Anthropic-OpenAI loss came from fading exactly this kind of signal. A 63pp model-vs-market gap on a sector-valuation question is a flashing red flag that the crowd has catalyst information the model lacks.",
+      "final_reasoning": "Static math says Musk is $166-265B short of $1T with 9 days left, but 73% market signals a known catalyst the model can't enumerate — skip per failure log's velocity-market rule."
     },
-    "sources_used": 7,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge under 4pp threshold (2.8pp); event-driven velocity-pricing market per failure log lesson — skip absent stronger signal. Sources also <8."
+    "skip_reason": "Failure log lesson explicit: AI/sector-valuation velocity markets with 60pp+ model-vs-market gap and no named operational obstacle should default to VERY_LOW + skip_trade. Repeats the exact Anthropic-vs-OpenAI failure pattern from 2026-04-17."
   },
   {
     "market_id": "RZ5ZAsSL5P",
     "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.05,
-    "p_market": 0.0445,
-    "edge": 0.0055,
-    "side": "YES",
-    "confidence": "LOW",
+    "p_model": 0.02,
+    "p_market": 0.044,
+    "edge": 0.024,
+    "side": "NO",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "US attacks Cuba in any 30-day window: <2% baseline. Modern era (post-Bay of Pigs) has not seen direct military strikes on Cuba.",
+      "base_rate": "US has not directly attacked Cuba in over 60 years; base rate for any specific 30-day window is essentially 0%.",
       "key_evidence_for": [
-        "Trump/Rubio explicit threats of military action against Cuba (May-June 2026)",
-        "Sanctions on MINFAR (Cuban Revolutionary Armed Forces) designated June 4",
-        "Reported Cuban acquisition of 300+ drones from Russia/Iran targeting Guantánamo",
-        "SOUTHCOM general met Cuban commanders re: Guantánamo perimeter security",
-        "Cuban Civil Defense publishing 'family guide for hypothetical military aggression'"
+        "No US-Cuba military escalation reported in current news cycle",
+        "Cuba is not currently named in any active US conflict theater",
+        "Diplomatic friction with Cuba is at trade-restriction/sanctions level, not kinetic",
+        "Failure log lesson from Yemen-strike loss: require recent date-stamped strike evidence or named operation before pricing above 5% on military action"
       ],
       "key_evidence_against": [
-        "US officials explicitly state 'no imminent military action planned'",
-        "No named operation, no force-buildup deployments reported",
-        "No leaked Pentagon order or pre-position movements",
-        "Trump rhetoric historically slips on self-set timelines (Yemen, Iran, NATO ultimatums)",
-        "Sanctions are the typical first-step escalation, not strike precursors"
+        "Trump administration has used kinetic threats against multiple nations; rhetoric volatility is high in 2026",
+        "Cuba-Venezuela axis sometimes triggers US security framing",
+        "Market at 4.4% suggests crowd integrating some non-zero risk catalyst"
       ],
-      "crowd_signal": "Manifold at 4.4% with 84 bettors — well-informed price reflecting rhetoric vs operational signal distinction.",
-      "bias_check": "Per failure log Yemen lesson: military-action markets require date-stamped kinetic evidence OR named operation/force deployment within 60 days before pricing >5%. Here we have rhetoric and sanctions but no kinetic precursor. Cap edge at 5pp YES.",
-      "final_reasoning": "Heavy rhetoric and pre-conflict signaling but explicit 'no imminent action' statement and no operational receipts. Market at 4.4% appropriately priced; 0.5pp edge negligible."
+      "crowd_signal": "Market at 4.4% — already low, basically pricing the institutional friction correctly per failure log lesson.",
+      "bias_check": "Failure log: 'low-base-rate institutional-action questions cap edge at ~3-5pp; threats and rhetoric do not justify YES bets'. NO edge here is only 2.4pp.",
+      "final_reasoning": "No operational signals of imminent US strike on Cuba; market at 4.4% already correctly low — 2.4pp edge on NO below floor."
     },
-    "sources_used": 7,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge negligible (~0.5pp); per failure log Yemen lesson, military-action markets without operational receipts cap edge at 5pp. Sources <8."
+    "skip_reason": "2.4pp edge on NO below 4% floor; failure log warns against trading 5pp-or-lower edges on institutional-action markets."
   },
   {
     "market_id": "UNs2RugIuU",
     "question": "Will Scary Movie hold a Rotten Tomatoes score of 45% or higher?",
-    "p_model": 0.03,
-    "p_market": 0.0542,
-    "edge": 0.0242,
+    "p_model": 0.05,
+    "p_market": 0.054,
+    "edge": 0.004,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Movie RT scores with 30+ reviews rarely move >15pp in either direction as additional reviews come in. Current score 22-32% would need to climb 13-23pp to clear 45%.",
+      "base_rate": "Comedy reboots with weekend-1 RT scores in the 25-30% range almost never climb above 40% by week 2 — review momentum is sticky after 80+ reviews.",
       "key_evidence_for": [
-        "Multiple sources (Yahoo, IMDB, ScreenRant, ComingSoon) report RT Tomatometer 22-32% with 23-30 critic reviews",
-        "Audience score 71% but critic consensus negative — Tomatometer is critic-only",
-        "Critical themes: 'predictable plot', 'outdated jokes', franchise-fatigue commentary",
-        "Released June 5, 2026 — reviews already substantially landed before market close June 9"
+        "Current Tomatometer: 27% based on 86 critic reviews (released June 5, 2026)",
+        "Audience score 71% does NOT count toward Tomatometer resolution",
+        "Franchise history: Scary Movie 1 (53%), 2 (14%), 3 (35%), 4 (36%), 5 (4%) — only the original cleared 45%",
+        "86 reviews is statistically settled; would need a flood of 50%+ positive reviews to lift 27% to 45%",
+        "Market closes June 9 — only 4 days to shift score, insufficient time for major review influx"
       ],
       "key_evidence_against": [
-        "Late-arriving reviews could be slightly more favorable (some 6/10 lukewarm to neutral exist)",
-        "Possible upside from audience-driven late critical reassessment, but historically rare in this window"
+        "Wayans brothers reunion has cultural significance — late critical re-evaluation possible",
+        "$56M opening is strongest in franchise — could prompt more positive late reviews",
+        "Some critic batches not yet in"
       ],
-      "crowd_signal": "Manifold at 5.4% with 27 bettors — already pricing in critical disaster correctly.",
-      "bias_check": "Edge to NO is real but small; market and model both agree very low YES probability. No actionable mispricing.",
-      "final_reasoning": "RT 22-32% with 30 reviews won't recover to 45%+ by close. Market at 5.4% already correctly pricing low YES probability. NO edge 2.4pp below 4pp threshold."
+      "crowd_signal": "Market at 5.4% YES is already correctly very low — strong agreement.",
+      "bias_check": "Not fading; aligned with market. Adding noise floor for small edge.",
+      "final_reasoning": "RT score at 27% on 86 reviews after release — virtually impossible to climb to 45%+ by June 9 close; market correctly near 5%."
     },
-    "sources_used": 6,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge 2.4pp on NO side below 4pp threshold; market correctly pricing critical reception. Sources <8."
+    "skip_reason": "Edge of 0.4% on NO below 4% floor — market correctly prices near-certain NO."
+  },
+  {
+    "market_id": "1Ip8b57AMVIsxvD0VnjL",
+    "question": "Will unlimited 3% cash back on the Robinhood Gold Card last at least 18 months?",
+    "p_model": 0.98,
+    "p_market": 0.971,
+    "edge": 0.009,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Card launched March/April 2024 with 3% cashback; 18 months from launch is October 2025 — milestone effectively already cleared if 3% persisted continuously.",
+      "key_evidence_for": [
+        "Robinhood Gold Card Rewards Program Rules updated April 15, 2026 — still confirms 3% cashback on all categories",
+        "NerdWallet, Wall Street Survivor, and Robinhood's own site (June 2026) all describe 3% as current rate",
+        "April 2026 program rules only removed travel-portal bonus (5% → 3%), NOT the base 3% rate",
+        "Card has now offered 3% for ~26 months as of June 2026 — 18-month threshold cleared by 8+ months",
+        "Market closes June 15, 2026 — resolution is essentially already determined"
+      ],
+      "key_evidence_against": [
+        "Edge case: if resolution requires '3% continuous and unchanged' interpretation, removal of travel 5% bonus could be cited as a change to the rewards program — though base 3% is unaffected"
+      ],
+      "crowd_signal": "Market at 97.1% — correctly prices near-certain YES resolution.",
+      "bias_check": "Not fading the market — agreeing with high-confidence YES.",
+      "final_reasoning": "3% cashback has persisted continuously from March 2024 through June 2026 (~26 months) — 18-month threshold already cleared; market correctly at 97.1%."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge of 0.9% on YES below 4% floor — market correctly prices near-certain outcome."
   }
 ]
