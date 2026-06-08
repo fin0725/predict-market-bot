@@ -2,89 +2,86 @@
   {
     "market_id": "pch50lngIc",
     "question": "Will Tom Steyer finish top 2 in the California governor primary?",
-    "p_model": 0.04,
-    "p_market": 0.0472,
-    "edge": 0.0072,
+    "p_model": 0.03,
+    "p_market": 0.0438,
+    "edge": 0.0138,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "California gubernatorial primary is jungle/top-two; field winnowed to ~3 viable candidates per recent polling.",
+      "base_rate": "CA jungle primary advances top 2 regardless of party; 3rd-place finishers with 6-8pp gaps rarely close via late mail-in ballots even in CA.",
       "key_evidence_for": [
-        "PPIC May 14-18 had Steyer at 15% before late mail-in surge.",
-        "Final Emerson May 27-28 showed Steyer at 22% within 1pp of Hilton, both in upper-tier."
+        "Steyer self-funded $213M and was polling 19-20% pre-election (UC Berkeley IGS)",
+        "Late CA mail ballots historically can swing 3-5pp in dense urban/Bay Area regions where Steyer is strongest"
       ],
       "key_evidence_against": [
-        "Primary election results from June 2: Becerra 26.7%, Hilton 26.4%, Steyer 21% with 65% of votes counted as of June 5.",
-        "Steyer ~5.5pp behind both leaders; gap is large with only ~35% of ballots outstanding.",
-        "Late-counted mail-in batches historically swing 2-5pp, not 9pp Steyer-vs-Becerra inversion he needs.",
-        "ABC7/CalMatters/NPR all reporting Becerra-Hilton holding top two, Steyer 'distant though technically viable third.'"
+        "Primary already held June 2, 2026; 56% of votes counted has Hilton (R) 28%, Becerra (D) 26%, Steyer (D) 20%, Bianco (R) 11%",
+        "Steyer trails Becerra by 6pp and Hilton by 8pp — would need extraordinary late-ballot swing to overcome",
+        "Multiple post-primary news sources (ABC7, KTLA, CalMatters, CNN) all show Steyer in third"
       ],
-      "crowd_signal": "Manifold at 4.7% YES is consistent with AP/network calls trending toward Becerra-Hilton; near-rational pricing.",
-      "bias_check": "Mail-in late-count bias COULD favor Steyer (progressive Dem), but 9pp gap inversion is well outside historical range. Anchoring on pre-election polls (Steyer-Hilton tied) is stale given actual votes already counted.",
-      "final_reasoning": "Steyer 5.5pp behind in third with 65% counted; NO edge only ~0.7pp, below noise floor."
+      "crowd_signal": "Market at 4.4% YES reflects post-primary reality with high bettor count (85) and M$10.9K 24h volume — well-calibrated.",
+      "bias_check": "Tempting to fade for ~3pp edge on NO, but per failure_log lesson on liquid political markets with crowd-integrated post-event signal, sub-3pp edges are below noise floor.",
+      "final_reasoning": "Primary already happened June 2; Steyer in third at 20% — market 4.4% YES is essentially correct, edge ~1pp NO is too thin to fade."
     },
-    "sources_used": 8,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Edge below 4pp noise floor (~0.7pp NO); market correctly prices Steyer's third-place position after June 2 primary returns. No actionable edge."
+    "skip_reason": "Edge below 4pp noise floor; market correctly integrating post-primary count."
   },
   {
     "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
     "question": "Will Donald Trump turn 80?",
-    "p_model": 0.994,
+    "p_model": 0.995,
     "p_market": 0.989,
-    "edge": 0.005,
+    "edge": 0.006,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Annual mortality rate for healthy 79-year-old US male ~5%; ~0.1% weekly base rate. Question reduces to: alive on June 14 (7 days out).",
+      "base_rate": "6-day all-cause mortality rate for an active 79-year-old male in 'excellent health' (per White House physician memo) is ~0.05-0.1%.",
       "key_evidence_for": [
-        "May 2026 Walter Reed physical reported 'excellent health' per WH letter.",
-        "Physician noted 'strong cardiac, pulmonary, neurological, and overall physical function.'",
-        "BP 105/71, resting HR 73, down 14 lbs from prior checkup — favorable cardiac markers.",
-        "Sitting president with Secret Service protection lowers external-cause mortality."
+        "Trump is alive and actively serving as President as of early June 2026",
+        "White House physician memo declares him in excellent health",
+        "Scheduled UFC event on White House lawn for his birthday — implies active engagement"
       ],
       "key_evidence_against": [
-        "Sitting president at elevated assassination risk (cf. Butler 2024 attempt).",
-        "Detailed lab/imaging results not released — possible undisclosed conditions."
+        "Documented chronic venous insufficiency, hand bruising, occasional camera-time eye-closure episodes",
+        "Majority of Americans in May 2026 polls question mental fitness (proxy, not mortality)"
       ],
-      "crowd_signal": "Market at 98.9% closely tracks weekly survival probability for healthy 79yo + elevated office-holder risk.",
-      "bias_check": "Failure log says political-extreme markets require operational receipts; here the market is rationally priced near base rate, not an extreme-action market.",
-      "final_reasoning": "Edge ~0.5pp YES below noise floor; market priced near correct survival probability."
+      "crowd_signal": "98.9% market with 97 bettors and recent activity is consistent with the small but non-zero mortality risk.",
+      "bias_check": "Edge of 0.6pp YES is well below noise floor; rare-event tail markets (death/disaster) historically punish small longs because of fat-tail surprise.",
+      "final_reasoning": "Market 98.9% YES correctly prices ~6-day mortality risk for a healthy active 79yo; 0.6pp edge is below noise floor."
     },
-    "sources_used": 8,
+    "sources_used": 3,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.5pp YES below 4pp noise floor; market accurately prices weekly survival probability for healthy 79-year-old president."
+    "skip_reason": "Edge below noise floor (~1pp); market well-calibrated to short-window mortality risk."
   },
   {
     "market_id": "LppqdEh6NP",
     "question": "Will Elon Musk become a trillionaire before June 16th 2026?",
-    "p_model": 0.83,
-    "p_market": 0.7131,
-    "edge": 0.1169,
+    "p_model": 0.92,
+    "p_market": 0.7047,
+    "edge": 0.2153,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Mega-IPO scheduled-date completion rate ~85% (small chance of last-minute delay). Conditional on IPO pricing as planned, valuation math is mechanical.",
+      "base_rate": "Wealth-tracker (Forbes/Bloomberg) thresholds for the world's first trillionaire have never been crossed; but Musk has been the leading candidate for 12+ months with a $400B+ lead over #2.",
       "key_evidence_for": [
-        "SpaceX S-1 filed; fixed IPO price set at $135/share per June 3 SEC filing.",
-        "Trading targeted for June 12, 2026 on Nasdaq under ticker SPCX, well inside June 16 cutoff.",
-        "At $135, SpaceX valuation $1.77T; Musk's economic equity stake = $866.5B (per updated prospectus).",
-        "Pre-IPO Forbes/Bloomberg estimates of Musk net worth already $735-835B (excluding SpaceX uplift).",
-        "Tesla 13-15% stake of ~$1.6T market cap = $208-240B; xAI, Boring, Neuralink stakes add $50-100B.",
-        "Math: $866B SpaceX + $208B Tesla + ~$50B other = ~$1.12T post-IPO, well above $1T threshold.",
-        "CNBC, Fortune, IBTimes UK all explicitly forecast trillionaire status on June 12 IPO day."
+        "SpaceX IPO confirmed: SEC S-1/A filing, $135/share fixed price, $1.77T valuation, June 11 pricing → June 12 first trade on Nasdaq (ticker SPCX)",
+        "IPO oversubscribed: $150B investor demand vs $75B raise target (Stocktwits/CNBC)",
+        "Musk's 42% SpaceX equity = $866.5B at IPO price per SpaceX prospectus filed June 3",
+        "Forbes pre-IPO real-time estimate already $835B (June 2026); Bloomberg $735B",
+        "Add ~$300B+ Tesla shares + xAI/Neuralink/Boring minority stakes + cash → easily clears $1T post-IPO",
+        "247WallSt, billionaires.africa, futunn (Forbes June list), CNBC all forecast trillionaire crossing on/around June 12"
       ],
       "key_evidence_against": [
-        "IPO timing risk: roadshow could extend or pricing could shift in volatile market.",
-        "Tesla stock could drop sharply between now and June 12 IPO, reducing combined net worth.",
-        "Forbes/Bloomberg methodology may apply private-company haircut to SpaceX stake even post-IPO until shares actually trade.",
-        "Question resolution criterion ('trillionaire') not strictly defined — Manifold could interpret strictly."
+        "IPO could be pulled or repriced lower at last minute (rare for oversubscribed deals)",
+        "Forbes/Bloomberg may apply private-company discounts to SpaceX stake post-IPO (e.g. lockup, restricted shares)",
+        "SPCX could crash below $135 in first 4 trading days before June 16 resolution",
+        "Resolution criterion (which tracker counts) introduces interpretation risk"
       ],
-      "crowd_signal": "71.3% YES suggests crowd is pricing in IPO-execution risk but mostly believes the math. Volume spike 63.6x signals informed flow.",
-      "bias_check": "Failure log warns AI/sector-event markets default to LOW absent concrete catalyst evidence. HERE we have concrete catalyst: named IPO date (June 12), named price ($135 fixed), filed S-1, set roadshow. This justifies MEDIUM, not LOW.",
-      "final_reasoning": "IPO pricing math puts Musk firmly above $1T post-June 12; market underweights execution probability. YES at ~83% vs market 71%."
+      "crowd_signal": "Market at 70.5% YES with 346 bettors, M$4.9K 24h vol — crowd partially pricing IPO but seemingly discounting for IPO-pull / tracker-disagreement risk; underweighting the concreteness of $866B SpaceX stake alone.",
+      "bias_check": "Failure_log lesson on 'AI/sector velocity markets' warns against fading without named operational obstacle. Here I am taking the SAME SIDE as the market direction (YES), and the catalyst is named, dated, priced, and SEC-filed — the inverse of the warning case. Still cap confidence at MEDIUM because IPOs have surprised before and resolution mechanism is creator-dependent.",
+      "final_reasoning": "SpaceX IPO June 12 at confirmed $1.77T valuation puts Musk's SpaceX stake alone at $866B; combined with Tesla/xAI/cash he clearly clears $1T threshold by June 16 resolution."
     },
-    "sources_used": 14,
+    "sources_used": 18,
     "skip_trade": false,
     "skip_reason": ""
   },
@@ -92,29 +89,29 @@
     "market_id": "UNs2RugIuU",
     "question": "Will Scary Movie hold a Rotten Tomatoes score of 45% or higher?",
     "p_model": 0.02,
-    "p_market": 0.053,
-    "edge": 0.033,
+    "p_market": 0.0365,
+    "edge": 0.0165,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Franchise sequels rarely recover; Scary Movie 2-5 averaged 22% RT, with #5 at 4%.",
+      "base_rate": "RT scores at 27% with 86+ reviews have effectively zero historical probability of climbing 18pp to clear 45% in <2 days — would require ~70% of remaining incoming reviews to be Fresh.",
       "key_evidence_for": [
-        "Current Tomatometer 25-27% per Yahoo/Screen Rant/MovieWeb/World of Reel coverage.",
-        "Critics universally pan: 'stuck in the 2000s', 'predictably disappointing', 'maybe 3-4 jokes per 10 hit'.",
-        "Hollywood Reporter's David Rooney specifically criticizes the 'overload of winking self-awareness.'",
-        "Score needs ~18-20pp jump from current ~27% — unprecedented in horror-comedy franchise resurrections."
+        "Audience score 71% suggests some critic recalibration possible",
+        "Wayans-brothers fans / retrospective genre revisits sometimes lift late critic scores"
       ],
       "key_evidence_against": [
-        "RT scores can drift with later reviews; if positive late reviews tilt the pool, score could nudge up.",
-        "30-review sample size leaves variance; one 2-week pop of fresh reviews could shift 5-10pp."
+        "Current RT critic score: 27% on 86 reviews — locked in by sample size",
+        "Critic reactions universally negative: 'offended', 'not one laugh', 'worse than Scream 7'",
+        "Comedy reboots after 13-year gap historically score 15-35% RT (Scary Movie 5 was 4%)",
+        "Question closes June 9 — minimal time for review influx"
       ],
-      "crowd_signal": "Market at 5.3% YES rationally reflects current 27% with weak hope of recovery.",
-      "bias_check": "Don't anchor only on opening 25-27%; could late reviews lift it past 45%? Historically, RT scores stabilize within 2 weeks of release and rarely jump 18pp. No mechanism here.",
-      "final_reasoning": "Currently 27% RT, 45% threshold requires unprecedented late-review reversal. NO edge ~3pp below noise floor."
+      "crowd_signal": "Market 3.6% YES correctly prices the near-impossibility of an 18pp critic-score climb in 2 days.",
+      "bias_check": "Edge ~1.6pp on NO is well below the 4pp noise floor for binary-event markets.",
+      "final_reasoning": "Critic score locked at 27% with 86 reviews; mathematically near-impossible to clear 45% by June 9 — market 3.6% YES is correctly priced."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge ~3.3pp NO below 4pp noise floor; market correctly prices current 27% RT score vs 45% threshold."
+    "skip_reason": "Edge below noise floor; RT score effectively locked at 27% with large sample."
   },
   {
     "market_id": "S5AOul8Qph",
@@ -125,113 +122,110 @@
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Frontrunner primary >50% rate with effective field cleared is ~85-95% in modern Dem primaries.",
+      "base_rate": "Primary frontrunners with 38pp polling leads AND a vacated #2 slot (Mills withdrew) routinely clear 50% in 2-3 candidate primaries.",
       "key_evidence_for": [
-        "Gov. Mills suspended active campaigning April 30, eliminating establishment challenger.",
-        "Platner leads polls by wide margins per UMass Lowell/YouGov June 4.",
-        "Endorsement consolidation + grassroots fundraising advantage with Mills out.",
-        "Only minor candidate David Costello remains as serious opposition."
+        "Pre-Mills-withdrawal polling: Platner 55%, Mills 28% (UNH Feb 2026)",
+        "Post-Mills-withdrawal: Platner leading by up to 38pp (Maine Morning Star, Emerson)",
+        "Multiple polls (UMass Lowell/YouGov, UNH, Emerson) confirm dominant lead",
+        "Even with 'latest scandal' WBUR June 2 article says he is 'poised to win'",
+        "Ranked-choice format with weak field makes >50% in round 1 likely",
+        "Primary is tomorrow (June 9) — late-breaking surprise window minimal"
       ],
       "key_evidence_against": [
-        "Mills still on ballot — protest votes for the former governor could split Dem vote.",
-        "'Latest scandal' per WBUR coverage — unspecified but could erode share.",
-        "Ranked-choice format: if Platner falls below 50% first round, market resolves NO even if he wins overall."
+        "Recent scandal could erode margin slightly",
+        "Ranked-choice in low-turnout primary has higher variance than top-line poll suggests"
       ],
-      "crowd_signal": "Market at 95% YES suggests trader consensus that Platner clears 50% threshold.",
-      "bias_check": "Failure log rule: contested primaries are path-dependent. Here Mills suspended, so this is effectively a one-horse race, not a contested primary. Market pricing reflects that.",
-      "final_reasoning": "Platner clears 50% first round highly likely; market correctly prices near 95%. Edge ~1pp below noise floor."
+      "crowd_signal": "Market 95% YES with 21 bettors — thin but consistent with polling.",
+      "bias_check": "Edge of 1pp on YES is well below noise floor for a low-bettor-count market with structural variance.",
+      "final_reasoning": "Platner up 38pp post-Mills-withdrawal; market 95% correctly prices a 50%+ round-1 win — 1pp edge YES is too thin to take."
     },
-    "sources_used": 9,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~1pp YES below 4pp noise floor; market correctly prices Platner's dominant position post-Mills withdrawal."
+    "skip_reason": "Edge below noise floor; market correctly pricing dominant polling lead."
   },
   {
     "market_id": "HILcwOstjm",
     "question": "Do you like 42% odds?",
-    "p_model": 0.42,
+    "p_model": 0.5,
     "p_market": 0.4179,
-    "edge": 0.0021,
+    "edge": 0.0821,
     "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Self-referential opinion question with no authoritative resolution criterion.",
+      "base_rate": "Meta/joke market with no objective resolution criterion — outcome is creator opinion or platform-vote.",
       "key_evidence_for": [
-        "Market created as a meta/joke prompt about the 42% probability itself."
+        "Question is self-referential preference, not an answerable fact"
       ],
       "key_evidence_against": [
-        "No discoverable ground truth — resolution depends on creator's interpretation.",
-        "Failure log entry 2026-04-24 (forks vs spoons): joke-polls without authoritative source must be skipped.",
-        "Question has no real-world referent that can be researched."
+        "Per failure_log Apr-24 lesson: subjective/joke markets without authoritative source must be classified unresolvable and skipped regardless of apparent edge"
       ],
-      "crowd_signal": "Market sitting almost exactly at the named 42% figure suggests traders are not betting on a knowable outcome.",
-      "bias_check": "Risk of overfitting to a clever a priori argument on an unresolvable question. Failure log explicitly enumerates this class as auto-skip.",
-      "final_reasoning": "Unresolvable opinion/meta question; auto-skip per failure log rule."
+      "crowd_signal": "5 bettors at 41.8% — pure noise.",
+      "bias_check": "Hard skip per the 'forks vs spoons' lesson — undiscoverable truth = VERY_LOW + skip_trade.",
+      "final_reasoning": "Unresolvable meta-question with no authoritative ground truth — skip per lesson on subjective markets."
     },
-    "sources_used": 8,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Joke/meta question with no authoritative resolution criterion; per 2026-04-24 failure log entry, opinion-style questions without discoverable ground truth must default to VERY_LOW + skip_trade."
-  },
-  {
-    "market_id": "udz2NO08P5",
-    "question": "Will Spacex close above a $2.5 Trillion Market Cap on it's first day of trading (IPO)?",
-    "p_model": 0.2,
-    "p_market": 0.1646,
-    "edge": 0.0354,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Median first-day pop for mega-IPOs ($10B+): 20-30%. Required pop here is 41% ($1.77T to $2.5T).",
-      "key_evidence_for": [
-        "SpaceX IPO fixed price $135/share = $1.77T valuation.",
-        "Massive retail demand and hype around Musk-branded IPO.",
-        "Comparable hot IPOs (Snowflake +111%, Airbnb +113%, Coupang +41%) cleared 41% pop.",
-        "Largest IPO ever — supply/demand imbalance could amplify first-day pop."
-      ],
-      "key_evidence_against": [
-        "Mega-IPO industrials (Saudi Aramco, Visa, Alibaba) saw 0-38% first-day pops, mostly below 41%.",
-        "At $1.77T valuation, the IPO already prices in significant goodwill; less room for explosive pop.",
-        "Snowflake/Airbnb were software with low fundamentals; SpaceX is asset-heavy industrial with revenue.",
-        "Fixed-price IPO format (vs. auction) typically suppresses first-day volatility.",
-        "Single-event high-variance outcome where 5pp gaps are below noise floor per failure log."
-      ],
-      "crowd_signal": "16.5% YES suggests crowd sees pop possible but unlikely; pricing closer to industrial-mega-IPO base rate than software-hot-IPO.",
-      "bias_check": "Failure log: high-variance single-event markets need >=8pp edge. Here we have ~3.5pp. Also: comparing to Snowflake/Airbnb is cherry-picking — they're not the right reference class.",
-      "final_reasoning": "Pop required (41%) is at the upper edge of mega-IPO distribution; ~20% probability vs market 16.5%, edge below noise floor."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge ~3.5pp YES below 4pp noise floor on high-variance single-IPO event; failure log requires >=8pp edge on individual events of this type."
+    "skip_reason": "Unresolvable meta/joke market; creator-judgment resolution per forks-vs-spoons lesson."
   },
   {
     "market_id": "6SCZ0tALSE",
     "question": "Will Apple announce the M5 Mac mini during the WWDC Keynote?",
-    "p_model": 0.15,
-    "p_market": 0.3529,
-    "edge": 0.2029,
+    "p_model": 0.1,
+    "p_market": 0.2653,
+    "edge": 0.1653,
     "side": "NO",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "WWDC keynotes are software-first events. Hardware shown at WWDC since 2017 skews to pro/studio: Mac Pro (2019, 2023), Mac Studio M2 (2023), 15in MBA (2023), MBA M2 (2022). Mac mini has NOT been a WWDC keynote product in modern memory; M4 Mac mini launched Oct 2024 via press release.",
+      "base_rate": "From 2015-2025, only 4 of 11 WWDC keynotes included Mac hardware announcements (~36%); Mac mini specifically has been even rarer at WWDC vs October/November launch cycles.",
       "key_evidence_for": [
-        "Some bloggers (Geeky Gadgets, ZAAP) speculate M5 Mac mini at WWDC 2026.",
-        "M5 silicon already shipping in iPad Pro/MacBook Pro since late 2025.",
-        "Mac mini popular with developer audience — fits WWDC demographic."
+        "Some leak sources (Geeky Gadgets, ZAAP, TBreak) still list M5 Mac mini as possible WWDC reveal",
+        "Mac mini M5 was originally rumored for first half 2026"
       ],
       "key_evidence_against": [
-        "MacRumors June 5: 'It's not looking good for Mac mini or Mac Studio updates arriving anytime soon, either.'",
-        "Mac mini already removed from Apple online store due to RAM/storage constraints.",
-        "Global memory chip shortage limiting Mac availability per Bloomberg's Mark Gurman.",
-        "Apple keynote focus is iOS 27/macOS 27/major Siri overhaul + Apple Intelligence integration.",
-        "Apple typically launches Mac mini refreshes via press release (M4 was Oct 2024), not WWDC keynote.",
-        "Hardware launches deferred until fall 2026 per multiple analyst reports.",
-        "Pro/Studio products (Mac Pro, Mac Studio) historically preferred at WWDC over consumer-tier Mac mini."
+        "Mark Gurman (Bloomberg, April 2026) explicitly delayed M5 Mac Studio to October due to AI-DRAM supply crisis",
+        "Mac mini shares M5 chip family with Mac Studio — same supply constraints apply",
+        "Apple stopped accepting orders for some current Mac mini / Mac Studio models (MacRumors, April 2026)",
+        "Apple TV 4K and HomePod mini 'ready to go for months' per Gurman but held back until fall — Apple actively delaying ready hardware",
+        "WWDC 2026 expected to focus heavily on AI Siri, iOS 27, macOS 27 — software-heavy keynote",
+        "Macworld, MacRumors, AppleInsider, What Hi-Fi all say new hardware unlikely",
+        "Global DRAM/NAND shortage not expected to ease until late 2027",
+        "Market question requires announcement IN THE KEYNOTE — not in a press release later that day"
       ],
-      "crowd_signal": "35.3% YES feels priced for an 'Apple surprise hardware drop' tail outcome; volume relatively low (M$931 total) so price may be uninformed.",
-      "bias_check": "Failure log warns about second-tier source quality (OpenAI super-app post-mortem). Here MacRumors is first-tier Apple coverage; ZAAP/Geeky Gadgets are SEO blogs — asymmetric source quality favors NO. Risk: Apple could surprise with hardware drop (M2 MacBook Air 2022, M2 Ultra Mac Studio 2023 set precedent), but Mac mini specifically has no WWDC precedent.",
-      "final_reasoning": "MacRumors explicit no-hardware expectation + RAM shortage + Apple's WWDC software focus + no historical Mac mini WWDC precedent. NO at 0.85 vs market 0.647."
+      "crowd_signal": "Market 26.5% YES with 16 bettors (thin) and modest M$512 24h vol — soft signal; possibly anchored on stale pre-Gurman-delay rumors.",
+      "bias_check": "Edge ~17pp on NO with concrete operational obstacles (named supply delay by credentialed insider). Failure_log warning about strict-criterion product markets cuts the other way here — strict 'in keynote' criterion further reduces YES probability.",
+      "final_reasoning": "Gurman confirmed Mac Studio M5 delayed to October on memory crisis; Mac mini shares the same M5 supply chain; software-heavy keynote expected — true NO probability ~90%, market underweighting the delay news."
     },
-    "sources_used": 10,
+    "sources_used": 15,
     "skip_trade": false,
     "skip_reason": ""
+  },
+  {
+    "market_id": "N2QyptQPA2",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
+    "p_model": 0.45,
+    "p_market": 0.6178,
+    "edge": 0.1678,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Short-window (<60d) commodity strike markets are dominated by path-dependent shocks (OPEC+, Iran/Hormuz, refinery outages) the model cannot enumerate ahead of time.",
+      "key_evidence_for": [
+        "WTI currently ~$91-93 ($92.82 open, $89.68-$93.63 range June 6)",
+        "Just below the $94 strike with 2 days to go",
+        "WTI fell 3.1% in previous session — momentum is downward"
+      ],
+      "key_evidence_against": [
+        "Iran-US negotiations could surprise either direction",
+        "Israel-Lebanon ceasefire uncertainty is a known headline risk",
+        "Strait of Hormuz disruptions could spike prices intraday",
+        "Polymarket prices an analogous '↑$90' threshold at 100% — narrow strike differentiation hard"
+      ],
+      "crowd_signal": "Market 61.8% YES with 29 bettors — crowd appears to think recent momentum + geopolitical premium drives $94 cross.",
+      "bias_check": "Per failure_log April-30 gas-price lesson: 'short-window commodity-strike markets default to VERY_LOW + skip_trade unless model can name specific calendar catalyst within window AND concrete supply/demand mechanic'. I cannot name a specific June 10 catalyst. Hard skip.",
+      "final_reasoning": "Per commodity-strike lesson — no specific calendar catalyst between now and June 10 — default VERY_LOW + skip regardless of apparent 17pp edge."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Short-window commodity strike with no named calendar catalyst — skip per gas-price failure-log lesson."
   }
 ]

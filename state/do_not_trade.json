@@ -6,13 +6,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-03T18:08:49.213803+00:00"
   },
-  "62RSPQdccy": {
-    "reason": "Single-event small-N conference study (5+ participants) \u2014 high variance, creator-chosen strains, resolution-not-met risk; failure log rule on unresolvable single-event small-N studies.",
-    "skip_type": "structural",
-    "until": "2026-06-07T23:20:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-04T00:09:49.488216+00:00"
-  },
   "RRyLNl9AOp": {
     "reason": "Private internal hiring decision; unresolvable from external research; insufficient sources (<8); informed bettors hold asymmetric info",
     "skip_type": "structural",
@@ -40,5 +33,12 @@
     "until": "2026-06-08T04:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-07T06:11:28.859173+00:00"
+  },
+  "HILcwOstjm": {
+    "reason": "Unresolvable meta/joke market; creator-judgment resolution per forks-vs-spoons lesson.",
+    "skip_type": "structural",
+    "until": "2026-06-12T17:34:04.002000+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-08T00:12:41.281378+00:00"
   }
 }
