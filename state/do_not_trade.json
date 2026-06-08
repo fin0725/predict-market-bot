@@ -27,18 +27,18 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-06T18:10:56.890295+00:00"
   },
-  "ZOlgIlugLd": {
-    "reason": "UNRESOLVABLE: self-referential Manifold-meta market with no external data source \u2014 per failure_log 2026-04-24 (forks-vs-spoons) lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-08T04:00:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-07T06:11:28.859173+00:00"
-  },
   "HILcwOstjm": {
     "reason": "Unresolvable meta/joke market; creator-judgment resolution per forks-vs-spoons lesson.",
     "skip_type": "structural",
     "until": "2026-06-12T17:34:04.002000+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-08T00:12:41.281378+00:00"
+  },
+  "PstpC5NS5n": {
+    "reason": "Unresolvable / joke market per failure log #2; no objective resolution criterion.",
+    "skip_type": "structural",
+    "until": "2026-06-09T03:44:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-08T06:13:12.107252+00:00"
   }
 }

@@ -1,6 +1,6 @@
 # PolyBot Performance
 
-_Generated: 2026-06-08T00:06:29.543065+00:00_
+_Generated: 2026-06-08T06:07:48.214543+00:00_
 
 - Resolved predictions: **49**
 - Win rate: **69.4%**
