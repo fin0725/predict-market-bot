@@ -2,226 +2,235 @@
   {
     "market_id": "pch50lngIc",
     "question": "Will Tom Steyer finish top 2 in the California governor primary?",
-    "p_model": 0.05,
-    "p_market": 0.044,
-    "edge": 0.006,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.07,
+    "p_market": 0.035,
+    "edge": 0.035,
+    "side": "YES",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Candidates polling 7pp behind second place in CA primaries with most ballots already counted rarely close the gap; CA mail-in late counts can shift 2-3pp in Dem direction but not 7pp.",
+      "base_rate": "California's nonpartisan top-two primary on June 2, 2026 was always a contest of (a) Hilton consolidating the Republican base in a Dem-dominated field that split votes and (b) Becerra leading the Democratic plurality. Late mail ballots in CA typically shift +3-6pp toward Dems but rarely overturn an 8pp deficit between two Dems.",
       "key_evidence_for": [
-        "Steyer spent $215M of his own money, has TV ad saturation",
-        "Late-counted CA mail-in ballots historically favor Democrats by 2-4pp",
-        "Steyer publicly committed to wait until every ballot is counted"
+        "Steyer self-funded ~$216M with $200M on advertising — heaviest spend in the field, which sometimes pulls late deciders",
+        "Late mail ballots in CA lean Dem and Steyer is a Dem, marginally helping vs Hilton",
+        "20% with substantial votes outstanding leaves a non-trivial tail probability"
       ],
       "key_evidence_against": [
-        "Becerra clinched first; Hilton has 27.18% vs Steyer 20.18% as of June 5 — 7pp gap",
-        "Decision Desk HQ projects Becerra passing Hilton, but no source projects Steyer overtaking Hilton",
-        "Vote-counting is ~56% complete; remaining counties skew partisan in mixed directions"
+        "Hilton currently at 28% vs Steyer 20% — 8pp gap with majority of high-margin precincts already in",
+        "Becerra (D) at 26% already locked in spot 1 per NPR/WaPo/KQED — Steyer fights Hilton for spot 2, not a fellow Dem",
+        "Hilton consolidated the GOP, which is a single-ballot bloc — late-counted ballots dilute his share less than they help Steyer",
+        "Polling running up to the primary had Steyer trailing both"
       ],
-      "crowd_signal": "Liquid Manifold market at 4.4% on 91 bettors with M$46k volume reflects strong informed consensus that Steyer will not catch Hilton.",
-      "bias_check": "Risk of underweighting late mail-in shifts that have happened in CA before (2020 House races shifted 5pp post-election week). But 7pp gap on a static count is the operative constraint.",
-      "final_reasoning": "Market 4.4% YES is correctly pricing the 7pp gap; edge is below noise floor — skip."
+      "crowd_signal": "Manifold 3.5% YES with vol-spike 45.8x — heavy late volume confirming NO direction. Crowd has incorporated the post-election partial returns.",
+      "bias_check": "Tempting to fade a 3.5% market on a question with non-zero late-ballot variance, but model lacks the precinct-level breakdown to estimate the actual late-mail composition. 'CA mail ballots shift left' is a heuristic, not a specific count.",
+      "final_reasoning": "Steyer is 8pp behind Hilton with majority of count in; partial-count market at 3.5% is roughly correctly priced. Sub-floor edge with VERY_LOW confidence — skip."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge < 4pp floor; market correctly integrates 7pp vote gap with Hilton."
-  },
-  {
-    "market_id": "LppqdEh6NP",
-    "question": "Will Elon Musk become a trillionaire before June 16th 2026?",
-    "p_model": 0.85,
-    "p_market": 0.74,
-    "edge": 0.11,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Net-worth threshold crossings driven by named IPO catalysts within the resolution window resolve YES ~85% of the time absent specific delay risk; comparable: Saudi Aramco 2019 IPO crystallized MBS family stake on schedule.",
-      "key_evidence_for": [
-        "SpaceX IPO confirmed for June 12 2026, priced at $135/share = $1.77T valuation (CNBC, CBS, WaPo, Fortune)",
-        "SpaceX prospectus shows Musk economic equity stake worth $866.5B at $135 IPO price",
-        "Tesla stake alone is $290-$350B; SpaceX + Tesla = $1.15T+ post-IPO",
-        "Forbes pre-IPO already has Musk at $834B; Bloomberg at $735B — both will mark-to-market after IPO",
-        "Multiple mainstream outlets (Today, Yahoo Finance, Chicago Sun-Times, Billionaires Africa) explicitly state the IPO makes Musk world's first trillionaire"
-      ],
-      "key_evidence_against": [
-        "IPO could be delayed past June 16 (low probability — roadshow already underway since June 4)",
-        "Underwriters could price below $135 if demand softens — would still leave SpaceX north of $1.2T, total still trillion+",
-        "Some indices may apply IPO-lockup haircut, delaying official Bloomberg/Forbes recognition past June 16",
-        "Resolution criterion ambiguity: which index is canonical, and does mid-trading-day fluctuation count"
-      ],
-      "crowd_signal": "Manifold at 74% with 383 bettors and steady volume — market is integrating IPO timing/index risk but consensus is strongly YES.",
-      "bias_check": "Failure log warns against AI/sector velocity-pricing markets where catalyst timing is uncertain — but here the catalyst is named, dated, priced, and SEC-filed. This is a crystallization event, not speculative valuation drift. Risk is execution (delay/lockup) not magnitude.",
-      "final_reasoning": "SpaceX IPO June 12 crystallizes Musk over $1T; 11pp edge vs market that's slow to fully price in confirmed catalyst."
-    },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": "Edge below 4% floor; VERY_LOW confidence on late-mail-ballot dynamics without precinct-level data."
   },
   {
     "market_id": "UNs2RugIuU",
     "question": "Will Scary Movie hold a Rotten Tomatoes score of 45% or higher?",
-    "p_model": 0.025,
-    "p_market": 0.036,
-    "edge": 0.011,
+    "p_model": 0.02,
+    "p_market": 0.027,
+    "edge": 0.007,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Films opening at 27% critic score with 86 reviews rarely climb to 45%; would require ~80% positive among new reviews, statistically extreme.",
+      "base_rate": "Rotten Tomatoes Tomatometer is essentially fixed once a film has 80+ reviews; movement of 18pp to climb from 27% to 45% requires either a flood of late-arriving positive critic reviews or a substantial cohort of withdrawn negative reviews, both rare for already-released theatrical comedies.",
       "key_evidence_for": [
-        "Audience score 71% — possible critic reassessment from late-arriving outlets",
-        "Some delayed reviews may be more favorable"
+        "Audience score is 71% — sometimes audience enthusiasm drives late critic adjustments",
+        "Some critics could file delayed positive reviews"
       ],
       "key_evidence_against": [
-        "Current critic score is 27% based on 86 reviews — most reviews are already in",
-        "Critics quoted as saying 'not one laugh' and 'offended' — entrenched negative consensus",
-        "Movie released, reviews mostly cooked; one day to close"
+        "Current critic score: 27% on 86 reviews — sample size is already past the stabilization point",
+        "Screen Rant, MovieWeb, Cosmic Book News all framing the score as 'rotten' / 'dead on arrival'",
+        "Closes today (~21h) — minimal window for additional critic reviews to materially shift Tomatometer",
+        "Going from 27% to 45% requires fresh-review weighting strongly positive, which Rotten Tomatoes algorithm averages out"
       ],
-      "crowd_signal": "Manifold at 3.6% YES is correctly pricing the entrenched 27% baseline.",
-      "bias_check": "Failure log warns about thin edges on resolved-or-near-resolved questions; 1.1pp edge is noise.",
-      "final_reasoning": "Market correctly prices the locked-in 27% RT score; edge below 4pp floor."
+      "crowd_signal": "Market at 2.7% YES with vol-spike 10.4x — crowd already integrated the published 27% score.",
+      "bias_check": "Edge appears positive on NO but is sub-1pp once correctly priced. Sample size for the score is large enough that the question is essentially decided.",
+      "final_reasoning": "Score sits at 27% on stabilized sample with hours to close; floor below 45% is near-certain but market is already priced at 2.7% YES — no edge."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge 1.1pp below 4pp floor; RT score already cooked at 27% with 86 reviews."
+    "skip_reason": "Edge well below 4% floor — market correctly priced near zero on a near-resolved question."
+  },
+  {
+    "market_id": "LppqdEh6NP",
+    "question": "Will Elon Musk become a trillionaire before June 16th 2026?",
+    "p_model": 0.78,
+    "p_market": 0.711,
+    "edge": 0.069,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Bloomberg Billionaires Index currently shows Musk at $703B-$735B (~June 8 close); Forbes at $834B. SpaceX is scheduled to list on Nasdaq June 12 at a $1.75T target valuation per its S-1 amended prospectus and the just-launched roadshow priced at $135/share fixed.",
+      "key_evidence_for": [
+        "SpaceX prospectus values Musk's SpaceX stake at $866.5B on paper at the $1.75T IPO valuation; Tesla stake adds ~$350B, xAI stake ~$50B — sum mechanically crosses $1T even at flat IPO pricing with no pop",
+        "Bloomberg historically marks pre-IPO holdings to public market the trading day the lockup-eligible shares price, so a successful June 12 listing flips the index within 1-2 trading days — well inside the June 16 deadline",
+        "CNBC June 3 explicitly reports 'Musk's net worth poised to sail past $1 trillion in SpaceX IPO'; Fortune May 22 frames him as effectively already a trillionaire on SpaceX prospectus math",
+        "Roadshow already kicked off June 4-5 with $135 fixed IPO price — late slippage past June 16 would require an extraordinary disruption",
+        "Tesla and xAI valuations have held steady through the IPO roadshow period — no offsetting drag on the rest of Musk's portfolio"
+      ],
+      "key_evidence_against": [
+        "Bloomberg could apply illiquidity / lockup discount to SpaceX shares even after IPO if shares aren't immediately tradable for Musk",
+        "Day-1 IPO price could clear below $135 if demand is weak, dragging implied SpaceX market cap below $1.75T",
+        "Resolution criterion ambiguous: which index (Bloomberg vs Forbes vs press declaration) counts for the market — could be litigated by the creator",
+        "SpaceX IPO has slipped before (CY2024-2025); 4-day buffer between June 12 listing and June 16 deadline is thin"
+      ],
+      "crowd_signal": "Manifold 71% YES with vol-spike 79.5x and 407 unique bettors — high engagement, integrating both the prospectus catalyst AND the resolution-ambiguity risk. Market has not run to 90%+, suggesting the crowd shares the same lockup/index uncertainty.",
+      "bias_check": "Failure log 2026-04-17 (Anthropic vs OpenAI valuation) warned against AI-velocity fades absent enumerable catalyst — this case has the inverse setup: I'm taking the same direction as the catalyst (going with the market, modest YES tilt) and the catalyst IS dated and named (June 12 SpaceX listing). Risk: I'm pricing 'IPO completes + Bloomberg revalues + resolution criterion accepts Bloomberg' as 78%, which could be optimistic by 5-10pp if I'm undercounting lockup-discount drag or resolution-criterion strictness.",
+      "final_reasoning": "Bloomberg at $735B + dated SpaceX IPO catalyst on June 12 mechanically crosses Musk past $1T; 7pp edge above 4% floor with MEDIUM confidence."
+    },
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
+    "question": "Will Donald Trump turn 80?",
+    "p_model": 0.994,
+    "p_market": 0.99,
+    "edge": 0.004,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Donald Trump was born June 14, 1946 and turns 80 on June 14, 2026 (5 days from this run). Actuarial 5-day mortality risk for a 79-year-old American male in reasonable health is ~0.04-0.08%.",
+      "key_evidence_for": [
+        "Trump is currently actively serving as president — daily public appearances confirm he is alive and ambulatory",
+        "No reported acute medical events in the past month",
+        "5-day window is too short for a non-accident-driven death to be likely"
+      ],
+      "key_evidence_against": [
+        "79-year-old male with stress-heavy schedule has non-zero stroke/cardiac risk",
+        "Active assassination-attempt history (multiple prior attempts) adds tail risk",
+        "Air travel and public-event exposure add small accident risk"
+      ],
+      "crowd_signal": "Market at 99.0% with vol-spike 58.2x — crowd is correctly pricing near-certainty.",
+      "bias_check": "Tempting to take YES at 99% on 5-day actuarial certainty, but the slippage and Kelly-fraction cost of a 0.4pp edge make this a forced skip regardless of confidence.",
+      "final_reasoning": "Edge of 0.4pp is well below the 4% floor; market correctly priced. Skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge of 0.4pp far below 4% floor — market correctly priced at near-certainty."
+  },
+  {
+    "market_id": "zPpgUy0LnS",
+    "question": "NY Knicks vs SA Spurs, NBA final game 4 June 10th",
+    "p_model": 0.55,
+    "p_market": 0.537,
+    "edge": 0.013,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Knicks lead the series 2-0 after Game 1 (105-95) and Game 2 (105-104) wins. Game 3 played June 8 at MSG (search results show the box-score page exists but no published result surfaced in this session). Game 4 is June 10 at MSG. NBA Finals Game 4 home-court winner rate is roughly 55-60% historically; series winner in 2-0 leads is ~95%.",
+      "key_evidence_for": [
+        "Knicks won both prior games; momentum and home-court advantage compound",
+        "Brunson playing at MVP-level (28/8/7 caliber output in Game 2 per search context)",
+        "Spurs facing must-not-fall-to-0-4 pressure"
+      ],
+      "key_evidence_against": [
+        "Game 3 outcome unknown — if Spurs won, the desperation shifts; if Knicks won, Spurs are now Game-4-or-die",
+        "Spurs have Wembanyama, who can single-handedly take a game",
+        "Question wording ambiguous: 'NBA final game 4 June 10th' could resolve YES on Knicks winning the game, OR on the game happening at all (if series sweeps in 3, no Game 4)",
+        "Failure log: individual NBA games with <8pp edge against thin-liquidity Manifold markets are below the noise floor"
+      ],
+      "crowd_signal": "Manifold 53.7% with only 3 unique bettors and $334 24h volume — extremely thin liquidity, signal is barely above noise.",
+      "bias_check": "Question wording ambiguity (will-game-happen vs Knicks-win) compounds the inherent single-game variance; both failure-log lessons on sports markets explicitly apply.",
+      "final_reasoning": "Question wording ambiguous AND Game 3 result unknown AND thin liquidity. Per sports-market lesson, skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Resolution wording ambiguous (game-happens vs Knicks-win), Game 3 result not yet surfaced, sub-floor edge in a single-game high-variance market per failure-log lesson."
+  },
+  {
+    "market_id": "S5AOul8Qph",
+    "question": "Graham Platner wins 50.00%+ in first round of Maine Democratic Senate Primary?",
+    "p_model": 0.94,
+    "p_market": 0.95,
+    "edge": -0.01,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Maine Democratic Senate primary held today (June 9, 2026). Late-May polls had Platner at 76% among likely Dem primary voters; Janet Mills ended her campaign before the primary, leaving Platner the only competitive Democrat against David Costello (2024 nominee, low profile) and Mills (withdrawn but still on ballot). Maine uses ranked-choice, but the first-round count is just raw first-preference votes.",
+      "key_evidence_for": [
+        "Mills withdrew, leaving no major opposition",
+        "Platner endorsements: Bernie Sanders + grassroots fundraising machine",
+        "76% in late-May polling well above 50% threshold",
+        "Platner 'effectively declaring victory' per Maine Monitor; WBUR framing him as poised to win despite a recent scandal",
+        "UMass Lowell/YouGov general-election poll already shows him at 48% vs Collins's 43% — implies he's the presumptive nominee"
+      ],
+      "key_evidence_against": [
+        "Mills name remains on ballot — some loyalty/protest first-preference votes could divert from Platner",
+        "A late scandal (per WBUR headline) could trim Platner share modestly",
+        "Costello has 2024 nominee name recognition that could pull single-digit first-preference share"
+      ],
+      "crowd_signal": "Manifold 95% YES with extreme-prob anomaly flag — strong crowd consensus, low volume (M$10 24h) but stable price.",
+      "bias_check": "Market is rationally priced; my p_model of 94% sits 1pp below market, so the edge is slightly negative on YES. Tempting to take YES anyway because the directional certainty is high, but the question is whether 50% threshold is cleared, not who wins.",
+      "final_reasoning": "Negative edge — market correctly priced at 95%. Skip."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Negative edge — market at 95% slightly higher than my 94% estimate. No actionable opportunity."
   },
   {
     "market_id": "N2QyptQPA2",
     "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
-    "p_model": 0.50,
-    "p_market": 0.58,
-    "edge": 0.08,
-    "side": "NO",
+    "p_model": 0.55,
+    "p_market": 0.474,
+    "edge": 0.076,
+    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window (<60d) commodity-strike markets are dominated by path-dependent shocks the model cannot enumerate — explicit failure-log rule.",
+      "base_rate": "WTI sat at ~$93.60-94+ on June 8 amid Iran-Israel direct exchanges and Strait-of-Hormuz transit risk. Resolution date is June 10 spot price. 48-hour commodity-price persistence near a key strike is genuinely uncertain — equally likely to spike on conflict escalation or retrace 3-5% on ceasefire headlines.",
       "key_evidence_for": [
-        "WTI currently around $93.60 — just below strike",
-        "Iran-Israel missile exchange driving 4%+ jumps; Strait of Hormuz closure risk supports prices",
-        "Sharp EIA inventory draws + 10M bpd Middle East production shut-ins"
+        "Spot already at-or-above $94 entering the 48-hour window",
+        "Iran-Israel missile exchanges still active per June 8 reporting",
+        "Strait-of-Hormuz transit disruption sustains a structural bid",
+        "OPEC+ has not announced any compensating supply increase"
       ],
       "key_evidence_against": [
-        "Price is sitting just below $94; minor downward correction crosses below strike",
-        "OPEC+ surprise could break either way",
-        "Short-window strike outcomes are dominated by geopolitical noise"
+        "Commodity strikes within 60 days are dominated by path-dependent shocks model cannot enumerate (per failure log 2026-05-01 gas-price lesson — pricing 2.5% vs market 8% on a similar setup was a 55-M$ loss)",
+        "Ceasefire / diplomatic-channel news could drop WTI 5-8% intraday and re-cross the $94 strike",
+        "Spot pricing source ambiguity: EIA daily vs CME settle vs intraday — resolution criterion not pinned in market description"
       ],
-      "crowd_signal": "Manifold at 58.2% with 32 bettors reflects high uncertainty within a few dollars of strike.",
-      "bias_check": "Failure log explicitly: 2026-05-01 gas-strike incident lost M$55 — short-window commodity strikes default to VERY_LOW + skip.",
-      "final_reasoning": "Commodity strike 2 days out, on knife's edge — skip per failure-log rule."
+      "crowd_signal": "Manifold 47.4% with vol-spike 4.4x — crowd already pricing the conflict and the price proximity to $94; price reflects symmetric uncertainty.",
+      "bias_check": "Failure log 2026-05-01 explicitly warns: short-window commodity strikes default to VERY_LOW + skip unless I can name the specific calendar catalyst AND the concrete supply/demand mechanic. I can name both here (Iran-Israel kinetic, Strait-of-Hormuz), so the lesson's exception arguably applies. But the same lesson cost M$55 last time the model thought it could exploit a similar setup; that scar is more compelling than the exception clause for a 48-hour window.",
+      "final_reasoning": "Edge looks 7-8pp YES but the 2026-05-01 commodity-strike loss explicitly inoculates against this exact trade shape. Skip with VERY_LOW confidence."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity strike — failure-log rule: default VERY_LOW + skip."
+    "skip_reason": "Failure log 2026-05-01 commodity-strike lesson: short-window WTI strikes default to VERY_LOW + skip; M$55 loss from same trade shape outweighs the apparent edge."
   },
   {
     "market_id": "udz2NO08P5",
     "question": "Will Spacex close above a $2.5 Trillion Market Cap on it's first day of trading (IPO)?",
-    "p_model": 0.10,
-    "p_market": 0.145,
-    "edge": 0.045,
+    "p_model": 0.1,
+    "p_market": 0.151,
+    "edge": 0.051,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Mega-IPOs ($100B+) historically pop 0-25% on day 1 (Saudi Aramco +10%, Facebook flat, Alibaba +25%). A 41% pop from $1.77T to $2.5T+ would be unprecedented for this size.",
+      "base_rate": "SpaceX IPO targets June 12, 2026 listing on Nasdaq at $135/share fixed, $1.75T valuation, $75B raise (largest IPO ever). $2.5T close requires ~43% pop to $192/share. Historical mega-IPO (>$10B raise) day-1 pops: Saudi Aramco +10%, Alibaba +38%, Visa +28%, Facebook ~0%, Uber -7%. None of the $20B+ raises have hit +43%.",
       "key_evidence_for": [
-        "SpaceX is highly oversubscribed, retail demand enormous",
-        "Some analysts project $160-190 share price within 6-12 months (top end is right at $2.5T)",
-        "Musk hype factor + first US trillion-dollar-IPO novelty premium"
+        "Pent-up retail demand for a decade-locked Musk asset is unprecedented; Snowflake/Snap-style 40%+ pops have happened for smaller IPOs",
+        "SpaceX prospectus framing as the 'largest IPO ever' creates marquee-event hype",
+        "Roadshow demand reports have not yet emerged; could be massive oversubscription"
       ],
       "key_evidence_against": [
-        "Analyst 6-12 month targets ($160-190) suggest $2.5T is the top of the YEAR range, not day 1",
-        "$1.77T pricing already at near-record valuation — limited room for additional pop",
-        "IPO underwriters typically build in 10-15% pop intentionally, not 40%+"
+        "$75B raise is 3x the size of Alibaba's $25B IPO — bigger raises mean more share supply and harder to pop",
+        "Among IPOs with >$20B raises, the max day-1 pop is Alibaba's +38%; the rest cluster at flat-to-+15%",
+        "SpaceX is pricing at a FIXED $135 — Musk/SpaceX deliberately chose not to let the book-build push the price higher, suggesting issuer prefers controlled debut over maximum first-day pop",
+        "Resolution risk: market closes June 12 — if listing slips by even one day, resolution may be N/A or NO-by-default",
+        "$2.5T cap would be larger than any company in the world at the moment of IPO close — physical liquidity constraints"
       ],
-      "crowd_signal": "Manifold at 14.5% on 54 bettors reflects modest skepticism but not strong NO conviction.",
-      "bias_check": "Failure log explicit: fading sector velocity-pricing markets with catalyst-dependent outcomes default to LOW or skip; 2026-04-17 Anthropic-vs-OpenAI lost M$54.99 for exactly this reason.",
-      "final_reasoning": "IPO day-1 pop magnitude is exactly the catalyst-dependent variance the failure log warns against fading."
+      "crowd_signal": "Manifold 15.1% YES with vol-spike 6.5x and 59 unique bettors — crowd integrating both the pop-potential AND the historical-precedent ceiling; price sits near the historical day-1 pop probability.",
+      "bias_check": "Failure log 2026-04-17 warned against AI/tech velocity fades, but this is the OPPOSITE direction — I'm taking the historical-precedent fade against a hype premium, not fading the underlying valuation trend. The 5pp edge is just above the 4% floor. Risk: if I'm wrong about retail-demand intensity, the pop could exceed 43% and I lose. Resolution-timing risk is the bigger drag: if SpaceX prices June 11 evening and lists June 12 morning, market closes mid-day before the close — could resolve incorrectly.",
+      "final_reasoning": "Historical mega-IPO precedent strongly disfavors a 43% day-1 pop on a $75B raise; market at 15% slightly overprices it. Edge ~5pp on NO with LOW confidence — marginal but actionable, modest position."
     },
     "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "IPO day-1 valuation catalyst — failure-log velocity-pricing rule: skip absent operational catalyst."
-  },
-  {
-    "market_id": "lAEzdsuucA",
-    "question": "Will Omar Aboutaleb (0mar) hit Candidate Master before June 12",
-    "p_model": 0.04,
-    "p_market": 0.033,
-    "edge": 0.007,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Personal-achievement markets on a 7-day window for a specific Codeforces rating threshold are essentially unverifiable without direct profile access.",
-      "key_evidence_for": [
-        "Market creator is the subject — has private information about contest schedule and prep",
-        "Subject may have practiced specifically for the deadline"
-      ],
-      "key_evidence_against": [
-        "Codeforces profile fetch returned 403 — cannot verify current rating",
-        "Market at 3.3% suggests current rating is well below 1900 with limited contests before deadline",
-        "Reaching CM requires multiple successful contests in 7 days — high variance"
-      ],
-      "crowd_signal": "Manifold at 3.3% on 72 bettors reflects insider/community knowledge that the threshold is unlikely to be hit.",
-      "bias_check": "Failure log: 'questions whose truth cannot be looked up in a reputable source' default to VERY_LOW + skip. Codeforces profile blocked from WebFetch.",
-      "final_reasoning": "Can't verify rating; market is informed self-question; skip."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Personal/unverifiable Codeforces rating question; profile fetch returned 403."
-  },
-  {
-    "market_id": "yy95266Q0Z",
-    "question": "Will Silver drop below $65 per ounce by close of market on Friday June 12?",
-    "p_model": 0.45,
-    "p_market": 0.55,
-    "edge": 0.10,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Short-window commodity strikes (4 days) — failure-log explicit skip rule.",
-      "key_evidence_for": [
-        "Silver currently $68.82, would need ~5.5% drop in 4 days",
-        "Industrial demand softness possible if China data disappoints",
-        "USD strength could pressure precious metals"
-      ],
-      "key_evidence_against": [
-        "Iran-Israel geopolitical premium supports silver as safe haven",
-        "Recent silver squeeze dynamics — momentum can extend",
-        "4-day window too short to enumerate catalysts"
-      ],
-      "crowd_signal": "Manifold at 55.1% on only 15 bettors — thin liquidity, weak signal.",
-      "bias_check": "Failure-log gas-strike incident lost M$55 — short-window commodity strikes default to VERY_LOW + skip.",
-      "final_reasoning": "4-day commodity strike, path-dependent — skip per failure-log rule."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Short-window commodity strike — failure-log rule."
-  },
-  {
-    "market_id": "5zIZZzRlZp",
-    "question": "Pokemon Mega Ev Ascended Heroes: Will we unpack a card worth >$8.99 raw at Manifest (2 packs) [+Prizes]",
-    "p_model": 0.34,
-    "p_market": 0.339,
-    "edge": 0.001,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Per TCGPlayer 2000-pack study, valuable rarities in this set: Illustration Rare 1/9, Ultra Rare 1/21, Mega Attack Rare 1/29, Special Illustration Rare 1/70. From 2 packs, probability of pulling at least one $8.99+ card depends on which rarities cross $8.99.",
-      "key_evidence_for": [
-        "Set is very expensive: top cards over $1000, Illustration Rares commonly $9-15+",
-        "Double Rares 1/5 packs — some are worth $9+",
-        "2 packs gives decent shot at one valuable rare"
-      ],
-      "key_evidence_against": [
-        "Only 6 bettors — extremely thin liquidity, market price likely uninformed",
-        "Specific event mechanics (which packs, how opened, certification) unclear",
-        "Single-event variance high"
-      ],
-      "crowd_signal": "Manifold at 33.9% on 6 bettors — too thin for crowd wisdom.",
-      "bias_check": "Edge ~0pp; this is a creator-curated event-specific question with low liquidity — skip.",
-      "final_reasoning": "Edge essentially zero; thin liquidity event-specific question — skip."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Edge ~0pp; thin liquidity (6 bettors); event-specific variance."
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
