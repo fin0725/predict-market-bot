@@ -29,14 +29,14 @@
     "entered_at": "2026-05-21T18:10:39.573795+00:00",
     "expires_at": ""
   },
-  "8t89UnqU9g": {
-    "market_id": "8t89UnqU9g",
-    "question": "Will Democrats lock out the GOP out of the California Primary for Governor.",
-    "side": "NO",
-    "entry_price": 0.3,
-    "size": 55.45,
-    "p_model_at_entry": 0.04,
-    "entered_at": "2026-06-02T00:12:22.710938+00:00",
+  "QAI25s2Iyn": {
+    "market_id": "QAI25s2Iyn",
+    "question": "Will Elon Musk be worth more than $1 Trillion, on June 12th, the IPO date of Spacex?",
+    "side": "YES",
+    "entry_price": 0.6099618339721748,
+    "size": 57.16,
+    "p_model_at_entry": 0.78,
+    "entered_at": "2026-06-10T18:14:13.265385+00:00",
     "expires_at": ""
   }
 }

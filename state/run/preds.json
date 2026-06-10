@@ -3,173 +3,212 @@
     "market_id": "LppqdEh6NP",
     "question": "Will Elon Musk become a trillionaire before June 16th 2026?",
     "p_model": 0.88,
-    "p_market": 0.7643,
-    "edge": 0.1157,
+    "p_market": 0.688,
+    "edge": 0.192,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "No one in history has ever crossed $1T net worth, but this is a single-catalyst question with a dated event (SpaceX IPO June 12) and Bloomberg already pricing Musk at $988B at the offer price. Base rate of catalyst-completing IPO in a 5-day window after pricing-set ≈ 90%.",
+      "base_rate": "Forbes (~$835B) and Bloomberg (~$735B) both have Musk just below $1T as of June 10. Resolves YES if EITHER index shows $1T at ANY point before June 16. Wikipedia/Forbes already explicitly project Musk will become first $1T person via the June 12 SpaceX IPO.",
       "key_evidence_for": [
-        "SpaceX IPO confirmed for June 12 at fixed $135/share, $1.77T valuation per CNBC/Bloomberg/Tradingkey",
-        "Bloomberg Billionaires Index calculation: Musk at $988B at $135 offer — needs only ~1-2% first-day pop or Tesla up-day to cross $1T",
-        "Multiple independent trackers (Bloomberg, Forbes, Fortune) projecting trillionaire status post-IPO",
-        "Tesla daily volatility (typically ±1-2%) easily provides $5-10B swing in Musk's $350B Tesla stake — multiple chances over 4 trading days (June 12, 15) before market close June 16",
-        "May 2026 SpaceX/xAI merger removed $45B liability from Bloomberg's calculation, lifting baseline",
-        "Only ~7% float at launch + 30% retail allocation = scarcity pressure on first-day pop"
+        "SpaceX IPO confirmed for Jun 12, ticker SPCX, $135/share = $1.77T valuation; roadshow completed Jun 4-11; SEC review finished",
+        "Musk owns ~42% of SpaceX. At IPO price: 42% x $1.77T = $743B from SpaceX alone vs ~$168B (42% x $400B private) pre-IPO. Net jump ~$575B.",
+        "Forbes pre-IPO base $835B + $575B SpaceX uplift = ~$1.41T post-IPO. Bloomberg $735B + $575B = ~$1.31T. Both clear $1T even at IPO base price.",
+        "Wikipedia and Forbes explicitly state Musk projected to be first trillionaire in June 2026 with SpaceX IPO. Polymarket pre-IPO contracts price first close at $2.3T (above IPO).",
+        "Tesla stable at ~$385 (Jun 10), no Musk-stock-collapse risk in the next 5 days. Roadshow accelerated, no delay reports.",
+        "Question allows EITHER Forbes OR Bloomberg trigger AND 5+ days for at least one index update - very low bar"
       ],
       "key_evidence_against": [
-        "IPO could be delayed if SEC requests additional disclosures or market conditions deteriorate (~5% risk)",
-        "Mega-IPOs at this scale historically muted on day-1 (Saudi Aramco $2T: small pop; Facebook 2012: down)",
-        "Bloomberg figure of $988B is 'just shy' — flat or negative first-day move keeps him below the line per their index",
-        "Manifold resolution criterion may use a different tracker (Forbes vs Bloomberg vs creator judgment); methodology dispute risk ~5%",
-        "Tesla could drop 5%+ during window, eating into the cushion"
+        "If SpaceX IPO prices materially below $135 (e.g. $100/share = $1.31T), Musk's SpaceX stake = $551B, total ~$909B - just under $1T",
+        "Bloomberg/Forbes methodologies might lag IPO repricing of SpaceX for a day or two",
+        "Black-swan IPO delay or pull (very low: 2 days away, SEC cleared, roadshow done)"
       ],
-      "crowd_signal": "Manifold at 76.4% YES on liquid market (469 bettors, $97K volume) — already integrating the IPO catalyst. Recent vol_spike 96.3x signals fresh news flow being priced in.",
-      "bias_check": "Failure log warns about sector-event AI markets where velocity matters more than static snapshots — but here the catalyst is locked in with a fixed date, fixed offer price, and named tracker math. This is the opposite of velocity uncertainty: it's a discrete dated event. Still calibrating for IPO delay (~5%), first-day flop (~5%), tracker methodology (~5%) = total ~12% downside — hence 0.88 not 0.95.",
-      "final_reasoning": "SpaceX IPO June 12 at $1.77T puts Musk at $988B per Bloomberg's own math; needs only modest first-day pop OR Tesla up-day across 4 trading sessions before market close June 16 to cross $1T. ~12pp edge on a well-priced catalyst."
+      "crowd_signal": "478 bettors, M$100k volume, vol_spike 99x = active price discovery near the IPO catalyst. Market at 68.8% reflects real residual uncertainty about IPO pricing volatility, not about whether the event happens.",
+      "bias_check": "Anthropic-valuation post-mortem warned against fading sector-event velocity markets without a named catalyst - but here I'm BUYING with the velocity, with a fully-priced, dated catalyst 2 days out. Different setup. Also matches Massie lesson on >15pp edge requirement: 19pp clears it. Main residual risk is IPO-pricing tail.",
+      "final_reasoning": "SpaceX IPO June 12 at $1.77T is the dated, confirmed catalyst Forbes itself cited when projecting Musk's $1T milestone; either-index resolution + 5-day window makes ~0.88 YES vs 0.688 market a clean 19pp edge."
     },
-    "sources_used": 10,
+    "sources_used": 13,
     "skip_trade": false,
     "skip_reason": ""
-  },
-  {
-    "market_id": "N2QyptQPA2",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
-    "p_model": 0.05,
-    "p_market": 0.18,
-    "edge": 0.13,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "WTI currently $87.67, previous close $91.30, day range $87.42-$91.54. Needs to spike to $94+ in remaining ~11 hours of trading day — a ~7% intraday move with no obvious catalyst.",
-      "key_evidence_for": [
-        "Iran-Israel ceasefire actively reducing risk premium — oil fell below $90 on the news",
-        "WTI well below $94 with limited intraday range pointing higher",
-        "No supply disruption catalysts visible in remaining trading window"
-      ],
-      "key_evidence_against": [
-        "Geopolitical surprise (OPEC+ move, Mideast flare-up) could spike oil same-day — unenumerable",
-        "Thin window means single news event dominates"
-      ],
-      "crowd_signal": "Market 18% YES on intraday strike — much higher than the spot price would suggest. Vol_spike 11.5x means the crowd may be reacting to fresh news.",
-      "bias_check": "Failure log lesson #8 explicitly warns: 'short-window (<60d) commodity-strike markets default to confidence VERY_LOW + skip_trade unless model can name (a) specific calendar catalyst within window AND (b) concrete supply/demand mechanic.' I have neither — only the absence of evidence for a spike, which is not sufficient. The 2026-05-01 gas market loss (M$55) was this exact failure pattern.",
-      "final_reasoning": "Same-day commodity strike with no enumerable catalyst — failure log lesson #8 is the literal scenario. Skip per the rule, regardless of how implausible $94 looks from $87.67."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Short-window commodity strike with no enumerable catalyst — failure log lesson #8 explicitly mandates VERY_LOW + skip on this exact pattern (same family as M$55 gas-price loss 2026-05-01)."
   },
   {
     "market_id": "RZ5ZAsSL5P",
     "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.03,
-    "p_market": 0.0476,
-    "edge": 0.0176,
+    "p_model": 0.015,
+    "p_market": 0.023,
+    "edge": 0.008,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Modern US conventional military attack on Cuba: zero precedent since 1962 Bay of Pigs aftermath. 30-day base rate well under 5% even with elevated rhetoric. Market closes in 35h, so effective window is ~35h, not 30 days.",
+      "base_rate": "Base rate for 'will US conduct kinetic strike on Cuba in next 30 days' is essentially zero - last US military action on Cuban soil was 1961 Bay of Pigs. No operational signals (named operation, troop movement, NSC leak).",
       "key_evidence_for": [
-        "Trump/Rubio explicit military threats May 2026",
-        "Indictment of Raul Castro, full energy blockade imposed",
-        "US Navy Flex 2026 exercises completed in Key West (90mi from Cuba)",
-        "Cuba's Civil Defense distributing 'family guide on hypothetical military aggression' — credible escalation signal"
+        "Already extremely low at 2.3%; market priced near floor"
       ],
       "key_evidence_against": [
-        "No actual kinetic action yet as of mid-June 2026 reporting",
-        "Escalation pattern follows sanctions-then-rhetoric playbook (Iran 2024-25, Venezuela 2019) without crossing to strikes",
-        "35h window is too narrow for buildup-to-strike timeline; named operation would have leaked",
-        "Failure log lesson on Yemen-strike market: 'will [country] strike [country]' markets require sub-30-day kinetic evidence or named operation, neither present here"
+        "Going NO here is fading a 2.3% market - only ~1pp of edge available, below noise floor and below 3-5pp cap on extreme-institutional-action markets"
       ],
-      "crowd_signal": "Market 4.76% YES with 85 bettors — already rationally pricing escalation rhetoric without strike. Low volume24h (M$261) suggests stable price.",
-      "bias_check": "True probability ~2-3%, market ~4.8%, edge only 1.76-2.76pp on NO side. Below 4pp edge floor. The Yemen-strike post-mortem (2026-05-02) is the exact reverse-side cautionary tale on this market shape.",
-      "final_reasoning": "Real edge ~2pp on NO — below execute.py's 4pp floor; would block on EDGE_FAIL anyway. Skip cleanly."
+      "crowd_signal": "Only 86 bettors but volume M$15k - thin participation, anomaly flag from extreme_prob is informational not actionable.",
+      "bias_check": "Powell-fire post-mortem rule: extreme-institutional-action markets <15% are already integrating both base rate and friction; cap edge 3-5pp; mine is 1pp.",
+      "final_reasoning": "Market is correctly priced near floor for an extreme-institutional-action question; NO edge of <1pp is below noise."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~2pp on NO side, below 4pp floor. Failure log Yemen-strike lesson explicitly warns against trading military-action markets without sub-30-day kinetic evidence."
+    "skip_reason": "Edge ~1pp below 4pp threshold; extreme-institutional-action lesson caps NO edge at 3-5pp here"
+  },
+  {
+    "market_id": "nCc22Q0y6t",
+    "question": "Free Lottery (Edgar Allan Poe)",
+    "p_model": 0.5,
+    "p_market": 0.474,
+    "edge": 0.026,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Joke/lottery-style market with no resolvable ground truth in published sources. Title 'Free Lottery (Edgar Allan Poe)' is a creator-judgment market, not a fact-discoverable question.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "No discoverable resolution criterion in market title; creator-judgment markets historically punish models that build confident a priori arguments"
+      ],
+      "crowd_signal": "Only 10 bettors, M$233 volume, price near 50% - market itself reflects 'no one knows'.",
+      "bias_check": "Forks-vs-spoons post-mortem rule: unresolvable / joke-poll questions must be classified ambiguous and skipped regardless of any clever argument.",
+      "final_reasoning": "Unresolvable creator-judgment question; default VERY_LOW + skip per the unresolvable-market lesson."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable joke/lottery question with no fact-discoverable ground truth; per forks-vs-spoons post-mortem, default VERY_LOW + skip"
+  },
+  {
+    "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
+    "question": "Will Donald Trump turn 80?",
+    "p_model": 0.997,
+    "p_market": 0.989,
+    "edge": 0.008,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Trump's 80th birthday is June 14, 2026 - 4 days from now. Base mortality rate for 79-year-old male over 4 days ~0.03%; even with stress/weight factors, sub-0.3%.",
+      "key_evidence_for": [
+        "Trump appearing in public regularly with no acute health crisis reported",
+        "Only 4 days to clear; conditional on living through Wed Jun 14"
+      ],
+      "key_evidence_against": [
+        "Market already at 98.9% - only ~1pp of edge available",
+        "Tail risk of sudden cardiac/stroke event in 79yo high-stress individual is non-zero"
+      ],
+      "crowd_signal": "100 bettors, market correctly priced very near certainty; vol_spike artifact of pinned probability.",
+      "bias_check": "Robinhood-card pattern: high-probability >95% markets are typically already correctly priced; sub-2pp edge is noise.",
+      "final_reasoning": "Market already at 99% on a near-certainty event 4 days out; sub-1pp edge is below noise floor."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge <1pp on a near-certainty event; below noise floor and below 4pp threshold"
   },
   {
     "market_id": "udz2NO08P5",
     "question": "Will Spacex close above a $2.5 Trillion Market Cap on it's first day of trading (IPO)?",
-    "p_model": 0.14,
-    "p_market": 0.1137,
-    "edge": 0.0263,
+    "p_model": 0.20,
+    "p_market": 0.18,
+    "edge": 0.02,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Needs ~41% first-day pop from $1.77T offer to close at $2.5T+ ($135 → ~$191). Mega-IPOs at $50B+ have historically shown muted first-day moves (Saudi Aramco $2T: small pop; Facebook 2012: down; Alibaba 2014: 38% pop). Probability of 41%+ pop on largest IPO in history: 12-18%.",
+      "base_rate": "SpaceX IPO priced at $135/share = $1.77T base. $2.5T threshold = $190.5/share = +41% first-day pop. Comparable mega-IPOs: Alibaba (largest before SpaceX) +38% day 1; Snowflake +112%, Beyond Meat +163% but at much smaller floats.",
       "key_evidence_for": [
-        "Only ~7% float at launch + 30% retail allocation = severe scarcity",
-        "Cramer's $5T-day-one outlier call signals upside fat tail exists",
-        "Musk hype + 'first trillionaire' narrative drives retail FOMO",
-        "Multiple Wall Street outlets warning of extreme first-day volatility"
+        "Polymarket pre-IPO contracts price first close at ~$2.3T (very close to but below $2.5T)",
+        "Hype + tight float could fuel a >40% pop; underwriter green shoe of 83.33M extra shares",
+        "Recent IPO supply/demand sentiment positive; SpaceX largest IPO ever, scarce float"
       ],
       "key_evidence_against": [
-        "Historical precedent: mega-IPOs at $50B+ rarely pop 40%+",
-        "Tiered lockup with performance trigger at 30%+ above IPO creates supply overhang if price runs",
-        "Seeking Alpha and other analysts on sidelines citing AI losses + lockup schedule",
-        "Yahoo Finance: 'Greatest fleecing of retail investors' framing suggests downside risk"
+        "Polymarket consensus implies ~$2.3T close = below $2.5T threshold; market should resolve NO at base rate",
+        "Mega-IPOs (>$50B) have historically smaller pops (Alibaba +38%, Saudi Aramco +10%); SpaceX 3x Alibaba size",
+        "Morningstar/Damodaran models cluster $0.78T-$1.3T fair value - if any of that pulls price, $2.5T very unlikely"
       ],
-      "crowd_signal": "Market 11.4% YES with 84 bettors, vol_spike 11.3x — fresh interest but stable pricing. The crowd seems to see ~10-12% probability, consistent with historical mega-IPO pop distributions.",
-      "bias_check": "Failure log lesson on AI/sector-event velocity markets: I should not assume catalyst direction beyond what fundamentals support. Edge of 2.6pp is below 4pp floor. The first-day specific outcome on a never-before-seen-scale IPO has enormous variance.",
-      "final_reasoning": "Edge ~2.6pp on first-day-pop question, below noise floor for binary outcome with massive variance. Skip per edge floor."
+      "crowd_signal": "88 bettors, M$12k vol; market at 18% YES roughly matches Polymarket-implied probability of crossing $2.5T from $2.3T center.",
+      "bias_check": "Anthropic-OpenAI lesson: AI/tech valuation milestones in <12mo windows = velocity-pricing; my edge is 2pp, well below the 15pp threshold the lesson sets.",
+      "final_reasoning": "Polymarket-consensus first-close ~$2.3T sits just below the $2.5T strike; market at 18% matches the tail-probability; sub-3pp edge is noise."
     },
-    "sources_used": 9,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Edge 2.6pp below 4pp floor on a single-day binary outcome with extreme variance and no historical precedent at this scale."
+    "skip_reason": "Edge ~2pp below 4pp threshold; valuation-tail-strike with Polymarket pre-IPO consensus already very near my prior"
+  },
+  {
+    "market_id": "1Ip8b57AMVIsxvD0VnjL",
+    "question": "Will unlimited 3% cash back on the Robinhood Gold Card last at least 18 months?",
+    "p_model": 0.99,
+    "p_market": 0.971,
+    "edge": 0.019,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Card launched March 2024 with 3% unlimited cash back. 18 months from launch = September 2025. We're now in June 2026 - already 27 months in, still active per Robinhood's current marketing and program rules updated April 15, 2026.",
+      "key_evidence_for": [
+        "Robinhood Gold Card 3% unlimited cashback explicitly confirmed active as of June 2026 in multiple current sources (NerdWallet, Robinhood marketing, CNBC Select, program rules dated Apr 15, 2026)",
+        "Card has already lasted past the 18-month milestone (Sep 2025) - factually resolved",
+        "Market closes Jun 15 2026; no announced changes between now and then"
+      ],
+      "key_evidence_against": [
+        "Edge only 2pp; market correctly recognizes near-certainty"
+      ],
+      "crowd_signal": "73 bettors, market at 97% - tightly priced near certainty.",
+      "bias_check": "Same high-probability-noise-floor logic as Trump-80; sub-2pp edge does not clear cost-of-execution.",
+      "final_reasoning": "Card has already passed the 18-month mark and remains active in June 2026; near-certain YES, but edge only ~2pp - below noise floor."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge ~2pp below 4pp threshold even though outcome is near-certain YES; high-prob market correctly priced"
   },
   {
     "market_id": "QAI25s2Iyn",
     "question": "Will Elon Musk be worth more than $1 Trillion, on June 12th, the IPO date of Spacex?",
-    "p_model": 0.76,
-    "p_market": 0.6069,
-    "edge": 0.1531,
+    "p_model": 0.78,
+    "p_market": 0.61,
+    "edge": 0.17,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Bloomberg explicitly calculates Musk at $988B at the $135 IPO offer price (before any trading). Tesla daily volatility ±1-2% provides additional swing. P(crossing $1T on June 12 specifically) depends primarily on IPO actually happening + first-day price + Tesla move.",
+      "base_rate": "Same SpaceX IPO catalyst as the Jun 16 market, but stricter: requires BOTH Forbes AND Bloomberg to agree on $1T on Jun 12 (incl after-market updates before next trading day). Forbes pre-IPO $835B + SpaceX uplift ~$575B = $1.41T. Bloomberg pre-IPO $735B + same uplift = $1.31T. Both clear $1T at base IPO price.",
       "key_evidence_for": [
-        "Bloomberg index methodology updates after NYSE close — June 12 close drives June 12 evening or June 13 morning ranking",
-        "Bloomberg: $988B at $135 offer — needs only a 1.2% first-day pop OR Tesla up-day to cross",
-        "Fortune: 'Musk may already be a trillionaire' framing implies most analyst math has him over",
-        "Multiple trackers (Bloomberg, Forbes, IBTimes, CNBC) projecting trillionaire status on or around June 12",
-        "44% combined SpaceX/xAI stake post-merger, $866.5B at offer price",
-        "7% float + 30% retail allocation → modest+ first-day pop is the median expectation"
+        "Forbes already pre-announced Musk projected to hit $1T via the Jun 12 SpaceX IPO",
+        "Math: 42% Musk stake x $1.77T IPO = $743B from SpaceX alone (vs ~$168B pre-IPO at $400B private). Net uplift +$575B clears both indices past $1T.",
+        "Both indices update daily; SpaceX trading on Nasdaq on Jun 12 means both will reprice within the resolution window (incl 'after market updates before next trading day')",
+        "Polymarket pre-IPO contracts price Jun 12 close at $2.3T - meaningfully ABOVE the $1.77T IPO base, giving extra Musk uplift cushion"
       ],
       "key_evidence_against": [
-        "IPO could be delayed past June 12 if SEC requests more disclosures (~8% risk)",
-        "Bloomberg figure 'just shy' means a flat or down day-1 keeps him below threshold per their math",
-        "Tracker may not update June 12 if pricing happens after close — could be a June 13 update",
-        "Manifold resolution criterion may use different tracker or specific clock (creator judgment risk)",
-        "Tesla could have a sharp down day on broader market news"
+        "Stricter than the Jun 16 market: requires BOTH sources to agree on Jun 12 specifically; one source lagging would fail resolution",
+        "If SpaceX prices below $130/share or has weak Day 1, Bloomberg ($735B base) could land $980-990B - just short of $1T",
+        "Bloomberg historically slower than Forbes Real-Time on intraday valuation jumps"
       ],
-      "crowd_signal": "Manifold 60.7% YES with 36 bettors on $6K volume — thinner pool than market #1 with the same catalyst. Vol_spike 6x indicates fresh attention. The 16pp gap vs market #1 (76.4%) reflects June-12-specifically vs by-June-16 — a real risk premium for day-specific resolution.",
-      "bias_check": "Same SpaceX-IPO catalyst as market #1 LppqdEh6NP — both YES bets correlate strongly. If IPO delayed, both lose. Treating these as independent would overstate edge; sizing accordingly via execute.py per-position cap. Failure log Anthropic-valuation lesson warns about sector-velocity markets — but this is a discrete dated catalyst with fixed pricing, not a 4-month valuation race.",
-      "final_reasoning": "Bloomberg's $988B-at-offer math means even a flat-to-up first-day puts Musk over $1T on June 12; market at 60.7% is pricing too much day-specific risk premium. ~15pp edge but correlated with market #1 LppqdEh6NP — execute.py per-position caps handle the sizing."
+      "crowd_signal": "38 bettors, M$6k volume - thinner pool than the Jun 16 market. Market at 61% reflects the BOTH-sources constraint and pricing tail risk.",
+      "bias_check": "Same Anthropic-OpenAI velocity caveat as the sister market; but with a dated, fully-priced catalyst 2 days out, this is the inverse of the lesson's setup. Edge 17pp clears the >15pp Massie-lesson threshold for contested specific-outcome markets.",
+      "final_reasoning": "SpaceX IPO Jun 12 forces both Forbes and Bloomberg to reprice Musk's SpaceX stake; even at base IPO price both clear $1T; 17pp edge sufficient for MEDIUM-confidence YES."
     },
-    "sources_used": 10,
+    "sources_used": 13,
     "skip_trade": false,
     "skip_reason": ""
   },
   {
-    "market_id": "L90qsq5QdO",
-    "question": "Will somebody managram me at least 1500 mana before market close?",
-    "p_model": 0.45,
-    "p_market": 0.467,
-    "edge": 0.017,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "market_id": "ggsSOlny9s",
+    "question": "Will at least 2 of the 2026 FIFA World Cup host nations win their opening group stage match?",
+    "p_model": 0.615,
+    "p_market": 0.618,
+    "edge": -0.003,
+    "side": "YES",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Self-referential Manifold-internal market about user-to-user mana transfers. Outcome depends entirely on Manifold community behavior toward the creator — not researchable via external sources.",
-      "key_evidence_for": [],
-      "key_evidence_against": [],
-      "crowd_signal": "Thin market: 7 bettors, M$367 volume, price hovering near 50/50 — essentially noise. Market participants are likely the creator's friends/community.",
-      "bias_check": "This is the 'undiscoverable trivia' pattern from failure log lesson #2 (forks vs spoons). Resolution depends on Manifold-internal social dynamics with no external information source. Default to VERY_LOW + skip per that lesson.",
-      "final_reasoning": "Unresolvable from public data — Manifold-internal social outcome with no research handles. Failure log lesson on undiscoverable questions: default skip."
+      "base_rate": "Three host openers: Mexico vs South Africa (Jun 11, Mex -215 = ~68% implied), Canada vs Bosnia (Jun 12, Can -120 = ~55%), USA vs Paraguay (Jun 12, USA -102 = ~50%). Treat as independent. P(at least 2 of 3 win) = 0.68*0.50*0.45 + 0.68*0.55*0.50 + 0.32*0.55*0.50 + 0.68*0.55*0.50 = 0.615.",
+      "key_evidence_for": [
+        "Vegas-devigged moneylines: Mexico ~68%, Canada ~55%, USA ~50%",
+        "All three are home teams with home advantage already baked into prices"
+      ],
+      "key_evidence_against": [
+        "Calculated P(>=2) = 0.615 vs market 0.618 - essentially no edge",
+        "Lakers-vs-Rockets post-mortem: single-match sports markets within ~5pp of Vegas-implied prob are below noise floor; here I'm at -0.3pp"
+      ],
+      "crowd_signal": "23 bettors, M$4k vol - thin sports market priced very close to the joint of Vegas-implied probabilities.",
+      "bias_check": "Atletico-Arsenal post-mortem: soccer single-match (and especially compound-event) markets need >15pp edge AND a concrete fundamental Vegas missed. I have neither.",
+      "final_reasoning": "Compound prob of independent Vegas-implied openers matches the Manifold market within 0.3pp; no exploitable edge."
     },
-    "sources_used": 0,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Self-referential Manifold-internal market about user behavior; unresolvable from external sources. Failure log 'undiscoverable trivia' lesson applies."
+    "skip_reason": "Edge -0.3pp - Manifold market matches Vegas-implied compound probability; below noise floor for compound sports event"
   }
 ]

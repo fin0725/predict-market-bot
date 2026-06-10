@@ -82,5 +82,12 @@
     "until": "2026-06-15T04:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-10T12:17:48.179284+00:00"
+  },
+  "nCc22Q0y6t": {
+    "reason": "Unresolvable joke/lottery question with no fact-discoverable ground truth; per forks-vs-spoons post-mortem, default VERY_LOW + skip",
+    "skip_type": "structural",
+    "until": "2026-06-11T02:54:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-10T18:14:12.563252+00:00"
   }
 }
