@@ -2,240 +2,237 @@
   {
     "market_id": "LppqdEh6NP",
     "question": "Will Elon Musk become a trillionaire before June 16th 2026?",
-    "p_model": 0.70,
-    "p_market": 0.70,
-    "edge": 0.0,
+    "p_model": 0.82,
+    "p_market": 0.732,
+    "edge": 0.088,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Only a handful of named individuals have ever crossed even $400B; no one has crossed $1T verified. But Musk's net worth was $735B-$834B (Bloomberg/Forbes) in early June 2026 and the SpaceX IPO June 12 at $1.77T valuation gives him ~$743B from his 42% stake alone; combined with Tesla (~$208B at 13%×$1.6T) and xAI (~$100B), post-IPO total crosses $1T.",
+      "base_rate": "Net-worth-cap-crossing markets resolve via Forbes Real-Time or Bloomberg Billionaires Index per the market description (one or both suffices). Forbes already publishes Musk at ~$834B as of 2026-06; Bloomberg at $716B. A trillionaire designation requires +$166B (Forbes) or +$284B (Bloomberg) jump within 6 days. The IPO of SpaceX-xAI on 2026-06-12 at $1.77T is the operational catalyst that mechanically delivers this.",
       "key_evidence_for": [
-        "Bloomberg projects SpaceX IPO will push Musk past $1T verified net worth",
-        "SpaceX IPO June 12 at $1.77T valuation; Musk 42% stake = $743B from SpaceX alone",
-        "Tesla stake (~13%) at $1.6T = $208B, plus xAI ~$100B = ~$1.05T+ post-IPO",
-        "IPO is 2x oversubscribed ($150B demand for $75B raise) — likely first-day pop pushes valuation higher"
+        "SpaceX IPO confirmed 2026-06-12 at $135/share, $1.77T valuation, $75B raise — 2-4x oversubscribed per Reuters/Bloomberg/Yahoo (06-09).",
+        "Bloomberg-tracked SpaceX-xAI combined private valuation was $1.25T (Feb merger). $1.77T IPO mark is +41.6% revaluation of Musk's ~40-42% economic stake = +$180-220B to his net worth on flat IPO alone.",
+        "Forbes Real-Time Billionaires updates intraday and already counts merger-valuation; on flat IPO Forbes shows ~$1.02T immediately, before any pop.",
+        "First-day pop given 2-4x oversubscription historically averages 15-30% for hot retail-favorite IPOs (Alibaba +38%, Visa +28%, Reddit +73%) — pushes Musk well above $1T on both indexes.",
+        "Resolution criterion is 'one or both indexes' — disjunction, not conjunction; Forbes alone is sufficient and Forbes is the more aggressive of the two.",
+        "6-day window provides multiple price paths to cross $1T: IPO day pop, follow-through buying, Tesla covariation."
       ],
       "key_evidence_against": [
-        "Bloomberg/Forbes may not immediately mark SpaceX to IPO closing price; could lag days",
-        "Forbes index methodology applies private-company discount; could keep Musk below $1T even after IPO",
-        "Question resolution criterion (which index, lockup-adjusted vs gross) is ambiguous",
-        "Tesla volatility means it could trade down on IPO-day attention shift"
+        "IPO could be delayed by SEC/market shock (~5% historical base rate for $50B+ IPOs).",
+        "IPO could price below $135 despite oversubscription if last-minute macro shock (US-Iran kinetic exchange just resumed 2026-06-10 per BBC).",
+        "Bloomberg applies liquidity haircuts to private stakes and historically lags Forbes; the question requires one index to show >$1T, not both, so Bloomberg lag isn't disqualifying — but the market may interpret strictly.",
+        "Resolution criterion (description-level) could be reinterpreted by Mochi the creator if SpaceX trades below $1.25T merger price post-IPO.",
+        "Velocity-pricing failure-log lesson (Anthropic-valuation Apr-17 post-mortem): AI/sector markets where state variable moves 2-3x in months are inherently event-driven; need named operational obstacle to fade. Here I'm betting WITH the catalyst, but should still cap confidence MEDIUM."
       ],
-      "crowd_signal": "Market at 70% with 450 bettors and vol_spike=92.4x indicates liquid integration of IPO expectation; recent betting active.",
-      "bias_check": "Lesson on AI sector velocity-pricing markets says default LOW absent unpriced catalyst. The IPO is already priced into market expectations; my model has nothing the crowd doesn't already see.",
-      "final_reasoning": "Market and model agree at ~70% post-IPO; no edge to trade, skip."
+      "crowd_signal": "Manifold market at 73.2% on M$95k volume / 460 bettors — strong consensus IPO will deliver. 24h volume M$11,988 with vol_spike=94.6x indicates fresh interest, consistent with traders pricing in the IPO news. Crowd is correctly directional but undershoots given Forbes-already-at-$834B math.",
+      "bias_check": "Tempted to go HIGH confidence given the mechanical IPO math, but downgrading to MEDIUM because (a) IPO pricing could undershoot in the last hour, (b) the US-Iran strike news 2026-06-10 introduces macro tail risk that could compress all risk assets including IPOs, (c) the market hasn't moved to 85%+ despite the IPO news being well-publicized — suggesting smart money sees friction I'm underestimating. Resisting the 'mechanical-arithmetic' overconfidence trap that bit the Yemen-strike and Anthropic-valuation predictions.",
+      "final_reasoning": "Forbes already at $834B + IPO marks SpaceX from $1.25T → $1.77T (+$183B to Musk) puts him at $1.02T on flat IPO; any first-day pop overshoots; 6-day window has multiple paths to clear — p_model 0.82 vs market 0.732, +8.8pp edge."
     },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "No edge (model matches market at 0.70); AI sector velocity-pricing market with IPO catalyst already priced in per lesson on AI valuation markets."
-  },
-  {
-    "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
-    "question": "Will Donald Trump turn 80?",
-    "p_model": 0.998,
-    "p_market": 0.989,
-    "edge": 0.009,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Trump born June 14, 1946; turns 80 on June 14, 2026 (4 days from now). Actuarial probability a 79-year-old US male dies within 4 days is ~0.05% (annual mortality ~4-5%, daily ~0.013%).",
-      "key_evidence_for": [
-        "Trump's 80th birthday is June 14, 2026 — only 4 days away",
-        "He is currently serving as US President with daily public appearances",
-        "No reported acute health issues; actuarial 4-day survival ~99.95%"
-      ],
-      "key_evidence_against": [
-        "Black-swan medical event possible at any age 79+",
-        "Resolution criterion could be strict (must reach exact birthday, not just be alive)"
-      ],
-      "crowd_signal": "Market at 98.9% with 99 bettors — small AMM noise from pool imbalance; market correctly near-ceiling.",
-      "bias_check": "Edge of 0.9pp is below noise floor; bid-ask + slippage on Manifold AMM will eat the entire edge. Not actionable.",
-      "final_reasoning": "Market correctly prices near-certain actuarial event; edge 0.9pp below 4% trade floor, skip."
-    },
-    "sources_used": 3,
-    "skip_trade": true,
-    "skip_reason": "Edge of 0.9pp is well below 4% trade floor; market correctly near-ceiling on a near-certain actuarial event."
-  },
-  {
-    "market_id": "N2QyptQPA2",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
-    "p_model": 0.05,
-    "p_market": 0.258,
-    "edge": 0.208,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "WTI spot price needs to be above $94 on June 10. Current intra-day price is $87.67 (range $86.00-$91.54). Brent close was $93.71 with WTI typically trading $4-7 below Brent. For YES to resolve, WTI needs to spike ~7% above current intra-day high in remaining hours, which on a single day with no known catalyst is rare (<5% empirically).",
-      "key_evidence_for": [
-        "Current WTI ~$87.67, range $86.00-$91.54 today",
-        "Brent crude futures closed at $93.71 — WTI normally $4-7 below",
-        "Iran-Israel ceasefire announced June 9; oil already fell from $95 Monday peak",
-        "Oil dropped 20% from 2026 peak on optimism over US-Iran ceasefire talks",
-        "No imminent supply shock catalyst within the next 12 hours",
-        "EIA daily spot reflects daily average — even an intraday spike to $94 wouldn't drag average above threshold"
-      ],
-      "key_evidence_against": [
-        "Iran-Israel ceasefire is fragile; both sides 'left the door open' to resumption",
-        "Monday's WTI briefly touched $95 — proves $94+ is reachable on geopolitical shock",
-        "Strait of Hormuz remains operationally constrained per UBS reporting",
-        "If 'spot price' resolves on the intra-day high rather than close/average, threshold is closer"
-      ],
-      "crowd_signal": "Market at 25.8% YES with vol_spike=7.2x and 40 bettors — likely reflects recent memory of $95 Monday peak plus tail risk of re-escalation; AMM pricing on thin pool may be sticky.",
-      "bias_check": "Failure log warns against confident NO on short-window commodity strikes (gas $4.30 lesson). Mitigant here: the resolution day is TODAY with current price clearly $87 and active ceasefire — both required preconditions (named catalyst + supply/demand mechanic) for trading per lesson. Sized small via LOW confidence.",
-      "final_reasoning": "WTI at $87.67 with Iran-Israel ceasefire holding; needs ~+7% spike in <12h to threaten $94, well below typical daily volatility; NO with LOW confidence per commodity-strike caution."
-    },
-    "sources_used": 8,
+    "sources_used": 12,
     "skip_trade": false,
     "skip_reason": ""
   },
   {
-    "market_id": "RZ5ZAsSL5P",
-    "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.01,
-    "p_market": 0.044,
-    "edge": 0.034,
-    "side": "NO",
+    "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
+    "question": "Will Donald Trump turn 80?",
+    "p_model": 0.995,
+    "p_market": 0.989,
+    "edge": 0.006,
+    "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "US has not directly militarily attacked Cuba since the 1961 Bay of Pigs. Base rate for a major military strike against a non-belligerent state in any given 30-day window is effectively zero absent active provocation.",
+      "base_rate": "Sitting US president, age 79 with 4 days to turn 80 on 2026-06-14. Actuarial base rate for a 79-year-old white male surviving 4 days is ~99.95%; conditioning on Trump being publicly active and protected, even higher.",
       "key_evidence_for": [
-        "No reported imminent US-Cuba military action",
-        "No troop movements, no congressional authorization signals, no operational rhetoric in news",
-        "Current US military attention focused on Middle East (Iran-Israel ceasefire)"
+        "Birthday is 2026-06-14, market closes 2026-06-15 — only 4-5 day survival window.",
+        "Trump currently active and giving public addresses (Iran-strike speech in last 24h per BBC).",
+        "Protected by full Secret Service detail; no public health crisis reported."
       ],
       "key_evidence_against": [
-        "Cuba remains under US sanctions and political tension",
-        "Trump rhetoric on regional security is unpredictable",
-        "Question closes in only 2 days — short window limits catalysts but doesn't eliminate them"
+        "Trump is 79 with known cardiovascular history; actuarial tail risk non-zero.",
+        "Active military operations (US strike on Iran 2026-06-10) raise asymmetric stress / target risk."
       ],
-      "crowd_signal": "Market at 4.4% with 85 bettors and vol_spike=13.1x — small AMM with active trading; the crowd correctly prices very low.",
-      "bias_check": "Lesson on military-action low-base-rate markets says cap edge at ~5pp on YES side and treat market as correctly integrating institutional friction; my model agrees with crowd here so no edge concern, but edge below trade floor.",
-      "final_reasoning": "Market correctly prices near-zero; my edge of 3.4pp on NO is below 4% floor — skip."
+      "crowd_signal": "Market at 98.9% with extreme_prob anomaly flag and vol_spike=58.2x. Crowd is correctly near the actuarial ceiling.",
+      "bias_check": "Mechanical near-100% markets pay <1pp on YES side with full M$ risked on tail event — terrible risk-adjusted return regardless of correctness. Don't confuse 'true' with 'profitable'.",
+      "final_reasoning": "p_model 0.995 vs market 0.989, edge 0.6pp YES — well below 4pp floor and the asymmetric tail-risk return profile (lose 99% on tail to win 1%) is unfavorable; skip."
     },
-    "sources_used": 3,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge 3.4pp below 4% trade floor; military-action low-base-rate market correctly priced near floor per lesson."
+    "skip_reason": "Edge 0.6pp below 4pp floor; near-100% market has unfavorable tail-risk return profile."
   },
   {
-    "market_id": "EdPREhQRq8",
-    "question": "Will Lindsay Graham get a majority in the South Carolina Republican Primary for Senate?",
-    "p_model": 0.85,
-    "p_market": 0.974,
-    "edge": 0.011,
+    "market_id": "N2QyptQPA2",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 10, 2026?",
+    "p_model": 0.10,
+    "p_market": 0.123,
+    "edge": 0.023,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Incumbent US senators in primaries typically retain >50% support; over 90% of incumbents who run win renomination. But Graham specifically polled 46-52% pre-election (Citadel Poll 46%, InsiderAdvantage 51.2%), squarely on the threshold. Trump rallied for Graham to help avoid runoff.",
+      "base_rate": "Short-window (<24h) commodity strike. Per failure-log gas-price lesson (2026-05-01), <60d commodity-strike markets default to VERY_LOW + skip_trade absent named calendar catalyst within window AND concrete supply/demand mechanic. Here we have catalyst (US-Iran kinetic exchange) AND mechanic (Strait of Hormuz disruption risk) — barely escapes the default skip, but only just.",
       "key_evidence_for": [
-        "Polling showed Graham at 46-52% — squarely on the majority threshold",
-        "Trump held last-minute emergency rally to help Graham avoid runoff",
-        "Mark Lynch surge generated 'Runoff Now Likely' headlines pre-election",
-        "Iran-war stance generated GOP-base backlash"
+        "WTI currently $86-91 per Trading Economics today (2026-06-10).",
+        "Iran-Israel halt brought WTI to seven-week low 2026-06-08, then rebounded ~1% on US-Iran strike news 2026-06-10.",
+        "For YES, WTI needs to spike from ~$91 to $94 within ~17h remaining — requires ~3.3% intraday rally on top of current Iran-strike risk premium.",
+        "Strait of Hormuz was assessed 'June opening seen unlikely' per TradingKey 2026-06-08."
       ],
       "key_evidence_against": [
-        "Election was held June 9 (yesterday); market at 97.4% with active recent betting suggests insider information",
-        "Manifold market last bet 1781049093410 = today — sharp money likely knows result",
-        "Graham spent $27M+ on primary — heavy operational investment",
-        "Incumbent renomination base rate historically very high",
-        "Cannot find verified final result percentages from public sources"
+        "US strikes Iran (2026-06-10) per BBC — kinetic Middle East escalation could spike oil multi-percent in hours.",
+        "Strait of Hormuz disruption remains a real tail-risk in the resolution window.",
+        "Failure-log gas-price post-mortem: pricing 2.5% on commodity strike that market priced at 8% lost M$55 — model systematically underweights geopolitical tails."
       ],
-      "crowd_signal": "Market at 97.4% YES with vol_spike=5.6x and very active recent betting — strong signal that the resolution outcome is known or very early returns are decisive for Graham. Going against a 97% market on a primary that already happened with verifiable result is the exact pattern lesson warns against.",
-      "bias_check": "Failure log lesson: on political markets >80% confident with multiple post-event signals, require multiple post-market-move independent polls disagreeing AND mechanical reason for crowd miscalibration; have neither. Pre-election polling does not override post-election market price.",
-      "final_reasoning": "Cannot verify result; market at 97.4% with active sharp-money betting on post-election day suggests insiders know result; skip per lesson against fading >80% political markets."
+      "crowd_signal": "Market at 12.3% YES, anomaly vol_spike=9.9x. Crowd is integrating Iran-strike tail risk; 12.3% seems roughly calibrated to a 1-in-8 spike scenario.",
+      "bias_check": "Strong temptation to fade at 12.3% given $91 spot and only 17h — but this is exactly the failure mode the gas-price post-mortem warned about. Commodity-strike markets reward humility, not arithmetic confidence.",
+      "final_reasoning": "p_model 0.10 NO-edge 2.3pp below 4pp floor; failure-log explicitly defaults short-window commodity strikes to skip given active geopolitical escalation; skip."
     },
-    "sources_used": 5,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Election held June 9; cannot verify final result percentages; market at 97.4% with active recent betting suggests insider knowledge; lesson #1 against fading >80% political markets without specific contradicting evidence."
+    "skip_reason": "Short-window commodity strike with active US-Iran kinetic exchange — failure-log mandates skip absent edge >5pp."
+  },
+  {
+    "market_id": "RZ5ZAsSL5P",
+    "question": "Will the US attack Cuba in the next 30 days?",
+    "p_model": 0.015,
+    "p_market": 0.044,
+    "edge": 0.029,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Extreme institutional action (US kinetic strike on Cuba). Base rate near-zero; last US strike on Cuba was Bay of Pigs 1961. No active Cuba escalation signals in news cycle. Market closes 2026-06-11 (~1.7 days).",
+      "key_evidence_for": [
+        "No operational signals: no troop deployment, no named operation, no presidential threat targeting Cuba specifically.",
+        "Active US military focus is Iran (strike on 2026-06-10) — bandwidth constraint.",
+        "Cuba has not provoked any precipitating incident reported in last 30 days."
+      ],
+      "key_evidence_against": [
+        "Trump administration unpredictability — sudden kinetic decisions documented (Iran 2026-06-10).",
+        "Failure-log Yemen-strike post-mortem: military-action markets need fresh date-stamped strike evidence within 60d before pricing >50% YES; symmetric corollary — they need operational de-escalation evidence to safely price below 5% NO; absent both, cap edge at 3-5pp.",
+        "Powell-firing post-mortem: extreme-institutional-action questions priced <15% by liquid markets are integrating base rate plus institutional friction; cap edge at 3-5pp on YES side. Symmetric: cap edge at 3-5pp on NO side too."
+      ],
+      "crowd_signal": "Market at 4.4% YES, extreme_prob anomaly. Crowd is correctly at base rate.",
+      "bias_check": "Easy to overcommit on 'obvious NO' but failure log is explicit: extreme-action markets at <15% have already integrated the base rate; fading them earns 3pp edge at best.",
+      "final_reasoning": "p_model 0.015 vs market 0.044, NO-side edge 2.9pp below 4pp floor; per failure-log extreme-institutional-action lesson, cap edge applies and skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Extreme-institutional-action market below 5%; failure-log caps edge at 3-5pp; 2.9pp insufficient."
   },
   {
     "market_id": "udz2NO08P5",
     "question": "Will Spacex close above a $2.5 Trillion Market Cap on it's first day of trading (IPO)?",
-    "p_model": 0.20,
-    "p_market": 0.164,
-    "edge": 0.036,
+    "p_model": 0.14,
+    "p_market": 0.137,
+    "edge": 0.003,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "SpaceX IPO priced at $135/share = $1.77T valuation. To close above $2.5T market cap requires share price >$190.69, a +41.3% first-day pop. Historical average IPO first-day pop is 15-24%; mega-cap IPOs ($50B+) typically pop 5-30% (Alibaba +38%, Saudi Aramco +10%, Facebook +0%). A 41% pop is in the top decile of mega-cap IPO outcomes.",
+      "base_rate": "Mega-IPO first-day price-pop magnitude. SpaceX prices at $135/share for $1.77T; to close at $2.5T requires +41.2% pop. Mega-IPOs ($25B+ raise) historically pop 10-40%: Saudi Aramco +10%, Alibaba +38%, Visa +28%, Facebook -0.5%, Uber -7.6%. Mean ~15%, median ~25%. SpaceX's $75B raise is the largest ever — float size suppresses pop relative to small IPOs.",
       "key_evidence_for": [
-        "IPO is 2x oversubscribed ($150B demand vs $75B raise)",
-        "Up to 30% of offering set aside for retail (unusually high) — could fuel post-IPO retail surge",
-        "Multiple institutional investors placed $10B+ orders each",
-        "Average IPO first-day pop 15-24% — top-decile outcomes do hit +40%",
-        "Strong narrative tailwinds (largest IPO ever, Musk premium, AI/space sector enthusiasm)"
+        "2-4x oversubscribed per Reuters/Yahoo (06-09) — strong demand signal.",
+        "$150B in orders for $75B offering creates large unfilled demand spilling into secondary market.",
+        "Retail extended access creates additional day-1 buying pressure.",
+        "Elon Musk personal brand premium and SPCX symbol-recognition retail rally potential."
       ],
       "key_evidence_against": [
-        "$1.77T base means $730B+ market cap added in one day — historically unprecedented in absolute terms",
-        "Mega-cap IPOs (Saudi Aramco, Facebook, Alibaba) averaged closer to +15-25%, not +40%",
-        "Heavy institutional book typically caps first-day pop (committed buyers don't chase)",
-        "AI sector velocity-pricing lesson: catalyst already priced in",
-        "Retail-heavy demand can also drive late-day fade as institutions unwind"
+        "Largest IPO in history; comparable-size IPOs (Saudi Aramco $29B, Alibaba $25B) popped 10-38%, not 41%+.",
+        "Fortune (06-06) explicitly noted 'SpaceX needs to grow at a rate no company has ever achieved to justify $1.75T' — fundamental skepticism caps secondary-market appetite.",
+        "Largest float in IPO history (555.5M shares) absorbs more demand at price than smaller IPOs — mechanically suppresses pop.",
+        "2025 net loss $4.9B introduces fundamentals-pricing friction once initial enthusiasm clears."
       ],
-      "crowd_signal": "Market at 16.4% YES with 80 bettors and vol_spike=10.1x indicates active trading; price reflects skepticism of extreme pop while keeping non-trivial tail.",
-      "bias_check": "AI/sector velocity-pricing market — lesson defaults LOW confidence. Edge of 3.6pp is below 4% floor; skip per discipline.",
-      "final_reasoning": "Strong oversubscription supports tail probability but 41% pop is top-decile for mega-cap IPOs; edge 3.6pp below 4% floor — skip."
+      "crowd_signal": "Market at 13.7% YES with vol_spike=10.4x and 80 bettors — crowd is integrating both oversubscription enthusiasm and mega-IPO pop ceiling. Pricing looks well-calibrated.",
+      "bias_check": "Tempting to go YES on retail-meme upside or NO on mega-IPO pop ceiling — both narratives true, edge cancels. Resist forcing a position.",
+      "final_reasoning": "p_model 0.14 vs market 0.137, edge 0.3pp on either side — well below 4pp floor; skip."
     },
-    "sources_used": 6,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge 3.6pp below 4% trade floor; sector event-driven IPO market with catalyst already priced; required +41% first-day pop well above mega-cap IPO historical norms per lesson on AI/sector velocity markets."
+    "skip_reason": "Edge 0.3pp below 4pp floor; mega-IPO pop ceiling and oversubscription demand balance out."
   },
   {
     "market_id": "QAI25s2Iyn",
     "question": "Will Elon Musk be worth more than $1 Trillion, on June 12th, the IPO date of Spacex?",
-    "p_model": 0.60,
-    "p_market": 0.617,
-    "edge": 0.017,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.76,
+    "p_market": 0.681,
+    "edge": 0.079,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Pre-IPO Musk net worth $735B (Bloomberg) / $834B (Forbes). SpaceX IPO at $1.77T = $743B for 42% stake. Combined with Tesla (~$208B at 13%×$1.6T) and xAI (~$100B), post-IPO total around $1.05T — right on the threshold. Whether Forbes/Bloomberg updates on June 12 specifically depends on methodology lag.",
+      "base_rate": "Same Forbes/Bloomberg disjunctive resolution as LppqdEh6NP, but constrained to a single day (2026-06-12, the IPO trading day) rather than a 6-day window. Removes most of the 'follow-through pop' optionality but retains the core IPO-day mark-to-market mechanic.",
       "key_evidence_for": [
-        "SpaceX IPO June 12 at $1.77T valuation = $743B for Musk's 42% stake",
-        "Tesla stake (~13%) × $1.6T = ~$208B added",
-        "xAI valued ~$200B; Musk ~50% stake = ~$100B",
-        "Bloomberg has stated SpaceX IPO will push Musk past $1T"
+        "Forbes Real-Time already at $834B with merger-valuation marking; IPO at $1.77T flat adds ~$183B to his SpaceX-xAI stake mark → ~$1.02T on Forbes during 2026-06-12 trading session.",
+        "SpaceX IPO confirmed 2026-06-12 at $135, $1.77T post-money — Reuters/Bloomberg/Yahoo all confirm pricing.",
+        "Forbes updates intraday — his number will tick over $1T during the trading session if SpaceX prints at $135+ at any point.",
+        "2-4x oversubscription likelihood of opening pop above $135 is high; even +5% pop puts Forbes mark well above $1T.",
+        "Resolution criterion is disjunctive (one index sufficient), so Forbes Real-Time alone resolves YES."
       ],
       "key_evidence_against": [
-        "Forbes typically applies private-company discount and lags IPO marking by days",
-        "Question specifies 'on June 12' — first trading day price volatility means uncertain close",
-        "Resolution depends on chosen index (Bloomberg vs Forbes) — ambiguous",
-        "Stock could trade flat or below IPO price, leaving him just under $1T"
+        "Single-day window: if IPO delays beyond 06-12 (~5% prob) market may resolve NO before any catalyst lands.",
+        "Bloomberg Billionaires applies liquidity haircuts and updates end-of-day; if creator interprets strictly as Bloomberg-only, edge collapses.",
+        "Tesla covariation: a TSLA selloff on IPO day (cannibalization fears) could partially offset SpaceX mark gain.",
+        "Forbes might be slow to mark to public price on day 1 if SpaceX gaps down post-open — though oversubscription makes gap-down unlikely."
       ],
-      "crowd_signal": "Market at 61.7% with 34 bettors and vol_spike=4.9x reflects expected post-IPO bump with index-methodology uncertainty.",
-      "bias_check": "AI sector velocity-pricing market; lesson says default LOW absent unpriced catalyst. The IPO event is fully priced.",
-      "final_reasoning": "Model and market roughly agree at 60-62%; edge of 1.7pp is below 4% trade floor — skip."
+      "crowd_signal": "Market at 68.1% with vol_spike=5.0x and 35 bettors — crowd directionally correct but slightly undershooting given Forbes math. Anomaly flag suggests fresh repricing on IPO news.",
+      "bias_check": "Highly correlated with the LppqdEh6NP YES bet — same SpaceX-IPO-succeeds thesis. Per-position cap (5%) and risk gates will independently size each, but I'm conscious of effective doubling on one underlying catalyst. MEDIUM (not HIGH) confidence reflects single-day window risk that the 6-day version doesn't have.",
+      "final_reasoning": "Forbes Real-Time will mark Musk over $1T during 2026-06-12 trading session on flat IPO alone — p_model 0.76 vs market 0.681, +7.9pp edge; same thesis as LppqdEh6NP, single-day window."
+    },
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "ny89UEQRnL",
+    "question": "Will WWE wrestler Danhausen appear as part of the official celebrations if the New York Knicks win the NBA Championship",
+    "p_model": 0.50,
+    "p_market": 0.731,
+    "edge": 0.231,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Conditional novelty market resolving N/A if the Knicks don't win the 2026 NBA Finals (per market description). Only 4 bettors, M$666 volume — thin and dominated by holder noise. Independent of conditional logic, the underlying base rate for a non-affiliated celebrity appearing in 'official' team celebrations is highly subjective per resolution criteria.",
+      "key_evidence_for": [
+        "Danhausen reportedly already an unofficial mascot for the Knicks per market description.",
+        "Resolution explicitly allows parade, locker-room, or rally — any one suffices.",
+        "Cultural momentum: bizarre celebrity mascot stories often crystallize when team wins."
+      ],
+      "key_evidence_against": [
+        "Resolves N/A if Knicks lose Finals — full position-cost loss without YES/NO payoff.",
+        "Only 4 bettors and M$666 volume — pricing is essentially noise.",
+        "Resolution criteria are explicitly judgment-based ('parade float, locker room celebration, or team-sanctioned rally') — creator-dependent.",
+        "Failure-log forks-vs-spoons lesson (2026-04-24): judgment-based markets without authoritative source default to VERY_LOW + skip."
+      ],
+      "crowd_signal": "73.1% on 4 bettors is not crowd signal — it's a hopeful prior.",
+      "bias_check": "No way to research conditional+judgment market with any confidence; default skip.",
+      "final_reasoning": "Conditional (N/A on Knicks loss), judgment-based resolution, M$666 vol, 4 bettors — VERY_LOW confidence by every lens; skip."
     },
     "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Edge 1.7pp below 4% trade floor; market correctly priced near IPO-day boundary; AI sector velocity market per lesson."
+    "skip_reason": "Conditional market resolves N/A if Knicks lose; judgment-based resolution criteria; M$666 volume / 4 bettors is noise not signal; <8 sources."
   },
   {
-    "market_id": "5zIZZzRlZp",
-    "question": "Pokemon Mega Ev Ascended Heroes: Will we unpack a card worth >$8.99 raw at Manifest (2 packs) [+Prizes]",
-    "p_model": 0.40,
-    "p_market": 0.339,
-    "edge": 0.061,
-    "side": "YES",
+    "market_id": "lARLsRs9hn",
+    "question": "Will anthropic be up a week from now?",
+    "p_model": 0.55,
+    "p_market": 0.623,
+    "edge": 0.073,
+    "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Ascended Heroes set has 42 cards over $10 out of 295 total (~14%). Special Illustration Rares ~1 in 70 packs ($50+ value); Mega Hyper Rares ~1 in 540 packs ($600+). For 2 packs, hit-class pulls (ultra rare slot) yield ~$8.99+ value roughly 30-50% of the time depending on what 'raw' means and which specific Pokemon is pulled.",
+      "base_rate": "Ambiguous market: 'up' is undefined. Manifold page references ventuals.com (private-company secondary market) at price 1671.8; partial criterion 'higher than that at market close → YES'. Anthropic is private, no public stock price. Resolution depends on whether Ventuals derivative is up vs current snapshot a week hence — fundamentally a coin-flip on illiquid OTC pricing.",
       "key_evidence_for": [
-        "42 cards in the set value >$10 raw",
-        "Each pack has an ultra-rare slot guaranteeing at least one non-common",
-        "Special Illustration Rares (~$50+) at ~1.4% per pack × 2 packs = ~2.8% chance of guaranteed hit"
+        "Anthropic enterprise momentum continues per public reporting (30%+ market share, $5B+ ARR).",
+        "Recent funding-round chatter at higher valuations could lift secondary mark."
       ],
       "key_evidence_against": [
-        "Most ultra-rares trade below $8.99 raw (sub-set has mostly $1-5 cards)",
-        "Pricing benchmark is the resolution authority — undefined in question text",
-        "Only 6 bettors in market — very thin signal",
-        "Pack pull variance is enormous on 2-pack sample"
+        "Failure-log Anthropic-valuation post-mortem (2026-04-17): AI-sector valuation markets are velocity-pricing and event-driven; require named catalyst.",
+        "Failure-log AI-sector rule: any 'will AI company surpass/reach/achieve [valuation] in [3-12 month window]' market should default to LOW confidence absent concrete catalyst.",
+        "Ventuals secondary-market pricing is thinly traded and creator-judgment-dependent; resolution is ambiguous.",
+        "12 bettors, M$737 volume — minimal crowd signal.",
+        "Question 'up' is fundamentally undefined for a private company; risks creator reinterpretation."
       ],
-      "crowd_signal": "Market at 33.9% with only 6 bettors and vol_spike=0 — very thin market; not a reliable signal.",
-      "bias_check": "Niche-knowledge lottery; my pull-rate estimates are not robust enough to justify trading. Lesson on joke/niche markets defaults to VERY_LOW + skip when truth requires specialist knowledge or has unverifiable resolution authority.",
-      "final_reasoning": "High-variance niche pack-opening market with thin liquidity; edge unreliable — skip with VERY_LOW."
+      "crowd_signal": "62.3% on 12 bettors with M$323 24h volume — mild bullish lean, low conviction.",
+      "bias_check": "Tempting to take NO on AI-sector mean reversion, but failure log says AI-sector markets reward humility; without a named catalyst (funding round, leak, public number), 7pp gross edge is below noise floor.",
+      "final_reasoning": "Resolution ambiguous (private company, undefined 'up'); 12 bettors is noise; failure-log AI-sector rule applies — skip."
     },
-    "sources_used": 3,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Niche high-variance lottery on 2-pack pulls; only 6 bettors so market signal is unreliable; pack-pull EV estimates not robust enough to justify trade per lesson on unresolvable/niche markets."
+    "skip_reason": "Resolution criterion ambiguous ('up' undefined for private company); failure-log AI-sector velocity rule applies; <8 sources."
   }
 ]
