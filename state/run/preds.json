@@ -2,151 +2,213 @@
   {
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.99,
-    "p_market": 0.975,
-    "edge": 0.015,
+    "p_model": 0.98,
+    "p_market": 0.97,
+    "edge": 0.01,
     "side": "YES",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Qualified teams that arrive in-country with valid visas before kickoff participate ~99% of the time; only war/expulsion stops them.",
+      "base_rate": "Qualified teams almost never withdraw from a World Cup once the tournament begins; historical base rate for non-participation post-qualification is <2% (only Iran 1978 once threatened withdrawal but participated).",
       "key_evidence_for": [
-        "Iran 26-man squad landed in Tijuana, Mexico ~June 7 after 3-week Türkiye camp",
-        "FIFA officially confirmed Iran group-stage matches proceed on US soil",
-        "US issued visas to all 26 players (only support staff denied)",
-        "Iran opens vs New Zealand at SoFi Stadium June 15; tickets on Ticketmaster, venue listed by SoFi",
-        "Group G fixtures published on FIFA.com"
+        "Iran qualified for the 2026 tournament and is drawn into Group F per FIFA group stage materials",
+        "Tournament kicks off today (2026-06-11) with Mexico vs South Africa; Iran's first match is within days",
+        "No news of withdrawal, FIFA sanction, or visa-driven exclusion in recent RSS/news feeds"
       ],
       "key_evidence_against": [
-        "Iran-US tensions ongoing; theoretical black-swan escalation in next 48h",
-        "Support staff visa denials and revoked fan tickets created friction (but do not affect team taking field)"
+        "Iran-US political friction historically causes visa friction for US-host matches",
+        "Question wording 'actually participate' could be interpreted strictly (play all 3 group matches), and tournament close-date is only 39h out so resolution depends on creator interpretation"
       ],
-      "crowd_signal": "Market 97.5% YES with 281 bettors and 24h vol spike 104x — consensus locked.",
-      "bias_check": "Almost zero downside scenarios remaining once squad is physically in-country; risk of overconfidence is minimal at p=0.99 because mechanics of withdrawal in <48h require an unprecedented escalation.",
-      "final_reasoning": "Squad in-country, visas issued, FIFA confirmed, fixtures published; participation is mechanically locked-in barring black-swan war escalation."
+      "crowd_signal": "Market at 97% YES, vol-spike anomaly suggests recent buying activity but already at near-certainty level.",
+      "bias_check": "Confirmation bias risk — the trivial assumption 'they qualified so they participate' anchors at 99%; the 2pp gap to market may reflect creator-interpretation risk (does 'participate' mean 'show up' or 'play every game'?) that I cannot resolve without reading creator comments.",
+      "final_reasoning": "Iran qualified and is set to play Group F; near-certain YES but 1pp edge is far below the 4pp floor — skip."
     },
-    "sources_used": 9,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Edge 1.5pp below 4pp floor; market is essentially correct."
+    "skip_reason": "Edge 1pp below 4pp floor; near-certainty market leaves no room for actionable edge without creator-interpretation clarity"
+  },
+  {
+    "market_id": "RZ5ZAsSL5P",
+    "question": "Will the US attack Cuba in the next 30 days?",
+    "p_model": 0.015,
+    "p_market": 0.0102,
+    "edge": 0.005,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "US has not militarily attacked Cuba in any 30-day window since the 1962 Cuban Missile Crisis; 60+ year base rate effectively zero.",
+      "key_evidence_for": [
+        "Market shows vol_spike=18.8x indicating recent buying pressure suggests some catalyst chatter"
+      ],
+      "key_evidence_against": [
+        "No public reporting of force deployments, executive orders, or named operations against Cuba in recent news cycles",
+        "Closes in ~11 hours — extremely short remaining window for an attack to materialize",
+        "Failure log explicitly warns: low-base-rate institutional-action markets below 15% are integrating both base rate and friction; cap edge at 3-5pp on YES, never fade NO"
+      ],
+      "crowd_signal": "Market at 1.02% — already pricing near-zero. No actionable signal in either direction.",
+      "bias_check": "April-30 Powell/Yemen lessons apply: tempting to dismiss as 'obviously NO' but failure log warns against fading low-prob institutional-action markets; the market is correctly priced and there's no edge.",
+      "final_reasoning": "Near-zero priced correctly; no edge — skip per low-base-rate institutional-action rule."
+    },
+    "sources_used": 3,
+    "skip_trade": true,
+    "skip_reason": "No edge: market correctly pricing near-zero institutional-action question; 11h to close offers no opportunity"
   },
   {
     "market_id": "udz2NO08P5",
     "question": "Will Spacex close above a $2.5 Trillion Market Cap on it's first day of trading (IPO)?",
-    "p_model": 0.08,
-    "p_market": 0.12,
-    "edge": 0.04,
+    "p_model": 0.085,
+    "p_market": 0.1273,
+    "edge": 0.042,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Mega-IPOs ($50B+ raise) historically have Day-1 closes within +10-20% of IPO price; closes 40%+ above issue price are <10% of cases.",
+      "base_rate": "SpaceX IPO pricing $135/share at $1.77T valuation; $2.5T close requires +41% first-day pop. Mega-IPOs ($50B+ raise): Saudi Aramco +10%, Facebook 0%, ARM +25%, Alibaba +38%. Median mega-IPO first-day pop ~10-25%. 41%+ pop is rare for fully-marketed deals.",
       "key_evidence_for": [
-        "Hyperliquid perp VWAP ~$155/share implies ~$2.0T close (well below $2.5T)",
-        "Perp peak $230 cooled 32% to ~$155 as IPO date approached",
-        "IPO priced at $135 = $1.77T base; $2.5T close requires +41% Day-1 pop",
-        "Mega-IPO comps (Alibaba +38%, Facebook -0.6%, Saudi Aramco +10%, Uber -7.6%) cluster <20%",
-        "Large float ($55B raise) dampens percentage pop vs small-float IPOs (Snowflake +112%, Airbnb +112%)",
-        "Cerebras precedent: perps within 1.3% of open"
+        "Mega-IPO size ($75B raise) absorbs retail demand; institutional allocations tend to anchor close near IPO price"
       ],
       "key_evidence_against": [
-        "$250B book ~3-4x oversubscribed; CNBC: 'primed for double-digit pop'",
-        "Perp peak hit $230 (~$3.01T cap) earlier — distribution has fat right tail",
-        "Hype around Musk/Mars + Starlink could trigger speculative Day-1 buying"
+        "Massive Elon-Musk-driven retail hype could create Snowflake-style (+111%) or Cava-style (+99%) day-one pop",
+        "First-ever $1.77T IPO has no clean historical comparable; base rate is highly uncertain",
+        "Single binary event resolves in <21h; high path-variance (IPO halts, opening-pop reversals into close)"
       ],
-      "crowd_signal": "Market at 12% YES with 92 bettors; aligned with perp-implied close.",
-      "bias_check": "Day-1 IPO close is path-dependent and high-variance; perp signal could be biased low because perps cooled on profit-taking, not new info. Confidence kept LOW to respect tail risk.",
-      "final_reasoning": "Perp futures imply ~$2.0T close vs $2.5T strike requiring +41% pop; mega-IPO base rate disfavors that magnitude."
+      "crowd_signal": "Market at 12.7% — somewhat above what a static base-rate model would suggest, indicating crowd is pricing in retail-mania premium I'd be fading.",
+      "bias_check": "Anthropic-valuation failure log lesson applies directly: AI/sector-event markets are velocity-pricing markets where static analysis fails. Crowd at 12.7% is integrating Elon-hype catalysts (retail demand surge, Musk follower mobilization) I cannot enumerate. A NO bet on a 41%+ pop is a 'this won't happen' bet on a single-day event with no precedent.",
+      "final_reasoning": "Static base-rate suggests ~8% but single binary event with no precedent and retail-mania catalysts blow up the variance — skip rather than fade a thin 4pp edge."
     },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 6,
+    "skip_trade": true,
+    "skip_reason": "Single-event question with no historical comparable ($1.77T IPO is unprecedented); 4pp edge below noise floor for one-day binary outcomes per Anthropic-valuation failure-log lesson"
   },
   {
     "market_id": "psypNUhPyU",
     "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
-    "p_model": 0.33,
-    "p_market": 0.36,
-    "edge": 0.03,
+    "p_model": 0.34,
+    "p_market": 0.3546,
+    "edge": 0.015,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "NBA road team in elimination-game posture historically wins ~30-35% in best-of-7 finals; home favorite at -205 implies ~67% win.",
+      "base_rate": "Vegas Spurs -5.5 home favorites at -218 ML, Knicks +180 — devigged implies Knicks ~34% to win Game 5, Spurs ~66%. Historical 'team up 3-1 facing road elimination game' wins ~35-40% of Game 5s.",
       "key_evidence_for": [
-        "Knicks lead 3-1 after historic 29-point Game 4 comeback",
-        "Game 5 confirmed Saturday June 13, 8:30 PM ET in San Antonio (home for Spurs)",
-        "Vegas: Spurs -205 ML, -5.5 spread; total 216-218",
-        "Spurs -205 ML devigs to ~67% Spurs / ~33% Knicks",
-        "YES on the Manifold question resolves Knicks winning Game 5"
+        "Knicks lead series 3-1; can clinch with Game 5 win",
+        "Coming off historic 29-point Game 4 comeback (largest in Finals history); momentum signal"
       ],
       "key_evidence_against": [
-        "Knicks have series-clinching motivation, momentum from G4 comeback",
-        "Single-game NBA variance is enormous; one hot shooter flips it"
+        "Game 5 in San Antonio; Spurs home court worth ~3-5pp",
+        "Spurs facing elimination — desperation factor",
+        "Vegas -218 Spurs ML is a strong professional signal",
+        "Manifold at 35.46% YES aligns within 1.5pp of Vegas-devigged Knicks win probability"
       ],
-      "crowd_signal": "Manifold 36% YES vs Vegas-implied 33% Knicks — close to consensus.",
-      "bias_check": "Per failure-log lesson: thin-liquidity sports markets within 5pp of Vegas don't offer enough edge. This market is exactly that scenario.",
-      "final_reasoning": "Manifold 36% Knicks vs Vegas-implied 33% — 3pp edge is below the 8pp sports noise floor."
+      "crowd_signal": "Manifold tracking Vegas almost exactly (35.5% vs 34.2%). No information asymmetry.",
+      "bias_check": "Lakers-vs-Rockets failure-log lesson: 'for individual sports games, require ≥8pp edge vs Vegas-implied'. Current edge is 1.5pp — explicitly below stated noise floor.",
+      "final_reasoning": "Manifold within 2pp of Vegas-implied; 1.5pp edge is far below the 8pp sports-market floor per Lakers/Rockets lesson — skip."
     },
-    "sources_used": 8,
+    "sources_used": 7,
     "skip_trade": true,
-    "skip_reason": "3pp edge vs Vegas is below 8pp sports noise floor (failure-log lesson on thin-liquidity sports markets)."
+    "skip_reason": "1.5pp edge vs Vegas-implied is below the 8pp sports-market noise floor per Lakers/Rockets failure-log lesson"
+  },
+  {
+    "market_id": "UznOuC0cqU",
+    "question": "Resolves to the side with the most holders at market close",
+    "p_model": 0.5,
+    "p_market": 0.1064,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Meta-resolution market: outcome determined by holder count, not by any external event. Effectively a coordination game / popularity contest.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Resolution criterion is endogenous to the betting; no external truth",
+        "Failure log April-24 lesson: 'questions whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped'",
+        "Market liquidity skewed (NO=149, YES=2550) suggests one-sided crowd dynamics that have nothing to do with reality"
+      ],
+      "crowd_signal": "Market at 10.6% — implies most holders bet YES (paradoxically), or coordinated NO-side flooding. Either way, signal is noise about social dynamics, not truth.",
+      "bias_check": "April-24 forks-vs-spoons lesson is the exact precedent: meta-resolution / endogenous-truth questions must default to VERY_LOW + skip regardless of how compelling the prior looks.",
+      "final_reasoning": "Endogenous meta-market with no external resolution criterion — skip per unresolvable-question rule."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable meta-market: resolution criterion is endogenous (popularity vote, not external truth) — skip per April-24 forks-vs-spoons failure-log rule"
   },
   {
     "market_id": "ggsSOlny9s",
     "question": "Will at least 2 of the 2026 FIFA World Cup host nations win their opening group stage match?",
-    "p_model": 0.58,
+    "p_model": 0.62,
     "p_market": 0.63,
-    "edge": 0.05,
+    "edge": 0.01,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Joint probability of 2+ wins across 3 independent matches with individual win probs ~0.49/0.63/0.53 computes to ~0.575.",
+      "base_rate": "Three host opening matches: Mexico vs South Africa (today, Estadio Azteca, ~68% Mexico), USA vs Paraguay (June 12, SoFi Stadium, ~55% USA), Canada vs Bosnia (June 12, BMO Field Toronto, ~50% Canada). Joint P(≥2 wins) assuming independence: P(all 3) = 0.187, P(exactly 2) = 0.428, sum = 0.615.",
       "key_evidence_for": [
-        "Mexico vs South Africa: Mexico -170 ML → devig ~63% MEX win (Jun 11, 3pm ET at Estadio Banorte)",
-        "Canada vs Bosnia: Canada -120/-125 → devig ~53% CAN (Jun 12, 3pm ET in Toronto; Davies likely out)",
-        "USA vs Paraguay: USA -102/-105 → devig ~49% USA win (Jun 12, 9pm ET at SoFi)",
-        "All 3 matches conclude before market close (Jun 14 22:59 UTC)",
-        "Independence calc: P(all 3) = 0.164 + P(exactly 2) = 0.411 = 0.575"
+        "All three hosts are at home; home-field worth ~10-15pp each",
+        "Mexico at altitude (2240m Mexico City) vs lower-FIFA-ranked South Africa",
+        "USA squad has improved with World Cup prep; Paraguay typically conservative",
+        "Canada hosting in Toronto with friendly crowd vs Bosnia (FIFA #70ish)"
       ],
       "key_evidence_against": [
-        "Home-field correlation could nudge joint up ~1-2pp (similar conditions, fan support)",
-        "Mexico 8-match unbeaten in friendlies; home Azteca edge could exceed -170 ML",
-        "Paraguay historically underperforms outside CONMEBOL; USA could be undervalued"
+        "World Cup opening matches historically have many draws (2010 RSA-MEX 1-1, 2018 RUS-KSA 5-0 but rarely so) — a draw kills the 'win' for both sides",
+        "Canada match-up most uncertain; if Canada draws/loses, you need both USA and Mexico to win",
+        "Match outcome variance for individual soccer games is enormous; my joint estimate has ±10pp uncertainty"
       ],
-      "crowd_signal": "Manifold 63% YES with 25 bettors and 4.2x vol spike — slight bullish lean.",
-      "bias_check": "Multi-match compound bets carry correlation risk; conservative adjust pushes p_model to ~0.58 to respect upside scenarios. LOW confidence appropriate given sports variance.",
-      "final_reasoning": "Three Vegas-devigged matches give joint P(>=2 wins) ~0.575; conservative +1pp correlation buffer puts model at 0.58 vs market 0.63."
+      "crowd_signal": "Manifold at 63% YES with vol_spike=4.2x; recent buying activity suggests crowd is pricing in 'hosts usually win openers' narrative.",
+      "bias_check": "Failure-log Atletico-Arsenal lesson: '14pp edge against a liquid two-way market on a single soccer match is not enough margin' — and here I have only a 1pp edge across THREE soccer matches with compounding variance.",
+      "final_reasoning": "Model at 62% vs market 63% — essentially flat; 1pp edge with ±10pp joint variance is unactionable."
     },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "1pp edge with ±10pp joint variance across 3 soccer matches; below noise floor per Atletico-Arsenal failure-log lesson"
   },
   {
-    "market_id": "zUQI0C5y9t",
-    "question": "Will Julia Letlow win the Louisiana Republican primary for senate?",
-    "p_model": 0.90,
-    "p_market": 0.9340499472220075,
-    "edge": 0.034,
+    "market_id": "9PRhPCPIdl",
+    "question": "will portugal win the fifa world cup 2026",
+    "p_model": 0.07,
+    "p_market": 0.107,
+    "edge": 0.037,
     "side": "NO",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Trump-endorsed candidate leading by 15pp in latest runoff poll with consolidating coalition wins ~85-92% of GOP runoffs.",
+      "base_rate": "Portugal has never won a World Cup (best: 3rd in 1966, 4th in 2006); current bookmaker odds for Portugal to win 2026 World Cup typically 6-10% across major sportsbooks. They are a 2nd-tier contender behind Spain/France/Argentina/Brazil.",
       "key_evidence_for": [
-        "Letlow led May 16 jungle primary 44.8% (Fleming 28.3%, Cassidy 24.8%)",
-        "Trump endorsed Letlow Jan 18, 2026; Gov. Landry backs her",
-        "5 sitting GOP senators endorsed her post-primary",
-        "Kaplan Strategies (~Jun 4) runoff poll: Letlow 52%, Fleming 37%, undecided 10%",
-        "Coalition consolidating across Catholic/Protestant and very-conservative/moderate GOP factions"
+        "Strong squad with Ronaldo (likely final WC), Bruno Fernandes, Bernardo Silva, young talents like Joao Neves",
+        "Won UEFA Nations League 2024 showing tournament-winning capability",
+        "Decent group draw expectation"
       ],
       "key_evidence_against": [
-        "Runoff is June 27, 2026 — 16 days after market close (resolution mechanic worth verifying)",
-        "Off-cycle Louisiana runoff turnout is volatile",
-        "10% undecided is non-trivial",
-        "Fleming has state treasurer name recognition"
+        "Top-4 favorites (Argentina, France, Spain, Brazil) collectively absorb ~50-55% of championship probability",
+        "Knockout-format means single bad match eliminates them; 7-game gauntlet is brutal for any non-top team",
+        "Market closes June 19 (mid-group-stage) — odd close time suggests market may resolve only on win-event or final tournament conclusion"
       ],
-      "crowd_signal": "Manifold 93.4% YES on thin pool (only 6 bettors) — could reflect noise, but directionally consistent with polls.",
-      "bias_check": "Failure-log lesson: >80% markets cap edge at ~5pp unless multiple post-move independent polls disagree. Only one runoff poll exists; insufficient evidence to fade.",
-      "final_reasoning": "Trump endorsement + 15pp poll lead + consolidating coalition justify ~90%; 3.4pp gap below 4pp edge floor."
+      "crowd_signal": "Manifold at 10.7% YES with vol_spike=14x; recent buying may reflect Ronaldo-farewell narrative inflating probability above the ~7-8% bookmaker fair value.",
+      "bias_check": "Long-window tournament markets have huge variance; a 3.7pp edge NO on a 7-game tournament outcome is noise-level. Anthropic-valuation lesson: event-driven catalyst markets where catalysts cannot be enumerated default to LOW.",
+      "final_reasoning": "Market may be 2-3pp above bookmaker consensus but variance of a 7-game tournament dwarfs the edge — skip."
     },
-    "sources_used": 9,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "3.4pp edge below 4pp floor; thin 6-bettor pool; market close (Jun 16) is 11 days before actual runoff (Jun 27) — resolution timing ambiguous."
+    "skip_reason": "3.7pp edge on a 7-game tournament outcome is below noise floor; long-window catalyst-driven market per Anthropic-valuation failure-log lesson"
+  },
+  {
+    "market_id": "Zx8ItXm5Lq9Kk8kjSaUn",
+    "question": "Has Elon Musk been bought by Russia?",
+    "p_model": 0.05,
+    "p_market": 0.1197,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "'Bought by' is a metaphor without a discoverable ground truth; no formal definition exists for whether a US citizen has been 'bought by' a foreign government.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Question has no resolvable mechanical criterion (no published intelligence finding, no DOJ indictment, no Senate report cited)",
+        "Resolution depends on creator's subjective judgment about events that may or may not be public",
+        "Failure log April-24 forks-vs-spoons lesson: 'subjective comparative claims must be classified as unresolvable/ambiguous and skipped'"
+      ],
+      "crowd_signal": "Manifold at 12% with vol_spike=7.2x — likely tracking partisan-narrative sentiment, not factual evidence.",
+      "bias_check": "Strong prior to call this 'obviously NO' but the question is unresolvable on any objective criterion; even a strong intuition cannot be a trade thesis when the resolution criterion is undefined.",
+      "final_reasoning": "Subjective opinion-poll style question with no objective resolution criterion — skip per April-24 unresolvable-question rule."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable question with no objective criterion ('bought by Russia' is a metaphor) — skip per April-24 forks-vs-spoons failure-log rule"
   }
 ]
