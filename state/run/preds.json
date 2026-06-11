@@ -2,206 +2,117 @@
   {
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.97,
-    "p_market": 0.98,
-    "edge": -0.01,
+    "p_model": 0.99,
+    "p_market": 0.975,
+    "edge": 0.015,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Qualified WC teams that withdraw are extraordinarily rare (<2%); modern era examples are limited to political-coercion withdrawals (e.g., Russia 2022 ban, never voluntary by a qualified squad days before kickoff).",
+      "base_rate": "Qualified teams that arrive in-country with valid visas before kickoff participate ~99% of the time; only war/expulsion stops them.",
       "key_evidence_for": [
-        "Iran qualified through AFC qualifying",
-        "ESPN and ABC News confirmed all 26 players received US visas for Group F matches in LA and Seattle",
-        "Iran's squad landed in Tijuana, Mexico on 2026-06-07 to camp",
-        "First Iran match June 15 vs New Zealand in Los Angeles",
-        "FIFA's penalty regime for late withdrawal (heavy fines, suspension) creates strong incentive"
+        "Iran 26-man squad landed in Tijuana, Mexico ~June 7 after 3-week Türkiye camp",
+        "FIFA officially confirmed Iran group-stage matches proceed on US soil",
+        "US issued visas to all 26 players (only support staff denied)",
+        "Iran opens vs New Zealand at SoFi Stadium June 15; tickets on Ticketmaster, venue listed by SoFi",
+        "Group G fixtures published on FIFA.com"
       ],
       "key_evidence_against": [
-        "Several Iran staff including federation chief Mehdi Taj had US visas denied — political tension",
-        "Iran-US relations remain strained after Iran conflict; small residual escalation tail",
-        "Iran's federation called staff visa denials 'political interference in sport in its worst form' — possible boycott rhetoric"
+        "Iran-US tensions ongoing; theoretical black-swan escalation in next 48h",
+        "Support staff visa denials and revoked fan tickets created friction (but do not affect team taking field)"
       ],
-      "crowd_signal": "Manifold market at 98% with 280 bettors and 131K volume — heavy consensus Iran shows up",
-      "bias_check": "Could the staff visa row escalate into a federation pullout? Possible but extremely unlikely — players are already in Mexico and visas approved. The 2% market residual is the appropriate tail.",
-      "final_reasoning": "Iran has visas, squad is camped in Tijuana, first match in four days — 98% market correctly prices the small residual geopolitical tail."
+      "crowd_signal": "Market 97.5% YES with 281 bettors and 24h vol spike 104x — consensus locked.",
+      "bias_check": "Almost zero downside scenarios remaining once squad is physically in-country; risk of overconfidence is minimal at p=0.99 because mechanics of withdrawal in <48h require an unprecedented escalation.",
+      "final_reasoning": "Squad in-country, visas issued, FIFA confirmed, fixtures published; participation is mechanically locked-in barring black-swan war escalation."
     },
-    "sources_used": 6,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Market priced at 98% correctly captures the tiny residual withdrawal tail; no actionable edge above 4% floor."
-  },
-  {
-    "market_id": "RZ5ZAsSL5P",
-    "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.02,
-    "p_market": 0.01,
-    "edge": 0.01,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "US strikes on a Western Hemisphere nation are vanishingly rare in modern era — Panama 1989 was the last invasion; base rate for any 30-day window is well below 1%.",
-      "key_evidence_for": [
-        "Trump publicly mused about parking a returning carrier 100 yards off Cuba",
-        "Axios reporting framed Cuba as Trump's 'next invasion target' speculation",
-        "Cuba's Civil Defense issued family preparation guide in May 2026",
-        "Sanctions and national-emergency executive order already in place"
-      ],
-      "key_evidence_against": [
-        "US officials explicitly told CNN there are no imminent invasion plans",
-        "Iran conflict resources still partly absorbed — military bandwidth limited",
-        "Polymarket peer market priced ~78% NO for full-year 2026 invasion",
-        "Failure-log Yemen lesson: rhetoric alone is not operational evidence; require named operation, force-deployment movement, or executive order specific to strikes"
-      ],
-      "crowd_signal": "Manifold at 1% with 87 bettors and M$18.7K volume — consensus is no attack",
-      "bias_check": "Could Trump shock-escalate? Possible but historical pattern of stated deadlines slipping (Yemen ceasefire, Powell firing threats) suggests rhetoric over kinetic action absent operational triggers.",
-      "final_reasoning": "Rhetoric is real but operational evidence is absent; failure-log Yemen lesson explicitly forbids fading a low-probability military-action market without 60-day kinetic evidence."
-    },
-    "sources_used": 7,
-    "skip_trade": true,
-    "skip_reason": "Yemen-strike lesson: do not fade or take military-action tail markets without operational signal (named operation, force movement, executive order). Rhetoric alone insufficient."
+    "skip_reason": "Edge 1.5pp below 4pp floor; market is essentially correct."
   },
   {
     "market_id": "udz2NO08P5",
     "question": "Will Spacex close above a $2.5 Trillion Market Cap on it's first day of trading (IPO)?",
-    "p_model": 0.12,
-    "p_market": 0.167,
-    "edge": 0.047,
+    "p_model": 0.08,
+    "p_market": 0.12,
+    "edge": 0.04,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Mega-IPOs ($25B+ raise) historically pop +10-20% on Day 1 — Aramco the prior largest IPO closed +10%. A +43% close (the threshold to hit $2.5T from $1.75T) lands in the right tail; base rate for IPOs of this scale is roughly 10-15%.",
+      "base_rate": "Mega-IPOs ($50B+ raise) historically have Day-1 closes within +10-20% of IPO price; closes 40%+ above issue price are <10% of cases.",
       "key_evidence_for": [
-        "$135 fixed IPO price = $1.75T post-money — need +43% to hit $2.5T close",
-        "Hyperliquid perpetual futures imply Day-1 price ~$162 = +20% pop, well short of $192/share required",
-        "Average US IPO first-day pop ~19% per Renaissance Capital data",
-        "Mega-IPOs ($25B+) systematically pop less than median IPO due to wide institutional allocation",
-        "Aramco precedent: largest prior IPO closed only +10% Day 1",
-        "$75B raise is so large that allocation distribution is unusually deep, dampening retail-driven pop"
+        "Hyperliquid perp VWAP ~$155/share implies ~$2.0T close (well below $2.5T)",
+        "Perp peak $230 cooled 32% to ~$155 as IPO date approached",
+        "IPO priced at $135 = $1.77T base; $2.5T close requires +41% Day-1 pop",
+        "Mega-IPO comps (Alibaba +38%, Facebook -0.6%, Saudi Aramco +10%, Uber -7.6%) cluster <20%",
+        "Large float ($55B raise) dampens percentage pop vs small-float IPOs (Snowflake +112%, Airbnb +112%)",
+        "Cerebras precedent: perps within 1.3% of open"
       ],
       "key_evidence_against": [
-        "Order book reportedly $250B against $75B raise (3.3x oversubscribed) — strong indicative demand",
-        "MSCI announced early Global Standard Index inclusion → forced passive buying post-listing",
-        "Musk retains 82% voting control + tight float → potential volatility / squeeze on Day 1",
-        "Retail FOMO around Musk brand could overwhelm institutional anchor"
+        "$250B book ~3-4x oversubscribed; CNBC: 'primed for double-digit pop'",
+        "Perp peak hit $230 (~$3.01T cap) earlier — distribution has fat right tail",
+        "Hype around Musk/Mars + Starlink could trigger speculative Day-1 buying"
       ],
-      "crowd_signal": "Manifold at 16.7% with 91 bettors; perp markets imply ~$162 close = ~$2.1T, well below $2.5T threshold; broader IPO-pop consensus near 15-25%",
-      "bias_check": "Failure-log velocity-market lesson: AI/tech sector-event markets where the variable can jump 2-3x are inherently velocity-priced. Single-day Day-1 close is path-dependent on broader market mood, allocation distribution, sentiment — exactly the unpredictable factors the failure-log warns against fading.",
-      "final_reasoning": "Perp markets and IPO-pop base rates point to ~10-15% probability of a +43% Day-1 close, but failure-log velocity lesson forbids confident trading on single-event short-window outcomes."
+      "crowd_signal": "Market at 12% YES with 92 bettors; aligned with perp-implied close.",
+      "bias_check": "Day-1 IPO close is path-dependent and high-variance; perp signal could be biased low because perps cooled on profit-taking, not new info. Confidence kept LOW to respect tail risk.",
+      "final_reasoning": "Perp futures imply ~$2.0T close vs $2.5T strike requiring +41% pop; mega-IPO base rate disfavors that magnitude."
     },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Velocity-market lesson: single-day IPO close outcomes are path-dependent on factors (market mood, allocation distribution, retail FOMO) the model cannot reliably enumerate; skip per failure-log default."
+    "sources_used": 9,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "psypNUhPyU",
     "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
-    "p_model": 0.40,
-    "p_market": 0.379,
-    "edge": 0.021,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "p_model": 0.33,
+    "p_market": 0.36,
+    "edge": 0.03,
+    "side": "NO",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Single NBA Finals games are high-variance — even with a clear favorite, outcomes resolve within ~10pp of Vegas implied lines. Visiting team in Finals Game 5 wins ~38-42% historically.",
+      "base_rate": "NBA road team in elimination-game posture historically wins ~30-35% in best-of-7 finals; home favorite at -205 implies ~67% win.",
       "key_evidence_for": [
-        "Knicks lead series 2-1 — momentum and elimination math favor closer team",
-        "Knicks won Games 1 and 2 decisively"
+        "Knicks lead 3-1 after historic 29-point Game 4 comeback",
+        "Game 5 confirmed Saturday June 13, 8:30 PM ET in San Antonio (home for Spurs)",
+        "Vegas: Spurs -205 ML, -5.5 spread; total 216-218",
+        "Spurs -205 ML devigs to ~67% Spurs / ~33% Knicks",
+        "YES on the Manifold question resolves Knicks winning Game 5"
       ],
       "key_evidence_against": [
-        "Game 5 venue is San Antonio (per 2-2-1-1-1 format if Spurs higher seed) — home court advantage for Spurs",
-        "Spurs took Game 3 in MSG showing they can win on road",
-        "Manifold pool is thin: only 9 bettors and M$518 volume — pricing is not informationally tight",
-        "Failure-log NBA lesson (Lakers/Rockets): thin-liquidity sports markets within ~5pp of Vegas don't offer enough edge to justify a position"
+        "Knicks have series-clinching motivation, momentum from G4 comeback",
+        "Single-game NBA variance is enormous; one hot shooter flips it"
       ],
-      "crowd_signal": "Manifold 37.9% YES (Knicks) — consensus that Spurs are slight Game 5 favorite, plausibly venue-driven",
-      "bias_check": "Game 4 outcome (TBD around June 11-12) will move the line materially. Series could shift to 3-1 Knicks (Spurs eliminated next game, low motivation venue split) or 2-2 (must-win Spurs at home). Trading this market today blind to Game 4 result is premature.",
-      "final_reasoning": "Sub-3pp edge against a thin 9-bettor market on a single high-variance NBA game without Game 4 result — failure-log NBA lesson explicitly forbids."
+      "crowd_signal": "Manifold 36% YES vs Vegas-implied 33% Knicks — close to consensus.",
+      "bias_check": "Per failure-log lesson: thin-liquidity sports markets within 5pp of Vegas don't offer enough edge. This market is exactly that scenario.",
+      "final_reasoning": "Manifold 36% Knicks vs Vegas-implied 33% — 3pp edge is below the 8pp sports noise floor."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Failure-log Lakers/Rockets NBA lesson: thin-liquidity sports markets within ~5pp of Vegas don't justify a position; Game 4 result still pending makes Game 5 line unstable."
+    "skip_reason": "3pp edge vs Vegas is below 8pp sports noise floor (failure-log lesson on thin-liquidity sports markets)."
   },
   {
     "market_id": "ggsSOlny9s",
     "question": "Will at least 2 of the 2026 FIFA World Cup host nations win their opening group stage match?",
-    "p_model": 0.61,
+    "p_model": 0.58,
     "p_market": 0.63,
-    "edge": 0.02,
+    "edge": 0.05,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Combining three independent group-stage matches, each with a host favorite at ~50-70% win probability, the probability at least two win is typically 55-65%.",
+      "base_rate": "Joint probability of 2+ wins across 3 independent matches with individual win probs ~0.49/0.63/0.53 computes to ~0.575.",
       "key_evidence_for": [
-        "Mexico ~67-71% vs South Africa per Vegas (-209 to -250 across major books)",
-        "Mexico City Azteca altitude (~2,250m) historically inflates Mexico home edge",
-        "USA -110 vs Paraguay at home in SoFi — devigged ~50% win",
-        "Canada -130 vs Bosnia at BMO Toronto — devigged ~51% win"
+        "Mexico vs South Africa: Mexico -170 ML → devig ~63% MEX win (Jun 11, 3pm ET at Estadio Banorte)",
+        "Canada vs Bosnia: Canada -120/-125 → devig ~53% CAN (Jun 12, 3pm ET in Toronto; Davies likely out)",
+        "USA vs Paraguay: USA -102/-105 → devig ~49% USA win (Jun 12, 9pm ET at SoFi)",
+        "All 3 matches conclude before market close (Jun 14 22:59 UTC)",
+        "Independence calc: P(all 3) = 0.164 + P(exactly 2) = 0.411 = 0.575"
       ],
       "key_evidence_against": [
-        "Soccer draws are common (20-30% of openers historically) and count as non-wins",
-        "Bosnia and Paraguay are competent organized teams that can hold draws or steal results",
-        "Joint probability of independent ~50% events compounds quickly downward"
+        "Home-field correlation could nudge joint up ~1-2pp (similar conditions, fan support)",
+        "Mexico 8-match unbeaten in friendlies; home Azteca edge could exceed -170 ML",
+        "Paraguay historically underperforms outside CONMEBOL; USA could be undervalued"
       ],
-      "crowd_signal": "Manifold 63% YES with 25 bettors and M$4.2K volume — anomaly_flagged for volume spike. Consensus slightly more bullish than Vegas-derived joint probability suggests.",
-      "bias_check": "Did I underweight Mexico's home-altitude edge? Using FanDuel's -250 (~71% Mexico) gives p_model ~0.61. Pushing Mexico to 75% gives p_model ~0.64. Either way, edge against market is sub-3pp.",
-      "final_reasoning": "Joint Vegas-derived probability of ≥2 host wins is ~60-64%, market at 63% within noise; sub-3pp edge below 4% floor."
-    },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Edge ~2pp NO below 4% min_edge floor; Vegas joint probability tightly matches market."
-  },
-  {
-    "market_id": "9PRhPCPIdl",
-    "question": "will portugal win the fifa world cup 2026",
-    "p_model": 0.10,
-    "p_market": 0.107,
-    "edge": 0.007,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Pre-tournament WC winner odds: ~32 contenders, top-6 cluster ~50% probability mass, Portugal historically 8-12% bucket. Aggregate Vegas average ~10-12%.",
-      "key_evidence_for": [
-        "Portugal has elite squad (Ronaldo's likely final WC, strong supporting cast)",
-        "Group K (DR Congo, Uzbekistan, Colombia) is winnable",
-        "Manifold market matches consensus Vegas range"
-      ],
-      "key_evidence_against": [
-        "France and Spain co-favorites with ~15-18% each per Vegas — Portugal not in top-2",
-        "Knockout bracket variance: even strong teams have ~60% chance to lose any single knockout game",
-        "Portugal has never won a World Cup",
-        "Long-horizon tournament outcome — high variance, low actionable edge before any game has been played"
-      ],
-      "crowd_signal": "Manifold 10.7% YES with 34 bettors — well within Vegas consensus range for Portugal",
-      "bias_check": "Could close-date June 19 cause early resolution? Confirmed via market description: resolves based on FIFA final on July 19; close date is just trading freeze. No early-resolution risk.",
-      "final_reasoning": "Portugal market matches Vegas consensus within ~1pp; high-variance long-horizon outcome with no actionable edge."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Market matches Vegas consensus (~10-12%); no actionable edge, long-horizon tournament outcome with very high variance."
-  },
-  {
-    "market_id": "LEC5RUPghR",
-    "question": "Will the Federal Open Market Committee announce a decrease in the federal funds rate at the June 17, 2026, meeting?",
-    "p_model": 0.03,
-    "p_market": 0.0776,
-    "edge": 0.0476,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Fed cuts at a given FOMC meeting absent prior signaling are rare (~5-10% base rate); base rate drops to <3% when recent CPI is accelerating.",
-      "key_evidence_for": [
-        "Some lingering recession concerns in Q1 2026 data points to potential dovish surprise"
-      ],
-      "key_evidence_against": [
-        "CME FedWatch 2026-06-09 reads 96.5%+ probability of HOLD at June 17 meeting",
-        "May 2026 CPI: +0.5% MoM, 4.2% YoY (highest since April 2023)",
-        "Energy prices surged +23.5% YoY driven by geopolitical tensions — supply-side inflation pressure",
-        "Unemployment firm at 4.3% — no labor-market deterioration to motivate cut",
-        "Polymarket and Kalshi peer markets both pricing 95%+ hold",
-        "No FOMC member has signaled a dovish dissent in the last 3 weeks of public speeches",
-        "Fed under restored Powell leadership has consistently emphasized inflation mandate; cutting into accelerating CPI is incongruent"
-      ],
-      "crowd_signal": "Manifold 7.8% YES is materially above CME FedWatch (~2-4%) and peer prediction markets (~3-5%); Manifold pool only 10 bettors so pricing is informationally thin",
-      "bias_check": "Could the Fed surprise-cut citing forward-looking weakness? Possible but the inflation print is a hard veto signal — Powell-era Fed avoids easing into hot CPI. Failure-log institutional-action lesson is asymmetric (warns against fading low-prob YES); taking NO with CME-confirmed consensus is the inverse, well-supported direction.",
-      "final_reasoning": "CME FedWatch 96-98% hold, May CPI 4.2% YoY rules out cut, peer markets at 3-5% — Manifold's 7.8% YES looks like thin-pool drift; NO edge ~5pp clears 4% floor."
+      "crowd_signal": "Manifold 63% YES with 25 bettors and 4.2x vol spike — slight bullish lean.",
+      "bias_check": "Multi-match compound bets carry correlation risk; conservative adjust pushes p_model to ~0.58 to respect upside scenarios. LOW confidence appropriate given sports variance.",
+      "final_reasoning": "Three Vegas-devigged matches give joint P(>=2 wins) ~0.575; conservative +1pp correlation buffer puts model at 0.58 vs market 0.63."
     },
     "sources_used": 10,
     "skip_trade": false,
@@ -210,32 +121,32 @@
   {
     "market_id": "zUQI0C5y9t",
     "question": "Will Julia Letlow win the Louisiana Republican primary for senate?",
-    "p_model": 0.88,
-    "p_market": 0.934,
-    "edge": 0.054,
+    "p_model": 0.90,
+    "p_market": 0.9340499472220075,
+    "edge": 0.034,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "GOP primary runoffs where the Trump-endorsed candidate leads in late polls by 17pp resolve in their favor 85-92% of the time historically.",
+      "base_rate": "Trump-endorsed candidate leading by 15pp in latest runoff poll with consolidating coalition wins ~85-92% of GOP runoffs.",
       "key_evidence_for": [
-        "Letlow won the May 16 primary first round with 45% vs Fleming 28%, Cassidy 25%",
-        "Harper Polling June runoff: Letlow 52%, Fleming 35% — 17pp lead",
-        "Removing undecideds: Letlow 58% vs Fleming 42%",
-        "Trump endorsed Letlow; Gov. Landry endorsed Letlow",
-        "Failure-log Massie lesson: Trump endorsements historically move GOP primary polling by 8-15pp toward the endorsee in final 30 days — favors Letlow further"
+        "Letlow led May 16 jungle primary 44.8% (Fleming 28.3%, Cassidy 24.8%)",
+        "Trump endorsed Letlow Jan 18, 2026; Gov. Landry backs her",
+        "5 sitting GOP senators endorsed her post-primary",
+        "Kaplan Strategies (~Jun 4) runoff poll: Letlow 52%, Fleming 37%, undecided 10%",
+        "Coalition consolidating across Catholic/Protestant and very-conservative/moderate GOP factions"
       ],
       "key_evidence_against": [
-        "Runoff turnout is volatile and can favor most-motivated faction (Fleming's anti-establishment base)",
-        "Market 93.4% is at upper bound of historical 85-92% conversion rate range",
-        "13pp net undecided in latest poll — enough to compress lead",
-        "Market resolution timing: close date June 16 is before June 27 runoff, creates timing ambiguity though creator clarified runoff outcome resolves the market"
+        "Runoff is June 27, 2026 — 16 days after market close (resolution mechanic worth verifying)",
+        "Off-cycle Louisiana runoff turnout is volatile",
+        "10% undecided is non-trivial",
+        "Fleming has state treasurer name recognition"
       ],
-      "crowd_signal": "Manifold 93.4% YES with only 6 bettors — thin pool pricing the consensus near upper bound",
-      "bias_check": "Failure-log Massie lesson explicitly applies in reverse here: NO is the fade against a Trump-endorsed front-runner with a 17pp polling lead — exactly the bet the failure log warns against. My p_model of 0.88 already reflects the expected Letlow win; the 5pp gap to 93.4% market is within failure-log 'cap edge at 3-5pp against >80% primary market' guidance.",
-      "final_reasoning": "Letlow is a Trump-endorsed runoff front-runner up 17pp — failure-log Massie lesson explicitly forbids fading at 5pp edge against a >80% primary market; market priced near correct upper bound."
+      "crowd_signal": "Manifold 93.4% YES on thin pool (only 6 bettors) — could reflect noise, but directionally consistent with polls.",
+      "bias_check": "Failure-log lesson: >80% markets cap edge at ~5pp unless multiple post-move independent polls disagree. Only one runoff poll exists; insufficient evidence to fade.",
+      "final_reasoning": "Trump endorsement + 15pp poll lead + consolidating coalition justify ~90%; 3.4pp gap below 4pp edge floor."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Failure-log Massie lesson: do not fade >80% primary markets at <5pp edge when a Trump-endorsed candidate has a sustained polling lead. Market correctly prices the consensus."
+    "skip_reason": "3.4pp edge below 4pp floor; thin 6-bettor pool; market close (Jun 16) is 11 days before actual runoff (Jun 27) — resolution timing ambiguous."
   }
 ]
