@@ -1,11 +1,4 @@
 {
-  "zOSd5nE56c": {
-    "reason": "Edge ~1pp below 4pp min_edge floor. Market closes June 10 but tournament/Iran's first match is June 11/15 \u2014 resolution mechanic for 'actually participate' is ambiguous before kickoff. Anomaly flag adds further pricing risk.",
-    "skip_type": "structural",
-    "until": "2026-06-10T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-03T18:08:49.213803+00:00"
-  },
   "RRyLNl9AOp": {
     "reason": "Private internal hiring decision; unresolvable from external research; insufficient sources (<8); informed bettors hold asymmetric info",
     "skip_type": "structural",
@@ -27,13 +20,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-08T00:12:41.281378+00:00"
   },
-  "zPpgUy0LnS": {
-    "reason": "Resolution wording ambiguous (game-happens vs Knicks-win), Game 3 result not yet surfaced, sub-floor edge in a single-game high-variance market per failure-log lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-10T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-09T00:13:02.474264+00:00"
-  },
   "lAEzdsuucA": {
     "reason": "Unresolvable/self-referential personal-goal market with no public forecasting signal; failure log mandates skip.",
     "skip_type": "structural",
@@ -47,13 +33,6 @@
     "until": "2026-06-15T00:01:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-09T18:11:30.812025+00:00"
-  },
-  "UhOShnlg8t": {
-    "reason": "Unresolvable joke market \u2014 question requires waiting until year 2150 yet 'resolves in a week'; creator-judgment resolution. Pinned skip rule from 2026-04-24 forks-vs-spoons post-mortem.",
-    "skip_type": "structural",
-    "until": "2026-06-10T21:18:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-09T18:11:31.395610+00:00"
   },
   "5zIZZzRlZp": {
     "reason": "Niche high-variance lottery on 2-pack pulls; only 6 bettors so market signal is unreliable; pack-pull EV estimates not robust enough to justify trade per lesson on unresolvable/niche markets.",

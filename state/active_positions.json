@@ -38,5 +38,15 @@
     "p_model_at_entry": 0.78,
     "entered_at": "2026-06-10T18:14:13.265385+00:00",
     "expires_at": ""
+  },
+  "LEC5RUPghR": {
+    "market_id": "LEC5RUPghR",
+    "question": "Will the Federal Open Market Committee announce a decrease in the federal funds rate at the June 17, 2026, meeting?",
+    "side": "NO",
+    "entry_price": 0.07757953157118654,
+    "size": 54.3,
+    "p_model_at_entry": 0.03,
+    "entered_at": "2026-06-11T00:20:09.023545+00:00",
+    "expires_at": ""
   }
 }

@@ -1,214 +1,241 @@
 [
   {
-    "market_id": "LppqdEh6NP",
-    "question": "Will Elon Musk become a trillionaire before June 16th 2026?",
-    "p_model": 0.88,
-    "p_market": 0.688,
-    "edge": 0.192,
+    "market_id": "zOSd5nE56c",
+    "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
+    "p_model": 0.97,
+    "p_market": 0.98,
+    "edge": -0.01,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Forbes (~$835B) and Bloomberg (~$735B) both have Musk just below $1T as of June 10. Resolves YES if EITHER index shows $1T at ANY point before June 16. Wikipedia/Forbes already explicitly project Musk will become first $1T person via the June 12 SpaceX IPO.",
+      "base_rate": "Qualified WC teams that withdraw are extraordinarily rare (<2%); modern era examples are limited to political-coercion withdrawals (e.g., Russia 2022 ban, never voluntary by a qualified squad days before kickoff).",
       "key_evidence_for": [
-        "SpaceX IPO confirmed for Jun 12, ticker SPCX, $135/share = $1.77T valuation; roadshow completed Jun 4-11; SEC review finished",
-        "Musk owns ~42% of SpaceX. At IPO price: 42% x $1.77T = $743B from SpaceX alone vs ~$168B (42% x $400B private) pre-IPO. Net jump ~$575B.",
-        "Forbes pre-IPO base $835B + $575B SpaceX uplift = ~$1.41T post-IPO. Bloomberg $735B + $575B = ~$1.31T. Both clear $1T even at IPO base price.",
-        "Wikipedia and Forbes explicitly state Musk projected to be first trillionaire in June 2026 with SpaceX IPO. Polymarket pre-IPO contracts price first close at $2.3T (above IPO).",
-        "Tesla stable at ~$385 (Jun 10), no Musk-stock-collapse risk in the next 5 days. Roadshow accelerated, no delay reports.",
-        "Question allows EITHER Forbes OR Bloomberg trigger AND 5+ days for at least one index update - very low bar"
+        "Iran qualified through AFC qualifying",
+        "ESPN and ABC News confirmed all 26 players received US visas for Group F matches in LA and Seattle",
+        "Iran's squad landed in Tijuana, Mexico on 2026-06-07 to camp",
+        "First Iran match June 15 vs New Zealand in Los Angeles",
+        "FIFA's penalty regime for late withdrawal (heavy fines, suspension) creates strong incentive"
       ],
       "key_evidence_against": [
-        "If SpaceX IPO prices materially below $135 (e.g. $100/share = $1.31T), Musk's SpaceX stake = $551B, total ~$909B - just under $1T",
-        "Bloomberg/Forbes methodologies might lag IPO repricing of SpaceX for a day or two",
-        "Black-swan IPO delay or pull (very low: 2 days away, SEC cleared, roadshow done)"
+        "Several Iran staff including federation chief Mehdi Taj had US visas denied — political tension",
+        "Iran-US relations remain strained after Iran conflict; small residual escalation tail",
+        "Iran's federation called staff visa denials 'political interference in sport in its worst form' — possible boycott rhetoric"
       ],
-      "crowd_signal": "478 bettors, M$100k volume, vol_spike 99x = active price discovery near the IPO catalyst. Market at 68.8% reflects real residual uncertainty about IPO pricing volatility, not about whether the event happens.",
-      "bias_check": "Anthropic-valuation post-mortem warned against fading sector-event velocity markets without a named catalyst - but here I'm BUYING with the velocity, with a fully-priced, dated catalyst 2 days out. Different setup. Also matches Massie lesson on >15pp edge requirement: 19pp clears it. Main residual risk is IPO-pricing tail.",
-      "final_reasoning": "SpaceX IPO June 12 at $1.77T is the dated, confirmed catalyst Forbes itself cited when projecting Musk's $1T milestone; either-index resolution + 5-day window makes ~0.88 YES vs 0.688 market a clean 19pp edge."
+      "crowd_signal": "Manifold market at 98% with 280 bettors and 131K volume — heavy consensus Iran shows up",
+      "bias_check": "Could the staff visa row escalate into a federation pullout? Possible but extremely unlikely — players are already in Mexico and visas approved. The 2% market residual is the appropriate tail.",
+      "final_reasoning": "Iran has visas, squad is camped in Tijuana, first match in four days — 98% market correctly prices the small residual geopolitical tail."
     },
-    "sources_used": 13,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 6,
+    "skip_trade": true,
+    "skip_reason": "Market priced at 98% correctly captures the tiny residual withdrawal tail; no actionable edge above 4% floor."
   },
   {
     "market_id": "RZ5ZAsSL5P",
     "question": "Will the US attack Cuba in the next 30 days?",
-    "p_model": 0.015,
-    "p_market": 0.023,
-    "edge": 0.008,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Base rate for 'will US conduct kinetic strike on Cuba in next 30 days' is essentially zero - last US military action on Cuban soil was 1961 Bay of Pigs. No operational signals (named operation, troop movement, NSC leak).",
-      "key_evidence_for": [
-        "Already extremely low at 2.3%; market priced near floor"
-      ],
-      "key_evidence_against": [
-        "Going NO here is fading a 2.3% market - only ~1pp of edge available, below noise floor and below 3-5pp cap on extreme-institutional-action markets"
-      ],
-      "crowd_signal": "Only 86 bettors but volume M$15k - thin participation, anomaly flag from extreme_prob is informational not actionable.",
-      "bias_check": "Powell-fire post-mortem rule: extreme-institutional-action markets <15% are already integrating both base rate and friction; cap edge 3-5pp; mine is 1pp.",
-      "final_reasoning": "Market is correctly priced near floor for an extreme-institutional-action question; NO edge of <1pp is below noise."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge ~1pp below 4pp threshold; extreme-institutional-action lesson caps NO edge at 3-5pp here"
-  },
-  {
-    "market_id": "nCc22Q0y6t",
-    "question": "Free Lottery (Edgar Allan Poe)",
-    "p_model": 0.5,
-    "p_market": 0.474,
-    "edge": 0.026,
+    "p_model": 0.02,
+    "p_market": 0.01,
+    "edge": 0.01,
     "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Joke/lottery-style market with no resolvable ground truth in published sources. Title 'Free Lottery (Edgar Allan Poe)' is a creator-judgment market, not a fact-discoverable question.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No discoverable resolution criterion in market title; creator-judgment markets historically punish models that build confident a priori arguments"
-      ],
-      "crowd_signal": "Only 10 bettors, M$233 volume, price near 50% - market itself reflects 'no one knows'.",
-      "bias_check": "Forks-vs-spoons post-mortem rule: unresolvable / joke-poll questions must be classified ambiguous and skipped regardless of any clever argument.",
-      "final_reasoning": "Unresolvable creator-judgment question; default VERY_LOW + skip per the unresolvable-market lesson."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Unresolvable joke/lottery question with no fact-discoverable ground truth; per forks-vs-spoons post-mortem, default VERY_LOW + skip"
-  },
-  {
-    "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
-    "question": "Will Donald Trump turn 80?",
-    "p_model": 0.997,
-    "p_market": 0.989,
-    "edge": 0.008,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Trump's 80th birthday is June 14, 2026 - 4 days from now. Base mortality rate for 79-year-old male over 4 days ~0.03%; even with stress/weight factors, sub-0.3%.",
+      "base_rate": "US strikes on a Western Hemisphere nation are vanishingly rare in modern era — Panama 1989 was the last invasion; base rate for any 30-day window is well below 1%.",
       "key_evidence_for": [
-        "Trump appearing in public regularly with no acute health crisis reported",
-        "Only 4 days to clear; conditional on living through Wed Jun 14"
+        "Trump publicly mused about parking a returning carrier 100 yards off Cuba",
+        "Axios reporting framed Cuba as Trump's 'next invasion target' speculation",
+        "Cuba's Civil Defense issued family preparation guide in May 2026",
+        "Sanctions and national-emergency executive order already in place"
       ],
       "key_evidence_against": [
-        "Market already at 98.9% - only ~1pp of edge available",
-        "Tail risk of sudden cardiac/stroke event in 79yo high-stress individual is non-zero"
+        "US officials explicitly told CNN there are no imminent invasion plans",
+        "Iran conflict resources still partly absorbed — military bandwidth limited",
+        "Polymarket peer market priced ~78% NO for full-year 2026 invasion",
+        "Failure-log Yemen lesson: rhetoric alone is not operational evidence; require named operation, force-deployment movement, or executive order specific to strikes"
       ],
-      "crowd_signal": "100 bettors, market correctly priced very near certainty; vol_spike artifact of pinned probability.",
-      "bias_check": "Robinhood-card pattern: high-probability >95% markets are typically already correctly priced; sub-2pp edge is noise.",
-      "final_reasoning": "Market already at 99% on a near-certainty event 4 days out; sub-1pp edge is below noise floor."
+      "crowd_signal": "Manifold at 1% with 87 bettors and M$18.7K volume — consensus is no attack",
+      "bias_check": "Could Trump shock-escalate? Possible but historical pattern of stated deadlines slipping (Yemen ceasefire, Powell firing threats) suggests rhetoric over kinetic action absent operational triggers.",
+      "final_reasoning": "Rhetoric is real but operational evidence is absent; failure-log Yemen lesson explicitly forbids fading a low-probability military-action market without 60-day kinetic evidence."
     },
-    "sources_used": 8,
+    "sources_used": 7,
     "skip_trade": true,
-    "skip_reason": "Edge <1pp on a near-certainty event; below noise floor and below 4pp threshold"
+    "skip_reason": "Yemen-strike lesson: do not fade or take military-action tail markets without operational signal (named operation, force movement, executive order). Rhetoric alone insufficient."
   },
   {
     "market_id": "udz2NO08P5",
     "question": "Will Spacex close above a $2.5 Trillion Market Cap on it's first day of trading (IPO)?",
-    "p_model": 0.20,
-    "p_market": 0.18,
-    "edge": 0.02,
-    "side": "YES",
-    "confidence": "LOW",
+    "p_model": 0.12,
+    "p_market": 0.167,
+    "edge": 0.047,
+    "side": "NO",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "SpaceX IPO priced at $135/share = $1.77T base. $2.5T threshold = $190.5/share = +41% first-day pop. Comparable mega-IPOs: Alibaba (largest before SpaceX) +38% day 1; Snowflake +112%, Beyond Meat +163% but at much smaller floats.",
+      "base_rate": "Mega-IPOs ($25B+ raise) historically pop +10-20% on Day 1 — Aramco the prior largest IPO closed +10%. A +43% close (the threshold to hit $2.5T from $1.75T) lands in the right tail; base rate for IPOs of this scale is roughly 10-15%.",
       "key_evidence_for": [
-        "Polymarket pre-IPO contracts price first close at ~$2.3T (very close to but below $2.5T)",
-        "Hype + tight float could fuel a >40% pop; underwriter green shoe of 83.33M extra shares",
-        "Recent IPO supply/demand sentiment positive; SpaceX largest IPO ever, scarce float"
+        "$135 fixed IPO price = $1.75T post-money — need +43% to hit $2.5T close",
+        "Hyperliquid perpetual futures imply Day-1 price ~$162 = +20% pop, well short of $192/share required",
+        "Average US IPO first-day pop ~19% per Renaissance Capital data",
+        "Mega-IPOs ($25B+) systematically pop less than median IPO due to wide institutional allocation",
+        "Aramco precedent: largest prior IPO closed only +10% Day 1",
+        "$75B raise is so large that allocation distribution is unusually deep, dampening retail-driven pop"
       ],
       "key_evidence_against": [
-        "Polymarket consensus implies ~$2.3T close = below $2.5T threshold; market should resolve NO at base rate",
-        "Mega-IPOs (>$50B) have historically smaller pops (Alibaba +38%, Saudi Aramco +10%); SpaceX 3x Alibaba size",
-        "Morningstar/Damodaran models cluster $0.78T-$1.3T fair value - if any of that pulls price, $2.5T very unlikely"
+        "Order book reportedly $250B against $75B raise (3.3x oversubscribed) — strong indicative demand",
+        "MSCI announced early Global Standard Index inclusion → forced passive buying post-listing",
+        "Musk retains 82% voting control + tight float → potential volatility / squeeze on Day 1",
+        "Retail FOMO around Musk brand could overwhelm institutional anchor"
       ],
-      "crowd_signal": "88 bettors, M$12k vol; market at 18% YES roughly matches Polymarket-implied probability of crossing $2.5T from $2.3T center.",
-      "bias_check": "Anthropic-OpenAI lesson: AI/tech valuation milestones in <12mo windows = velocity-pricing; my edge is 2pp, well below the 15pp threshold the lesson sets.",
-      "final_reasoning": "Polymarket-consensus first-close ~$2.3T sits just below the $2.5T strike; market at 18% matches the tail-probability; sub-3pp edge is noise."
-    },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "Edge ~2pp below 4pp threshold; valuation-tail-strike with Polymarket pre-IPO consensus already very near my prior"
-  },
-  {
-    "market_id": "1Ip8b57AMVIsxvD0VnjL",
-    "question": "Will unlimited 3% cash back on the Robinhood Gold Card last at least 18 months?",
-    "p_model": 0.99,
-    "p_market": 0.971,
-    "edge": 0.019,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Card launched March 2024 with 3% unlimited cash back. 18 months from launch = September 2025. We're now in June 2026 - already 27 months in, still active per Robinhood's current marketing and program rules updated April 15, 2026.",
-      "key_evidence_for": [
-        "Robinhood Gold Card 3% unlimited cashback explicitly confirmed active as of June 2026 in multiple current sources (NerdWallet, Robinhood marketing, CNBC Select, program rules dated Apr 15, 2026)",
-        "Card has already lasted past the 18-month milestone (Sep 2025) - factually resolved",
-        "Market closes Jun 15 2026; no announced changes between now and then"
-      ],
-      "key_evidence_against": [
-        "Edge only 2pp; market correctly recognizes near-certainty"
-      ],
-      "crowd_signal": "73 bettors, market at 97% - tightly priced near certainty.",
-      "bias_check": "Same high-probability-noise-floor logic as Trump-80; sub-2pp edge does not clear cost-of-execution.",
-      "final_reasoning": "Card has already passed the 18-month mark and remains active in June 2026; near-certain YES, but edge only ~2pp - below noise floor."
+      "crowd_signal": "Manifold at 16.7% with 91 bettors; perp markets imply ~$162 close = ~$2.1T, well below $2.5T threshold; broader IPO-pop consensus near 15-25%",
+      "bias_check": "Failure-log velocity-market lesson: AI/tech sector-event markets where the variable can jump 2-3x are inherently velocity-priced. Single-day Day-1 close is path-dependent on broader market mood, allocation distribution, sentiment — exactly the unpredictable factors the failure-log warns against fading.",
+      "final_reasoning": "Perp markets and IPO-pop base rates point to ~10-15% probability of a +43% Day-1 close, but failure-log velocity lesson forbids confident trading on single-event short-window outcomes."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~2pp below 4pp threshold even though outcome is near-certain YES; high-prob market correctly priced"
+    "skip_reason": "Velocity-market lesson: single-day IPO close outcomes are path-dependent on factors (market mood, allocation distribution, retail FOMO) the model cannot reliably enumerate; skip per failure-log default."
   },
   {
-    "market_id": "QAI25s2Iyn",
-    "question": "Will Elon Musk be worth more than $1 Trillion, on June 12th, the IPO date of Spacex?",
-    "p_model": 0.78,
-    "p_market": 0.61,
-    "edge": 0.17,
+    "market_id": "psypNUhPyU",
+    "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
+    "p_model": 0.40,
+    "p_market": 0.379,
+    "edge": 0.021,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Same SpaceX IPO catalyst as the Jun 16 market, but stricter: requires BOTH Forbes AND Bloomberg to agree on $1T on Jun 12 (incl after-market updates before next trading day). Forbes pre-IPO $835B + SpaceX uplift ~$575B = $1.41T. Bloomberg pre-IPO $735B + same uplift = $1.31T. Both clear $1T at base IPO price.",
+      "base_rate": "Single NBA Finals games are high-variance — even with a clear favorite, outcomes resolve within ~10pp of Vegas implied lines. Visiting team in Finals Game 5 wins ~38-42% historically.",
       "key_evidence_for": [
-        "Forbes already pre-announced Musk projected to hit $1T via the Jun 12 SpaceX IPO",
-        "Math: 42% Musk stake x $1.77T IPO = $743B from SpaceX alone (vs ~$168B pre-IPO at $400B private). Net uplift +$575B clears both indices past $1T.",
-        "Both indices update daily; SpaceX trading on Nasdaq on Jun 12 means both will reprice within the resolution window (incl 'after market updates before next trading day')",
-        "Polymarket pre-IPO contracts price Jun 12 close at $2.3T - meaningfully ABOVE the $1.77T IPO base, giving extra Musk uplift cushion"
+        "Knicks lead series 2-1 — momentum and elimination math favor closer team",
+        "Knicks won Games 1 and 2 decisively"
       ],
       "key_evidence_against": [
-        "Stricter than the Jun 16 market: requires BOTH sources to agree on Jun 12 specifically; one source lagging would fail resolution",
-        "If SpaceX prices below $130/share or has weak Day 1, Bloomberg ($735B base) could land $980-990B - just short of $1T",
-        "Bloomberg historically slower than Forbes Real-Time on intraday valuation jumps"
+        "Game 5 venue is San Antonio (per 2-2-1-1-1 format if Spurs higher seed) — home court advantage for Spurs",
+        "Spurs took Game 3 in MSG showing they can win on road",
+        "Manifold pool is thin: only 9 bettors and M$518 volume — pricing is not informationally tight",
+        "Failure-log NBA lesson (Lakers/Rockets): thin-liquidity sports markets within ~5pp of Vegas don't offer enough edge to justify a position"
       ],
-      "crowd_signal": "38 bettors, M$6k volume - thinner pool than the Jun 16 market. Market at 61% reflects the BOTH-sources constraint and pricing tail risk.",
-      "bias_check": "Same Anthropic-OpenAI velocity caveat as the sister market; but with a dated, fully-priced catalyst 2 days out, this is the inverse of the lesson's setup. Edge 17pp clears the >15pp Massie-lesson threshold for contested specific-outcome markets.",
-      "final_reasoning": "SpaceX IPO Jun 12 forces both Forbes and Bloomberg to reprice Musk's SpaceX stake; even at base IPO price both clear $1T; 17pp edge sufficient for MEDIUM-confidence YES."
+      "crowd_signal": "Manifold 37.9% YES (Knicks) — consensus that Spurs are slight Game 5 favorite, plausibly venue-driven",
+      "bias_check": "Game 4 outcome (TBD around June 11-12) will move the line materially. Series could shift to 3-1 Knicks (Spurs eliminated next game, low motivation venue split) or 2-2 (must-win Spurs at home). Trading this market today blind to Game 4 result is premature.",
+      "final_reasoning": "Sub-3pp edge against a thin 9-bettor market on a single high-variance NBA game without Game 4 result — failure-log NBA lesson explicitly forbids."
     },
-    "sources_used": 13,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Failure-log Lakers/Rockets NBA lesson: thin-liquidity sports markets within ~5pp of Vegas don't justify a position; Game 4 result still pending makes Game 5 line unstable."
   },
   {
     "market_id": "ggsSOlny9s",
     "question": "Will at least 2 of the 2026 FIFA World Cup host nations win their opening group stage match?",
-    "p_model": 0.615,
-    "p_market": 0.618,
-    "edge": -0.003,
-    "side": "YES",
+    "p_model": 0.61,
+    "p_market": 0.63,
+    "edge": 0.02,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Three host openers: Mexico vs South Africa (Jun 11, Mex -215 = ~68% implied), Canada vs Bosnia (Jun 12, Can -120 = ~55%), USA vs Paraguay (Jun 12, USA -102 = ~50%). Treat as independent. P(at least 2 of 3 win) = 0.68*0.50*0.45 + 0.68*0.55*0.50 + 0.32*0.55*0.50 + 0.68*0.55*0.50 = 0.615.",
+      "base_rate": "Combining three independent group-stage matches, each with a host favorite at ~50-70% win probability, the probability at least two win is typically 55-65%.",
       "key_evidence_for": [
-        "Vegas-devigged moneylines: Mexico ~68%, Canada ~55%, USA ~50%",
-        "All three are home teams with home advantage already baked into prices"
+        "Mexico ~67-71% vs South Africa per Vegas (-209 to -250 across major books)",
+        "Mexico City Azteca altitude (~2,250m) historically inflates Mexico home edge",
+        "USA -110 vs Paraguay at home in SoFi — devigged ~50% win",
+        "Canada -130 vs Bosnia at BMO Toronto — devigged ~51% win"
       ],
       "key_evidence_against": [
-        "Calculated P(>=2) = 0.615 vs market 0.618 - essentially no edge",
-        "Lakers-vs-Rockets post-mortem: single-match sports markets within ~5pp of Vegas-implied prob are below noise floor; here I'm at -0.3pp"
+        "Soccer draws are common (20-30% of openers historically) and count as non-wins",
+        "Bosnia and Paraguay are competent organized teams that can hold draws or steal results",
+        "Joint probability of independent ~50% events compounds quickly downward"
       ],
-      "crowd_signal": "23 bettors, M$4k vol - thin sports market priced very close to the joint of Vegas-implied probabilities.",
-      "bias_check": "Atletico-Arsenal post-mortem: soccer single-match (and especially compound-event) markets need >15pp edge AND a concrete fundamental Vegas missed. I have neither.",
-      "final_reasoning": "Compound prob of independent Vegas-implied openers matches the Manifold market within 0.3pp; no exploitable edge."
+      "crowd_signal": "Manifold 63% YES with 25 bettors and M$4.2K volume — anomaly_flagged for volume spike. Consensus slightly more bullish than Vegas-derived joint probability suggests.",
+      "bias_check": "Did I underweight Mexico's home-altitude edge? Using FanDuel's -250 (~71% Mexico) gives p_model ~0.61. Pushing Mexico to 75% gives p_model ~0.64. Either way, edge against market is sub-3pp.",
+      "final_reasoning": "Joint Vegas-derived probability of ≥2 host wins is ~60-64%, market at 63% within noise; sub-3pp edge below 4% floor."
     },
-    "sources_used": 9,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge -0.3pp - Manifold market matches Vegas-implied compound probability; below noise floor for compound sports event"
+    "skip_reason": "Edge ~2pp NO below 4% min_edge floor; Vegas joint probability tightly matches market."
+  },
+  {
+    "market_id": "9PRhPCPIdl",
+    "question": "will portugal win the fifa world cup 2026",
+    "p_model": 0.10,
+    "p_market": 0.107,
+    "edge": 0.007,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Pre-tournament WC winner odds: ~32 contenders, top-6 cluster ~50% probability mass, Portugal historically 8-12% bucket. Aggregate Vegas average ~10-12%.",
+      "key_evidence_for": [
+        "Portugal has elite squad (Ronaldo's likely final WC, strong supporting cast)",
+        "Group K (DR Congo, Uzbekistan, Colombia) is winnable",
+        "Manifold market matches consensus Vegas range"
+      ],
+      "key_evidence_against": [
+        "France and Spain co-favorites with ~15-18% each per Vegas — Portugal not in top-2",
+        "Knockout bracket variance: even strong teams have ~60% chance to lose any single knockout game",
+        "Portugal has never won a World Cup",
+        "Long-horizon tournament outcome — high variance, low actionable edge before any game has been played"
+      ],
+      "crowd_signal": "Manifold 10.7% YES with 34 bettors — well within Vegas consensus range for Portugal",
+      "bias_check": "Could close-date June 19 cause early resolution? Confirmed via market description: resolves based on FIFA final on July 19; close date is just trading freeze. No early-resolution risk.",
+      "final_reasoning": "Portugal market matches Vegas consensus within ~1pp; high-variance long-horizon outcome with no actionable edge."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Market matches Vegas consensus (~10-12%); no actionable edge, long-horizon tournament outcome with very high variance."
+  },
+  {
+    "market_id": "LEC5RUPghR",
+    "question": "Will the Federal Open Market Committee announce a decrease in the federal funds rate at the June 17, 2026, meeting?",
+    "p_model": 0.03,
+    "p_market": 0.0776,
+    "edge": 0.0476,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Fed cuts at a given FOMC meeting absent prior signaling are rare (~5-10% base rate); base rate drops to <3% when recent CPI is accelerating.",
+      "key_evidence_for": [
+        "Some lingering recession concerns in Q1 2026 data points to potential dovish surprise"
+      ],
+      "key_evidence_against": [
+        "CME FedWatch 2026-06-09 reads 96.5%+ probability of HOLD at June 17 meeting",
+        "May 2026 CPI: +0.5% MoM, 4.2% YoY (highest since April 2023)",
+        "Energy prices surged +23.5% YoY driven by geopolitical tensions — supply-side inflation pressure",
+        "Unemployment firm at 4.3% — no labor-market deterioration to motivate cut",
+        "Polymarket and Kalshi peer markets both pricing 95%+ hold",
+        "No FOMC member has signaled a dovish dissent in the last 3 weeks of public speeches",
+        "Fed under restored Powell leadership has consistently emphasized inflation mandate; cutting into accelerating CPI is incongruent"
+      ],
+      "crowd_signal": "Manifold 7.8% YES is materially above CME FedWatch (~2-4%) and peer prediction markets (~3-5%); Manifold pool only 10 bettors so pricing is informationally thin",
+      "bias_check": "Could the Fed surprise-cut citing forward-looking weakness? Possible but the inflation print is a hard veto signal — Powell-era Fed avoids easing into hot CPI. Failure-log institutional-action lesson is asymmetric (warns against fading low-prob YES); taking NO with CME-confirmed consensus is the inverse, well-supported direction.",
+      "final_reasoning": "CME FedWatch 96-98% hold, May CPI 4.2% YoY rules out cut, peer markets at 3-5% — Manifold's 7.8% YES looks like thin-pool drift; NO edge ~5pp clears 4% floor."
+    },
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "zUQI0C5y9t",
+    "question": "Will Julia Letlow win the Louisiana Republican primary for senate?",
+    "p_model": 0.88,
+    "p_market": 0.934,
+    "edge": 0.054,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "GOP primary runoffs where the Trump-endorsed candidate leads in late polls by 17pp resolve in their favor 85-92% of the time historically.",
+      "key_evidence_for": [
+        "Letlow won the May 16 primary first round with 45% vs Fleming 28%, Cassidy 25%",
+        "Harper Polling June runoff: Letlow 52%, Fleming 35% — 17pp lead",
+        "Removing undecideds: Letlow 58% vs Fleming 42%",
+        "Trump endorsed Letlow; Gov. Landry endorsed Letlow",
+        "Failure-log Massie lesson: Trump endorsements historically move GOP primary polling by 8-15pp toward the endorsee in final 30 days — favors Letlow further"
+      ],
+      "key_evidence_against": [
+        "Runoff turnout is volatile and can favor most-motivated faction (Fleming's anti-establishment base)",
+        "Market 93.4% is at upper bound of historical 85-92% conversion rate range",
+        "13pp net undecided in latest poll — enough to compress lead",
+        "Market resolution timing: close date June 16 is before June 27 runoff, creates timing ambiguity though creator clarified runoff outcome resolves the market"
+      ],
+      "crowd_signal": "Manifold 93.4% YES with only 6 bettors — thin pool pricing the consensus near upper bound",
+      "bias_check": "Failure-log Massie lesson explicitly applies in reverse here: NO is the fade against a Trump-endorsed front-runner with a 17pp polling lead — exactly the bet the failure log warns against. My p_model of 0.88 already reflects the expected Letlow win; the 5pp gap to 93.4% market is within failure-log 'cap edge at 3-5pp against >80% primary market' guidance.",
+      "final_reasoning": "Letlow is a Trump-endorsed runoff front-runner up 17pp — failure-log Massie lesson explicitly forbids fading at 5pp edge against a >80% primary market; market priced near correct upper bound."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Failure-log Massie lesson: do not fade >80% primary markets at <5pp edge when a Trump-endorsed candidate has a sustained polling lead. Market correctly prices the consensus."
   }
 ]

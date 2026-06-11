@@ -1,7 +1,7 @@
 {
   "state": "COMPLETED",
-  "run_start": "2026-06-10T18:14:10.595828+00:00",
-  "run_finish": "2026-06-10T18:14:13.757391+00:00",
+  "run_start": "2026-06-11T00:20:06.118773+00:00",
+  "run_finish": "2026-06-11T00:20:10.007622+00:00",
   "schema_valid": true,
   "predictions_processed": 8,
   "postmortems": {
@@ -13,19 +13,15 @@
   },
   "outcomes": {
     "PLACED": 1,
-    "BLOCKED": 1,
-    "SKIPPED": 6
+    "BLOCKED": 0,
+    "SKIPPED": 7
   },
-  "bankroll": 1143.1791792492158,
-  "open_positions": 4,
-  "exposure_pct": 21.782237161066696,
+  "bankroll": 1086.019179249216,
+  "open_positions": 5,
+  "exposure_pct": 27.928604374158795,
   "notifications": {
     "summary": "sent",
-    "daily": "already_sent_today_or_failed"
+    "daily": "sent"
   },
-  "commit_allowlist_enforced": true,
-  "scrub": {
-    "restored_files": [],
-    "untracked_files_ignored": []
-  }
+  "commit_allowlist_enforced": true
 }
