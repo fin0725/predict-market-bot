@@ -13,13 +13,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-05T12:10:49.387066+00:00"
   },
-  "HILcwOstjm": {
-    "reason": "Unresolvable meta/joke market; creator-judgment resolution per forks-vs-spoons lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-12T17:34:04.002000+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-08T00:12:41.281378+00:00"
-  },
   "lAEzdsuucA": {
     "reason": "Unresolvable/self-referential personal-goal market with no public forecasting signal; failure log mandates skip.",
     "skip_type": "structural",

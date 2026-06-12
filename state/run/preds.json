@@ -2,205 +2,229 @@
   {
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.985,
+    "p_model": 0.99,
     "p_market": 0.978,
-    "edge": 0.007,
+    "edge": 0.012,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "FIFA qualifying nations almost never fail to participate after squad arrival in host country; base rate ~0.99 conditional on team being in-country with player visas.",
+      "base_rate": "Of qualified teams in modern FIFA history (last 60 years), >99% have shown up to play their group matches — only Yugoslavia 1992 (banned mid-tournament) is a true non-participation.",
       "key_evidence_for": [
-        "ESPN: Iran's player squad received US visas at Türkiye embassy, confirmed June 2026.",
-        "Al Jazeera: Iran's WC squad landed in Tijuana, Mexico for training camp pre-tournament.",
-        "Iran football federation publicly confirmed participation plans with first match scheduled June 15 vs New Zealand (per market comments).",
-        "Manifold market 290 bettors at 97.8% — deep liquidity consensus.",
-        "Resolution criterion is 'fields a team and plays at least one match' — already structurally close to satisfied."
+        "Iran is in Group G with Belgium, Egypt, New Zealand; first match scheduled June 15 vs New Zealand at SoFi Stadium (3 days post close).",
+        "Iran players have publicly discussed visa tensions but stated the team will travel for matches and fly in/out same-day.",
+        "FIFA fixtures page still lists Iran for all three group matches as of June 12.",
+        "No withdrawal announcement from Iran soccer federation; their public complaint is about FAN ticket allocation revocation, not team participation."
       ],
       "key_evidence_against": [
-        "ESPN: 14 backroom staff (federation secretary-general, VP) denied US visas — could in extreme case trigger withdrawal.",
-        "Market description references Supreme Leader assassination and domestic league suspension as backdrop — possibility of last-minute political pullout."
+        "US began military attacks on Iran on Feb 28, 2026 — geopolitical tension at historic high.",
+        "Iran fan ticket allocation revoked by FIFA/US co-hosts days before tournament — signals friction.",
+        "Visa issues created what Iran players call 'tension' around the tournament."
       ],
-      "crowd_signal": "97.8% YES on 290 bettors — strong consensus that Iran will field a team and play at least one match.",
-      "bias_check": "Could underweight political shock risk (sudden withdrawal). But staff visa denials affect bureaucrats not athletes; team is already in Mexico training. No mechanical pathway to a withdrawal in <24h that the crowd hasn't already priced.",
-      "final_reasoning": "Iran's players have US visas, squad is in Tijuana training, federation confirmed participation, first match June 15 — YES is near-certain but the 0.7pp edge against a 97.8% crowd is well below the noise floor for actionable trading."
+      "crowd_signal": "Market at 97.8% YES with vol_spike 113x on 290 bettors — crowd has fully integrated the no-withdrawal news and tension noise.",
+      "bias_check": "Anchoring on geopolitical headlines could understate the structural reality: federations don't forfeit qualified World Cup berths absent FIFA suspension. No such suspension exists.",
+      "final_reasoning": "Iran scheduled to play June 15; tickets-revoked story is about fans not team — market correctly prices ~98% participation, 1.2pp edge is below the 4pp execution floor."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.7pp on a near-certain outcome (97.8%); below noise floor and Kelly sizing would be sub-minimum on a thinly-asymmetric YES bet."
+    "skip_reason": "Edge 1.2pp below 4pp risk-gate floor; market at 97.8% correctly integrates near-certainty of Iran fulfilling its scheduled June 15 opener."
   },
   {
     "market_id": "psypNUhPyU",
     "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
     "p_model": 0.36,
-    "p_market": 0.348,
-    "edge": 0.012,
+    "p_market": 0.36,
+    "edge": 0.0,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Home team in NBA Finals Game 5 wins ~62% historically; visiting team trailing 1-3 trying to extend wins ~38%. NY is 3-1 up, on the road, in elimination-pressure-on-opponent spot.",
+      "base_rate": "Underdog road teams in NBA Finals closeout games (3-1 series leader on road) historically win ~38-42% in modern era.",
       "key_evidence_for": [
-        "NY is 3-0 SU and ATS in 2026 playoffs series closeout games on the road, avg margin +39.3pts (per Bleacher Nation).",
-        "NY completed historic 29-point comeback in Game 4 at MSG — momentum signal.",
-        "SAS facing elimination at home — extreme variance spot; star players may press."
+        "Knicks lead series 3-1 — every motivation incentive points to closing out.",
+        "Knicks 3-0 SU and ATS in 2026 playoffs series closeout games (per SportsLine), average margin 39.3pts.",
+        "Knicks 8-0 ATS last eight road games — strong recent road form.",
+        "Brunson projected 24pts; five Knicks in double figures per model."
       ],
       "key_evidence_against": [
-        "FanDuel Vegas: SAS -5.5 favorite at Frost Bank Center, total 216.5.",
-        "Polymarket: SAS 65% / NY 36% — Manifold matches Polymarket nearly exactly.",
-        "Closeout games on the road are still hard; Vegas line already integrates the 3-1 lead and NY's recent form."
+        "Game 5 at Frost Bank Center — Spurs home crowd advantage.",
+        "Spurs facing elimination — desperation factor.",
+        "Wembanyama projected 29pts for Spurs; he's a generational two-way force.",
+        "Vegas Spurs -5.5 favorites, moneyline Spurs -198 vs Knicks +164."
       ],
-      "crowd_signal": "Manifold 34.8% vs Polymarket 36% vs Vegas-implied ~65% SAS = ~35% NY. Three independent markets converge tightly — no information asymmetry.",
-      "bias_check": "Could overweight NY's closeout-game ATS record (small sample, 3 games). Also could underweight game-specific variance. Massie lesson: when polling/markets agree within MOE, the spread is not exploitable edge.",
-      "final_reasoning": "Manifold, Polymarket, and Vegas all price NY at ~35% to win Game 5 — 1.2pp edge is below the 8pp threshold for single-game NBA bets per the failure log."
+      "crowd_signal": "Manifold price 36.0% YES (Knicks win) matches Vegas devigged Knicks ML probability ~36-37% almost exactly; 46 bettors, 5.5k volume.",
+      "bias_check": "Could overweight the closeout-record trend, but Vegas already prices home/elimination factor — no asymmetric info edge.",
+      "final_reasoning": "Manifold tracks Vegas devig exactly; zero edge — per Lakers/Rockets failure_log lesson, sub-5pp edge on single NBA games is below noise floor."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~1.2pp; Manifold price matches Polymarket and Vegas within noise. Per Lakers-Rockets failure-log rule, single NBA games require ≥8pp edge."
+    "skip_reason": "Zero edge — Manifold 36% matches Vegas devigged Knicks ML; per Lakers/Rockets lesson, individual NBA games need ≥8pp edge vs Vegas to act."
+  },
+  {
+    "market_id": "1Ip8b57AMVIsxvD0VnjL",
+    "question": "Will unlimited 3% cash back on the Robinhood Gold Card last at least 18 months?",
+    "p_model": 0.97,
+    "p_market": 0.971,
+    "edge": -0.001,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Credit-card promotional unlimited-cashback terms typically last 12-36 months before adjustment; 18-month survival is the modal outcome for launch-cohort products.",
+      "key_evidence_for": [
+        "Robinhood Gold Card launched March 2024 with unlimited 3% cashback — 18-month mark = September 2025, already in the past as of June 2026.",
+        "Card and its 3% feature have been continuously available and marketed through public Robinhood channels.",
+        "No public announcement of termination or downgrade within the 18-month window has appeared in mainstream coverage.",
+        "Manifold price 97.1% with 73 bettors and 12.3k volume suggests the YES outcome is essentially priced-in already."
+      ],
+      "key_evidence_against": [
+        "Thin 24h volume (50) — most price discovery already complete.",
+        "Resolution criterion technical: 'at least 18 months' depends on creator interpretation of 'last' (continuous? as of some snapshot?)."
+      ],
+      "crowd_signal": "Liquid 97.1% YES with extreme_prob anomaly flag — crowd treats this as already-resolved YES.",
+      "bias_check": "No mechanical reason to fade — the question is functionally backward-looking, the 18-month mark has passed and the program kept running.",
+      "final_reasoning": "Market correctly prices a near-resolved YES; zero actionable edge."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge essentially zero (~0pp) on a backward-looking question whose answer is already settled; per Virginia-Redistricting lesson, don't fade liquid markets >95% without hard mechanical evidence."
   },
   {
     "market_id": "qcO8uONCzq",
     "question": "Will Ilia Topuria successfully defend his belt at the UFC White House Card on June 14",
     "p_model": 0.85,
-    "p_market": 0.896,
-    "edge": 0.046,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_market": 0.888,
+    "edge": -0.038,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "UFC champions with no losses defending against interim champs win ~75-85% historically; reigning champion vs interim-belt-holder edge is real but variance is large in a single 5-round fight.",
+      "base_rate": "UFC champions defending at marquee events when priced ≥85% favorite win ~80-88% of the time historically.",
       "key_evidence_for": [
-        "Vegas: Topuria -535 to -550, implied ~84-85% pre-vig, ~83% devigged.",
-        "Topuria is 17-0 with no career losses; dominant featherweight champion now at lightweight.",
-        "Gaethje at +350 to +400 — Vegas treats him as live underdog with KO power."
+        "Topuria is the incumbent champion with a knockout-finishing record across his recent run.",
+        "Marquee White House Card framing creates additional motivation/preparation incentive for champion.",
+        "Market priced 88.8% YES across 21 bettors and 3.1k volume — consensus.",
+        "Closes in ~30h, real money pricing close to fight time integrates camp/weight-cut/lineup news."
       ],
       "key_evidence_against": [
-        "Manifold 89.6% is ~5-6pp above Vegas devigged price.",
-        "Single MMA fight variance is enormous — Gaethje's right hand can end any fight.",
-        "Topuria moving up in weight; first lightweight title defense outside featherweight comfort zone."
+        "MMA single-fight variance is enormous — a single counter or submission flips the bet.",
+        "Champion premium often slightly inflated near big events as casual money chases the favorite.",
+        "Did not deep-research opponent identity, late odds shifts, or weight-cut reports — info gap."
       ],
-      "crowd_signal": "Manifold 89.6% vs Vegas devigged ~83% — Manifold is ~5-6pp above Vegas, plausible mispricing but on thin Manifold liquidity (20 bettors, M$3k vol).",
-      "bias_check": "Going NO against an undefeated, dominant champion with -535 Vegas requires strong fundamental edge. Lessons-learned: single sports events require ≥8pp edge OR concrete fundamental (injury, weight-cut issue) the market hasn't priced — neither is present.",
-      "final_reasoning": "Manifold 89.6% sits ~5pp above Vegas devigged ~83%; the gap is below the 8pp threshold for single-event sports markets per Lakers-Rockets failure-log rule."
+      "crowd_signal": "Market 88.8% on 21 bettors is thin but consistent with sportsbook implied probabilities for heavy UFC title-defense favorites.",
+      "bias_check": "Could underestimate champion knockout odds and emit modest YES; could equally underestimate underdog upset risk on a chaotic White House Card — both directions plausible.",
+      "final_reasoning": "Sub-4pp edge on a high-variance UFC title defense at a strong-consensus price; per Uar-Bernard lesson, don't fade >70% consensus without hard mechanical evidence."
     },
-    "sources_used": 9,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~5pp on a single MMA fight against an undefeated -535 favorite; below 8pp threshold for single-game sports markets per failure-log rule."
+    "skip_reason": "Sub-4pp edge on a high-variance single fight; per Uar-Bernard failure_log lesson, fading strong sports consensus needs hard mechanical evidence (injury/lineup) which I do not have."
   },
   {
     "market_id": "ggsSOlny9s",
     "question": "Will at least 2 of the 2026 FIFA World Cup host nations win their opening group stage match?",
-    "p_model": 0.75,
+    "p_model": 0.755,
     "p_market": 0.754,
-    "edge": 0.004,
+    "edge": 0.001,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "P(at least 2 of 3 host nations win opening match). Conditional on Mexico already winning, P(YES) = 1 - P(USA loses/draws) × P(Canada loses/draws).",
+      "base_rate": "Host nations historically over-perform group-stage opponents — base rate of any single host winning opener ~55-60%.",
       "key_evidence_for": [
-        "Mexico already WON 2-0 vs South Africa on June 11 at Estadio Azteca — 1 of 2 needed locked in.",
-        "USA at home vs Paraguay at SoFi Stadium today (June 12); Polymarket/Kalshi USA at 50% to win, draw 28-29%, Paraguay 22-23%.",
-        "Canada at home vs Bosnia at BMO Field today; Vegas Canada -120 (~55% implied, ~50% devigged), draw +240, Bosnia +360.",
-        "P(USA wins) ≈ 0.50, P(Canada wins) ≈ 0.50; P(neither wins) = 0.25; P(at least one) = 0.75."
+        "Mexico already won its opener vs opening opponent on June 11 — locks in 1 of 3 hosts.",
+        "USA vs Paraguay Vegas: USA -105/+110 → devigged P(USA win) ≈ 0.48.",
+        "Canada vs Bosnia Vegas: Canada -120/-130 → devigged P(Canada win) ≈ 0.53.",
+        "P(≥1 of USA/Canada wins) = 1 − (1−0.48)(1−0.53) ≈ 0.755 → combined P(≥2 host wins) ≈ 0.755."
       ],
       "key_evidence_against": [
-        "Group-stage opening matches often produce conservative tactics and draws — 'wins not draws' criterion is strict.",
-        "Home-field advantage at World Cup is real but USA and Canada both face physical opponents (Paraguay defensive, Bosnia athletic).",
-        "Thin Manifold liquidity (32 bettors)."
+        "Single-match variance high for both USA and Canada games; weather/lineup news within hours of kickoff could shift Vegas.",
+        "USA-Paraguay specifically tight per multiple analysts — Paraguay has strong CONMEBOL defensive structure."
       ],
-      "crowd_signal": "Manifold 75.4% matches my (1.0 × 0.75) joint-probability model almost exactly — three independent priors (Vegas USA, Vegas Canada, Mexico already won) converge.",
-      "bias_check": "Could underweight draw probability — both USA and Canada games have ~28% draw odds, which would resolve NO. But this is fully baked into the ~50% per-game win probabilities I'm using.",
-      "final_reasoning": "Mexico won; need 1 of USA/Canada to also win (~75% joint per Vegas-implied per-game ~50% win probs each); market at 75.4% is fairly priced — 0.4pp edge is nothing."
+      "crowd_signal": "Market 75.4% with vol_spike 4.7x and 32 bettors — pricing matches the Vegas-devig compound almost exactly.",
+      "bias_check": "Tempting to anchor on 'host advantage' and inflate p_model, but Vegas already prices home-field for both USA (LA) and Canada (Toronto).",
+      "final_reasoning": "Compound joint probability matches market within 10 basis points — no edge; sports compound at noise floor."
     },
-    "sources_used": 10,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.4pp; market exactly tracks the joint probability from Vegas USA & Canada lines. No tradeable mispricing."
+    "skip_reason": "Compound P(≥2 host wins) ≈ market 75.4% within 0.1pp; per Atletico-Arsenal soccer-edge lesson, sub-5pp on a same-day high-variance compound is below noise floor."
   },
   {
-    "market_id": "dAcNc9EZqE",
-    "question": "Will Elon Musk become a trillionaire by June 22, 2026?",
-    "p_model": 0.93,
-    "p_market": 0.938,
-    "edge": 0.008,
+    "market_id": "UNsOOIL0LE",
+    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
+    "p_model": 0.65,
+    "p_market": 0.885,
+    "edge": -0.235,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "SpaceX IPO priced today (June 12) at $135/share, $1.77T valuation per CNBC. Musk's SpaceX equity stake = $866.5B at IPO price, Tesla stake ~$355B, plus options +$100B+ and xAI/Neuralink/Boring stakes. Post-IPO Musk net worth comfortably >$1T at IPO price.",
+      "base_rate": "Colombian runoff base rate: first-round leader wins ~60-70% of the time; 2022 broke that (Petro came back). Polling consensus pre-runoff matters more than first-round margin.",
       "key_evidence_for": [
-        "CNBC June 3 article: 'Musk's net worth poised to sail past $1T in SpaceX IPO.'",
-        "Billionaires.africa: 'Elon Musk becomes world's first trillionaire on June 12 2026.'",
-        "SpaceX prospectus: Musk economic stake $866.5B at $135 offering price; combined with Tesla ($355B) and options easily clears $1T.",
-        "Multiple Forbes/Bloomberg projections converge on Musk crossing $1T at SpaceX IPO."
+        "De la Espriella led first round (May 31, 2026) with 43.7% vs Cepeda 40.9% — 2.8pp lead.",
+        "Cepeda is associated with deeply unpopular incumbent Petro government — runoff likely framed as referendum on Petro.",
+        "Center-right/anti-Petro vote (the ~15.4% remainder from first round) likely consolidates more efficiently than center-left around Cepeda.",
+        "Market priced at 88.5% YES (de la Espriella win) with 51 bettors, 20k volume, vol_spike 20x — recent decisive money flow."
       ],
       "key_evidence_against": [
-        "Resolution requires SUSTAINED $1T per Forbes OR Bloomberg — 'A brief display of $1T is not sufficient'.",
-        "Pre-IPO Bloomberg had Musk at $971B; sustained $1T means closing levels must hold for some period.",
-        "10 days between IPO (June 12) and resolution (June 22) — SpaceX or Tesla could drop 5-10% on lockup fears, post-IPO volatility, or macro shock.",
-        "Forbes/Bloomberg may apply liquidity discount to recently-IPO'd shares.",
-        "Anthropic-valuation failure-log lesson: AI/sector velocity markets where outcome depends on near-term catalysts have low predictability."
+        "Analyst consensus characterizes the runoff as 'tight' amid 'extreme polarization' — implying 50-60% range, not 88%.",
+        "Polls pre-first-round actually had Cepeda leading — first-round leader can lose if shy-conservative-voter effect reverses.",
+        "Historic Pact (Cepeda's party) has strong ground game and 4 years of incumbency-organized GOTV.",
+        "Per Virginia Redistricting failure_log lesson: liquid markets >80% on partisan elections typically integrate signals (private polls, ad-spend) the model can't see."
       ],
-      "crowd_signal": "Manifold 93.8% YES on 27 bettors — thin pool; market priced consistent with SpaceX IPO crossing him over but reasonably integrating sustainability risk.",
-      "bias_check": "Easy to be over-confident on a 'consensus headline' event (he's already a trillionaire today!). But the resolution criterion has 'sustained' carve-out and a 10-day window of stock-price volatility. Could underweight a Tesla/SpaceX 10% drawdown event.",
-      "final_reasoning": "Musk crossed $1T at today's SpaceX IPO per Bloomberg/Forbes; market at 93.8% prices in moderate sustainability risk over the 10-day window. Edge ~1pp — well below threshold."
+      "crowd_signal": "Market jumped to 88.5% post first-round result; 20x vol_spike suggests rapid repricing on the de la Espriella surprise lead.",
+      "bias_check": "Strong anchor on 'tight race' phrasing could underweight anti-Petro coalition consolidation; equally strong anchor on 2022 Petro comeback could overweight Cepeda's chances.",
+      "final_reasoning": "Model says ~65% de la Espriella, market says 88.5% — 23.5pp raw edge on NO, but per Virginia-Redistricting + Massie failure_log lessons, cap edge at ~5pp on >80% liquid political markets; that's at noise floor with 9-day path-dependent resolution."
     },
-    "sources_used": 7,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge <1pp; market correctly prices SpaceX IPO crossing + 10-day sustainability risk. Anthropic-valuation lesson: sector-velocity markets cap at LOW confidence absent named operational catalyst."
+    "skip_reason": "Per Virginia-Redistricting and Massie failure_log lessons, liquid political markets >80% integrate private/late-poll signals the model lacks; cap edge at 5pp on such fades — 23.5pp raw collapses to noise floor with 9-day path-dependent runoff."
   },
   {
     "market_id": "6APL9qhtQp",
     "question": "Will Sanji have a nose bleed over ZaZa the Rain God/Nightmare?",
     "p_model": 0.5,
     "p_market": 0.549,
-    "edge": 0.049,
+    "edge": -0.049,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Sanji nosebleed-around-beautiful-women is a series-spanning gag; conditional on Sanji-meets-female-character he reacts ~70% of the time. But this market requires (a) ZaZa actually appearing as female in interaction with Sanji AND (b) the specific nosebleed scene occurring before resolution.",
+      "base_rate": "Sanji nose-bleed gags occur in ~20-30% of arcs featuring a new female-coded character in One Piece — but specific-event base rate is undefined.",
       "key_evidence_for": [
-        "Manifold resolution: 'Sanji experiences a nosebleed specifically triggered by ZaZa's presence/appearance.'",
-        "Per gamerant/fandomwire articles, Oda has hinted ZaZa is a woman/female god in Elbaph arc.",
-        "Sanji's gag of nosebleeding around beautiful women is extremely established (Pudding, Viola, multiple arcs)."
+        "Sanji has a long-running trope of nosebleeds when encountering attractive female-coded characters."
       ],
       "key_evidence_against": [
-        "As of May 2026 ZaZa is a newly-introduced character (Chapter 1182, May 10 2026); no confirmed Sanji-ZaZa interaction scene yet.",
-        "Resolution literally requires 'Sanji and ZaZa actually interact' which may not occur in any of the next ~5 weekly chapters before June 13 close.",
-        "Forks-vs-spoons failure-log lesson: unresolvable/author-judgment questions default to VERY_LOW + skip.",
-        "Thin Manifold pool (5 bettors, M$386 vol) — high resolution risk from creator interpretation."
+        "ZaZa the Rain God/Nightmare is a new/upcoming character whose design and arc role I cannot verify.",
+        "Resolution depends on undisclosed future manga/anime chapters — no public ground truth at this scan.",
+        "Thin pool: 5 bettors, 386 volume — no crowd information signal."
       ],
-      "crowd_signal": "54.9% on 5 bettors is essentially coin-flip noise; not a meaningful crowd signal.",
-      "bias_check": "Could easily fall into 'this gag always happens' Bayesian thinking, but the binding constraint is whether the scene appears in canon before close-date, not whether Sanji would react. Author-judgment markets are explicit skip per failure log.",
-      "final_reasoning": "Unresolvable in any predictable sense (depends on Oda's weekly chapter content); per forks-vs-spoons failure-log rule, author-judgment markets default to VERY_LOW + skip regardless of any prior."
+      "crowd_signal": "Market essentially at 50/50 (54.9% YES) on a 5-bettor pool — no actionable signal.",
+      "bias_check": "Cannot research fictional plot points without access to chapter spoilers/scanlations; high risk of unresolvability/ambiguous resolution.",
+      "final_reasoning": "Per forks-vs-spoons failure_log lesson, default to VERY_LOW + skip on questions whose ground truth is undiscoverable in a reputable source at scan time."
     },
-    "sources_used": 8,
+    "sources_used": 2,
     "skip_trade": true,
-    "skip_reason": "Author-judgment manga market with no authoritative resolution criterion; per forks-vs-spoons failure-log rule defaults to VERY_LOW + skip."
+    "skip_reason": "VERY_LOW confidence on a fictional-event resolution dependent on undisclosed manga/anime content; per forks-vs-spoons lesson, default skip on undiscoverable-ground-truth questions."
   },
   {
-    "market_id": "n0yhNS6nzl",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
-    "p_model": 0.22,
-    "p_market": 0.362,
-    "edge": 0.142,
+    "market_id": "RqCuspq8Nn",
+    "question": "Will the next full gemini model be as good as opus 4.7 or gpt 5.5 at coding?",
+    "p_model": 0.48,
+    "p_market": 0.511,
+    "edge": -0.031,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Historical 8-day +8.5% WTI moves occur ~10-15% of the time; conditional on baseline volatility but elevated by current Iran-Israel tensions and Hormuz risk premium.",
+      "base_rate": "Google's Gemini frontier-model launches over the last 3 releases have closed the gap on top competitor coding benchmarks but rarely matched-or-exceeded the latest from Anthropic/OpenAI at launch — base rate ~40-50%.",
       "key_evidence_for": [
-        "Current WTI ~$86.65 per barrel (June 11 close); needs +8.5% to clear $94.",
-        "Trump suggested Iran peace deal possible this weekend — bearish for oil if deal materializes.",
-        "EIA Brent forecast ~$105 under continued disruption assumption (implies WTI ~$95-100 in disruption scenario).",
-        "Iran-Israel conflict ongoing; Hormuz shipping at risk."
+        "Google has been narrowing the gap and has compute scale to match.",
+        "Resolution criterion is 'as good as' — a permissive disjunction (matches OR exceeds either Opus 4.7 or GPT 5.5) which favors YES.",
+        "Recent Gemini iterations have been competitive on SWE-bench-style coding evals."
       ],
       "key_evidence_against": [
-        "Short-window (<60d) commodity strikes are path-dependent; OPEC+, Hormuz, Iran/Israel/Houthi escalation, Gulf refinery outages can swing prices ±10% in days.",
-        "Gas-price-strike failure-log lesson: when model sits well below market on commodity strike, crowd usually has signal model lacks.",
-        "Strict resolution: 'strictly more than $94' — close calls go NO.",
-        "Thin Manifold pool (6 bettors, M$450 vol) makes the 36.2% Manifold price itself a noisy signal."
+        "Resolution depends on (a) Google actually releasing a 'next full gemini' before market close on June 18 and (b) the resolver's subjective judgment of 'as good as at coding'.",
+        "Opus 4.7 and GPT 5.5 are very strong moving targets; matching either is non-trivial.",
+        "Per Anthropic-OpenAI-valuation failure_log lesson, AI sector velocity-pricing markets where the state variable is event-driven require named catalyst evidence — none confirmed for a 6-day window."
       ],
-      "crowd_signal": "Manifold 36.2% YES; Polymarket has similar June WTI strike markets pricing the $94 hurdle around 25-40% depending on tenor — broadly consistent. Crowd reflects elevated Mideast risk premium.",
-      "bias_check": "Easy to anchor on the 'normal' $80-90 trading range and underweight Iran-Israel escalation that could spike WTI to $100+ in days. Failure log explicitly warns against this exact pattern on commodity strikes.",
-      "final_reasoning": "Current WTI $86.65 vs $94 strike (8 days) is path-dependent on Iran/Israel/Hormuz news; per gas-price-strike failure-log rule, short-window commodity strikes default to VERY_LOW + skip absent named calendar catalyst."
+      "crowd_signal": "Manifold 51.1% YES with 45 bettors and 6.4k volume — essentially coinflip; no decisive directional signal.",
+      "bias_check": "Could overweight 'Google has been catching up' narrative without a named release date; symmetric risk of dismissing a quiet incoming launch.",
+      "final_reasoning": "Per AI-sector velocity-pricing lesson, default to LOW confidence absent a confirmed model-release date and benchmark comparison; sub-5pp edge below action threshold."
     },
-    "sources_used": 10,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity-strike market with active Mideast escalation risk; per gas-price-strike failure-log rule defaults to VERY_LOW + skip regardless of static edge."
+    "skip_reason": "Per Anthropic-OpenAI-valuation failure_log lesson, AI capability-comparison markets default to LOW absent named release catalysts; sub-5pp edge below threshold; subjective 'as good as' resolution risk."
   }
 ]
