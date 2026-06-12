@@ -83,18 +83,25 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-11T12:17:50.790434+00:00"
   },
-  "ugCA2yRhOA": {
-    "reason": "UNRESOLVABLE: joke/lottery market with no discoverable ground truth.",
-    "skip_type": "structural",
-    "until": "2026-06-12T03:42:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-11T18:14:12.604728+00:00"
-  },
   "vxi6XfA9celPUwAzC6BL": {
     "reason": "Joke/unresolvable market with creator-discretion resolution (forks-vs-spoons failure log lesson). VERY_LOW confidence + skip is mandatory regardless of edge.",
     "skip_type": "structural",
     "until": "2026-06-16T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-12T00:15:11.006257+00:00"
+  },
+  "OA2EO9E9dO": {
+    "reason": "UNRESOLVABLE: Joke/lottery market with creator-judgment resolution, no falsifiable criterion.",
+    "skip_type": "structural",
+    "until": "2026-06-13T03:14:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-12T06:13:15.968673+00:00"
+  },
+  "Ozyz9cPcc0": {
+    "reason": "UNRESOLVABLE: 'this week' is undefined; creator-discretion resolution, thin pool. Skip per fork-vs-spoon lesson.",
+    "skip_type": "structural",
+    "until": "2026-06-14T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-12T06:13:16.602194+00:00"
   }
 }
