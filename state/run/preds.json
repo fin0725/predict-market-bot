@@ -2,170 +2,233 @@
   {
     "market_id": "zOSd5nE56c",
     "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.99,
+    "p_model": 0.97,
     "p_market": 0.97,
-    "edge": 0.02,
+    "edge": 0.0,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Once a qualified team has its players on visas and physically deployed to the host region, withdrawal rate is well under 1% historically (last major absence was Russia 2022 from sanctions). Base rate participate ≈ 0.99.",
+      "base_rate": "Once a nation qualifies, names its 26-man squad, and players obtain host-country visas, participation rate is ~99%; historical no-show base rate is essentially zero absent FIFA suspension or war withdrawal.",
       "key_evidence_for": [
-        "ESPN (June 2026): US officials confirmed Iran's playing squad received visas",
-        "Al Jazeera (June 7 2026): Iran squad landed in Tijuana, Mexico for training base",
-        "FIFA confirmed Iran will play all group-stage matches on US soil (Infantino public statement)",
-        "Iran in Group G with first match June 15 vs New Zealand — they are scheduled on the official FIFA bracket",
-        "Market resolves June 13; squad already in-country with no withdrawal signal"
+        "FIFA confirmed Iran's 26-man squad on 2026-06-01 for Group G",
+        "Iran players have received US visas (ESPN report)",
+        "Iran's first match is scheduled June 15, 2026 vs an opponent in Group G",
+        "Squad includes 17 home-based players plus captain Mehdi Taremi",
+        "This is Iran's 4th straight World Cup appearance"
       ],
       "key_evidence_against": [
-        "15 administrative/management staff denied US visas — could escalate into a federation-level pull-out, though unlikely 2 days from arrival",
-        "US revoked Iran fan ticket allocation — political friction continues",
-        "Closure date (June 13) is BEFORE Iran's first scheduled match (June 15), so resolution depends on creator's interpretation of 'participate' — ambiguity"
+        "Geopolitical tail risk (Iran-Israel/US tension) could trigger last-minute withdrawal or sanctions block",
+        "17 home-based players have not had domestic match play since February due to war"
       ],
-      "crowd_signal": "Market at 97.1% with 285 bettors and M$137k volume — high-conviction near-certainty pricing reflecting the visa news",
-      "bias_check": "Resolution criterion ambiguity at close (squad arrived but no match played yet) — could resolve N/A. Lesson #2 (Will Mayweather fight): when resolution is creator-discretion and close-time precedes the event, structural skip is warranted.",
-      "final_reasoning": "Players have visas and squad arrived in Mexico; participation effectively locked, but only ~2pp edge over crowd plus resolution-timing ambiguity — skip."
+      "crowd_signal": "Market priced at 97% YES with 285 unique bettors and M$140k volume — strong crowd consensus that participation is essentially locked in given visa+squad confirmations.",
+      "bias_check": "Anomaly flag (extreme_prob=97%, vol_spike=109x) is structural, not an inefficiency — high probability reflects high real-world certainty for an event happening in <72h.",
+      "final_reasoning": "Squad named, visas in hand, first match in 3 days — market correctly prices ~97%; no exploitable edge."
     },
-    "sources_used": 5,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: 2pp YES edge below 4pp floor; resolution-timing ambiguity (close date precedes first match) adds creator-discretion risk."
+    "skip_reason": "Edge is ~0pp. Market at 97% correctly integrates squad confirmation + visa receipt; no actionable gap."
   },
   {
     "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
     "question": "Will Donald Trump turn 80?",
-    "p_model": 0.9985,
+    "p_model": 0.995,
     "p_market": 0.99,
-    "edge": 0.0085,
+    "edge": 0.005,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "79-year-old US male daily mortality ≈ 0.005%/day → 3-day survival ≈ 99.985%. Trump has active health team and Secret Service medical access.",
+      "base_rate": "Conditional survival probability for a 79-year-old US president over a 2-day window is >99.5% per actuarial tables; only black-swan events (assassination, sudden cardiac event) move the needle.",
       "key_evidence_for": [
-        "Trump born June 14, 1946 — turns 80 on June 14, 2026 (3 days away)",
-        "No public reports of acute health emergencies",
-        "Sitting president has 24/7 medical staff"
+        "Trump born June 14, 1946 — turns 80 on June 14, 2026, two days from market close",
+        "Trump is currently the sitting US president and publicly active (no recent severe health crisis reported)",
+        "Market at 99% reflects this near-certainty"
       ],
       "key_evidence_against": [
-        "79-year-old male age cohort has non-zero mortality"
+        "Age 79 actuarial all-cause mortality ~3.5%/year ≈ 0.02% over 2 days",
+        "Elevated political-violence risk vs baseline"
       ],
-      "crowd_signal": "Market at 99.0% with 100 bettors and M$58k volume — appropriately near-certain",
-      "bias_check": "Tail event but tail is tiny; no edge to extract.",
-      "final_reasoning": "Crowd has it priced correctly — sub-percent YES edge is below noise floor; skip."
+      "crowd_signal": "Market at 99% with 100 bettors — consensus that birthday milestone is essentially deterministic.",
+      "bias_check": "Anomaly flag is structural (high prob = high certainty), not arbitrage. Slippage on a 99% market would eat all edge.",
+      "final_reasoning": "Trump's 80th birthday is 2 days away; market correctly prices near-certainty — ~0.5pp edge is well below noise floor."
     },
-    "sources_used": 1,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: <1pp edge below 4pp floor and below sources<8 requirement."
+    "skip_reason": "Edge 0.5pp on a 99% market is below slippage threshold; trade is uneconomic regardless of direction."
   },
   {
     "market_id": "udz2NO08P5",
-    "question": "Will Spacex close above a $2.5 Trillion Market Cap on its first day of trading (IPO)?",
-    "p_model": 0.18,
-    "p_market": 0.17,
-    "edge": 0.01,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Mega-cap IPO day-1 pops historically: Alibaba 2014 +38% (on ~$200B), Visa 2008 +28%, Saudi Aramco 2019 +10%, Facebook 2012 +0.6%. None at $1.77T base. $2.5T requires ~+41% day-1 pop — without precedent at this scale.",
-      "key_evidence_for": [
-        "Demand $250B vs $75B raise = 3.3x oversubscribed (CNBC, NPR June 2026)",
-        "Goldman/Morgan Stanley reportedly engineering Day-1 pop (analyst chatter)",
-        "MSCI inclusion provides forced index-fund buying",
-        "Polymarket consensus chatter implies 2.0T–2.5T closing range plausible"
-      ],
-      "key_evidence_against": [
-        "+41% pop on a $1.77T IPO has no precedent — mega-caps absorb buying pressure",
-        "Analysts calling SPCX 'richly priced' — caution case for muted pop",
-        "Single-day price-strike on volatile new issue is path-dependent, dominated by intraday flow surprises",
-        "Failure log lesson #7 (gas $4.30 strike): short-window price strikes default to VERY_LOW + skip when model cannot enumerate the specific catalyst within the window"
-      ],
-      "crowd_signal": "Market at 17.3% with 100 bettors and M$14.5k volume — modest sample but actively traded",
-      "bias_check": "1-day price strike on a completely unprecedented mega-IPO — model has no reliable prior. Lesson #7 (commodity strikes) applies by analogy — short-window price strikes on volatile assets where the model can't enumerate the specific catalyst belong in VERY_LOW + skip bucket.",
-      "final_reasoning": "Mega-IPO day-1 strike at +41% above offer has no historical precedent — model uncertainty dominates the ~1pp edge; skip per short-window price-strike rule."
-    },
-    "sources_used": 5,
-    "skip_trade": true,
-    "skip_reason": "VERY_LOW: 1-day price strike on unprecedented $1.77T IPO; failure-log lesson #7 (short-window price strikes default VERY_LOW + skip absent named catalyst)."
-  },
-  {
-    "market_id": "ugCA2yRhOA",
-    "question": "Free Lottery (cosmic microwave background)",
-    "p_model": 0.05,
-    "p_market": 0.05,
-    "edge": 0.0,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Joke 'free lottery' market with 5% YES probability by construction — creator-discretion novelty market.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No discoverable resolution criterion tied to a real-world event",
-        "12 bettors, M$208 volume — thin novelty pool"
-      ],
-      "crowd_signal": "Crowd parked at the creator-set 5% — no information content",
-      "bias_check": "Failure log lesson #2 (forks vs spoons) — any question without an authoritative discoverable ground truth must classify as unresolvable.",
-      "final_reasoning": "Unresolvable joke market — skip per lesson #2 (no discoverable ground truth → VERY_LOW + skip)."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "UNRESOLVABLE: joke/lottery market with no discoverable ground truth."
-  },
-  {
-    "market_id": "psypNUhPyU",
-    "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th (resolves YES if Knicks win)",
-    "p_model": 0.34,
-    "p_market": 0.359,
-    "edge": -0.019,
+    "question": "Will SpaceX close above a $2.5 Trillion Market Cap on its first day of trading (IPO)?",
+    "p_model": 0.13,
+    "p_market": 0.153,
+    "edge": 0.023,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Home team Spurs -5.5, ML -218 → 68.5% implied → devigged ≈ 66% Spurs home win, 34% Knicks road win in elimination Game 5. Series record: Knicks lead 3-1, but Game 5 is in San Antonio.",
+      "base_rate": "Mega-cap IPO first-day pops average ~20-30%; popping 43%+ to push from $1.75T IPO valuation to $2.5T market cap is uncommon — historical base rate for >40% first-day pops on $1T+ IPOs is roughly 10-15%.",
       "key_evidence_for": [
-        "Knicks have series lead 3-1 (Games 1,2,4 wins; Game 4 was Anunoby tip-in 107-106)",
-        "Closing momentum + confidence after epic comeback",
-        "Series win probability ≈ 95% Knicks per FanDuel"
+        "Prediction-market consensus (Polymarket) prices open share price in $150-200 range (65% prob) implying $1.94T-$2.59T cap — top of band reaches threshold",
+        "30% retail allocation (3x normal) signals strong retail demand pressure",
+        "Bloomberg: SpaceX IPO multiple-times oversubscribed"
       ],
       "key_evidence_against": [
-        "Game 5 in San Antonio — Spurs home crowd, no elimination pressure on home team",
-        "Vegas opening line Spurs -5.5, -218 ML = strong home favorite",
-        "DraftKings, Bleacher Report, SI all price Spurs as favorite for this single game",
-        "Failure log lesson #3 (Lakers vs Rockets): single NBA games require ≥8pp edge vs Vegas — not present here"
+        "IPO priced at fixed $135 = $1.75T; needs 43% first-day pop to hit $2.5T",
+        "Largest-ever IPO; institutional anchor investors typically dampen extreme pops",
+        "Polymarket midpoint $175 implies ~$2.27T, below threshold",
+        "Saudi Aramco's 2019 IPO (then-largest) popped only ~10% first day"
       ],
-      "crowd_signal": "Manifold 35.9% YES (Knicks win) with 33 bettors — within 2pp of Vegas devig (~34%); no real disagreement",
-      "bias_check": "Tempting to overweight Knicks momentum, but Game 4 was a coin-flip and Vegas already prices a clean Spurs home favorite. Lesson #3 explicitly bars sub-8pp NBA edges.",
-      "final_reasoning": "Manifold within 2pp of Vegas devig — no actionable edge per failure-log lesson #3 (NBA single-game ≥8pp floor)."
+      "crowd_signal": "Manifold at 15% YES with 101 bettors — aligned with the right tail of Polymarket's opening-price distribution.",
+      "bias_check": "Market closes 9h from scan, before US market open — resolution will use actual first-day close. No structural ambiguity beyond pop magnitude. Strict criterion ('close above') is unambiguous.",
+      "final_reasoning": "$135 IPO needs 43% pop to hit $2.5T cap — possible but market at 15% looks fair; no clear edge in either direction."
     },
-    "sources_used": 4,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: 1.9pp edge vs Vegas — below 4pp floor and below failure-log lesson #3 NBA single-game 8pp floor."
+    "skip_reason": "Edge 2.3pp below 4pp execute.py floor. Single-day IPO-pop magnitude is high variance — within market's fair range."
+  },
+  {
+    "market_id": "psypNUhPyU",
+    "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
+    "p_model": 0.32,
+    "p_market": 0.367,
+    "edge": 0.047,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Road team underdogs in NBA Finals close-out attempts (3-1 leads) historically win Game 5 ~30-35% — Vegas devigged probability ~32% Knicks here aligns with that base rate.",
+      "key_evidence_for": [
+        "Knicks lead series 3-1 after historic 29-point comeback in Game 4 (Anunoby tip-in)",
+        "Knicks' Brunson (36) and Anunoby (33) carrying momentum into Game 5",
+        "Game 5 means Knicks have 3 elimination attempts left — series-clinching urgency favors them"
+      ],
+      "key_evidence_against": [
+        "Vegas: Spurs -5.5, -218 ML (devigged ~68% Spurs win) — Game 5 in San Antonio with desperate home crowd",
+        "Spurs led Game 4 by 27 at half before second-half collapse — underlying talent gap likely smaller than series suggests",
+        "Home teams in 'avoid sweep / cut deficit' Game 5s historically protect home court ~65-70%"
+      ],
+      "crowd_signal": "Manifold at 36.7% YES, Vegas devigged ~32% — Manifold slightly more bullish on Knicks than Vegas (likely series-momentum overweight by retail).",
+      "bias_check": "Failure log lesson (2026-04-25 Lakers/Rockets): individual NBA games need ≥8pp edge vs Vegas. Here NO edge is only ~4.7pp. Single-game variance + home-court swing too high for thin edge.",
+      "final_reasoning": "Manifold ~5pp higher on Knicks than Vegas devigged line; below 8pp single-game noise floor per prior loss lesson."
+    },
+    "sources_used": 11,
+    "skip_trade": true,
+    "skip_reason": "Edge 4.7pp on NO is below 8pp individual-NBA-game noise floor (per 2026-04-25 Lakers loss lesson)."
+  },
+  {
+    "market_id": "dAcNc9EZqE",
+    "question": "Will Elon Musk become a trillionaire by June 22, 2026?",
+    "p_model": 0.96,
+    "p_market": 0.929,
+    "edge": 0.031,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Once a billionaire crosses ~98% of a round-number threshold with 10 days of upside catalysts and multiple mainstream outlets already declaring it, prior crossings in the Bloomberg/Forbes universe resolve at ~95%+.",
+      "key_evidence_for": [
+        "Washington Post (2026-06-11) headline: 'Elon Musk is the world's first trillionaire (on paper) thanks to the SpaceX IPO'",
+        "SpaceX IPO priced 2026-06-12 at $135/share, $1.77T valuation, $75B raise (largest IPO ever)",
+        "Fortune (2026-05-22): 'Musk may already be a trillionaire' factoring Tesla holdings",
+        "Bloomberg post-IPO calc puts Musk at $988B — only 1.2% from threshold over 10-day window",
+        "Tesla's $1T compensation package (Nov 2025 shareholder approval) provides additional ramp"
+      ],
+      "key_evidence_against": [
+        "Bloomberg Billionaires Index, the strictest mainstream tracker, still has him at $988B — below threshold",
+        "Resolution criterion ambiguity: market could require specific index (Bloomberg vs Forbes vs press headlines)",
+        "First-day SpaceX trading could underperform $135 IPO price, pulling Musk below threshold",
+        "Tesla / SPCX could sell off in next 10 days (macro shock, IPO digestion)"
+      ],
+      "crowd_signal": "Manifold at 92.9% YES (anomaly flagged) — crowd treats IPO + Tesla comp as effectively pricing in the milestone.",
+      "bias_check": "Failure-log Anthropic-valuation lesson: AI/tech sector velocity markets correctly integrate catalysts the model is blind to. Here the catalyst (IPO) has actually fired — going WITH the market direction. Resolution-criterion ambiguity is the real tail risk.",
+      "final_reasoning": "WaPo already calls him trillionaire post-IPO; Bloomberg 1.2% short with 10 days to bridge — but edge under 4pp floor and resolution-source ambiguity (Bloomberg may not certify) is real."
+    },
+    "sources_used": 12,
+    "skip_trade": true,
+    "skip_reason": "Edge 3.1pp below execute.py 4pp floor; resolution-source ambiguity (Bloomberg $988B vs WaPo headline) adds latent risk."
   },
   {
     "market_id": "ggsSOlny9s",
     "question": "Will at least 2 of the 2026 FIFA World Cup host nations win their opening group stage match?",
-    "p_model": 0.60,
-    "p_market": 0.63,
-    "edge": -0.03,
-    "side": "NO",
+    "p_model": 0.77,
+    "p_market": 0.73,
+    "edge": 0.04,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Three independent home-opener wins (draws excluded). Devigged Vegas/Kalshi 3-way moneylines: Mexico-vs-SA Mex win ≈ 0.67 (Mex -240, draw +350, SA +700), USA-vs-Paraguay USA win ≈ 0.48 (USA +100, draw +240, Paraguay +275), Canada-vs-Bosnia Canada win ≈ 0.54 (Can -125, Bos +370, draw ~+280). Independence assumption reasonable for separate matches.",
+      "base_rate": "Host-nation home-opener win rate at recent World Cups (2010-2022) is ~60-70% per match; with one of three hosts already winning, the conditional probability of at least one of two remaining hosts winning at home is ~75-80%.",
       "key_evidence_for": [
-        "Mexico heavy home favorite at Estadio Azteca with altitude + crowd",
-        "USA home at SoFi vs Paraguay with USMNT slight favorite",
-        "Canada home at BMO Field with -125 line vs depleted Bosnia (Davies out)",
-        "All three host nations playing at home in front of supportive crowds"
+        "Mexico already WON opener 2-0 vs South Africa on June 11 — 1 of 3 locked in",
+        "USA vs Paraguay (June 12 SoFi): Vegas devigged USA win ~50%, Kalshi 50% USA win",
+        "Canada vs Bosnia (June 12 Toronto): Vegas devigged Canada win ~53%, predictive algorithms 41-71% Canada win",
+        "P(USA win OR Canada win) ≈ 1 - 0.50*0.47 = 0.765 conditional on independence"
       ],
       "key_evidence_against": [
-        "USA vs Paraguay essentially pick-em — Paraguay strong defensive record (analyst consensus)",
-        "Canada vs Bosnia win probability only ~54% — Davies absence is a known downgrade",
-        "Soccer draw rate ~25% per match — 3 independent matches mean elevated draw risk",
-        "Failure log lesson #6 (Atletico vs Arsenal): individual soccer matches need ≥15pp edge AND a concrete catalyst",
-        "Failure log lesson #11 (CA primary): multi-event 'must-hit-specific-combo' markets need ≥15pp post-adjustment edge"
+        "Both remaining matches haven't happened yet — meaningful variance",
+        "Bosnia beat Italy in playoff to qualify, more dangerous than +370 odds imply",
+        "Paraguay solid CONMEBOL side; USA opening-match nerves common for hosts",
+        "Failure-log lesson (Atletico/Arsenal): individual soccer needs ≥15pp edge"
       ],
-      "crowd_signal": "Manifold 63% YES with 26 bettors and M$4.2k volume — thin pool; market is somewhat overpricing the joint vs my devigged calc of ~60%",
-      "bias_check": "My ~3pp NO edge is sensitive to small mis-estimates in any of the three single-match win probs. With each Vegas-implied win prob having ~2-3pp uncertainty band, the joint uncertainty swamps my edge.",
-      "final_reasoning": "Joint probability ~60% from devigged Vegas; market at 63% gives only 3pp NO edge — below noise floor for multi-match parlay; skip per lessons #6 and #11."
+      "crowd_signal": "Manifold at 73% YES with 31 bettors, M$353/24h — modest crowd consensus matches devigged Vegas estimate.",
+      "bias_check": "Two-match parlay structure spreads variance vs single-match lessons, but still ~24% downside if both remaining hosts fail to win. Edge 4pp at noise floor.",
+      "final_reasoning": "Mexico already won; USA+Canada each ~50-53% favorites at home — joint ≥1 win prob ~77% vs market 73%; edge ~4pp at the floor."
     },
-    "sources_used": 6,
+    "sources_used": 13,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: 3pp NO edge below 4pp floor; multi-match parlay with high per-leg uncertainty; lessons #6 and #11 require ≥15pp edge."
+    "skip_reason": "Edge ~4pp on a 2-match soccer combo is at noise floor (per Atletico/Arsenal lesson on single-soccer-match variance); structural uncertainty in opener-nerves too high."
+  },
+  {
+    "market_id": "UIqUE80RhN",
+    "question": "Will Andy Burnham win a majority of the vote in the Makerfield byelection?",
+    "p_model": 0.28,
+    "p_market": 0.251,
+    "edge": 0.029,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "UK byelection majorities (>50%) in 3-way contested seats are uncommon; base rate ~20-30% when leading candidate polls 45-50%. Personal-vote 'star candidate' premiums (mayor/celebrity) can push this to 35-45% but rarely deliver outright >50% in Reform-threatened Northern seats.",
+      "key_evidence_for": [
+        "Survation (26 May - 1 June 2026): Burnham 49%, Kenyon (Reform) 39%, Shepherd (Restore) 8%",
+        "Burnham personal-vote premium estimated at +11pp vs generic Labour ballot",
+        "Restore 8% likely tactically collapses toward Labour in final week",
+        "Mid-May Survation had Burnham at 43% — trending up 6pp in the campaign"
+      ],
+      "key_evidence_against": [
+        "49% is BELOW majority threshold — needs final-week swing or strong personal-vote turnout",
+        "Reform UK historically under-polled in 2024-2026 cycles; Kenyon 39% could be 41-43% actual",
+        "Wigan Council 2026: Reform won all 8 wards in Makerfield with ~50% — Reform ceiling higher than Survation shows",
+        "Failure-log Massie lesson: contested partisan primaries with sub-5pp edge are below noise floor",
+        "Failure-log Becerra/Steyer lesson: narrow polling leads are not exploitable signal"
+      ],
+      "crowd_signal": "Manifold at 25.1% YES with 37 bettors — crowd implicitly pricing ~30% Burnham majority probability after Reform under-polling adjustment.",
+      "bias_check": "Two prior losses (Massie, Becerra/Steyer) hit when model took contested-race YES with thin edge against directionally-correct market — strong pattern-match. Burnham is a stronger candidate than Massie, but Reform mobilization risk is the same shape.",
+      "final_reasoning": "Burnham polls 49% (1pt shy of majority) with Restore likely consolidating his way; edge ~3pp YES is below contested-race noise floor per Massie/Becerra lessons."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge 2.9pp on a contested partisan race is below noise floor; failure log explicitly bars sub-5pp YES on Reform-threatened UK races (Massie/Becerra pattern)."
+  },
+  {
+    "market_id": "vxi6XfA9celPUwAzC6BL",
+    "question": "Female AI love bot: ChadGPT",
+    "p_model": 0.13,
+    "p_market": 0.133,
+    "edge": 0.003,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Question title is ambiguous/joke-format with no clear resolution criterion published; resolution effectively at creator's discretion. Base rate for unresolvable creator-judgment markets is undefined.",
+      "key_evidence_for": [
+        "Market created January 2023, last comment July 2024 — likely abandoned/stale",
+        "Question wording is meme-style, no specific product or date threshold named"
+      ],
+      "key_evidence_against": [
+        "No discoverable mainstream news on a 'ChadGPT' female AI bot product launch",
+        "Creator hasn't commented in nearly 2 years — resolution mechanism unclear",
+        "Forks-vs-spoons failure log lesson: subjective/joke markets without authoritative source must be skipped regardless of model elegance"
+      ],
+      "crowd_signal": "Manifold at 13.3% YES with 40 bettors, M$62/24h volume — thin engagement consistent with joke/unresolvable market.",
+      "bias_check": "Failure log (2026-04-24 forks-vs-spoons): unresolvable trivia/joke questions must default to VERY_LOW + skip regardless of model confidence — this is exactly that pattern.",
+      "final_reasoning": "Joke market with no published resolution criterion and stale creator — exactly the failure pattern from forks-vs-spoons lesson; mandatory skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Joke/unresolvable market with creator-discretion resolution (forks-vs-spoons failure log lesson). VERY_LOW confidence + skip is mandatory regardless of edge."
   }
 ]

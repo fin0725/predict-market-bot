@@ -89,5 +89,12 @@
     "until": "2026-06-12T03:42:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-11T18:14:12.604728+00:00"
+  },
+  "vxi6XfA9celPUwAzC6BL": {
+    "reason": "Joke/unresolvable market with creator-discretion resolution (forks-vs-spoons failure log lesson). VERY_LOW confidence + skip is mandatory regardless of edge.",
+    "skip_type": "structural",
+    "until": "2026-06-16T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-12T00:15:11.006257+00:00"
   }
 }
