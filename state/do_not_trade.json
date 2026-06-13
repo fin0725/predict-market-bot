@@ -55,13 +55,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-11T06:15:33.704187+00:00"
   },
-  "UznOuC0cqU": {
-    "reason": "Unresolvable meta-market: resolution criterion is endogenous (popularity vote, not external truth) \u2014 skip per April-24 forks-vs-spoons failure-log rule",
-    "skip_type": "structural",
-    "until": "2026-06-13T04:00:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-11T12:17:50.415237+00:00"
-  },
   "Zx8ItXm5Lq9Kk8kjSaUn": {
     "reason": "Unresolvable question with no objective criterion ('bought by Russia' is a metaphor) \u2014 skip per April-24 forks-vs-spoons failure-log rule",
     "skip_type": "structural",
@@ -75,13 +68,6 @@
     "until": "2026-06-16T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-12T00:15:11.006257+00:00"
-  },
-  "OA2EO9E9dO": {
-    "reason": "UNRESOLVABLE: Joke/lottery market with creator-judgment resolution, no falsifiable criterion.",
-    "skip_type": "structural",
-    "until": "2026-06-13T03:14:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-12T06:13:15.968673+00:00"
   },
   "Ozyz9cPcc0": {
     "reason": "UNRESOLVABLE: 'this week' is undefined; creator-discretion resolution, thin pool. Skip per fork-vs-spoon lesson.",
@@ -103,5 +89,26 @@
     "until": "2026-06-14T13:06:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-13T00:12:24.021816+00:00"
+  },
+  "qcO8uONCzq": {
+    "reason": "Question premise is structurally wrong: Topuria vacated his lightweight title in late 2025 and is the challenger, not the champion \u2014 'defend his belt' has no literal referent. Ambiguous resolution criterion, mandatory structural skip.",
+    "skip_type": "structural",
+    "until": "2026-06-13T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-13T06:12:23.745715+00:00"
+  },
+  "tPthNzhC8Q": {
+    "reason": "Personal/subjective joke question with no public ground truth \u2014 resolution depends entirely on creator self-report. Structural skip per unresolvable-question rule.",
+    "skip_type": "structural",
+    "until": "2026-06-14T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-13T06:12:23.915636+00:00"
+  },
+  "RqCuspq8Nn": {
+    "reason": "Resolution criterion is subjective ('as good as' against unspecified benchmarks); 'next full Gemini' may not ship before close; 3pp edge below comparative-claim noise floor. Skip per AI-sector and unresolvable-question lessons.",
+    "skip_type": "structural",
+    "until": "2026-06-18T01:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-13T06:12:24.068901+00:00"
   }
 }
