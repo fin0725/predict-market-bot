@@ -1,230 +1,204 @@
 [
   {
-    "market_id": "zOSd5nE56c",
-    "question": "Will Iran actually participate in the 2026 FIFA World Cup?",
-    "p_model": 0.99,
-    "p_market": 0.978,
-    "edge": 0.012,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Of qualified teams in modern FIFA history (last 60 years), >99% have shown up to play their group matches — only Yugoslavia 1992 (banned mid-tournament) is a true non-participation.",
-      "key_evidence_for": [
-        "Iran is in Group G with Belgium, Egypt, New Zealand; first match scheduled June 15 vs New Zealand at SoFi Stadium (3 days post close).",
-        "Iran players have publicly discussed visa tensions but stated the team will travel for matches and fly in/out same-day.",
-        "FIFA fixtures page still lists Iran for all three group matches as of June 12.",
-        "No withdrawal announcement from Iran soccer federation; their public complaint is about FAN ticket allocation revocation, not team participation."
-      ],
-      "key_evidence_against": [
-        "US began military attacks on Iran on Feb 28, 2026 — geopolitical tension at historic high.",
-        "Iran fan ticket allocation revoked by FIFA/US co-hosts days before tournament — signals friction.",
-        "Visa issues created what Iran players call 'tension' around the tournament."
-      ],
-      "crowd_signal": "Market at 97.8% YES with vol_spike 113x on 290 bettors — crowd has fully integrated the no-withdrawal news and tension noise.",
-      "bias_check": "Anchoring on geopolitical headlines could understate the structural reality: federations don't forfeit qualified World Cup berths absent FIFA suspension. No such suspension exists.",
-      "final_reasoning": "Iran scheduled to play June 15; tickets-revoked story is about fans not team — market correctly prices ~98% participation, 1.2pp edge is below the 4pp execution floor."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.2pp below 4pp risk-gate floor; market at 97.8% correctly integrates near-certainty of Iran fulfilling its scheduled June 15 opener."
-  },
-  {
     "market_id": "psypNUhPyU",
     "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
     "p_model": 0.36,
-    "p_market": 0.36,
-    "edge": 0.0,
+    "p_market": 0.346,
+    "edge": 0.014,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Underdog road teams in NBA Finals closeout games (3-1 series leader on road) historically win ~38-42% in modern era.",
+      "base_rate": "Series leader at 3-1 closes out in Game 5 on the road historically wins ~36-40% of the time (NBA Finals); Vegas devigged from Knicks +164 / Spurs -198 implies Knicks win prob ~36-37%.",
       "key_evidence_for": [
-        "Knicks lead series 3-1 — every motivation incentive points to closing out.",
-        "Knicks 3-0 SU and ATS in 2026 playoffs series closeout games (per SportsLine), average margin 39.3pts.",
-        "Knicks 8-0 ATS last eight road games — strong recent road form.",
-        "Brunson projected 24pts; five Knicks in double figures per model."
+        "Knicks lead series 3-1 after a historic 29-pt Game 4 comeback (NBC Sports, CBS Sports).",
+        "Brunson averaging top-tier playoff form, Smart neutralizing Wembanyama touches in the half-court."
       ],
       "key_evidence_against": [
-        "Game 5 at Frost Bank Center — Spurs home crowd advantage.",
-        "Spurs facing elimination — desperation factor.",
-        "Wembanyama projected 29pts for Spurs; he's a generational two-way force.",
-        "Vegas Spurs -5.5 favorites, moneyline Spurs -198 vs Knicks +164."
+        "Game 5 in San Antonio at Frost Bank Center; Spurs are 5.5-pt favorites (FanDuel).",
+        "Wembanyama projected 29 pts vs Knicks defense per SportsLine model."
       ],
-      "crowd_signal": "Manifold price 36.0% YES (Knicks win) matches Vegas devigged Knicks ML probability ~36-37% almost exactly; 46 bettors, 5.5k volume.",
-      "bias_check": "Could overweight the closeout-record trend, but Vegas already prices home/elimination factor — no asymmetric info edge.",
-      "final_reasoning": "Manifold tracks Vegas devig exactly; zero edge — per Lakers/Rockets failure_log lesson, sub-5pp edge on single NBA games is below noise floor."
+      "crowd_signal": "Manifold 34.6% YES on 49 bettors and M$10k liquidity; tracks Vegas devigged within 1-2 pp.",
+      "bias_check": "Sports games <8pp edge vs Vegas is below noise floor per 2026-04-25 lesson. Manifold matches Vegas here; no concrete in-game fundamental (lineups, late injury) the crowd is missing.",
+      "final_reasoning": "Manifold within 2pp of Vegas devigged on Knicks closeout chance; sub-noise edge per sports-betting lesson."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Zero edge — Manifold 36% matches Vegas devigged Knicks ML; per Lakers/Rockets lesson, individual NBA games need ≥8pp edge vs Vegas to act."
+    "skip_reason": "Edge ~1.4pp on YES vs Vegas-aligned market — below the 8pp sports threshold per 2026-04-25 lesson."
   },
   {
     "market_id": "1Ip8b57AMVIsxvD0VnjL",
     "question": "Will unlimited 3% cash back on the Robinhood Gold Card last at least 18 months?",
-    "p_model": 0.97,
-    "p_market": 0.971,
-    "edge": -0.001,
+    "p_model": 0.95,
+    "p_market": 0.972,
+    "edge": -0.022,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Credit-card promotional unlimited-cashback terms typically last 12-36 months before adjustment; 18-month survival is the modal outcome for launch-cohort products.",
+      "base_rate": "Robinhood Gold Card launched H1 2024; June 2026 is ~24 months post-launch. If the clock starts at general availability, the 18-month threshold has already been crossed structurally. No public reporting of a rate cut as of June 2026.",
       "key_evidence_for": [
-        "Robinhood Gold Card launched March 2024 with unlimited 3% cashback — 18-month mark = September 2025, already in the past as of June 2026.",
-        "Card and its 3% feature have been continuously available and marketed through public Robinhood channels.",
-        "No public announcement of termination or downgrade within the 18-month window has appeared in mainstream coverage.",
-        "Manifold price 97.1% with 73 bettors and 12.3k volume suggests the YES outcome is essentially priced-in already."
+        "Multiple 2026 reviews (Wallstreetsurvivor, Firstcard, NerdWallet) still describe the card as offering unlimited 3% on every purchase with no caps.",
+        "Robinhood newsroom shows no reduction announcement; CNBC Select and AOL Finance describe 3% as a core product feature, not a promo."
       ],
       "key_evidence_against": [
-        "Thin 24h volume (50) — most price discovery already complete.",
-        "Resolution criterion technical: 'at least 18 months' depends on creator interpretation of 'last' (continuous? as of some snapshot?)."
+        "Lex Substack 'how can Robinhood afford 3%?' suggests structural margin pressure — long-term sustainability questioned.",
+        "Resolution criteria depend on creator's interpretation of the 18-month clock start (waitlist? GA? specific user cohort?), which is ambiguous."
       ],
-      "crowd_signal": "Liquid 97.1% YES with extreme_prob anomaly flag — crowd treats this as already-resolved YES.",
-      "bias_check": "No mechanical reason to fade — the question is functionally backward-looking, the 18-month mark has passed and the program kept running.",
-      "final_reasoning": "Market correctly prices a near-resolved YES; zero actionable edge."
+      "crowd_signal": "Manifold 97.2% on 74 bettors and M$1.4k liquidity with 8.6x vol spike — strong YES consensus from a non-thin pool.",
+      "bias_check": "Per 2026-05-01 strict-criterion lesson: when an ambiguous-interpretation question has the market at >95% and I can't find an authoritative source for the resolution start date, the crowd has likely read the creator's intent more reliably than I have.",
+      "final_reasoning": "Market at 97.2% likely correctly integrates that the 18-month clock has already elapsed; insufficient mechanism to fade."
     },
-    "sources_used": 8,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge essentially zero (~0pp) on a backward-looking question whose answer is already settled; per Virginia-Redistricting lesson, don't fade liquid markets >95% without hard mechanical evidence."
-  },
-  {
-    "market_id": "qcO8uONCzq",
-    "question": "Will Ilia Topuria successfully defend his belt at the UFC White House Card on June 14",
-    "p_model": 0.85,
-    "p_market": 0.888,
-    "edge": -0.038,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "UFC champions defending at marquee events when priced ≥85% favorite win ~80-88% of the time historically.",
-      "key_evidence_for": [
-        "Topuria is the incumbent champion with a knockout-finishing record across his recent run.",
-        "Marquee White House Card framing creates additional motivation/preparation incentive for champion.",
-        "Market priced 88.8% YES across 21 bettors and 3.1k volume — consensus.",
-        "Closes in ~30h, real money pricing close to fight time integrates camp/weight-cut/lineup news."
-      ],
-      "key_evidence_against": [
-        "MMA single-fight variance is enormous — a single counter or submission flips the bet.",
-        "Champion premium often slightly inflated near big events as casual money chases the favorite.",
-        "Did not deep-research opponent identity, late odds shifts, or weight-cut reports — info gap."
-      ],
-      "crowd_signal": "Market 88.8% on 21 bettors is thin but consistent with sportsbook implied probabilities for heavy UFC title-defense favorites.",
-      "bias_check": "Could underestimate champion knockout odds and emit modest YES; could equally underestimate underdog upset risk on a chaotic White House Card — both directions plausible.",
-      "final_reasoning": "Sub-4pp edge on a high-variance UFC title defense at a strong-consensus price; per Uar-Bernard lesson, don't fade >70% consensus without hard mechanical evidence."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Sub-4pp edge on a high-variance single fight; per Uar-Bernard failure_log lesson, fading strong sports consensus needs hard mechanical evidence (injury/lineup) which I do not have."
+    "skip_reason": "Negative edge (-2.2pp) — model slightly below market, no actionable side."
   },
   {
     "market_id": "ggsSOlny9s",
     "question": "Will at least 2 of the 2026 FIFA World Cup host nations win their opening group stage match?",
-    "p_model": 0.755,
-    "p_market": 0.754,
-    "edge": 0.001,
+    "p_model": 0.47,
+    "p_market": 0.47,
+    "edge": 0.0,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Host nations historically over-perform group-stage opponents — base rate of any single host winning opener ~55-60%.",
+      "base_rate": "Three host nations (USA, Mexico, Canada). Mexico already beat South Africa 2-0; Canada drew Bosnia 1-1. Resolution now hinges entirely on USA vs Paraguay at SoFi Stadium, kickoff 01:00 UTC June 13.",
       "key_evidence_for": [
-        "Mexico already won its opener vs opening opponent on June 11 — locks in 1 of 3 hosts.",
-        "USA vs Paraguay Vegas: USA -105/+110 → devigged P(USA win) ≈ 0.48.",
-        "Canada vs Bosnia Vegas: Canada -120/-130 → devigged P(Canada win) ≈ 0.53.",
-        "P(≥1 of USA/Canada wins) = 1 − (1−0.48)(1−0.53) ≈ 0.755 → combined P(≥2 host wins) ≈ 0.755."
+        "Mexico 2-0 South Africa locks one host win (NBC Sports, ESPN).",
+        "USA at home at SoFi Stadium with a home-crowd factor against a Paraguay side ranked outside top-30 FIFA."
       ],
       "key_evidence_against": [
-        "Single-match variance high for both USA and Canada games; weather/lineup news within hours of kickoff could shift Vegas.",
-        "USA-Paraguay specifically tight per multiple analysts — Paraguay has strong CONMEBOL defensive structure."
+        "Canada drew 1-1 — second host already cannot contribute a 'win'.",
+        "Vegas FanDuel: USA -105 / Draw +240 / Paraguay +310; ESPN/DK: USA +110 / Draw +225 / Paraguay +285. Devigged USA win ~46-48%."
       ],
-      "crowd_signal": "Market 75.4% with vol_spike 4.7x and 32 bettors — pricing matches the Vegas-devig compound almost exactly.",
-      "bias_check": "Tempting to anchor on 'host advantage' and inflate p_model, but Vegas already prices home-field for both USA (LA) and Canada (Toronto).",
-      "final_reasoning": "Compound joint probability matches market within 10 basis points — no edge; sports compound at noise floor."
+      "crowd_signal": "Manifold 47% YES on 38 bettors with 6.1x vol spike — tracks Vegas devigged USA-win probability almost exactly.",
+      "bias_check": "Per 2026-04-30 soccer lesson: knockout-style single-match markets with <15pp edge against a Vegas-aligned price are not actionable. Here the market IS the Vegas price.",
+      "final_reasoning": "Question collapses to 'does USA beat Paraguay'; Manifold price equals Vegas devig — zero edge."
     },
-    "sources_used": 11,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Compound P(≥2 host wins) ≈ market 75.4% within 0.1pp; per Atletico-Arsenal soccer-edge lesson, sub-5pp on a same-day high-variance compound is below noise floor."
+    "skip_reason": "Zero edge — Manifold matches Vegas devigged USA-win probability."
   },
   {
-    "market_id": "UNsOOIL0LE",
-    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.65,
-    "p_market": 0.885,
-    "edge": -0.235,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Colombian runoff base rate: first-round leader wins ~60-70% of the time; 2022 broke that (Petro came back). Polling consensus pre-runoff matters more than first-round margin.",
-      "key_evidence_for": [
-        "De la Espriella led first round (May 31, 2026) with 43.7% vs Cepeda 40.9% — 2.8pp lead.",
-        "Cepeda is associated with deeply unpopular incumbent Petro government — runoff likely framed as referendum on Petro.",
-        "Center-right/anti-Petro vote (the ~15.4% remainder from first round) likely consolidates more efficiently than center-left around Cepeda.",
-        "Market priced at 88.5% YES (de la Espriella win) with 51 bettors, 20k volume, vol_spike 20x — recent decisive money flow."
-      ],
-      "key_evidence_against": [
-        "Analyst consensus characterizes the runoff as 'tight' amid 'extreme polarization' — implying 50-60% range, not 88%.",
-        "Polls pre-first-round actually had Cepeda leading — first-round leader can lose if shy-conservative-voter effect reverses.",
-        "Historic Pact (Cepeda's party) has strong ground game and 4 years of incumbency-organized GOTV.",
-        "Per Virginia Redistricting failure_log lesson: liquid markets >80% on partisan elections typically integrate signals (private polls, ad-spend) the model can't see."
-      ],
-      "crowd_signal": "Market jumped to 88.5% post first-round result; 20x vol_spike suggests rapid repricing on the de la Espriella surprise lead.",
-      "bias_check": "Strong anchor on 'tight race' phrasing could underweight anti-Petro coalition consolidation; equally strong anchor on 2022 Petro comeback could overweight Cepeda's chances.",
-      "final_reasoning": "Model says ~65% de la Espriella, market says 88.5% — 23.5pp raw edge on NO, but per Virginia-Redistricting + Massie failure_log lessons, cap edge at ~5pp on >80% liquid political markets; that's at noise floor with 9-day path-dependent resolution."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Per Virginia-Redistricting and Massie failure_log lessons, liquid political markets >80% integrate private/late-poll signals the model lacks; cap edge at 5pp on such fades — 23.5pp raw collapses to noise floor with 9-day path-dependent runoff."
-  },
-  {
-    "market_id": "6APL9qhtQp",
-    "question": "Will Sanji have a nose bleed over ZaZa the Rain God/Nightmare?",
+    "market_id": "gzsZaXqXww",
+    "question": "Do you like 58% odds?",
     "p_model": 0.5,
-    "p_market": 0.549,
-    "edge": -0.049,
-    "side": "NO",
+    "p_market": 0.585,
+    "edge": -0.085,
+    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Sanji nose-bleed gags occur in ~20-30% of arcs featuring a new female-coded character in One Piece — but specific-event base rate is undefined.",
-      "key_evidence_for": [
-        "Sanji has a long-running trope of nosebleeds when encountering attractive female-coded characters."
-      ],
+      "base_rate": "Reflexive/self-referential market with no external resolution criterion. Resolution is set by creator preference or vote.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "ZaZa the Rain God/Nightmare is a new/upcoming character whose design and arc role I cannot verify.",
-        "Resolution depends on undisclosed future manga/anime chapters — no public ground truth at this scan.",
-        "Thin pool: 5 bettors, 386 volume — no crowd information signal."
+        "No discoverable ground truth; question asks a subjective opinion.",
+        "Creator-judgment resolution is exactly the failure mode flagged in the 2026-04-24 forks-vs-spoons lesson."
       ],
-      "crowd_signal": "Market essentially at 50/50 (54.9% YES) on a 5-bettor pool — no actionable signal.",
-      "bias_check": "Cannot research fictional plot points without access to chapter spoilers/scanlations; high risk of unresolvability/ambiguous resolution.",
-      "final_reasoning": "Per forks-vs-spoons failure_log lesson, default to VERY_LOW + skip on questions whose ground truth is undiscoverable in a reputable source at scan time."
+      "crowd_signal": "Manifold 58.5% on only 9 bettors and minimal volume — thin, low-information pool.",
+      "bias_check": "Subjective/joke markets without authoritative resolution must be skipped regardless of how elegant any framing seems (forks-vs-spoons lesson).",
+      "final_reasoning": "Reflexive joke market with no external resolution criterion — unresolvable."
     },
-    "sources_used": 2,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "VERY_LOW confidence on a fictional-event resolution dependent on undisclosed manga/anime content; per forks-vs-spoons lesson, default skip on undiscoverable-ground-truth questions."
+    "skip_reason": "Reflexive/subjective question with no external resolution criterion — unresolvable per 2026-04-24 lesson."
   },
   {
-    "market_id": "RqCuspq8Nn",
-    "question": "Will the next full gemini model be as good as opus 4.7 or gpt 5.5 at coding?",
-    "p_model": 0.48,
-    "p_market": 0.511,
-    "edge": -0.031,
-    "side": "NO",
+    "market_id": "9PRhPCPIdl",
+    "question": "will portugal win the fifa world cup 2026",
+    "p_model": 0.09,
+    "p_market": 0.104,
+    "edge": -0.014,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Google's Gemini frontier-model launches over the last 3 releases have closed the gap on top competitor coding benchmarks but rarely matched-or-exceeded the latest from Anthropic/OpenAI at launch — base rate ~40-50%.",
+      "base_rate": "Top-tier World Cup contender base rate: ~8-12% for one of the 5-6 favorites. Portugal drawn in Group K (Colombia, Uzbekistan, DR Congo) — heavy group favorite at 2/5 odds.",
       "key_evidence_for": [
-        "Google has been narrowing the gap and has compute scale to match.",
-        "Resolution criterion is 'as good as' — a permissive disjunction (matches OR exceeds either Opus 4.7 or GPT 5.5) which favors YES.",
-        "Recent Gemini iterations have been competitive on SWE-bench-style coding evals."
+        "Portugal -5000 to advance from group; +800 to +1100 outright across major books.",
+        "Squad depth (Ronaldo final tournament storyline, B. Fernandes, Vitinha, Leao); ESPN power rankings put them top-6."
       ],
       "key_evidence_against": [
-        "Resolution depends on (a) Google actually releasing a 'next full gemini' before market close on June 18 and (b) the resolver's subjective judgment of 'as good as at coding'.",
-        "Opus 4.7 and GPT 5.5 are very strong moving targets; matching either is non-trivial.",
-        "Per Anthropic-OpenAI-valuation failure_log lesson, AI sector velocity-pricing markets where the state variable is event-driven require named catalyst evidence — none confirmed for a 6-day window."
+        "Tournament still has 5 other equal-or-stronger contenders (Spain, Argentina, Brazil, France, England); win-it-all is bounded by knockout variance.",
+        "Analyst consensus (Squawka, juvefc, totalfootballanalysis) caps realistic ceiling at semi-finals."
       ],
-      "crowd_signal": "Manifold 51.1% YES with 45 bettors and 6.4k volume — essentially coinflip; no decisive directional signal.",
-      "bias_check": "Could overweight 'Google has been catching up' narrative without a named release date; symmetric risk of dismissing a quiet incoming launch.",
-      "final_reasoning": "Per AI-sector velocity-pricing lesson, default to LOW confidence absent a confirmed model-release date and benchmark comparison; sub-5pp edge below action threshold."
+      "crowd_signal": "Manifold 10.4% on 34 bettors with 14x vol spike — sits right inside Vegas implied 8.3-11.1%.",
+      "bias_check": "Per 2026-04-17 sector-event lesson: long-horizon tournament outcomes are dominated by catalyst variance the model can't enumerate. <3pp edge against a Vegas-aligned market is not actionable.",
+      "final_reasoning": "Manifold sits inside the Vegas devig band for Portugal; no exploitable separation."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge -1.4pp — model below market, both inside Vegas range; no actionable side."
+  },
+  {
+    "market_id": "dUU8CNRgtu",
+    "question": "Will a real Scientologist trade on this market?",
+    "p_model": 0.15,
+    "p_market": 0.175,
+    "edge": -0.025,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Question requires verifying religious self-identification of an anonymous on-chain trader — no discoverable ground truth.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Resolution depends on creator judgment about who counts as a 'real Scientologist' and what evidence suffices.",
+        "Question is a meta/community joke about Manifold's user base."
+      ],
+      "crowd_signal": "Manifold 17.5% on 16 bettors and trivial volume — thin and low-information.",
+      "bias_check": "Per 2026-04-24 lesson: any question whose truth cannot be looked up in a reputable source must be classified unresolvable and skipped.",
+      "final_reasoning": "Self-identification market with no discoverable ground truth — unresolvable."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Subjective self-identification with creator-judgment resolution — unresolvable per 2026-04-24 lesson."
+  },
+  {
+    "market_id": "A5uA9RL8lU",
+    "question": "Will there be student tickets for Manifest 2026?",
+    "p_model": 0.06,
+    "p_market": 0.038,
+    "edge": 0.022,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Manifest 2026 is happening June 12-14 in Berkeley right now. Official manifest.is page shows volunteer-discount and low-income tickets but no explicit 'student' category. Past Manifest events have varied year to year on whether a student tier exists.",
+      "key_evidence_for": [
+        "Some community forum discussion mentions a $350 student price — but unconfirmed as official sales.",
+        "Conference is mid-event right now, so any student tier should already be observable."
+      ],
+      "key_evidence_against": [
+        "Official manifest.is registration page does not list a student tier as of June 13.",
+        "Market crashed from launch price to 3.8% with a 5.1x vol spike — strong informed-trader signal that creator-resolution will be NO."
+      ],
+      "crowd_signal": "Manifold 3.8% on only 14 bettors with vol spike — small but well-informed (insider/creator-watching) pool.",
+      "bias_check": "Per 2026-04-26 lesson: thin-pool low-prob market with strong informed-trader signal is exactly the case where the crowd has read the resolution criterion the model has not.",
+      "final_reasoning": "Niche conference question with creator-judgment resolution; informed-trader pool has crashed to 3.8% — no edge to fade."
     },
     "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Per Anthropic-OpenAI-valuation failure_log lesson, AI capability-comparison markets default to LOW absent named release catalysts; sub-5pp edge below threshold; subjective 'as good as' resolution risk."
+    "skip_reason": "Niche-conference question with creator-judgment resolution + thin informed pool; insufficient sources (<8) to fade."
+  },
+  {
+    "market_id": "n0yhNS6nzl",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
+    "p_model": 0.22,
+    "p_market": 0.261,
+    "edge": -0.041,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "WTI June 12 spot $84.88-86.65 (TradingEconomics, Oilprice, FRED). $94 strike requires ~9-11% rally in 7 days. Pure-rally base rate ~5-8%, but this is an active conflict regime.",
+      "key_evidence_for": [
+        "US/Israel-Iran war ongoing since Feb 2026; Strait of Hormuz declared closed March 4; 95% reduction in crude shipping (House of Commons Library, Britannica).",
+        "Conflict-collapse scenario could easily push WTI back through $94 (Al Jazeera reported $94+ during April escalation)."
+      ],
+      "key_evidence_against": [
+        "Pakistan confirmed US-Iran 'final text' of peace deal June 12 — WTI dropped 3.2% on the news.",
+        "Ceasefire currently extended pending conclusion of talks; if deal holds 7 more days, oil stays low."
+      ],
+      "crowd_signal": "Manifold 26.1% on only 7 bettors and M$1k liquidity — thin pool reading the peace-deal-collapse tail.",
+      "bias_check": "Per 2026-05-01 commodity-strike lesson: short-window (<60d) WTI strikes default to VERY_LOW + skip unless there is a SPECIFIC named catalyst within the resolution window. Here the catalyst (peace deal succeed/fail) is binary and unknowable in 7 days.",
+      "final_reasoning": "Active war + peace-deal-this-week makes outcome path-dependent on diplomacy I can't forecast; thin pool + commodity-strike lesson says skip."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Short-window commodity strike with binary geopolitical catalyst (US-Iran peace deal) — VERY_LOW edge per 2026-05-01 lesson."
   }
 ]

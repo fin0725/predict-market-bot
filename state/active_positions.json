@@ -29,16 +29,6 @@
     "entered_at": "2026-05-21T18:10:39.573795+00:00",
     "expires_at": ""
   },
-  "QAI25s2Iyn": {
-    "market_id": "QAI25s2Iyn",
-    "question": "Will Elon Musk be worth more than $1 Trillion, on June 12th, the IPO date of Spacex?",
-    "side": "YES",
-    "entry_price": 0.6099618339721748,
-    "size": 57.16,
-    "p_model_at_entry": 0.78,
-    "entered_at": "2026-06-10T18:14:13.265385+00:00",
-    "expires_at": ""
-  },
   "LEC5RUPghR": {
     "market_id": "LEC5RUPghR",
     "question": "Will the Federal Open Market Committee announce a decrease in the federal funds rate at the June 17, 2026, meeting?",
