@@ -2,204 +2,161 @@
   {
     "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
     "question": "Will Donald Trump turn 80?",
-    "p_model": 0.999,
-    "p_market": 0.9899,
-    "edge": 0.009,
+    "p_model": 0.998,
+    "p_market": 0.99,
+    "edge": 0.008,
     "side": "YES",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Donald Trump was born June 14, 1946. Today is June 13, 2026. He turns 80 tomorrow. Actuarial all-cause mortality for an active 79-year-old US male is ~0.01-0.02%/day, so unconditional probability of reaching 80 is ~99.95-99.99%.",
-      "key_evidence_for": [
-        "Trump is publicly active in office, no reports of acute health crisis",
-        "He needs to survive ~24 more hours to turn 80",
-        "Daily mortality risk for an active 79yo male is well under 0.1%"
-      ],
-      "key_evidence_against": [
-        "Any sitting president faces non-zero assassination/incident risk",
-        "Background ~0.01-0.02%/day natural-cause mortality"
-      ],
-      "crowd_signal": "Market at 98.99% YES with 101 bettors — modest M$10 volume in last 24h. Slight discount vs true actuarial likely reflects AMM near-100% slippage and lack of liquidity to push it higher.",
-      "bias_check": "No bias issues. The only reason to fade YES would be a black-swan event in next 40h, which I cannot enumerate. Going YES would be directionally correct but yields only ~1pp edge, which AMM slippage on a 99% market will entirely consume.",
-      "final_reasoning": "Directionally YES, but ~1pp edge below 4% trade floor; AMM slippage on near-100% markets eats the edge — skip."
+      "base_rate": "Trump born 1946-06-14; today is 2026-06-13. He needs to live ~30 hours to turn 80. Annual mortality for healthy 79yo male ~3-5%; per-day baseline ~0.01%.",
+      "key_evidence_for": ["Trump is alive as of 2026-06-13", "No public reports of acute medical emergency", "Market priced at 99.0% reflects near-certainty"],
+      "key_evidence_against": ["Any sudden cardiac event in 30h window would resolve NO", "Age 79 has nontrivial baseline mortality"],
+      "crowd_signal": "Market at 99.0% with thin daily volume (M$35) — essentially a settled near-certainty market.",
+      "bias_check": "No new information justifies trading against a market correctly pricing near-certainty.",
+      "final_reasoning": "Edge ~1pp is well below the 4% min_edge floor — trade would be EDGE_FAIL filtered anyway."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~1pp below 4% threshold; AMM slippage on a 99% market consumes any remaining edge"
+    "skip_reason": "Edge ~0.8pp below 4% min-edge floor; market correctly prices near-certain near-term event."
   },
   {
     "market_id": "psypNUhPyU",
     "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
-    "p_model": 0.33,
-    "p_market": 0.3677,
-    "edge": 0.037,
-    "side": "NO",
+    "p_model": 0.37,
+    "p_market": 0.363,
+    "edge": 0.007,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "NBA Finals Game 5 in San Antonio. Knicks lead series 3-1 after historic 29-pt comeback Game 4 win. Spurs are -5.5 home favorites per ESPN Analytics, implying ~67% Spurs win / ~33% Knicks win.",
-      "key_evidence_for": [
-        "Spurs -5.5 home line: Vegas-implied Knicks win ~30-33%",
-        "Both teams expected healthy (Wembanyama, Brunson cleared)",
-        "Spurs are home in elimination game — historically motivated",
-        "Game 4 comeback may have drained Knicks emotionally"
-      ],
-      "key_evidence_against": [
-        "Knicks have series momentum after biggest Finals comeback ever",
-        "OG Anunoby near-buzzer-beater suggests Knicks closing power",
-        "Knicks have 3 chances to close — variance favors them across remaining games"
-      ],
-      "crowd_signal": "Manifold market at 36.77% YES (Knicks) vs Vegas-implied ~33% — 4pp above Vegas. 56 bettors, M$6.3k vol/24h — decent liquidity but Vegas is the primary signal for single-game NBA.",
-      "bias_check": "Lakers/Rockets post-mortem rule explicitly says: single-game thin sports markets within 5pp of Vegas don't offer enough edge. NO side edge here is only ~4pp — below 8pp sports trade floor.",
-      "final_reasoning": "Knicks-side market is 4pp above Vegas — below 8pp sports edge floor per Lakers/Rockets lesson; skip."
+      "base_rate": "Vegas moneyline: Knicks +164 (~37.9% implied), Spurs -198 (~66.4% implied). SportsLine model: Spurs 62.7% win probability. Knicks lead series 3-1 and travel to San Antonio.",
+      "key_evidence_for": ["Knicks lead series 3-1 with championship-clinching incentive", "Knicks pulled 29-point comeback in Game 4 showing momentum", "Vegas market implies ~37% Knicks win probability"],
+      "key_evidence_against": ["Game in San Antonio (Frost Bank Center) — home court Spurs", "Spurs -5.5 favorites with strong model backing", "SportsLine going Under on total trend favors lower-scoring Spurs game"],
+      "crowd_signal": "Manifold at 36.3% YES tightly matches Vegas-implied ~37%, so the crowd has integrated the sportsbook line.",
+      "bias_check": "Per lesson #3 (Lakers/Rockets 2026-04-25), single NBA games with sub-5pp edge vs Vegas are below the noise floor on thin Manifold liquidity. No injury news or lineup change distinguishes my model from sportsbook.",
+      "final_reasoning": "Manifold matches Vegas within 1pp; no fundamental sportsbook has missed — below sports noise floor."
     },
-    "sources_used": 9,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Sports single-game edge ~4pp below 8pp Vegas threshold per Lakers/Rockets post-mortem"
+    "skip_reason": "Manifold 36.3% YES matches Vegas-implied ~37% Knicks; <1pp edge well below the 4% min and below the 8pp NBA-game noise floor (lesson #3)."
   },
   {
-    "market_id": "UNsOOIL0LE",
-    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.78,
-    "p_market": 0.8869,
-    "edge": 0.107,
+    "market_id": "s289O2OSIu",
+    "question": "Will QQQ hit 1000 by Jun18'26?",
+    "p_model": 0.002,
+    "p_market": 0.0102,
+    "edge": 0.008,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Colombian runoff June 21, 2026. First round May 31: Espriella (far-right outsider) 43.7%, Cepeda (Petro's chosen successor, left) 40.9% — only 2.8pp gap. 15.4% remains to consolidate. Runoff lead position normally favored, but 2.8pp leads don't auto-translate (cf. 2022 Petro losing first round then winning).",
-      "key_evidence_for": [
-        "Espriella won first round outright — momentum + outsider appeal",
-        "Petro is unpopular; Cepeda tied to Petro continuity is a drag",
-        "Far-right vote (eliminated minor candidates) likely consolidates behind Espriella",
-        "Espriella's first round overperformance surprised pollsters per Al Jazeera"
-      ],
-      "key_evidence_against": [
-        "Only 2.8pp first round lead — within normal runoff swing",
-        "Left/center voters may consolidate behind Cepeda to block far-right",
-        "No public runoff polling sourced — high uncertainty",
-        "2022 precedent: Petro lost first round, won runoff"
-      ],
-      "crowd_signal": "Manifold at 88.69% YES with 51 bettors, M$20k volume — but only M$6 vol in last 24h (cold). Pricing strong runoff favorite based on first-round result.",
-      "bias_check": "Espriella post-mortem rule: do not fade >80% markets without (a) multiple post-news polls disagreeing AND (b) mechanical reason the crowd is miscalibrated. I have neither — no runoff polls in hand. The crowd may be integrating Colombian polling I haven't accessed.",
-      "final_reasoning": "88.69% market on a 2.8pp first-round lead feels aggressive, but fading >80% markets without runoff polls violates the Virginia-redistricting lesson — skip."
+      "base_rate": "QQQ closed ~$717 on 2026-06-11; 52-week high $748.65. To hit $1000 by Jun 18 requires ~40% gain in 3-4 trading days — essentially impossible absent extraordinary catalyst.",
+      "key_evidence_for": ["QQQ trading $693-718 range mid-June 2026", "No catalyst capable of producing 40% week-over-week gain in NASDAQ-100", "Pool heavily YES-loaded (NO=112, YES=9123) indicates question already saturated by NO buyers"],
+      "key_evidence_against": ["Tail-risk gap-up events do occur (rare); cannot price strictly at 0"],
+      "crowd_signal": "Market at 1.02% reflects rational tail-strike pricing; only 17 bettors but heavy NO conviction.",
+      "bias_check": "Per lesson #8 (gas $4.30 strike 2026-05-01), short-window commodity/index strikes at extreme probabilities are correctly priced and the model cannot enumerate the tail catalysts.",
+      "final_reasoning": "Tail-strike at 1% market is correctly priced; edge well below 4% min."
     },
-    "sources_used": 9,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Fading >80% market without specific post-news polling violates Virginia-redistricting lesson; no runoff polls in hand"
+    "skip_reason": "Market correctly prices near-impossible tail strike at 1%; edge <1pp below 4% min-edge floor (lesson #8 short-window strikes)."
   },
   {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.55,
-    "p_market": 0.5474,
-    "edge": 0.003,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Anthropic disabled Fable 5 + Mythos 5 on June 12, 2026 at 5:21pm ET to comply with a US export control directive blocking foreign-national access. Question resolves by June 19 — 6-7 days. Reenablement for Americans requires citizenship-gated access.",
-      "key_evidence_for": [
-        "Anthropic already has Persona-based KYC live since April 15, 2026 — infrastructure to gate by US-person identity exists",
-        "Strong commercial pressure to restore revenue from US enterprise customers",
-        "The directive named a 'narrow method of bypassing safeguards' — patchable",
-        "Multiple outlets (CNBC, NBC News, TechCrunch) confirm Anthropic 'working to restore access'"
-      ],
-      "key_evidence_against": [
-        "6-day window is tight to architect + ship citizenship-gated access at API + chat scale",
-        "US-person verification across millions of users is a different scale than per-feature KYC",
-        "Government may require certification of safeguard fix before approving any reenablement",
-        "Anthropic has not committed to a public timeline"
-      ],
-      "crowd_signal": "Manifold at 54.7% YES with 153 bettors and M$11k vol/24h — very fresh market reflecting current uncertainty. Roughly a coin flip.",
-      "bias_check": "I have no first-party Anthropic commitment on US reenablement timeline. The Massie/SuperApp lesson warns that on strict-criterion regulatory questions without operational receipts, modest edges are not actionable. My 55% vs 54.7% market is noise.",
-      "final_reasoning": "Effectively no edge over market (0.3pp); fresh post-news market is correctly pricing genuine uncertainty — skip."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge ~0.3pp below 4% floor; fresh post-news market is correctly pricing genuine uncertainty"
-  },
-  {
-    "market_id": "A5uA9RL8lU",
-    "question": "Will there be student tickets for Manifest 2026?",
-    "p_model": 0.08,
-    "p_market": 0.0361,
-    "edge": 0.044,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Manifest 2026 (June 12-14 at Lighthaven, Berkeley) is happening right now (today is June 13). Market closes June 16. Official ticket page lists All-Access discount, volunteer tickets, and Low-Income Form — no dedicated 'student ticket' SKU sourced.",
-      "key_evidence_for": [
-        "Organizers could announce a student SKU during conference if asked",
-        "Financial assistance form may be informally used as student rate"
-      ],
-      "key_evidence_against": [
-        "Conference is mid-event; no student-ticket SKU has surfaced in any sourced material",
-        "Volunteer + low-income paths already cover the budget-constrained-attendee case",
-        "Only 2 days to close; very late to add a new ticket tier"
-      ],
-      "crowd_signal": "Manifold at 3.6% YES with only 14 bettors, M$1075 vol/24h — thin pool. Crowd strongly believes NO.",
-      "bias_check": "Forks-vs-spoons lesson: questions whose truth depends on creator/organizer judgment with no authoritative discoverable answer should default to VERY_LOW + skip. The resolution criterion (does 'financial assistance' count? does an informal discount count?) is unclear.",
-      "final_reasoning": "Ambiguous resolution criterion + thin 14-bettor pool — exactly the unresolvable-question pattern that the forks-vs-spoons lesson says to skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Ambiguous resolution criteria (what counts as 'student ticket'?) + thin pool — forks-vs-spoons lesson applies"
-  },
-  {
-    "market_id": "n0yhNS6nzl",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
-    "p_model": 0.12,
-    "p_market": 0.2576,
-    "edge": 0.138,
+    "p_model": 0.5,
+    "p_market": 0.7,
+    "edge": 0.2,
     "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "WTI closed below $84 on June 12-13, an 8-week low after US-Iran peace-talk hopes drove a 4% drop. Question requires WTI > $94 on June 20 — a ~12% upward move in 7 days. Forecaster range for June: $71.73-$106.74; expected close near $80-85 absent shock.",
-      "key_evidence_for": [
-        "Iran/Strait of Hormuz escalation is a live tail risk",
-        "OPEC+ June monthly report could trigger surprise cut",
-        "Atlantic hurricane season could disrupt Gulf refining",
-        "Market at 25.76% YES suggests crowd sees real tail risk"
-      ],
-      "key_evidence_against": [
-        "Spot currently below $84 — needs ~$10 jump in 7 days",
-        "US-Iran ceasefire talks would push price DOWN, not up",
-        "EIA STEO + OPEC reports historically don't move spot 12% in days",
-        "Hurricane season risk is diffuse, not date-anchored to June 20"
-      ],
-      "crowd_signal": "Manifold at 25.76% with only 8 bettors and M$555 vol/24h — very thin, low-info pool likely overpricing geopolitical tail.",
-      "bias_check": "Gas-price post-mortem (April 2026, M$55 loss) is the explicit prior here: short-window (<60d) commodity-strike markets default to VERY_LOW + skip unless I can name a specific calendar catalyst within the window AND a concrete supply/demand mechanic. I have neither — I have generic tail risks, not a dated catalyst.",
-      "final_reasoning": "Short-window commodity strike with no dated catalyst — gas-price post-mortem explicitly mandates skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity strike with no dated catalyst — gas-price post-mortem mandates default skip"
-  },
-  {
-    "market_id": "St56zcg5N6",
-    "question": "Will Anthropic have KYC for customers before June 22?",
-    "p_model": 0.65,
-    "p_market": 0.4731,
-    "edge": 0.177,
-    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Anthropic quietly launched KYC identity verification (Persona, gov ID + live selfie) on April 15, 2026 — confirmed by Engadget, The Register, Help Net Security, Bitcoin News, Biometric Update, Bloomberg-tier coverage. Rollout is currently limited to specific use cases (advanced features, Max sign-ups). Question closes June 21.",
-      "key_evidence_for": [
-        "KYC infrastructure live since April 15, 2026 — already 'have KYC for customers' on any natural reading",
-        "10+ independent outlets covered the rollout in April 2026",
-        "Persona partnership is a first-party operational fact",
-        "Recent Fable export-control directive increases pressure to expand KYC scope before June 22"
-      ],
-      "key_evidence_against": [
-        "Market was just created today at 47.3% — implies creator's resolution criterion is stricter than the natural reading",
-        "Strict reading 'KYC required for ALL customers' is currently NOT true (API users + free tier exempt)",
-        "Only 8 bettors — thin pool may not reflect informed consensus",
-        "Resolution criterion not visible in market metadata"
-      ],
-      "crowd_signal": "Manifold at 47.3% YES with 8 bettors — fresh thin market, near coin flip. The 47.3% pricing given April KYC rollout strongly suggests crowd is interpreting strictly (mandatory for all).",
-      "bias_check": "OpenAI-SuperApp post-mortem warning fires squarely: when a strict-resolution market is priced sharply against the natural-reading model AND my evidence is tier-2 outlets rather than first-party announcement AND the gap exceeds 25pp, treat the gap as evidence the crowd has read the resolution criterion correctly and I have not. Today's market price of 47.3% IS the crowd telling me the natural reading is wrong.",
-      "final_reasoning": "Natural reading says YES is obvious (KYC live since April), but freshly-created 47.3% market signals strict creator criterion I cannot verify — SuperApp lesson mandates skip."
+      "base_rate": "US Commerce Dept (Sec Lutnick) ordered Anthropic to disable Fable 5 and Mythos 5 at 5:21pm ET on 2026-06-12 — unprecedented first-ever LLM export-control directive. Anthropic shut down for ALL users since it can't filter foreign nationals in real time. Resolution would require either lifted directive or US-only verification system.",
+      "key_evidence_for": ["Anthropic public statement calling action a 'misunderstanding' and 'working to restore as soon as possible'", "Major commercial pressure on Anthropic (lost revenue, three-day-old launch)", "The 'jailbreak' triggering the action is reportedly minor and not unique to Fable", "Trump admin has historically walked back regulatory threats under industry pressure"],
+      "key_evidence_against": ["First-ever export-control on an LLM — admin won't want to appear weak setting precedent", "Government regulatory processes typically take weeks not days", "6-day window very short for any negotiated resolution", "No news of restoration as of 2026-06-13 18:00 UTC (>24h after Anthropic promised follow-up details)", "Even if directive lifted, would re-enable globally not selectively for Americans"],
+      "crowd_signal": "Manifold at 70% YES with 269 bettors and M$18K daily volume — high-engagement market integrating Anthropic's optimistic statements and commercial pressure.",
+      "bias_check": "Per lesson #11 (Anthropic-OpenAI valuation), AI sector-event markets where resolution depends on catalysts I cannot see should default to LOW confidence. Per lesson #8 (Yemen), when bias_check enumerates a credible alternative pathway AND I can't observe direct operational evidence, drop confidence. Crowd may have signal about back-channel admin talks I lack.",
+      "final_reasoning": "Novel unprecedented regulatory situation with high uncertainty; crowd at 70% likely has signal on back-channel talks I cannot observe — defer to market."
+    },
+    "sources_used": 19,
+    "skip_trade": true,
+    "skip_reason": "Novel unprecedented LLM export-control situation; per lessons #8 and #11 (sector-event AI markets with credible alternative-pathway bias_check), defer to crowd absent operational evidence of restoration timeline."
+  },
+  {
+    "market_id": "UNsOOIL0LE",
+    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
+    "p_model": 0.6,
+    "p_market": 0.887,
+    "edge": 0.287,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Colombian presidential runoff scheduled 2026-06-21. First round (May 31): De la Espriella 43.7%, Cepeda 40.9% — a 2.8pp gap. De la Espriella outperformed pre-vote polls in round 1. Both ends of political spectrum (far-right vs leftist).",
+      "key_evidence_for": ["First-round lead +2.8pp", "Right-wing voters mostly already consolidated to De la Espriella from earlier defection from Valencia", "De la Espriella showed late polling momentum / over-performance"],
+      "key_evidence_against": ["No direct head-to-head runoff polls available", "Per AS/COA and Al Jazeera, Valencia's remaining 1.6M voters (more moderate-right) likely transfer to CEPEDA — center-right and centrists are the swing vote", "Petro's leftist coalition fully behind Cepeda for base mobilization", "Cepeda has clear pathway via centrist + Valencia remainder consolidation", "Colombian presidential history: 2022 left won runoff, 2018 right won — true coin-flip on contested ideological splits"],
+      "crowd_signal": "Manifold at 88.7% YES with thin liquidity — only 51 bettors, M$1000 liquidity, M$3.6 daily volume. Last bet was hours ago. Effectively an abandoned thin market overweighting first-round momentum.",
+      "bias_check": "Per lesson #10 (Massie), contested partisan elections where market is below 75% with credible counter-mechanism should cap edge at ~3pp; here market is at 88.7% with credible Cepeda pathway. Per lesson #12 (Becerra/Steyer), specific-candidate election bets without ≥5pp polling-consensus separation should skip. However thin liquidity also means crowd signal is weak — both directions cancel.",
+      "final_reasoning": "Market 88.7% YES inconsistent with 2.8pp first-round gap and unclear runoff dynamics; thin market unreliable in both directions; lesson #10 caps fades on contested races."
     },
     "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Strict-criterion ambiguity: market priced 38pp below natural-reading model on a freshly-created thin pool — SuperApp lesson mandates skip"
+    "skip_reason": "Thin liquidity (51 bettors, M$3.6 daily volume); no head-to-head runoff polls; contested ideological-split runoff; per lessons #10 and #12, contested partisan elections without polling-consensus separation should skip."
+  },
+  {
+    "market_id": "2QIEugnp5S",
+    "question": "Will susvent reach Candidate Master on Codeforces by his birthday (June 19, 2026)?",
+    "p_model": 0.05,
+    "p_market": 0.048,
+    "edge": 0.002,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Specific individual's competitive-programming rating progression by a personal milestone date. No publicly visible authoritative data on this user's recent contest performance, current rating, or trajectory available to me.",
+      "key_evidence_for": ["Market priced at 4.8% suggests crowd consensus current rating is well below CM threshold"],
+      "key_evidence_against": ["No verifiable insider data on user's current rating or planned contests within window"],
+      "crowd_signal": "Market at 4.8% with 24 bettors — almost certainly insider-informed about user's actual Codeforces handle/rating. I have no comparable visibility.",
+      "bias_check": "Per lesson #2 (forks vs spoons), questions whose truth requires inside data I cannot access should default to VERY_LOW + skip_trade regardless of how confident the crowd appears.",
+      "final_reasoning": "Specific-individual milestone with no public data; crowd has insider visibility I lack — unresolvable."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Specific individual's Codeforces rating progression unresolvable from public sources; per lesson #2, default VERY_LOW + skip when crowd has insider data I cannot access."
+  },
+  {
+    "market_id": "6Olygg9g5l",
+    "question": "B.C. passes elevator reform?",
+    "p_model": 0.15,
+    "p_market": 0.154,
+    "edge": 0.004,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "British Columbia provincial legislative process for an elevator-reform bill; current BC elevator regs are CSA B44-16 adopted 2020. No specific bill # or sponsor identifiable from public sources.",
+      "key_evidence_for": ["Market priced at 15% reflects crowd skepticism of near-term passage"],
+      "key_evidence_against": ["No verifiable information on which bill/reform the question references", "Only 10 bettors, last comment from 2025 — abandoned market", "Cannot identify whether any reform bill is currently before the BC Legislature"],
+      "crowd_signal": "Market at 15.4% with 10 bettors and M$50 daily volume — effectively dead market with no information flow.",
+      "bias_check": "Per lesson #2 (forks vs spoons), if I cannot identify the underlying ground truth via authoritative sources, default to skip regardless of how the crowd has priced it.",
+      "final_reasoning": "Cannot identify which BC bill the question references; insufficient sources to form a view."
+    },
+    "sources_used": 1,
+    "skip_trade": true,
+    "skip_reason": "Cannot identify the specific BC reform bill being referenced; <8 sources; abandoned market (10 bettors); per lesson #2 default skip when ground truth unverifiable."
+  },
+  {
+    "market_id": "SN02qAulOt",
+    "question": "Once AI can predict the future better than any human it will be AGI",
+    "p_model": 0.5,
+    "p_market": 0.617,
+    "edge": 0.117,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Subjective opinion-poll question with no objective ground truth — depends on creator interpretation of 'better than any human' and 'AGI' definitions which are contested in the AI safety community.",
+      "key_evidence_for": ["Market priced at 61.7% YES suggests some crowd consensus that prediction-quality is a sufficient marker"],
+      "key_evidence_against": ["AGI definitions vary widely (OpenAI's tasks-better-than-humans vs Anthropic's general-cognition vs others)", "Prediction quality is one capability among many; not generally accepted as sufficient for AGI", "Question is unresolvable without explicit creator framework"],
+      "crowd_signal": "Market at 61.7% with only 9 bettors, M$899 volume, M$103 daily volume — very thin opinion-poll market.",
+      "bias_check": "Per lesson #2 (forks vs spoons), subjective opinion questions without authoritative resolution criterion should default to VERY_LOW + skip_trade, regardless of how elegant any a priori argument seems.",
+      "final_reasoning": "Subjective opinion-poll question with no objective resolution criterion; per lesson #2, default VERY_LOW skip."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Subjective opinion poll with no objective resolution criterion; per lesson #2 default VERY_LOW + skip on unresolvable comparative claims."
   }
 ]
