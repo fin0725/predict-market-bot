@@ -76,13 +76,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-13T00:12:23.746715+00:00"
   },
-  "dUU8CNRgtu": {
-    "reason": "Subjective self-identification with creator-judgment resolution \u2014 unresolvable per 2026-04-24 lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-14T13:06:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-13T00:12:24.021816+00:00"
-  },
   "tPthNzhC8Q": {
     "reason": "Personal/subjective joke question with no public ground truth \u2014 resolution depends entirely on creator self-report. Structural skip per unresolvable-question rule.",
     "skip_type": "structural",
@@ -124,5 +117,19 @@
     "until": "2026-06-21T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-14T00:14:24.588888+00:00"
+  },
+  "C0lkhMECv3SkAng70dUU": {
+    "reason": "Unresolvable opinion-style question per failure_log forks-vs-spoons lesson.",
+    "skip_type": "structural",
+    "until": "2026-06-15T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-14T18:13:11.527297+00:00"
+  },
+  "2vcpDPzagcJLaj22uux0": {
+    "reason": "Unresolvable opinion-style question per failure_log forks-vs-spoons lesson.",
+    "skip_type": "structural",
+    "until": "2026-06-15T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-14T18:13:11.731355+00:00"
   }
 }
