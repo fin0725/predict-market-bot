@@ -8,155 +8,234 @@
     "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Trump born 1946-06-14; today is 2026-06-13. He needs to live ~30 hours to turn 80. Annual mortality for healthy 79yo male ~3-5%; per-day baseline ~0.01%.",
-      "key_evidence_for": ["Trump is alive as of 2026-06-13", "No public reports of acute medical emergency", "Market priced at 99.0% reflects near-certainty"],
-      "key_evidence_against": ["Any sudden cardiac event in 30h window would resolve NO", "Age 79 has nontrivial baseline mortality"],
-      "crowd_signal": "Market at 99.0% with thin daily volume (M$35) — essentially a settled near-certainty market.",
-      "bias_check": "No new information justifies trading against a market correctly pricing near-certainty.",
-      "final_reasoning": "Edge ~1pp is well below the 4% min_edge floor — trade would be EDGE_FAIL filtered anyway."
+      "base_rate": "Sitting US president turning 80 is essentially certain conditional on being alive and not in critical medical event in final 24h; base rate of 79-year-old US president surviving any given day is >99.9% absent active hospitalization.",
+      "key_evidence_for": [
+        "Today is June 14 2026, Trump's actual 80th birthday — market closes June 15 03:59 UTC, 28h away",
+        "Multiple confirmed live events planned for today: UFC Freedom 250 at White House South Lawn",
+        "No news of medical emergency; Trump publicly scheduled events for today",
+        "Major outlets (Fox, Newsweek, AOL, Axios) all framing birthday as live/imminent"
+      ],
+      "key_evidence_against": [
+        "Tail event risk (sudden cardiac event, accident) cannot be fully excluded",
+        "Market at 99% is already pricing the tail correctly"
+      ],
+      "crowd_signal": "Market 99% with low volume24h (M$35) — stable consensus at the tail-event-correct level. 102 bettors over months.",
+      "bias_check": "Failure log 2026-04-22 warns against fading >80% markets on calibrated tail questions without mechanical reason. No mechanical reason exists.",
+      "final_reasoning": "Trump is alive and scheduled for events today — market at 99% is correct, edge is sub-1pp, well below 4% floor."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.8pp below 4% min-edge floor; market correctly prices near-certain near-term event."
-  },
-  {
-    "market_id": "psypNUhPyU",
-    "question": "NY Knicks vs SA Spurs, NBA final game 5 June 13th",
-    "p_model": 0.37,
-    "p_market": 0.363,
-    "edge": 0.007,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Vegas moneyline: Knicks +164 (~37.9% implied), Spurs -198 (~66.4% implied). SportsLine model: Spurs 62.7% win probability. Knicks lead series 3-1 and travel to San Antonio.",
-      "key_evidence_for": ["Knicks lead series 3-1 with championship-clinching incentive", "Knicks pulled 29-point comeback in Game 4 showing momentum", "Vegas market implies ~37% Knicks win probability"],
-      "key_evidence_against": ["Game in San Antonio (Frost Bank Center) — home court Spurs", "Spurs -5.5 favorites with strong model backing", "SportsLine going Under on total trend favors lower-scoring Spurs game"],
-      "crowd_signal": "Manifold at 36.3% YES tightly matches Vegas-implied ~37%, so the crowd has integrated the sportsbook line.",
-      "bias_check": "Per lesson #3 (Lakers/Rockets 2026-04-25), single NBA games with sub-5pp edge vs Vegas are below the noise floor on thin Manifold liquidity. No injury news or lineup change distinguishes my model from sportsbook.",
-      "final_reasoning": "Manifold matches Vegas within 1pp; no fundamental sportsbook has missed — below sports noise floor."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Manifold 36.3% YES matches Vegas-implied ~37% Knicks; <1pp edge well below the 4% min and below the 8pp NBA-game noise floor (lesson #3)."
+    "skip_reason": "Edge ~0.8pp below 4% floor; market already correctly priced for tail risk."
   },
   {
     "market_id": "s289O2OSIu",
     "question": "Will QQQ hit 1000 by Jun18'26?",
-    "p_model": 0.002,
+    "p_model": 0.001,
     "p_market": 0.0102,
-    "edge": 0.008,
+    "edge": 0.0092,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "QQQ closed ~$717 on 2026-06-11; 52-week high $748.65. To hit $1000 by Jun 18 requires ~40% gain in 3-4 trading days — essentially impossible absent extraordinary catalyst.",
-      "key_evidence_for": ["QQQ trading $693-718 range mid-June 2026", "No catalyst capable of producing 40% week-over-week gain in NASDAQ-100", "Pool heavily YES-loaded (NO=112, YES=9123) indicates question already saturated by NO buyers"],
-      "key_evidence_against": ["Tail-risk gap-up events do occur (rare); cannot price strictly at 0"],
-      "crowd_signal": "Market at 1.02% reflects rational tail-strike pricing; only 17 bettors but heavy NO conviction.",
-      "bias_check": "Per lesson #8 (gas $4.30 strike 2026-05-01), short-window commodity/index strikes at extreme probabilities are correctly priced and the model cannot enumerate the tail catalysts.",
-      "final_reasoning": "Tail-strike at 1% market is correctly priced; edge well below 4% min."
+      "base_rate": "QQQ would need to rally ~39% in 4 trading days to hit $1000 from current $721. Historical 4-day ETF moves >35% essentially never occur absent currency collapse or merger arb.",
+      "key_evidence_for": [
+        "QQQ closed $721.34 on June 12 2026 — needs $1000 by June 18",
+        "All-time high was $746.16 on June 2 2026, only 3.5% above current",
+        "52-week high $748.65, never been near $1000",
+        "No catalyst would deliver +39% in 4 trading days"
+      ],
+      "key_evidence_against": [
+        "Extreme tail risk: hyperinflation event, currency redenomination, market structure breakdown",
+        "Market at 1% already correctly pricing the tail"
+      ],
+      "crowd_signal": "Market 1% — pricing the structural impossibility correctly. 17 bettors, low conviction needed.",
+      "bias_check": "Failure log 2026-05-01 (gas $4.30): short-window commodity/price strikes default skip unless I name specific calendar catalyst and supply/demand mechanic. I have neither pointing to a 39% rally.",
+      "final_reasoning": "$721 → $1000 in 4 days is essentially impossible; market correctly at 1% — edge below floor."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Market correctly prices near-impossible tail strike at 1%; edge <1pp below 4% min-edge floor (lesson #8 short-window strikes)."
+    "skip_reason": "Tail-event already priced correctly; edge <1pp on NO well below floor."
   },
   {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.5,
-    "p_market": 0.7,
-    "edge": 0.2,
+    "p_model": 0.38,
+    "p_market": 0.5004,
+    "edge": 0.1204,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "US Commerce Dept (Sec Lutnick) ordered Anthropic to disable Fable 5 and Mythos 5 at 5:21pm ET on 2026-06-12 — unprecedented first-ever LLM export-control directive. Anthropic shut down for ALL users since it can't filter foreign nationals in real time. Resolution would require either lifted directive or US-only verification system.",
-      "key_evidence_for": ["Anthropic public statement calling action a 'misunderstanding' and 'working to restore as soon as possible'", "Major commercial pressure on Anthropic (lost revenue, three-day-old launch)", "The 'jailbreak' triggering the action is reportedly minor and not unique to Fable", "Trump admin has historically walked back regulatory threats under industry pressure"],
-      "key_evidence_against": ["First-ever export-control on an LLM — admin won't want to appear weak setting precedent", "Government regulatory processes typically take weeks not days", "6-day window very short for any negotiated resolution", "No news of restoration as of 2026-06-13 18:00 UTC (>24h after Anthropic promised follow-up details)", "Even if directive lifted, would re-enable globally not selectively for Americans"],
-      "crowd_signal": "Manifold at 70% YES with 269 bettors and M$18K daily volume — high-engagement market integrating Anthropic's optimistic statements and commercial pressure.",
-      "bias_check": "Per lesson #11 (Anthropic-OpenAI valuation), AI sector-event markets where resolution depends on catalysts I cannot see should default to LOW confidence. Per lesson #8 (Yemen), when bias_check enumerates a credible alternative pathway AND I can't observe direct operational evidence, drop confidence. Crowd may have signal about back-channel admin talks I lack.",
-      "final_reasoning": "Novel unprecedented regulatory situation with high uncertainty; crowd at 70% likely has signal on back-channel talks I cannot observe — defer to market."
+      "base_rate": "US Commerce export-control directives historically take 2-6 weeks to be clarified or narrowed; rapid (sub-week) reversals are uncommon absent diplomatic intervention.",
+      "key_evidence_for": [
+        "Anthropic already has Persona Identities KYC infrastructure live since April 2026",
+        "Anthropic publicly called it a 'misunderstanding' — strong incentive + position to push for fast clarification",
+        "Refunds being issued create commercial pressure; ID-based nationality gating is technically feasible",
+        "Anthropic announced 'sharing details within 24 hours' on June 13"
+      ],
+      "key_evidence_against": [
+        "Only 6 calendar days (4 business days across a weekend) to either ship US-persons-only auth or get formal Commerce clarification",
+        "Export-control directives rarely walk back within a week — interagency process is slow",
+        "Implementing nationality (vs identity) verification from a standing start across global user base is non-trivial",
+        "Government cited a specific jailbreak — they need to be convinced safeguards are sufficient, not just verified by ID"
+      ],
+      "crowd_signal": "Market 50% with massive vol_spike (24,712 M$ vol24h, 311 bettors) — high-attention, recent-news-driven, genuinely uncertain pricing.",
+      "bias_check": "Failure log 2026-05-01 (super-app): wide gaps on strict-criterion questions = market reading criterion correctly. Here, criterion 'generally available in some sense' is permissive; not the failure pattern. But timeline risk is real — Anthropic optimism bias is a danger.",
+      "final_reasoning": "6 days across a weekend for govt clarification OR shipping US-only auth is tight; lean NO but only modest edge with genuine 50/50 uncertainty."
     },
-    "sources_used": 19,
-    "skip_trade": true,
-    "skip_reason": "Novel unprecedented LLM export-control situation; per lessons #8 and #11 (sector-event AI markets with credible alternative-pathway bias_check), defer to crowd absent operational evidence of restoration timeline."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
-    "market_id": "UNsOOIL0LE",
-    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.6,
-    "p_market": 0.887,
-    "edge": 0.287,
+    "market_id": "cSl98uE2dt",
+    "question": "Restore Britain ≥4% in Makerfield by-election?",
+    "p_model": 0.88,
+    "p_market": 0.85,
+    "edge": 0.03,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "UK by-election fringe-party polling typically overstates vote share by 1-3pp; established threshold-style questions (vote share above floor) clear when polls are >2x threshold.",
+      "key_evidence_for": [
+        "Two recent independent polls show Restore Britain at 7% (Survation) and 8% (More in Common/UCL, 28May-12Jun)",
+        "Threshold is 4% — both polls show 3-4pp cushion above threshold",
+        "Polling day June 18 — 4 days out, polls likely near-final",
+        "Restore Britain is splitting Reform UK vote — its supporters are motivated dissenters, less likely to abandon late"
+      ],
+      "key_evidence_against": [
+        "Restore Britain is new — fringe-party polling has higher variance than established parties",
+        "Tactical voting in tight Lab vs Reform race could collapse Restore vote in final days",
+        "Both polls have small samples (~500 respondents) with 4pp MOE",
+        "Failure log 2026-04-22/05-20: caution on partisan elections — markets at 85% already pricing in most polling info"
+      ],
+      "crowd_signal": "Market 85% with thin volume (M$249 vol24h, 27 bettors) — sparse pricing; market is broadly aligned with my polling-based view.",
+      "bias_check": "Failure log 2026-04-26 (NFL draft) and 2026-04-22 (Virginia referendum): when market is 80%+ aligned with available evidence, cap edge at 5pp. Here edge is only 3pp — below 4% floor.",
+      "final_reasoning": "Polls support YES at ~88%, but only 3pp edge — below 4% floor and within polling/turnout noise for a new party."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge 3pp below 4% floor; new-party polling variance + thin market make small edges unreliable."
+  },
+  {
+    "market_id": "5ZPCudLN5I",
+    "question": "Will Claude Fable 5 be a accessible in a Claude max 20x subscription on June 23 2026?",
+    "p_model": 0.18,
+    "p_market": 0.4012,
+    "edge": 0.2212,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Colombian presidential runoff scheduled 2026-06-21. First round (May 31): De la Espriella 43.7%, Cepeda 40.9% — a 2.8pp gap. De la Espriella outperformed pre-vote polls in round 1. Both ends of political spectrum (far-right vs leftist).",
-      "key_evidence_for": ["First-round lead +2.8pp", "Right-wing voters mostly already consolidated to De la Espriella from earlier defection from Valencia", "De la Espriella showed late polling momentum / over-performance"],
-      "key_evidence_against": ["No direct head-to-head runoff polls available", "Per AS/COA and Al Jazeera, Valencia's remaining 1.6M voters (more moderate-right) likely transfer to CEPEDA — center-right and centrists are the swing vote", "Petro's leftist coalition fully behind Cepeda for base mobilization", "Cepeda has clear pathway via centrist + Valencia remainder consolidation", "Colombian presidential history: 2022 left won runoff, 2018 right won — true coin-flip on contested ideological splits"],
-      "crowd_signal": "Manifold at 88.7% YES with thin liquidity — only 51 bettors, M$1000 liquidity, M$3.6 daily volume. Last bet was hours ago. Effectively an abandoned thin market overweighting first-round momentum.",
-      "bias_check": "Per lesson #10 (Massie), contested partisan elections where market is below 75% with credible counter-mechanism should cap edge at ~3pp; here market is at 88.7% with credible Cepeda pathway. Per lesson #12 (Becerra/Steyer), specific-candidate election bets without ≥5pp polling-consensus separation should skip. However thin liquidity also means crowd signal is weak — both directions cancel.",
-      "final_reasoning": "Market 88.7% YES inconsistent with 2.8pp first-round gap and unclear runoff dynamics; thin market unreliable in both directions; lesson #10 caps fades on contested races."
+      "base_rate": "Pre-announced subscription cutovers rarely get reversed in <2 weeks; AI-product subscription tier changes follow the announced calendar absent major customer revolt.",
+      "key_evidence_for": [
+        "Anthropic explicitly announced Fable 5 included free on Pro/Max/Team/Enterprise from June 9 through June 22 — June 23 is the announced moveover to API pricing",
+        "Market description explicitly says 'normal subscription allocation, not api pricing' — API-credit access does NOT count",
+        "Fable 5 is currently DISABLED globally as of June 12 — even baseline product access is uncertain",
+        "If Fable is restored, default state on June 23 is the announced API-pricing tier, not subscription inclusion",
+        "Anthropic's communications during the suspension talk about restoring access broadly, not extending the free window"
+      ],
+      "key_evidence_against": [
+        "Anthropic might extend the free window as a goodwill gesture for the disruption (refund-equivalent)",
+        "Market creator (Bayesian) interpretation is partly unknown — could count credit-funded access in some scenarios",
+        "Fable Max 20x might get a paid-tier-specific carve-out as the highest-revenue subscription cohort",
+        "Failure log 2026-04-17 (Anthropic valuation): fast-moving AI/sector questions price velocity-of-change my model might miss"
+      ],
+      "crowd_signal": "Market 40% with M$3.6k vol24h, 43 bettors — moderate liquidity, market integrating disablement and cutover ambiguity together at coin-flip-leaning-NO.",
+      "bias_check": "Failure log 2026-05-01 super-app + 2026-04-17 Anthropic valuation: large gaps on AI product questions = crowd may be reading creator-interpretation or velocity catalyst I'm missing. Downgrading confidence from MEDIUM to LOW to compensate.",
+      "final_reasoning": "Default is NO (announced cutover) plus current disablement; market 40% factors creator-interpretation risk I can't fully verify — LOW conviction NO."
     },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Thin liquidity (51 bettors, M$3.6 daily volume); no head-to-head runoff polls; contested ideological-split runoff; per lessons #10 and #12, contested partisan elections without polling-consensus separation should skip."
-  },
-  {
-    "market_id": "2QIEugnp5S",
-    "question": "Will susvent reach Candidate Master on Codeforces by his birthday (June 19, 2026)?",
-    "p_model": 0.05,
-    "p_market": 0.048,
-    "edge": 0.002,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Specific individual's competitive-programming rating progression by a personal milestone date. No publicly visible authoritative data on this user's recent contest performance, current rating, or trajectory available to me.",
-      "key_evidence_for": ["Market priced at 4.8% suggests crowd consensus current rating is well below CM threshold"],
-      "key_evidence_against": ["No verifiable insider data on user's current rating or planned contests within window"],
-      "crowd_signal": "Market at 4.8% with 24 bettors — almost certainly insider-informed about user's actual Codeforces handle/rating. I have no comparable visibility.",
-      "bias_check": "Per lesson #2 (forks vs spoons), questions whose truth requires inside data I cannot access should default to VERY_LOW + skip_trade regardless of how confident the crowd appears.",
-      "final_reasoning": "Specific-individual milestone with no public data; crowd has insider visibility I lack — unresolvable."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Specific individual's Codeforces rating progression unresolvable from public sources; per lesson #2, default VERY_LOW + skip when crowd has insider data I cannot access."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "6Olygg9g5l",
     "question": "B.C. passes elevator reform?",
-    "p_model": 0.15,
-    "p_market": 0.154,
-    "edge": 0.004,
+    "p_model": 0.07,
+    "p_market": 0.1538,
+    "edge": 0.0838,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "British Columbia provincial legislative process for an elevator-reform bill; current BC elevator regs are CSA B44-16 adopted 2020. No specific bill # or sponsor identifiable from public sources.",
-      "key_evidence_for": ["Market priced at 15% reflects crowd skepticism of near-term passage"],
-      "key_evidence_against": ["No verifiable information on which bill/reform the question references", "Only 10 bettors, last comment from 2025 — abandoned market", "Cannot identify whether any reform bill is currently before the BC Legislature"],
-      "crowd_signal": "Market at 15.4% with 10 bettors and M$50 daily volume — effectively dead market with no information flow.",
-      "bias_check": "Per lesson #2 (forks vs spoons), if I cannot identify the underlying ground truth via authoritative sources, default to skip regardless of how the crowd has priced it.",
-      "final_reasoning": "Cannot identify which BC bill the question references; insufficient sources to form a view."
+      "base_rate": "UBCM resolution → provincial legislation typically takes 12-24 months; sub-6-month conversions are rare and require active provincial government priority.",
+      "key_evidence_for": [
+        "Saanich-led resolution for European elevator standards was approved by UBCM executive in early 2026",
+        "Resolution has been forwarded to provincial government as advocacy item — not yet drafted as legislation",
+        "BC provincial spring legislative session typically ends late May / early June; June 17 resolution date gives <1 sitting week",
+        "No news of provincial cabinet endorsing or drafting elevator-code reform legislation as of June 2026",
+        "Single-egress stair reform (different file) took 18+ months from advocacy to August 2024 enactment — typical pace"
+      ],
+      "key_evidence_against": [
+        "BC has shown willingness to move building-code reform quickly (single-egress stair 2024, Vancouver Jan 2026)",
+        "Market may be interpreting 'passed' loosely — could include UBCM advocacy adoption, regulatory directive, or ministerial announcement",
+        "Resolution criteria on Manifold page are vague — creator's bar might be lower than 'provincial Act passed'"
+      ],
+      "crowd_signal": "Market 15% with very thin liquidity (M$50 vol24h, 10 bettors, last comment June 2025) — stale, near-zero conviction pricing.",
+      "bias_check": "Thin pool + ambiguous resolution criteria = downgrade confidence. Failure log warns about creator-interpretation risk on ambiguous specs. 8pp edge looks attractive but resolution-criterion risk is real.",
+      "final_reasoning": "Legislative timeline makes provincial passage by June 17 near-impossible, but creator's loose 'passed' bar adds uncertainty — LOW conviction NO."
     },
-    "sources_used": 1,
-    "skip_trade": true,
-    "skip_reason": "Cannot identify the specific BC reform bill being referenced; <8 sources; abandoned market (10 bettors); per lesson #2 default skip when ground truth unverifiable."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
-    "market_id": "SN02qAulOt",
-    "question": "Once AI can predict the future better than any human it will be AGI",
-    "p_model": 0.5,
-    "p_market": 0.617,
-    "edge": 0.117,
+    "market_id": "n0yhNS6nzl",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
+    "p_model": 0.18,
+    "p_market": 0.2584,
+    "edge": 0.0784,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Subjective opinion-poll question with no objective ground truth — depends on creator interpretation of 'better than any human' and 'AGI' definitions which are contested in the AI safety community.",
-      "key_evidence_for": ["Market priced at 61.7% YES suggests some crowd consensus that prediction-quality is a sufficient marker"],
-      "key_evidence_against": ["AGI definitions vary widely (OpenAI's tasks-better-than-humans vs Anthropic's general-cognition vs others)", "Prediction quality is one capability among many; not generally accepted as sufficient for AGI", "Question is unresolvable without explicit creator framework"],
-      "crowd_signal": "Market at 61.7% with only 9 bettors, M$899 volume, M$103 daily volume — very thin opinion-poll market.",
-      "bias_check": "Per lesson #2 (forks vs spoons), subjective opinion questions without authoritative resolution criterion should default to VERY_LOW + skip_trade, regardless of how elegant any a priori argument seems.",
-      "final_reasoning": "Subjective opinion-poll question with no objective resolution criterion; per lesson #2, default VERY_LOW skip."
+      "base_rate": "Single-day commodity strike 6 days out at strike ~10% above spot: short-window options imply ~20-30% probability depending on vol regime.",
+      "key_evidence_for": [
+        "WTI traded $83-$87 range on June 13 2026 — needs ~10% rally in 6 days to clear $94",
+        "Iran tensions had been cooling, knocked WTI from $90 to mid-$80s",
+        "Strait of Hormuz reopening considered unlikely by July but partial reopen could pressure prices DOWN",
+        "EIA forecast WTI range $66-$97 for H2 2026 — $94 is upper-end"
+      ],
+      "key_evidence_against": [
+        "Strait of Hormuz has been closed 3+ months — single escalation event could spike prices fast",
+        "Iran nuclear deal talks stalled — geopolitical tail risk active",
+        "Average May 13 - June 13 was $94.62, just above strike — recent regime supports strike-clear scenarios",
+        "Atlantic hurricane season starting could disrupt Gulf refineries"
+      ],
+      "crowd_signal": "Market 26% with very thin liquidity (M$16 vol24h, 9 bettors) — stale, sparse pricing on a real geopolitical-risk asset.",
+      "bias_check": "Failure log 2026-05-01 gas $4.30 lesson: short-window (<60d) commodity-strike markets default to VERY_LOW + skip unless I can name BOTH (a) specific calendar catalyst within window AND (b) concrete supply/demand mechanic. I have a chronic mechanic (Strait closure) but no specific 6-day catalyst — must skip per rule.",
+      "final_reasoning": "Failure log rule: short-window commodity strikes without named calendar catalyst default to VERY_LOW + skip — Strait closure is chronic, not a date-specific catalyst."
     },
-    "sources_used": 0,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Subjective opinion poll with no objective resolution criterion; per lesson #2 default VERY_LOW + skip on unresolvable comparative claims."
+    "skip_reason": "Failure log 2026-05-01 default: short-window commodity strikes skip unless specific calendar catalyst named; chronic Strait closure is not a 6-day catalyst."
+  },
+  {
+    "market_id": "St56zcg5N6",
+    "question": "Will Anthropic have KYC for customers before June 22?",
+    "p_model": 0.6,
+    "p_market": 0.4082,
+    "edge": 0.1918,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Public KYC rollouts at major AI labs (started April 2026 here) are documented and live — questions asking 'has X happened' for already-announced rollouts usually resolve YES under literal reading.",
+      "key_evidence_for": [
+        "Anthropic published 'Identity verification on Claude' support article April 15 2026",
+        "Persona Identities integration confirmed live — passport/license/national ID + selfie required",
+        "Anthropic released 'KYC screener' on May 5 2026 as part of financial-services push",
+        "Multiple major outlets (TIME, CNBC, Fortune, news.bitcoin) confirmed live rollout",
+        "Anthropic is 'the most restrictive of the three leading AI chatbot providers' on ID per industry coverage"
+      ],
+      "key_evidence_against": [
+        "Rollout is SELECTIVE — only certain users (higher-tier plans, advanced capabilities, internal safety reviews) get prompted",
+        "Question 'have KYC for customers' could be read as 'all customers' — strict reading would resolve NO",
+        "Manifold market description is blank — resolution criteria entirely creator-discretionary",
+        "Creator 'Bayesian' is sophisticated; the 41% price likely reflects a strict reading they intend",
+        "Thin market (11 bettors, M$910 vol) — illiquid pricing is unreliable signal"
+      ],
+      "crowd_signal": "Market 41% with thin pool (11 bettors) — could be either stale or pricing a strict criterion I can't see.",
+      "bias_check": "Failure log 2026-05-01 super-app: 'when market interpretation is strict AND price gap >25pp, treat gap as evidence crowd reads criterion correctly.' Here gap is 19pp (close to threshold), criterion ambiguous, creator strict. STRONG signal to skip per failure log.",
+      "final_reasoning": "Anthropic literally has KYC, but resolution criteria are blank and 19pp gap likely reflects creator's strict reading — failure log says skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Failure log 2026-05-01 super-app lesson: large gap + ambiguous criteria + thin pool + sophisticated creator = likely strict reading I'm missing; skip."
   }
 ]

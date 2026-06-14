@@ -90,13 +90,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-13T00:12:24.021816+00:00"
   },
-  "qcO8uONCzq": {
-    "reason": "Question premise is structurally wrong: Topuria vacated his lightweight title in late 2025 and is the challenger, not the champion \u2014 'defend his belt' has no literal referent. Ambiguous resolution criterion, mandatory structural skip.",
-    "skip_type": "structural",
-    "until": "2026-06-13T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-13T06:12:23.745715+00:00"
-  },
   "tPthNzhC8Q": {
     "reason": "Personal/subjective joke question with no public ground truth \u2014 resolution depends entirely on creator self-report. Structural skip per unresolvable-question rule.",
     "skip_type": "structural",
@@ -131,5 +124,12 @@
     "until": "2026-06-18T18:38:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-13T18:12:28.009941+00:00"
+  },
+  "St56zcg5N6": {
+    "reason": "Failure log 2026-05-01 super-app lesson: large gap + ambiguous criteria + thin pool + sophisticated creator = likely strict reading I'm missing; skip.",
+    "skip_type": "structural",
+    "until": "2026-06-21T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-14T00:14:24.588888+00:00"
   }
 }

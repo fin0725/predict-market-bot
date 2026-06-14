@@ -28,5 +28,25 @@
     "p_model_at_entry": 0.03,
     "entered_at": "2026-06-11T00:20:09.023545+00:00",
     "expires_at": ""
+  },
+  "5ZPCudLN5I": {
+    "market_id": "5ZPCudLN5I",
+    "question": "Will Claude Fable 5 be a accessible in a Claude max 20x subscription on June 23 2026?",
+    "side": "NO",
+    "entry_price": 0.401224777274517,
+    "size": 58.91,
+    "p_model_at_entry": 0.18,
+    "entered_at": "2026-06-14T00:14:23.220476+00:00",
+    "expires_at": ""
+  },
+  "6Olygg9g5l": {
+    "market_id": "6Olygg9g5l",
+    "question": "B.C. passes elevator reform?",
+    "side": "NO",
+    "entry_price": 0.15376731892597834,
+    "size": 58.91,
+    "p_model_at_entry": 0.07,
+    "entered_at": "2026-06-14T00:14:23.732974+00:00",
+    "expires_at": ""
   }
 }
