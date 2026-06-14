@@ -27,13 +27,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-10T00:17:38.086298+00:00"
   },
-  "ny89UEQRnL": {
-    "reason": "Conditional market resolves N/A if Knicks lose; judgment-based resolution criteria; M$666 volume / 4 bettors is noise not signal; <8 sources.",
-    "skip_type": "structural",
-    "until": "2026-06-14T00:15:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-10T06:19:49.290049+00:00"
-  },
   "lARLsRs9hn": {
     "reason": "Resolution criterion ambiguous ('up' undefined for private company); failure-log AI-sector velocity rule applies; <8 sources.",
     "skip_type": "structural",
