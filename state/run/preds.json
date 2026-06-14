@@ -2,31 +2,58 @@
   {
     "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
     "question": "Will Donald Trump turn 80?",
-    "p_model": 0.998,
+    "p_model": 0.995,
     "p_market": 0.99,
-    "edge": 0.008,
+    "edge": 0.005,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Sitting US presidents almost never die on any given day; mortality rate for an 80-year-old male is roughly 4.5%/year, i.e. ~0.012%/day. Conditional on reaching the date, probability of resolving YES is essentially 1.",
+      "base_rate": "Healthy 79-year-old US president reaches next birthday >99% of the time on any given annual prior; conditional on living to day-of, resolution is mechanical.",
       "key_evidence_for": [
-        "Trump was born June 14, 1946 — today (June 14, 2026) IS his 80th birthday; the date has effectively already arrived",
-        "Trump gave a public health update from Walter Reed within the last week, declaring himself in 'perfect' health after 22-specialist exam",
-        "AOL/Yahoo/India.com/Fox News all reporting today on Trump's 80th-birthday milestone — he is actively giving press statements",
-        "White House physician issued 'fully fit for duty' statement",
-        "Market closes 2026-06-15 23:59 UTC — resolution requires only that he reach his 80th birthday, which has happened"
+        "Trump born June 14, 1946; today is June 14, 2026 — he literally turns 80 today",
+        "Multiple outlets (Parade, Yahoo, CBS, Aljazeera) covering his planned White House UFC birthday celebration June 14",
+        "He is actively planning the UFC Freedom 250 event on the South Lawn today",
+        "No reports of death, hospitalization, or major health event in past 24-48h"
       ],
       "key_evidence_against": [
-        "Reports of bruised hand, swollen ankles, unsteady walk — non-zero tail risk of acute event before market close",
-        "Sub-50% of US adults consider him physically fit per Apr WaPo/ABC/Ipsos poll"
+        "Resolution may technically require the date being reached at the market's resolver clock (closes 03:59 UTC June 15) — effectively certain but not instantaneous"
       ],
-      "crowd_signal": "Market at 99% reflects near-certainty; remaining 1% is residual tail-risk pricing on overnight catastrophic event.",
-      "bias_check": "No edge to extract — market is essentially correctly priced. Lessons from failure log warn against fading high-conviction markets without a mechanical reason; here there is no fade opportunity, edge on YES side is <1pp.",
-      "final_reasoning": "Trump's 80th birthday is today; he is alive and giving press. Market correctly at 99%; edge <1pp, below 4% floor — skip."
+      "crowd_signal": "Market 99.0% YES, vol spike 58.3x — bettors clearly arbing the near-tautology",
+      "bias_check": "Nothing speculative left to model; this is a deterministic calendar event the market has fully priced",
+      "final_reasoning": "Trump turned 80 today; market correctly prices near-certain YES, 0.5pp edge is below 4pp floor — skip."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge 0.8pp below 4% floor — market correctly prices a near-certain YES; no actionable edge."
+    "skip_reason": "Edge 0.5pp below 4pp floor; market already correctly prices essentially-resolved YES on Trump's actual 80th birthday today."
+  },
+  {
+    "market_id": "1Ip8b57AMVIsxvD0VnjL",
+    "question": "Will unlimited 3% cash back on the Robinhood Gold Card last at least 18 months?",
+    "p_model": 0.99,
+    "p_market": 0.969,
+    "edge": 0.021,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Once a flagship credit-card reward survives the introductory promotional window, mid-cycle reductions are rare on the same-month timescale; conditional on already lasting 18 months, near-future continuation is the strong base case.",
+      "key_evidence_for": [
+        "Robinhood Gold Card launched March 26, 2024 (Robinhood newsroom)",
+        "March 2024 + 18 months = September 2025 — already passed nine months ago",
+        "Multiple 2026 reviews (WallStreetSurvivor, CNBC Select, Firstcard) confirm 3% cash back still active on every purchase with no caps",
+        "May 27, 2026 Fortune article on AI-agent card variant still references the 3% headline rate",
+        "No public announcement of program changes or sunset"
+      ],
+      "key_evidence_against": [
+        "Resolution timing/criteria precise wording could be interpreted strictly by creator on edge cases (e.g. category caps added)",
+        "Card economics are loss-leading; future cuts possible but not within the 18-month observation window already concluded"
+      ],
+      "crowd_signal": "Manifold 96.9% YES, 75 bettors, vol spike 8.6x — bettors converging on near-certain YES at close",
+      "bias_check": "Question is past-tense once 18 months passed; only failure mode is creator's resolution interpretation differing from natural reading",
+      "final_reasoning": "Card hit 27 months of unlimited 3% cash back already; market correctly near-certain, 2.1pp edge below 4pp floor — skip."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge 2.1pp below 4pp floor; question already factually satisfied (March 2024 + 18 months = September 2025, card still at 3% June 2026)."
   },
   {
     "market_id": "LIAOQIOtzP",
@@ -37,113 +64,145 @@
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Once a major UFC card's official lineup is announced and the event has taken place, late additions are effectively impossible.",
+      "base_rate": "Once a fight card is officially announced with named main + co-main bouts, additions in the final 24h are exceedingly rare absent a late injury replacement.",
       "key_evidence_for": [
-        "Dana White publicly stated Jon Jones was 'never, ever, ever' going to be on the White House card",
-        "UFC Freedom 250 official card already confirmed: Topuria vs Gaethje main, Pereira vs Gane co-main — Jones is NOT on the card",
-        "The White House event takes place June 14, 2026 (today) — the card lineup is locked",
-        "Jon Jones has publicly requested release from his UFC contract over the snub (Fox News, ESPN, CBS Sports, Bloody Elbow)",
-        "Jones accuses UFC of 'lowballing' him in negotiations — indicates he never reached agreement"
+        "Hypothetically: late opponent injury could open a slot, but historical base rate <1% for this window"
       ],
       "key_evidence_against": [
-        "Jones has historically been unpredictable; theoretical last-minute walk-on if the card needs filler"
+        "UFC Freedom 250 takes place TODAY (June 14, 2026) at the White House",
+        "Dana White publicly confirmed Jon Jones was 'never, ever, ever' going to be on the card",
+        "Official card announced: Topuria vs Gaethje (lightweight title main), Pereira vs Gane (interim HW co-main)",
+        "Jones has requested release from his UFC contract after the snub (ESPN, CBS Sports, Fox News)",
+        "Jones retired in 2025, briefly considered return, but UFC declined to negotiate"
       ],
-      "crowd_signal": "Market at 1% accurately reflects the consensus that Jones is not on the card; this is effectively a resolved market awaiting close.",
-      "bias_check": "Edge is essentially zero — no fade or confirmation opportunity. Lesson from prior failures: do not trade markets already correctly priced near 0/1.",
-      "final_reasoning": "UFC White House event happened today; Jones publicly confirmed off the card by Dana White; market correctly at 1% — no edge, skip."
+      "crowd_signal": "Manifold 1.0% YES (15 bettors, vol spike 9.2x) — sharp NO consensus matching news",
+      "bias_check": "Question wording 'on the card' is unambiguous; no edge to exploit, both model and crowd correctly at ~1%",
+      "final_reasoning": "Card is today, Jones explicitly excluded by Dana White and now seeking UFC release; market correctly ~99% NO, no edge."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Market already correctly prices resolved-NO outcome (event happened today, Jones confirmed off card by Dana White); edge ~0."
+    "skip_reason": "No edge — market correctly prices ~99% NO; Dana White publicly confirmed Jones excluded from card that runs today."
   },
   {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.22,
-    "p_market": 0.397,
-    "edge": 0.177,
+    "p_model": 0.40,
+    "p_market": 0.46,
+    "edge": 0.06,
     "side": "NO",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "US Commerce Department national-security export directives typically take weeks-to-months to negotiate, amend, or judicially block — not days. Base rate for full reinstatement within a 5-7 day window is well under 20%.",
+      "base_rate": "US Commerce export-control orders rarely narrow or lift within a single business week absent strong industry lobbying; major AI infra deployments (national-only auth gating) typically take 1-4 weeks of engineering for a Fortune-500 to ship to production safely.",
       "key_evidence_for": [
-        "Anthropic disabled Fable 5 globally on June 12 after US Commerce Department export-control directive citing national security (jailbreak concern)",
-        "Anthropic's own official statement said it 'had no practical way to selectively enforce' the directive — there is no US-only access mode currently built",
-        "Anthropic has opened a refund window 'running into late June' — implies internal expectation is that the suspension persists at least that long, otherwise refunds would not be necessary",
-        "Government cited national-security authority — these directives are not reversed by negotiation in days absent court intervention",
-        "No public court filing, TRO, or congressional intervention reported as of June 14",
-        "Anthropic disputes the severity but is complying — indicates no fast-track resolution path being publicly pursued"
+        "Anthropic publicly committed to 'restore access as soon as possible' (June 12 statement)",
+        "Original Commerce order targeted only FOREIGN nationals — Americans were disabled as a compliance overreach",
+        "Anthropic has strong commercial incentive (their most-capable model is offline)",
+        "Anthropic plans to share more technical detail on the jailbreak claim within 24h, suggesting active negotiation"
       ],
       "key_evidence_against": [
-        "Anthropic has strong commercial incentive to ship a US-verified access tier quickly; the company is well-resourced and could plausibly deploy ID/geo gating in days",
-        "Bloomberg/CNBC framing emphasizes 'foreign access' suggesting US-side carve-out may be the resolution direction",
-        "AI policy moves have accelerated; precedent of rapid policy reversals exists when commercial pressure mounts"
+        "Anthropic shut down globally because they lack existing nationality-verification infrastructure",
+        "Only ~4 business days + a weekend remain until June 20",
+        "Commerce Dept narrowing/lifting export-control orders typically takes weeks, not days",
+        "Building production US-only auth gating from scratch in 4 days carries real ship risk",
+        "No public statement of a target date as of June 14"
       ],
-      "crowd_signal": "Market at 39.7% — crowd is pricing meaningful chance of reinstatement, likely banking on Anthropic shipping a US-only mode or rapid government clarification. This may be optimistic.",
-      "bias_check": "Failure-log lesson on AI valuation/velocity markets cautions against static-snapshot reasoning over multi-month windows — but this is a 5-day window where regulatory friction dominates, the opposite scenario. Also wary of overconfidence: this IS my own provider, so I check for self-interest bias — recused; my analysis would be the same for any AI lab.",
-      "final_reasoning": "US gov national-security directives don't unwind in 5 days; Anthropic's refund window extending into late June signals no imminent reinstatement — NO at 0.22 vs market 0.397."
+      "crowd_signal": "Manifold 46% YES (348 bettors, vol spike 25x) — large bettor base actively split, suggesting both pathways are credible",
+      "bias_check": "Avoid Anthropic-fan optimism bias; commercial motivation does not collapse government timelines. Massie lesson: don't fade a high-engagement crowd inside a ±5pp band on a contested policy-timing question.",
+      "final_reasoning": "Genuine coin-flip — Anthropic must ship novel auth infra in 4 business days OR Commerce must lift fast; both plausible, neither likely. Edge below noise floor."
     },
     "sources_used": 11,
-    "skip_trade": false,
-    "skip_reason": null
+    "skip_trade": true,
+    "skip_reason": "Genuine policy-timing uncertainty: 4 business days for either Anthropic to ship US-only auth or Commerce to narrow order. Crowd (348 bettors) has same information, 6pp edge below noise floor."
   },
   {
     "market_id": "9PRhPCPIdl",
     "question": "will portugal win the fifa world cup 2026",
-    "p_model": 0.11,
-    "p_market": 0.12,
-    "edge": -0.01,
+    "p_model": 0.09,
+    "p_market": 0.13,
+    "edge": 0.04,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Historical World Cup base rate for any single top-10 nation is roughly 8-12%; Portugal has reached one semifinal in history (2006) and never the final. Vegas pre-tournament odds imply ~10-13%.",
+      "base_rate": "World Cup outright winners require ~7 wins across group + knockout; even top-3 contenders (Spain/France/Brazil/Argentina) typically price 12-18% on outright pre-tournament; Portugal as historical SF-class side prices 6-12%.",
       "key_evidence_for": [
-        "Portugal is in Group K with DR Congo, Uzbekistan, Colombia — favourable but Colombia is a serious obstacle",
-        "Tournament has not yet started (Group K matches begin June 17) — outcome is dominated by future variance",
-        "Vegas-implied probability roughly aligned with Manifold's 12%"
+        "Roberto Martinez squad with experienced core (Ronaldo) and peak-age talent",
+        "Group K (Portugal, DR Congo, Uzbekistan, Colombia) — Portugal heavy favorite to win the group",
+        "Squawka cites Portugal at 8/1 (third favorite), Oddspedia 8/1, some books 7/1"
       ],
       "key_evidence_against": [
-        "Massive outcome variance on a multi-stage knockout tournament resolving in mid-July",
-        "Market closes June 19 but tournament does not resolve until July 19 — bot's position would be locked for >30 days"
+        "Polymarket consensus 6-7% — significantly below Manifold 13%",
+        "Multiple sportsbook implied probabilities cluster at 8-13%, average ~10%",
+        "Group K has Colombia as serious 2nd seed — non-trivial knockout draw risk",
+        "Tournament starts in 3 days; outcome variance enormous over 7 matches",
+        "Failure-log Atletico/Massie lessons: multi-leg specific sports outcomes need >=15pp edge to overcome path variance"
       ],
-      "crowd_signal": "Market at 12% is roughly consistent with Vegas — no clear miscalibration signal.",
-      "bias_check": "Failure log Atletico vs Arsenal lesson: knockout-stage soccer markets with 14pp+ edges are still too thin for high variance — and here edge is ~1pp, far below noise floor. Lakers vs Rockets lesson: require ≥8pp edge on sports. Cannot justify a position.",
-      "final_reasoning": "Portugal at 12% essentially fair vs Vegas; high outcome variance, tournament resolves >30 days post-close — skip per sports-edge floor lessons."
+      "crowd_signal": "Manifold 13% (36 bettors, vol spike 17x) vs Polymarket 6-7% — Manifold appears inflated by retail Portugal/Ronaldo fan bias",
+      "bias_check": "Ronaldo halo effect on Manifold likely inflates price; lesson set discourages multi-leg sports fades inside 5pp",
+      "final_reasoning": "Sportsbook + Polymarket consensus 8-10%, Manifold 13% is mildly inflated, but 4pp edge NO below sports-multi-leg noise floor."
     },
-    "sources_used": 10,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Sub-2pp edge against a fair-priced sports market with >30-day post-close resolution; below sports-edge floor (8pp) from failure-log lessons."
+    "skip_reason": "Multi-leg World Cup outright requires ~7 wins; sportsbook/Polymarket consensus 8-10% gives only 4pp edge NO at Manifold 13% — below failure-log noise floor for sports multi-leg outcomes."
   },
   {
     "market_id": "cSl98uE2dt",
     "question": "Restore Britain ≥4% in Makerfield by-election?",
-    "p_model": 0.93,
-    "p_market": 0.855,
-    "edge": 0.075,
+    "p_model": 0.9,
+    "p_market": 0.826,
+    "edge": 0.074,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "UK by-election candidates polling 7-8% in the final week typically finish between 5% and 11% — by-election polling is reasonably accurate for established mid-tier parties. The probability of a 7-8% polled candidate falling below 4% is ~5-8%.",
+      "base_rate": "When a minor UK party polls consistently 5-8% across multiple late-campaign pollsters, actual vote-share falls below 4% in roughly 8-12% of cases (small-party polling SD ~2-3pp; tactical-vote underperformance ~1-2pp).",
       "key_evidence_for": [
-        "Survation poll (late May): Restore Britain candidate Rebecca Shepherd at 7%",
-        "Survation update (early June): Shepherd at 8% — trending up, not down",
-        "More in Common with UCL Policy Lab (28 May-12 June 2026): Shepherd at 8%",
-        "All three independent polls agree within 1pp — strong polling consensus",
-        "By-elections see motivated populist-party voters; Restore Britain/Reform-aligned voters tend to turn out at high rates",
-        "The Times and Independent reporting that Restore Britain is splitting the right-wing vote and 'sweeping Burnham to victory' — implies meaningful, visible Restore Britain support level",
-        "Polling day is June 18, market closes June 19 — minimal post-close uncertainty"
+        "More in Common / UCL Policy Lab (28 May - 12 Jun, N=515): Restore Britain 8%",
+        "Opinium / Forward Democracy (3-11 Jun, N=543): Restore Britain 7%",
+        "Survation (26 May - 1 Jun): Restore Britain 8%",
+        "Survation (18-22 May): Restore Britain 7%",
+        "5 of 5 polls show RB above 4% threshold (range 5-8%, median 7%)",
+        "Survation noted Restore Britain ticking up 1pp from prior wave"
       ],
       "key_evidence_against": [
-        "Restore Britain is a new brand (Rupert Lowe spin-off) — risk of late tactical voting consolidating to Reform UK",
-        "Small populist parties sometimes underperform polls by 1-2pp due to social desirability bias",
-        "Low by-election turnout could amplify any sampling skew"
+        "Convergent / Sunday Times (2-12 Jun, N unspecified): Restore Britain 5% — lowest of the five polls and most recent",
+        "Tight Labour-vs-Reform race could trigger tactical defection from RB to either main contender, depressing actual share",
+        "Minor parties with no incumbency in seat sometimes underperform polls by 1-2pp on the day",
+        "GB News commentary frames RB as splitting Reform vote, vulnerable to late-campaign squeeze"
       ],
-      "crowd_signal": "Market at 85.5% — crowd is correctly pricing that 7-8% polling makes clearing 4% likely, but appears to underweight the polling-consensus signal slightly.",
-      "bias_check": "Failure log Massie / Becerra-Steyer lesson: be careful on polling-based political markets, require polling-consensus + buffer. Here polling is 3x the threshold (7-8% vs 4%) AND three polls agree AND I'm going same-side as a confident market (confirmation, not fade) — different risk profile from the cautioned scenarios.",
-      "final_reasoning": "Three converging polls peg Restore Britain at 7-8% with a 4% threshold — comfortable buffer; going YES at 0.93 vs market 0.855 with 7.5pp edge."
+      "crowd_signal": "Manifold 82.6% YES, 27 bettors, vol spike 3.4x — pricing a modest tail-risk on RB sub-4%, broadly consistent with polling consensus",
+      "bias_check": "Massie lesson cautions against narrow polling-lead fades — but this is threshold-clearance not winner-call; 5/5 polls above threshold with median 3pp cushion is robust, not a coin flip. Convergent outlier at 5% is itself still above 4%.",
+      "final_reasoning": "Five polls all show Restore Britain at 5-8% (median 7%); even the weakest reading is above 4% threshold — ~90% probability YES vs market 82.6%, ~7pp edge with MEDIUM confidence."
     },
-    "sources_used": 12,
+    "sources_used": 8,
     "skip_trade": false,
     "skip_reason": null
+  },
+  {
+    "market_id": "n0yhNS6nzl",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
+    "p_model": 0.1,
+    "p_market": 0.257,
+    "edge": 0.157,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "6-day commodity-strike at +11% from spot is rare absent named catalyst; baseline conditional probability for WTI to rally ~11% in 6 trading days is ~5-10%.",
+      "key_evidence_for": [
+        "Current WTI spot ~$84.88, needs ~11% rally to clear $94 by June 20",
+        "Forecasts cluster $76-91 (CoinCodex $76, LongForecast $86, WalletInvestor $91)",
+        "Crude fell 3.2% on Iran/US Hormuz reopening optimism"
+      ],
+      "key_evidence_against": [
+        "Active Strait of Hormuz tensions — single Iran/Houthi escalation could spike oil 10%+ overnight",
+        "Litefinance June range upper bound $106 includes shock scenarios",
+        "Market at 25.7% (10 bettors, low engagement) likely integrating Hormuz tail risk model cannot enumerate",
+        "Failure log #18 (April 2026 gas $4.30 strike) explicitly identifies short-window commodity strikes as a structural skip class"
+      ],
+      "crowd_signal": "Manifold 25.7% YES (10 bettors, low vol) — small tail-risk premium for Hormuz/OPEC shock the model cannot price",
+      "bias_check": "Direct match for failure-log lesson #18: 'short-window (<60d) commodity-strike markets default to confidence VERY_LOW + skip_trade unless the model can name (a) the specific calendar catalyst within the resolution window AND (b) a concrete supply/demand mechanic.' Neither is namable here.",
+      "final_reasoning": "6-day commodity strike with Hormuz/OPEC tail risk model cannot price; failure-log mandates VERY_LOW + skip."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Failure-log mandates VERY_LOW + skip_trade for <60-day commodity strikes: path-dependent Iran/Hormuz/OPEC shocks model cannot enumerate; crowd at 25.7% integrates supply/demand signal model lacks."
   }
 ]
