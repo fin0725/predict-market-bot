@@ -1,215 +1,141 @@
 [
   {
-    "market_id": "x9BLJRxaNLh9KZeVJ0Ra",
-    "question": "Will Donald Trump turn 80?",
-    "p_model": 0.995,
-    "p_market": 0.9898,
-    "edge": 0.0052,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Trump's DOB is June 14, 1946; he turns 80 on June 14, 2026, which is today. Conditional on being a sitting US president, surviving to a known birthday in good visible health is ~99.5%.",
-      "key_evidence_for": [
-        "CNN article today (2026-06-14) titled 'President Trump celebrates 80th birthday' with active video coverage",
-        "UFC Freedom 250 birthday event taking place on White House lawn today with Trump in attendance per multiple outlets",
-        "Trump appeared publicly at weigh-in ceremony June 13"
-      ],
-      "key_evidence_against": [],
-      "crowd_signal": "Market at 98.98% YES is consistent with near-certain resolution; remaining ~1% prices the tail risk of intra-day catastrophic event before midnight close.",
-      "bias_check": "No anchoring concerns; market price and model agree.",
-      "final_reasoning": "Trump alive and publicly celebrating his 80th birthday today; edge is 0.5pp, well below the 4pp trade floor — informational confirmation only."
-    },
-    "sources_used": 5,
-    "skip_trade": true,
-    "skip_reason": "Edge 0.5pp below 4pp min-edge floor; market essentially at ceiling."
-  },
-  {
-    "market_id": "1Ip8b57AMVIsxvD0VnjL",
-    "question": "Will unlimited 3% cash back on the Robinhood Gold Card last at least 18 months?",
-    "p_model": 0.98,
-    "p_market": 0.969,
-    "edge": 0.011,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Card rolled out to consumers in 2024; by June 2026 the 18-month consumer-availability clock has elapsed by ~6+ months. Resolution criterion: 3% on all standard purchases, $50k/mo coverage, fee <$10 — all currently true.",
-      "key_evidence_for": [
-        "WallStreetSurvivor 2026 review: standard offer is the ongoing 3% cash back rate as of June 2026",
-        "Firstcard 2026 review confirms 3% on every purchase, no caps, $5/mo Gold fee",
-        "Fortune May 27, 2026 article confirms 3% cash back rewards still the headline benefit (extending to AI-agent variant)"
-      ],
-      "key_evidence_against": [
-        "CEO had not committed to maintaining the rate indefinitely at launch — promotional risk persists but has not materialized"
-      ],
-      "crowd_signal": "Market at 96.9% reflects essentially-resolved YES with creator/edge-case tail risk; aligns with model.",
-      "bias_check": "No drift; the 18-month clock already cleared before today.",
-      "final_reasoning": "3% rate confirmed active by three independent 2026 reviews — resolves YES — but edge is 1.1pp below trade floor."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Edge 1.1pp below 4pp min-edge floor."
-  },
-  {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.38,
-    "p_market": 0.4258,
-    "edge": -0.0458,
+    "p_model": 0.15,
+    "p_market": 0.48,
+    "edge": 0.33,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Novel US export-control directive issued June 12 against Fable 5 and Mythos 5; no historical base rate for 'AI model resuspension reversed inside 5 business days'. Government regulatory actions of this type typically take weeks-to-months to revise; Anthropic-side engineering of US-only access has no precedent in their product stack.",
+      "base_rate": "US export-control directives almost never get reversed within 7 days of issuance; historical Commerce Department BIS actions take weeks-to-months to litigate or carve out exceptions.",
       "key_evidence_for": [
-        "Anthropic public statement: 'believe this is a misunderstanding and are working to restore access as soon as possible' — signals active engagement, not capitulation",
-        "Strong commercial incentive on both Anthropic and AWS sides to resolve quickly given Fable 5 just GA'd June 9 to enterprise contracts",
-        "Underlying concern is a patchable jailbreak, not a fundamental capability — fix-and-demonstrate path is technically tractable"
+        "Anthropic publicly disagrees with the government's characterization of the jailbreak and is actively negotiating with the administration",
+        "Trump-era directives have been known to reverse rapidly under business pressure",
+        "Manifold price at 48% suggests insiders/crowd may be pricing a creative US-only access deal",
+        "The directive's stated target was foreign-national access, so a US-only carve-out is plausible in principle"
       ],
       "key_evidence_against": [
-        "5-6 calendar day window is very tight for either gov directive revision or US-only access engineering",
-        "Anthropic suspended globally because they cannot filter by nationality in real time — re-enabling 'for Americans' specifically requires new infra they don't have",
-        "US national-security export-control processes typically run through interagency review (Commerce/State/NSC) measured in weeks",
-        "VentureBeat and Time coverage frame this as ongoing emergency suspension with no near-term restoration timeline"
+        "Anthropic launched a global refund program through late June — strong public commitment that reenable is not imminent (TechTimes, 2026-06-13)",
+        "No restoration timeline has been announced by Anthropic or the Commerce Department as of June 15",
+        "Real-time nationality filtering required to comply with the foreign-national restriction is a non-trivial infrastructure build (Anthropic's own stated reason for global suspension)",
+        "Only 4 days remain to June 19 23:59 UTC close — too short for negotiation + technical compliance + redeployment",
+        "Anthropic statement page lists no US-only product SKU or imminent return"
       ],
-      "crowd_signal": "Market at 42.6% is meaningfully above what a 5-day novel-regulatory-resolution base rate would suggest (~25-30%) — crowd may be pricing optimistic Anthropic-statement framing.",
-      "bias_check": "Risk of overweighting the 'too short a window' base rate against Anthropic's commercial urgency. Novel-situation lesson from failure log (OpenAI super-app, Yemen strike) says: when a market sits in the 30-50% band on a novel event with no historical comparable AND the resolution criterion is strict ('reenabled for Americans' specifically), the crowd has often read the situation more accurately than the model.",
-      "final_reasoning": "Novel regulatory unwind in 5 days is unlikely but the 43% market is not obviously wrong — edge well below noise floor on a question with no base-rate anchor."
+      "crowd_signal": "Manifold at 48% with vol_spike 36.7x — high engagement reflects genuine uncertainty about a deal, but no concrete YES catalysts have surfaced in 3 days post-directive.",
+      "bias_check": "Could underestimate speed of admin reversal under public pressure; could overweight refund program as signal when refunds may simply be standard customer service. Counter: the Yemen-strike lesson warns to require date-stamped activation signals — none exist here for YES.",
+      "final_reasoning": "Active refund program + no announced timeline + 4-day window vs operational obstacles (real-time nationality filter, ongoing admin negotiation, redeployment) make reenable by June 19 highly unlikely."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Novel unprecedented government directive; insufficient base rate to claim edge over a 43% crowd consensus."
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "UNsOOIL0LE",
     "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.82,
-    "p_market": 0.8783,
-    "edge": -0.0583,
+    "p_model": 0.84,
+    "p_market": 0.878,
+    "edge": 0.038,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "First-round leader with 2.8pp margin (43.7% vs 40.9%) facing a leftist coalition runoff 7 days out; historical Colombian runoffs are tight with frequent late swings (2022 Petro 50.4% vs Hernandez 47.3%). With consistent two-poll 7-8pp lead, ~75-80% probability of winning is defensible.",
+      "base_rate": "First-round winners with right-wing endorsement consolidation typically win Latin American runoffs ~70-80% of the time; recent Colombia (2022 Petro) shows polarized runoffs are decided by base mobilization.",
       "key_evidence_for": [
-        "AtlasIntel for Semana (June 2026): Espriella 52.4% vs Cepeda 44.4% (+8pp Espriella)",
-        "Guarumo/Ecoanalítica for El Tiempo (June 2026): Espriella 52.6% vs Cepeda 45% (+7.6pp)",
-        "Trump endorsement mobilizes right-wing security-focused base; Petro government has low approval — Cepeda inherits incumbency drag",
-        "Recent LatAm trend (Bukele, Milei, Noboa) favors hardline security-focused right-wing candidates"
+        "De la Espriella won R1 43.7% vs Cepeda 40.9% — only 2.8pp margin, narrower than markets suggest",
+        "Fajardo's centrist ~1M voters + Valencia's 1.6M right-wing voters are up for grabs; centrist allocation is uncertain",
+        "Polling missed R1 prediction substantially (Cepeda expected to lead, lost by 2.8pp) — pollster signal degraded",
+        "Cepeda is Petro's chosen successor with established left base and union/social-movement turnout machine"
       ],
       "key_evidence_against": [
-        "First-round margin only 2.8pp — leftist coalition consolidation could close the gap",
-        "Petro endorsement risk is two-sided — also energizes anti-Petro turnout that may already be baked into Espriella's 43.7%",
-        "Polling at 52.4-52.6% is statistically only ~3 SE from a tossup at typical n=1200 polls",
-        "7 days of campaign news risk remains; Polymarket and Manifold both at 87-88% suggests cross-market consensus already factors polling lead"
+        "Right-wing endorsements consolidated rapidly: Uribe, Duque, Valencia all backing de la Espriella",
+        "Polymarket at 89% YES, Manifold at 87.8% YES — two independent prediction markets agree",
+        "Security agenda (mega-prisons, military action) polls well in current Colombian environment",
+        "Cepeda's probability collapsed from 35-42% pre-election to 13% in markets — significant trader signal"
       ],
-      "crowd_signal": "Market at 87.83% is consistent with two consistent +7-8pp polls 8 days out — translating to ~80-85% historical conversion rate is defensible; perhaps slightly aggressive.",
-      "bias_check": "Failure log lesson on contested partisan races: 'rationally-priced contested race' — when poll lead is 7-8pp and market is 75-90%, edge against market favorite is typically not exploitable unless concrete fundamental missed. No such fundamental identified.",
-      "final_reasoning": "Espriella is the favorite at ~80%, market at 88% is slightly high but defensible — 5.8pp NO edge is contested-race noise per Massie/CA-Gov failure-log lessons."
+      "crowd_signal": "Polymarket 89% / Manifold 87.8% — tight cross-market consensus on de la Espriella; trader momentum is unidirectional since R1.",
+      "bias_check": "Polls already failed on R1, so my downweight of the market may itself be overweighting that polling failure. Without specific runoff polling showing a tight race, the cross-market consensus is the strongest signal available.",
+      "final_reasoning": "Two prediction markets agree at 87-89%; my conservative estimate at 0.84 yields only ~4pp NO edge — below noise floor on a fast-moving runoff with no concrete fade catalyst (Anthropic-valuation lesson)."
     },
-    "sources_used": 12,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Contested-race lesson from failure_log: 5.8pp NO edge against two corroborating polls is below noise floor."
+    "skip_reason": "Polymarket 89% / Manifold 87.8% agree; my estimate 0.84 gives only ~4pp NO edge below noise floor on a contested runoff. No concrete operational fade catalyst (per Anthropic-valuation lesson and Massie-primary lesson)."
   },
   {
     "market_id": "9PRhPCPIdl",
     "question": "will portugal win the fifa world cup 2026",
-    "p_model": 0.11,
-    "p_market": 0.1197,
-    "edge": -0.0097,
+    "p_model": 0.02,
+    "p_market": 0.12,
+    "edge": 0.10,
     "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Pre-tournament Vegas implied probability for Portugal at the 2026 World Cup runs 8-13% across major books; consistent with their FIFA ranking and squad strength (Ronaldo final tournament, Bruno Fernandes, Bernardo Silva core).",
-      "key_evidence_for": [
-        "Portugal in Group K with DR Congo, Uzbekistan, Colombia — favourable group, high probability of advancing top-2",
-        "Strong attacking depth and 2024 Nations League final pedigree"
-      ],
-      "key_evidence_against": [
-        "World Cup variance: even top-tier sides have ~12-15% individual ceiling pre-tournament",
-        "Knockout-round draw risk against likely round-of-16 opponents (Argentina/Brazil bracket possible)"
-      ],
-      "crowd_signal": "Market at 11.97% sits inside the Vegas-implied band; no detectable gap.",
-      "bias_check": "Market's close_date (June 19) is before the tournament ends (July 19) — likely creator-set in error. Trading would close before resolution can occur, leaving open-ended exposure with no exit. Treat as effectively illiquid.",
-      "final_reasoning": "Market price matches Vegas pre-tournament fair value; closeTime precedes the resolution event, so any position is held without market access until July 19."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Market price aligns with Vegas; closeTime predates resolution event, so position would be held illiquid through entire knockout."
-  },
-  {
-    "market_id": "C0lkhMECv3SkAng70dUU",
-    "question": "What percentage of Milky Way stars have >0 planets?",
-    "p_model": 0.5,
-    "p_market": 0.7476,
-    "edge": 0,
-    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Question has no discoverable ground truth — exoplanet detection sensitivity covers <<1% of Milky Way stars; '>0 planets' fraction is an extrapolation from Kepler statistics with wide error bars (estimates range 50-100%+).",
+      "base_rate": "Portugal historical World Cup win rate ~0%; a top-8 contender's pre-tournament win probability is typically 8-15%.",
       "key_evidence_for": [],
       "key_evidence_against": [
-        "Question is opinion-style: phrased as a single percentage with no resolution source named",
-        "Manifold question wording is a number (percentage) but listed as BINARY mechanism — resolution criterion is opaque"
+        "Market closes 2026-06-19 23:59 UTC but FIFA World Cup 2026 final is 2026-07-19 — tournament will not be over at close time",
+        "Resolution criterion is ambiguous: Manifold creator could extend, resolve N/A, or use creator-judgment"
       ],
-      "crowd_signal": "Market at 74.8% YES on a binary framing of an inherently continuous unresolvable question is signal that crowd is also unable to anchor on a true value.",
-      "bias_check": "Direct application of forks-vs-spoons failure_log lesson: 'any question whose truth cannot be looked up in a reputable source... must be classified as unresolvable/ambiguous and skipped, regardless of how elegant the a priori argument seems.'",
-      "final_reasoning": "Unresolvable opinion-style question with no authoritative ground truth source — automatic skip per forks-vs-spoons lesson."
+      "crowd_signal": "Market at 12% YES on a question that mechanically cannot resolve YES at scheduled close time — suggests creator may extend, but resolution path is unclear.",
+      "bias_check": "Even though structural answer is obviously NO, the creator's resolution behavior on a misset-close market is unpredictable — treating as N/A is the safest stance.",
+      "final_reasoning": "Market closes one month before the World Cup final — structurally unresolvable / ambiguous at close time. Structural skip per do_not_trade backstop."
     },
     "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Unresolvable opinion-style question per failure_log forks-vs-spoons lesson."
-  },
-  {
-    "market_id": "2vcpDPzagcJLaj22uux0",
-    "question": "What percentage of alien civilisations will broadcast their existence into space?",
-    "p_model": 0.5,
-    "p_market": 0.3772,
-    "edge": 0,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Question is entirely speculative — no alien civilisation has been confirmed, so the denominator is zero and the numerator is unknowable. Pure Drake-equation philosophy.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Resolution requires either confirmed alien contact or creator-judgment subjective ruling",
-        "No authoritative source can ever ground-truth this percentage"
-      ],
-      "crowd_signal": "Market price (37.7%) is meaningless — it's the average of arbitrary guesses.",
-      "bias_check": "Direct application of forks-vs-spoons failure_log lesson on unresolvable subjective questions.",
-      "final_reasoning": "Unresolvable opinion-style question; no ground-truth source exists — automatic skip per forks-vs-spoons lesson."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Unresolvable opinion-style question per failure_log forks-vs-spoons lesson."
+    "skip_reason": "Structurally unresolvable: market closes 2026-06-19 but FIFA World Cup 2026 final is 2026-07-19. Resolution criterion ambiguous (creator may extend, resolve N/A, or use creator-judgment). Add to do_not_trade as structural skip."
   },
   {
     "market_id": "cSl98uE2dt",
     "question": "Restore Britain ≥4% in Makerfield by-election?",
-    "p_model": 0.9,
-    "p_market": 0.8261,
-    "edge": 0.0739,
+    "p_model": 0.88,
+    "p_market": 0.83,
+    "edge": 0.05,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Four independent constituency polls in last 4 weeks all put Restore Britain candidate Rebecca Shepherd at 5-8%, comfortably above the 4% threshold. For RB to miss 4%, all four polls must over-state by 1-4pp simultaneously — a 1.5-2 standard-error miss across pollsters.",
+      "base_rate": "UK minor parties polling at ~7% on by-election day rarely fall below 4% on actual ballot; turnout differential typically costs 1-2pp not 3-4pp.",
       "key_evidence_for": [
-        "Survation (May 18-22, N=504): Restore Britain 7%",
-        "Survation (May 26-Jun 1): Restore Britain 8%",
-        "More in Common / UCL Policy Lab: Restore Britain 8%",
-        "Convergent for The Times (June 2-12, N=525): Restore Britain 5%",
-        "The Independent (June 13, 2026): 'Restore Britain set to sweep Burnham to victory' — newest poll shows further RB strength",
-        "Survation flag: 13% of 2024 Reform UK voters in constituency switching to Restore Britain — durable base"
+        "All 5 published polls show Restore Britain between 5-8%: Survation 7%, Survation 8%, More in Common 8%, Opinium 7%, Convergent 5%",
+        "Mean across polls ~7% — well above 4% threshold",
+        "By-election is 2026-06-18 (3 days away) — limited time for collapse",
+        "Polling consistency across 5 different pollsters reduces methodology bias",
+        "Restore Britain is a new ideologically-distinct party (not a tactical-vote target for Lab/Reform/Con switchers)"
       ],
       "key_evidence_against": [
-        "Restore Britain is a new party (recently split from Reform UK) — first parliamentary contest, no track record of poll-to-result conversion",
-        "Tactical voting against Reform in tight Lab/Reform race could pull some RB voters back to Burnham",
-        "Polls have systematically over-stated small UK parties by 1-3pp historically (UKIP 2015, Brexit Party 2019 locals)",
-        "Convergent's 5% reading is closest to the 4% floor — only 1pp buffer in that pollster"
+        "Convergent Opinion poll (most recent, June 2-12) shows 5% — only 1pp above threshold, within MOE",
+        "Minor parties historically underperform polls by ~1-2pp due to turnout/conversion differentials",
+        "Survation MOE is ±5.4pp on headline figures; true support could plausibly be 4-9%",
+        "Late tactical voting in tight Lab-Reform race could squeeze minor party share"
       ],
-      "crowd_signal": "Market at 82.6% YES is well below polling-implied probability — likely reflects Manifold pricing in the 'new party undershoots polls' historical pattern more heavily than warranted given 4-poll consensus.",
-      "bias_check": "Possible overweighting of poll consensus vs. small-party-shrinkage pattern. Tempering p_model to 0.90 (not 0.93) to account for: (a) one of four polls only 1pp above floor, (b) RB's untested vote-conversion mechanics. Failure log lesson on tail markets and resolution-criterion strictness doesn't apply — this is a low bar with strong evidence.",
-      "final_reasoning": "Four corroborating polls all show RB at 5-8%, comfortably above the 4% bar; 7.4pp YES edge clears noise floor with MEDIUM conviction."
+      "crowd_signal": "Market at 83% YES — slightly below polling-implied probability of 85-90%; modest YES edge consistent with mild crowd skepticism on minor-party turnout.",
+      "bias_check": "Becerra+Steyer lesson warns to require ≥5pp polling separation on combo markets — this is a single-threshold question with all 5 polls above threshold, so different dynamics. Massie lesson about narrow margins applies less since 4% is well below the polling mean of ~7%.",
+      "final_reasoning": "Five independent polls all show Restore Britain at 5-8% with mean ~7%, comfortably above 4% threshold; 5pp YES edge over market reflects polling consensus."
     },
-    "sources_used": 13,
+    "sources_used": 9,
     "skip_trade": false,
-    "skip_reason": null
+    "skip_reason": ""
+  },
+  {
+    "market_id": "n0yhNS6nzl",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
+    "p_model": 0.13,
+    "p_market": 0.143,
+    "edge": 0.013,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Short-window (<60d) commodity strikes are dominated by path-dependent supply/demand shocks the model cannot enumerate.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "5-day window to resolution is well within the <60d short-window category per failure_log lesson 2026-05-01 (US gas $4.30 strike)",
+        "No specific calendar catalyst identified within window (no OPEC+ meeting, no Iran/Israel kinetic deadline, no Atlantic hurricane currently)",
+        "No concrete supply/demand mechanic that would push WTI to $94 in 5 days from current trading range"
+      ],
+      "crowd_signal": "Market at 14.3% YES suggests crowd sees ~1-in-7 chance of supply shock; my prior history (2026-05-01 gas $4.30 NO loss) shows I systematically underestimate commodity-strike probabilities.",
+      "bias_check": "The gas $4.30 failure_log entry explicitly warns: when model sits below market on commodity strikes, the crowd likely has supply/demand signal the model has not absorbed.",
+      "final_reasoning": "Short-window commodity strike market — defaults to VERY_LOW + skip per failure_log 2026-05-01 lesson; no specific catalyst identified within 5-day window."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Short-window (<60d) commodity-strike market per failure_log 2026-05-01 lesson (US gas $4.30 NO loss). No specific calendar catalyst within 5-day window; no concrete supply/demand mechanic identified. Default VERY_LOW + skip."
   }
 ]

@@ -13,20 +13,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-09T06:11:00.651121+00:00"
   },
-  "usCZylAAE8": {
-    "reason": "Resolution criterion ('end early due to disruption/safety') is ambiguous \u2014 injunction cancellation, weather delay, protest interruption all have unclear YES/NO/N/A treatment; crowd at 30.7% suggests creator-interpretation risk per joke-trivia lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-15T00:01:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-09T18:11:30.812025+00:00"
-  },
-  "5zIZZzRlZp": {
-    "reason": "Niche high-variance lottery on 2-pack pulls; only 6 bettors so market signal is unreliable; pack-pull EV estimates not robust enough to justify trade per lesson on unresolvable/niche markets.",
-    "skip_type": "structural",
-    "until": "2026-06-14T18:34:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-10T00:17:38.086298+00:00"
-  },
   "lARLsRs9hn": {
     "reason": "Resolution criterion ambiguous ('up' undefined for private company); failure-log AI-sector velocity rule applies; <8 sources.",
     "skip_type": "structural",
@@ -62,26 +48,12 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-12T00:15:11.006257+00:00"
   },
-  "Ozyz9cPcc0": {
-    "reason": "UNRESOLVABLE: 'this week' is undefined; creator-discretion resolution, thin pool. Skip per fork-vs-spoon lesson.",
-    "skip_type": "structural",
-    "until": "2026-06-14T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-12T06:13:16.602194+00:00"
-  },
   "gzsZaXqXww": {
     "reason": "Reflexive/subjective question with no external resolution criterion \u2014 unresolvable per 2026-04-24 lesson.",
     "skip_type": "structural",
     "until": "2026-06-18T19:18:02.144000+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-13T00:12:23.746715+00:00"
-  },
-  "tPthNzhC8Q": {
-    "reason": "Personal/subjective joke question with no public ground truth \u2014 resolution depends entirely on creator self-report. Structural skip per unresolvable-question rule.",
-    "skip_type": "structural",
-    "until": "2026-06-14T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-13T06:12:23.915636+00:00"
   },
   "RqCuspq8Nn": {
     "reason": "Resolution criterion is subjective ('as good as' against unspecified benchmarks); 'next full Gemini' may not ship before close; 3pp edge below comparative-claim noise floor. Skip per AI-sector and unresolvable-question lessons.",
@@ -131,5 +103,12 @@
     "until": "2026-06-15T22:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-14T18:13:11.731355+00:00"
+  },
+  "9PRhPCPIdl": {
+    "reason": "Structurally unresolvable: market closes 2026-06-19 but FIFA World Cup 2026 final is 2026-07-19. Resolution criterion ambiguous (creator may extend, resolve N/A, or use creator-judgment). Add to do_not_trade as structural skip.",
+    "skip_type": "structural",
+    "until": "2026-06-19T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T00:16:47.610657+00:00"
   }
 }
