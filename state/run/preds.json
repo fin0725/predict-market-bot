@@ -1,141 +1,220 @@
 [
   {
+    "market_id": "s289O2OSIu",
+    "question": "Will QQQ hit 1000 by Jun18'26?",
+    "p_model": 0.005,
+    "p_market": 0.0086,
+    "edge": 0.0036,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "QQQ has never moved +40% in 3 days. Daily ATR of QQQ around 1-2%. Probability of a +40% move in 2.74 days is essentially zero (<0.5%).",
+      "key_evidence_for": [
+        "Hypothetical: an extreme melt-up squeeze on the Nasdaq 100 (no current catalyst)"
+      ],
+      "key_evidence_against": [
+        "QQQ currently ~$716 (52-week high $748.65)",
+        "Needs +39.6% in ~3 trading days to hit $1000",
+        "No earnings or macro catalyst within the resolution window",
+        "Market already prices this correctly at 0.86%"
+      ],
+      "crowd_signal": "Market at 0.86% YES is essentially priced at the floor; no actionable disagreement.",
+      "bias_check": "Even if my point estimate were 'just' 0.1%, the gross edge is 0.76pp — below the noise floor and the 4pp edge threshold.",
+      "final_reasoning": "Edge ~0.4pp on a deep-OTM short-window strike — far below the configured edge floor. Skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge below noise floor (~0.4pp) on a deep-OTM short-window strike already correctly priced at 0.86%."
+  },
+  {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.15,
-    "p_market": 0.48,
-    "edge": 0.33,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "US export-control directives almost never get reversed within 7 days of issuance; historical Commerce Department BIS actions take weeks-to-months to litigate or carve out exceptions.",
-      "key_evidence_for": [
-        "Anthropic publicly disagrees with the government's characterization of the jailbreak and is actively negotiating with the administration",
-        "Trump-era directives have been known to reverse rapidly under business pressure",
-        "Manifold price at 48% suggests insiders/crowd may be pricing a creative US-only access deal",
-        "The directive's stated target was foreign-national access, so a US-only carve-out is plausible in principle"
-      ],
-      "key_evidence_against": [
-        "Anthropic launched a global refund program through late June — strong public commitment that reenable is not imminent (TechTimes, 2026-06-13)",
-        "No restoration timeline has been announced by Anthropic or the Commerce Department as of June 15",
-        "Real-time nationality filtering required to comply with the foreign-national restriction is a non-trivial infrastructure build (Anthropic's own stated reason for global suspension)",
-        "Only 4 days remain to June 19 23:59 UTC close — too short for negotiation + technical compliance + redeployment",
-        "Anthropic statement page lists no US-only product SKU or imminent return"
-      ],
-      "crowd_signal": "Manifold at 48% with vol_spike 36.7x — high engagement reflects genuine uncertainty about a deal, but no concrete YES catalysts have surfaced in 3 days post-directive.",
-      "bias_check": "Could underestimate speed of admin reversal under public pressure; could overweight refund program as signal when refunds may simply be standard customer service. Counter: the Yemen-strike lesson warns to require date-stamped activation signals — none exist here for YES.",
-      "final_reasoning": "Active refund program + no announced timeline + 4-day window vs operational obstacles (real-time nationality filter, ongoing admin negotiation, redeployment) make reenable by June 19 highly unlikely."
-    },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "UNsOOIL0LE",
-    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.84,
-    "p_market": 0.878,
-    "edge": 0.038,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "First-round winners with right-wing endorsement consolidation typically win Latin American runoffs ~70-80% of the time; recent Colombia (2022 Petro) shows polarized runoffs are decided by base mobilization.",
-      "key_evidence_for": [
-        "De la Espriella won R1 43.7% vs Cepeda 40.9% — only 2.8pp margin, narrower than markets suggest",
-        "Fajardo's centrist ~1M voters + Valencia's 1.6M right-wing voters are up for grabs; centrist allocation is uncertain",
-        "Polling missed R1 prediction substantially (Cepeda expected to lead, lost by 2.8pp) — pollster signal degraded",
-        "Cepeda is Petro's chosen successor with established left base and union/social-movement turnout machine"
-      ],
-      "key_evidence_against": [
-        "Right-wing endorsements consolidated rapidly: Uribe, Duque, Valencia all backing de la Espriella",
-        "Polymarket at 89% YES, Manifold at 87.8% YES — two independent prediction markets agree",
-        "Security agenda (mega-prisons, military action) polls well in current Colombian environment",
-        "Cepeda's probability collapsed from 35-42% pre-election to 13% in markets — significant trader signal"
-      ],
-      "crowd_signal": "Polymarket 89% / Manifold 87.8% — tight cross-market consensus on de la Espriella; trader momentum is unidirectional since R1.",
-      "bias_check": "Polls already failed on R1, so my downweight of the market may itself be overweighting that polling failure. Without specific runoff polling showing a tight race, the cross-market consensus is the strongest signal available.",
-      "final_reasoning": "Two prediction markets agree at 87-89%; my conservative estimate at 0.84 yields only ~4pp NO edge — below noise floor on a fast-moving runoff with no concrete fade catalyst (Anthropic-valuation lesson)."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Polymarket 89% / Manifold 87.8% agree; my estimate 0.84 gives only ~4pp NO edge below noise floor on a contested runoff. No concrete operational fade catalyst (per Anthropic-valuation lesson and Massie-primary lesson)."
-  },
-  {
-    "market_id": "9PRhPCPIdl",
-    "question": "will portugal win the fifa world cup 2026",
-    "p_model": 0.02,
-    "p_market": 0.12,
-    "edge": 0.10,
-    "side": "NO",
+    "p_model": 0.50,
+    "p_market": 0.496,
+    "edge": 0.004,
+    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Portugal historical World Cup win rate ~0%; a top-8 contender's pre-tournament win probability is typically 8-15%.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Market closes 2026-06-19 23:59 UTC but FIFA World Cup 2026 final is 2026-07-19 — tournament will not be over at close time",
-        "Resolution criterion is ambiguous: Manifold creator could extend, resolve N/A, or use creator-judgment"
+      "base_rate": "Fast-moving regulatory question with no clean base rate. US executive order vs corporate restoration timeline.",
+      "key_evidence_for": [
+        "Anthropic publicly called the situation a 'misunderstanding' and is working to restore access",
+        "Strong commercial pressure to restore Fable 5 to Americans",
+        "Manifold volume spiked 40x indicating active trader interest in the YES side"
       ],
-      "crowd_signal": "Market at 12% YES on a question that mechanically cannot resolve YES at scheduled close time — suggests creator may extend, but resolution path is unclear.",
-      "bias_check": "Even though structural answer is obviously NO, the creator's resolution behavior on a misset-close market is unpredictable — treating as N/A is the safest stance.",
-      "final_reasoning": "Market closes one month before the World Cup final — structurally unresolvable / ambiguous at close time. Structural skip per do_not_trade backstop."
+      "key_evidence_against": [
+        "Access was disabled by US government directive (Trump Administration national security)",
+        "Anthropic disabled for ALL users to comply",
+        "Jailbreak vulnerability and alleged China-linked access concern named as basis",
+        "Reversing a federal directive in ~5 days is rare"
+      ],
+      "crowd_signal": "Market at 49.6% with 413 unique bettors and 23.7K 24h volume is the densest signal I have — basically a coin flip integrating both restoration odds and bureaucratic stickiness.",
+      "bias_check": "Cloud failure log lesson: regulatory/political action markets with strict-criterion timelines are exactly where the crowd integrates signals (private negotiations, gov statements) the model cannot see. Market at coin flip is the correct prior.",
+      "final_reasoning": "Negligible edge against a high-volume, liquid market on a fast-moving regulatory question. Skip."
     },
-    "sources_used": 0,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Structurally unresolvable: market closes 2026-06-19 but FIFA World Cup 2026 final is 2026-07-19. Resolution criterion ambiguous (creator may extend, resolve N/A, or use creator-judgment). Add to do_not_trade as structural skip."
+    "skip_reason": "Edge ~0.4pp against a high-liquidity 49.6% market on a fast-moving regulatory question — no exploitable disagreement."
   },
   {
-    "market_id": "cSl98uE2dt",
-    "question": "Restore Britain ≥4% in Makerfield by-election?",
-    "p_model": 0.88,
-    "p_market": 0.83,
-    "edge": 0.05,
+    "market_id": "FFFoShB7D94xPWK0WEnx",
+    "question": "What percentage of potentially-life-supporting planets develop life at some point?",
+    "p_model": 0.20,
+    "p_market": 0.194,
+    "edge": 0.006,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "UK minor parties polling at ~7% on by-election day rarely fall below 4% on actual ballot; turnout differential typically costs 1-2pp not 3-4pp.",
+      "base_rate": "Unresolvable Fermi-paradox question — there is no authoritative dataset for what fraction of habitable exoplanets actually develop life.",
       "key_evidence_for": [
-        "All 5 published polls show Restore Britain between 5-8%: Survation 7%, Survation 8%, More in Common 8%, Opinium 7%, Convergent 5%",
-        "Mean across polls ~7% — well above 4% threshold",
-        "By-election is 2026-06-18 (3 days away) — limited time for collapse",
-        "Polling consistency across 5 different pollsters reduces methodology bias",
-        "Restore Britain is a new ideologically-distinct party (not a tactical-vote target for Lab/Reform/Con switchers)"
+        "Question may resolve to creator opinion or subjective vote"
       ],
       "key_evidence_against": [
-        "Convergent Opinion poll (most recent, June 2-12) shows 5% — only 1pp above threshold, within MOE",
-        "Minor parties historically underperform polls by ~1-2pp due to turnout/conversion differentials",
-        "Survation MOE is ±5.4pp on headline figures; true support could plausibly be 4-9%",
-        "Late tactical voting in tight Lab-Reform race could squeeze minor party share"
+        "No empirical instrument has confirmed life beyond Earth",
+        "Resolution criteria are inherently opinion-based",
+        "Failure log lesson 2026-04-24 (forks/spoons): undiscoverable-fact questions must default to skip"
       ],
-      "crowd_signal": "Market at 83% YES — slightly below polling-implied probability of 85-90%; modest YES edge consistent with mild crowd skepticism on minor-party turnout.",
-      "bias_check": "Becerra+Steyer lesson warns to require ≥5pp polling separation on combo markets — this is a single-threshold question with all 5 polls above threshold, so different dynamics. Massie lesson about narrow margins applies less since 4% is well below the polling mean of ~7%.",
-      "final_reasoning": "Five independent polls all show Restore Britain at 5-8% with mean ~7%, comfortably above 4% threshold; 5pp YES edge over market reflects polling consensus."
+      "crowd_signal": "Market price reflects vibe, not a verifiable signal.",
+      "bias_check": "Elegant Drake-equation argument is not actionable when the resolution criterion is unknowable.",
+      "final_reasoning": "Unresolvable / opinion-resolved Fermi question — apply the forks-vs-spoons lesson and skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable Fermi-paradox question with no authoritative resolution dataset (see failure_log 2026-04-24)."
+  },
+  {
+    "market_id": "UIqUE80RhN",
+    "question": "Will Andy Burnham win a majority of the vote in the Makerfield byelection?",
+    "p_model": 0.28,
+    "p_market": 0.251,
+    "edge": 0.029,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "By-election winners who clear 50% of the vote in genuinely competitive seats are rare; Labour got 45.2% here in 2024 GE.",
+      "key_evidence_for": [
+        "Convergent poll (Times, fieldwork to Jun 12): Burnham 49%, Kenyon (Reform) 37% — within MOE of majority",
+        "Burnham personal vote and high name recognition as ex-Mayor of GM",
+        "Labour ground operation in a Labour-held seat",
+        "Late deciders may break to the incumbent party in a high-profile contest"
+      ],
+      "key_evidence_against": [
+        "Burnham polling at 49% (1pp short) with Reform at 37% — Reform historically over-performs polls in the North-West",
+        "Opinium poll shows only a 5-point lead — implies Burnham mid-40s, well short of majority",
+        "Multi-party fragmentation (Greens 5%, Restore 5%, Con 3%, LD 1%) makes a majority structurally hard",
+        "Failure log (Massie 2026-05-20): contested partisan races near 50% are not exploitable on polling-lead inside MOE alone"
+      ],
+      "crowd_signal": "Market at 25.1% (37 bettors) is the integrated estimate of crowd that knows latest polls — close to my estimate of ~28%.",
+      "bias_check": "Massie/Becerra lessons explicitly warn: a 3pp edge over a thin-pool partisan-race market is below the noise floor. Don't fade.",
+      "final_reasoning": "Edge ~3pp on a contested partisan race with thin liquidity — under the noise floor. Skip."
     },
     "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_trade": true,
+    "skip_reason": "Edge ~3pp on a thin-pool partisan race priced near my estimate — below the failure-log noise floor for partisan markets."
   },
   {
-    "market_id": "n0yhNS6nzl",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
-    "p_model": 0.13,
-    "p_market": 0.143,
-    "edge": 0.013,
+    "market_id": "EctSlER0EC",
+    "question": "Will cancellations at CDG exceed 100/day average over the week of June 7-13?",
+    "p_model": 0.15,
+    "p_market": 0.24,
+    "edge": 0.09,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window (<60d) commodity strikes are dominated by path-dependent supply/demand shocks the model cannot enumerate.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "5-day window to resolution is well within the <60d short-window category per failure_log lesson 2026-05-01 (US gas $4.30 strike)",
-        "No specific calendar catalyst identified within window (no OPEC+ meeting, no Iran/Israel kinetic deadline, no Atlantic hurricane currently)",
-        "No concrete supply/demand mechanic that would push WTI to $94 in 5 days from current trading range"
+      "base_rate": "Sustained 100+ cancellations/day for a week at CDG requires a major event (full-scale ATC strike or weather collapse). The June 18 ground-staff strike falls OUTSIDE the resolution window.",
+      "key_evidence_for": [
+        "Hypothetical: an undisclosed multi-day ATC slowdown during the window that produced 700+ total cancellations"
       ],
-      "crowd_signal": "Market at 14.3% YES suggests crowd sees ~1-in-7 chance of supply shock; my prior history (2026-05-01 gas $4.30 NO loss) shows I systematically underestimate commodity-strike probabilities.",
-      "bias_check": "The gas $4.30 failure_log entry explicitly warns: when model sits below market on commodity strikes, the crowd likely has supply/demand signal the model has not absorbed.",
-      "final_reasoning": "Short-window commodity strike market — defaults to VERY_LOW + skip per failure_log 2026-05-01 lesson; no specific catalyst identified within 5-day window."
+      "key_evidence_against": [
+        "Available daily reports show single-digit cancellations (June 7: 2; June 9: 9) — well under 100/day",
+        "The headline 'ground staff strike' is dated June 18, outside the June 7-13 window",
+        "Most disruption reporting cites DELAYS (161, 379) not cancellations",
+        "No ATC strike named for that specific week"
+      ],
+      "crowd_signal": "Market at 24% (9 bettors, low liquidity) — thin pool, not strong evidence either way; creator's exact data source for resolution unknown.",
+      "bias_check": "Failure log lesson (Mayweather/Yemen): when my partial data points strongly one way but I cannot fully verify the resolution data, and the pool is thin, default to skip — the crowd may know the creator's intended source.",
+      "final_reasoning": "Strong NO directionally but I cannot verify ALL 7 days' cancellation totals nor confirm the creator's exact resolution source. Pool thin (9 bettors). Skip — fade-on-incomplete-data is exactly the failure pattern the log warns about."
     },
-    "sources_used": 0,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity-strike market per failure_log 2026-05-01 lesson (US gas $4.30 NO loss). No specific calendar catalyst within 5-day window; no concrete supply/demand mechanic identified. Default VERY_LOW + skip."
+    "skip_reason": "Cannot verify cancellation totals for all 7 days; thin pool (9 bettors) and unknown creator resolution source — fade-on-incomplete-data risk."
+  },
+  {
+    "market_id": "wBGHMo51UDy9jy0ywl8Q",
+    "question": "What percentage of planets with life will develop intelligent life (civilisation)?",
+    "p_model": 0.13,
+    "p_market": 0.13,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Unresolvable Fermi-paradox / Drake-equation question — n=1 data point (Earth) and no authoritative dataset.",
+      "key_evidence_for": [
+        "Resolution will be by creator opinion if at all"
+      ],
+      "key_evidence_against": [
+        "No empirical method to measure intelligent-life fraction across exoplanets",
+        "Question has been open since 2023 with 21 bettors total — clearly opinion-driven",
+        "Failure log lesson 2026-04-24 (forks/spoons): skip undiscoverable-fact questions"
+      ],
+      "crowd_signal": "Market price reflects bettor speculation; no information content.",
+      "bias_check": "Same trap as the sister question: elegant a priori reasoning is not an edge on an unresolvable question.",
+      "final_reasoning": "Unresolvable Fermi question. Skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable Fermi-paradox question with no authoritative resolution dataset (forks/spoons lesson)."
+  },
+  {
+    "market_id": "EJnEexGdFWOQGJbI0LKV",
+    "question": "Will Cristiano Ronaldo ever play in the UEFA Champions League again?",
+    "p_model": 0.04,
+    "p_market": 0.045,
+    "edge": 0.005,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Ronaldo is 41, contracted to Al-Nassr (Saudi Pro League / AFC) through 2027, with no UCL eligibility path while there. Market closes in 5.66 days.",
+      "key_evidence_for": [
+        "Hypothetical surprise transfer to a UCL club before close (no rumor reported)"
+      ],
+      "key_evidence_against": [
+        "Contract extended through 2027 with Al-Nassr",
+        "Al-Nassr competes in AFC Champions League Elite, not UEFA",
+        "Ronaldo public commitment ('Yes' on staying with Al-Nassr)",
+        "Market closes June 20 — no UCL match in window even if hypothetical transfer announced"
+      ],
+      "crowd_signal": "Market at 4.5% (28 bettors) reflects the same baseline I derive.",
+      "bias_check": "Edge ~0.5pp — below the noise floor and the 4pp edge threshold.",
+      "final_reasoning": "Negligible edge against a correctly-priced long-tail question. Skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge ~0.5pp against a correctly-priced 4.5% tail market — below noise floor."
+  },
+  {
+    "market_id": "l5ldZE6s6g",
+    "question": "Gelecek Sene Koşu olur mu?",
+    "p_model": 0.50,
+    "p_market": 0.452,
+    "edge": 0.048,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Turkish-language question with no context — 'Will there be a Koşu next year?' could refer to a race, run, event, or community-specific term. No public resolution criterion accessible to me.",
+      "key_evidence_for": [
+        "Hypothetical: an annual recurring event"
+      ],
+      "key_evidence_against": [
+        "Question is in Turkish without context translation; resolution criterion unclear",
+        "Only 7 bettors — extremely thin pool",
+        "No researchable referent without insider knowledge of the creator's community"
+      ],
+      "crowd_signal": "Market at 45% with 7 bettors — coin-flip with no signal content.",
+      "bias_check": "Same family as the Fermi questions: model has no path to the truth-of-resolution, so confident a priori reasoning is overreach.",
+      "final_reasoning": "Ambiguous / context-dependent question I cannot research. Skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Ambiguous Turkish-language question with no accessible resolution criterion; thin 7-bettor pool."
   }
 ]

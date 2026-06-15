@@ -1,11 +1,4 @@
 {
-  "OPdIzg0UQS": {
-    "reason": "Meta-market on own trader count; path-dependent and unpredictable per failure log unresolvable-question discipline",
-    "skip_type": "structural",
-    "until": "2026-06-15T03:05:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-05T12:10:49.387066+00:00"
-  },
   "lAEzdsuucA": {
     "reason": "Unresolvable/self-referential personal-goal market with no public forecasting signal; failure log mandates skip.",
     "skip_type": "structural",
@@ -19,13 +12,6 @@
     "until": "2026-06-16T03:24:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-10T06:19:49.467315+00:00"
-  },
-  "L90qsq5QdO": {
-    "reason": "Self-referential Manifold-internal market about user behavior; unresolvable from external sources. Failure log 'undiscoverable trivia' lesson applies.",
-    "skip_type": "structural",
-    "until": "2026-06-15T04:00:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-10T12:17:48.179284+00:00"
   },
   "zUQI0C5y9t": {
     "reason": "3.4pp edge below 4pp floor; thin 6-bettor pool; market close (Jun 16) is 11 days before actual runoff (Jun 27) \u2014 resolution timing ambiguous.",
@@ -110,5 +96,33 @@
     "until": "2026-06-19T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-15T00:16:47.610657+00:00"
+  },
+  "FFFoShB7D94xPWK0WEnx": {
+    "reason": "Unresolvable Fermi-paradox question with no authoritative resolution dataset (see failure_log 2026-04-24).",
+    "skip_type": "structural",
+    "until": "2026-06-15T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T06:13:52.159772+00:00"
+  },
+  "EctSlER0EC": {
+    "reason": "Cannot verify cancellation totals for all 7 days; thin pool (9 bettors) and unknown creator resolution source \u2014 fade-on-incomplete-data risk.",
+    "skip_type": "structural",
+    "until": "2026-06-15T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T06:13:52.481098+00:00"
+  },
+  "wBGHMo51UDy9jy0ywl8Q": {
+    "reason": "Unresolvable Fermi-paradox question with no authoritative resolution dataset (forks/spoons lesson).",
+    "skip_type": "structural",
+    "until": "2026-06-15T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T06:13:52.724677+00:00"
+  },
+  "l5ldZE6s6g": {
+    "reason": "Ambiguous Turkish-language question with no accessible resolution criterion; thin 7-bettor pool.",
+    "skip_type": "structural",
+    "until": "2026-06-21T14:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T06:13:53.005639+00:00"
   }
 }
