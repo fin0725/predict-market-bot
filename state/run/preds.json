@@ -1,220 +1,209 @@
 [
   {
-    "market_id": "s289O2OSIu",
-    "question": "Will QQQ hit 1000 by Jun18'26?",
-    "p_model": 0.005,
-    "p_market": 0.0086,
-    "edge": 0.0036,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "QQQ has never moved +40% in 3 days. Daily ATR of QQQ around 1-2%. Probability of a +40% move in 2.74 days is essentially zero (<0.5%).",
-      "key_evidence_for": [
-        "Hypothetical: an extreme melt-up squeeze on the Nasdaq 100 (no current catalyst)"
-      ],
-      "key_evidence_against": [
-        "QQQ currently ~$716 (52-week high $748.65)",
-        "Needs +39.6% in ~3 trading days to hit $1000",
-        "No earnings or macro catalyst within the resolution window",
-        "Market already prices this correctly at 0.86%"
-      ],
-      "crowd_signal": "Market at 0.86% YES is essentially priced at the floor; no actionable disagreement.",
-      "bias_check": "Even if my point estimate were 'just' 0.1%, the gross edge is 0.76pp — below the noise floor and the 4pp edge threshold.",
-      "final_reasoning": "Edge ~0.4pp on a deep-OTM short-window strike — far below the configured edge floor. Skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge below noise floor (~0.4pp) on a deep-OTM short-window strike already correctly priced at 0.86%."
-  },
-  {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.50,
-    "p_market": 0.496,
-    "edge": 0.004,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "p_model": 0.32,
+    "p_market": 0.47,
+    "edge": 0.15,
+    "side": "NO",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Fast-moving regulatory question with no clean base rate. US executive order vs corporate restoration timeline.",
+      "base_rate": "US export-control directives historically take 2-6 weeks to resolve via either government clarification or vendor-side citizenship-verification rollout; same-week reversals (<5 business days) are rare.",
       "key_evidence_for": [
-        "Anthropic publicly called the situation a 'misunderstanding' and is working to restore access",
-        "Strong commercial pressure to restore Fable 5 to Americans",
-        "Manifold volume spiked 40x indicating active trader interest in the YES side"
+        "Anthropic public position: directive is a misunderstanding; actively engaged with government to lift it.",
+        "Anthropic said it is 'working to restore access as soon as possible' (June 12 statement).",
+        "Polymarket cumulative 'June 22' bucket trades at 60%, implying meaningful probability mass in the next week."
       ],
       "key_evidence_against": [
-        "Access was disabled by US government directive (Trump Administration national security)",
-        "Anthropic disabled for ALL users to comply",
-        "Jailbreak vulnerability and alleged China-linked access concern named as basis",
-        "Reversing a federal directive in ~5 days is rare"
+        "No public timeline; Anthropic's June 12-14 statements set no return date.",
+        "Cross-market check: Polymarket 'June 15' bucket is only 10% (today, effectively zero) and 'June 22' is 60% — interpolating to June 19 gives ~25-35%, well below Manifold's 47%.",
+        "Implementing real-time citizenship verification typically takes weeks, not days.",
+        "VentureBeat / Time / NYT / Forbes / Tom's Hardware all report no restoration target as of June 13-14.",
+        "Anthropic suspended the model for ALL users (foreign+US) precisely because filtering is hard; that doesn't unwind in 5 days."
       ],
-      "crowd_signal": "Market at 49.6% with 413 unique bettors and 23.7K 24h volume is the densest signal I have — basically a coin flip integrating both restoration odds and bureaucratic stickiness.",
-      "bias_check": "Cloud failure log lesson: regulatory/political action markets with strict-criterion timelines are exactly where the crowd integrates signals (private negotiations, gov statements) the model cannot see. Market at coin flip is the correct prior.",
-      "final_reasoning": "Negligible edge against a high-volume, liquid market on a fast-moving regulatory question. Skip."
+      "crowd_signal": "Manifold 47%, Polymarket (June 22 bucket) 60%, Polymarket (June 15 bucket) 10%. Polymarket-implied June 19 probability ~25-35%, which is materially below Manifold pricing.",
+      "bias_check": "Vol_spike 45x on Manifold suggests fresh information flow; possible insider/leaked-timeline trades could be supporting the 47% level — keep confidence LOW. Counter: same-week-restoration optimism could be wishful thinking from frustrated subscribers, which is exactly the kind of asymmetric demand that inflates YES prices.",
+      "final_reasoning": "Cross-market signal puts restoration-by-June-19 at ~30%; Manifold at 47% looks overpriced; NO edge ~15pp but vol_spike + soft directive timing keeps confidence LOW."
     },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge ~0.4pp against a high-liquidity 49.6% market on a fast-moving regulatory question — no exploitable disagreement."
+    "sources_used": 18,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
-    "market_id": "FFFoShB7D94xPWK0WEnx",
-    "question": "What percentage of potentially-life-supporting planets develop life at some point?",
-    "p_model": 0.20,
-    "p_market": 0.194,
-    "edge": 0.006,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "market_id": "UNsOOIL0LE",
+    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
+    "p_model": 0.80,
+    "p_market": 0.87,
+    "edge": 0.07,
+    "side": "NO",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Unresolvable Fermi-paradox question — there is no authoritative dataset for what fraction of habitable exoplanets actually develop life.",
+      "base_rate": "Colombian second-round polling typically tracks the actual result within 3-5pp; candidates with a consistent ~6pp polling lead 1 week out win ~75-80% of the time historically.",
       "key_evidence_for": [
-        "Question may resolve to creator opinion or subjective vote"
+        "De la Espriella beat first-round polls (43.7% vs Cepeda 40.9%).",
+        "AtlasIntel/Semana (5-10 Jun): De la Espriella 52.2% vs Cepeda 44.5% (+7.7).",
+        "Guarumo/Ecoanalitica (8-11 Jun): De la Espriella 52.6% vs Cepeda 45% (+7.6).",
+        "CNC (6-13 Jun): De la Espriella 48.6% vs Cepeda 44.7% (+3.9).",
+        "Petro government deeply unpopular; right-wing consolidation favors Espriella; Cepeda is Petro's anointed successor."
       ],
       "key_evidence_against": [
-        "No empirical instrument has confirmed life beyond Earth",
-        "Resolution criteria are inherently opinion-based",
-        "Failure log lesson 2026-04-24 (forks/spoons): undiscoverable-fact questions must default to skip"
+        "CNC poll (most recent, 6-13 Jun) shows only +3.9pp lead — tighter than earlier polls, suggesting late narrowing.",
+        "Invamer poll from earlier in June showed Cepeda +7 (52.4-45.3) — runoff polls have been volatile.",
+        "Cepeda mobilization on the left-coast and Bogotá is real; first-round geographic map shows Cepeda strong in populous regions.",
+        "Polling black-out from June 14-20 means we are blind to last-week shifts."
       ],
-      "crowd_signal": "Market price reflects vibe, not a verifiable signal.",
-      "bias_check": "Elegant Drake-equation argument is not actionable when the resolution criterion is unknowable.",
-      "final_reasoning": "Unresolvable / opinion-resolved Fermi question — apply the forks-vs-spoons lesson and skip."
+      "crowd_signal": "Manifold 87% YES; one snapshot of Polymarket cited 87.5% implied — markets aligned around heavy De la Espriella favorite.",
+      "bias_check": "Massie/Becerra failure-log lessons: betting against a market-favored candidate on a contested partisan election with polling broadly supporting the market direction is a known loss pattern. The market at 87% may be slightly overconfident vs +6pp polling avg, but the gap is small and within noise.",
+      "final_reasoning": "Polls broadly support De la Espriella by ~6pp; market 87% is high but not crazy; the 7pp NO edge sits at the Massie 'cap at ~3-5pp on contested partisan favorite' noise floor — skip rather than fade."
     },
-    "sources_used": 8,
+    "sources_used": 18,
     "skip_trade": true,
-    "skip_reason": "Unresolvable Fermi-paradox question with no authoritative resolution dataset (see failure_log 2026-04-24)."
+    "skip_reason": "Contested partisan runoff with polling broadly supporting the market-favored candidate by +4-8pp; per Massie / California-runoff failure-log lessons, 7pp NO edge against a rationally-priced market is below noise floor on these question types."
   },
   {
     "market_id": "UIqUE80RhN",
     "question": "Will Andy Burnham win a majority of the vote in the Makerfield byelection?",
-    "p_model": 0.28,
-    "p_market": 0.251,
-    "edge": 0.029,
+    "p_model": 0.30,
+    "p_market": 0.25,
+    "edge": 0.05,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "By-election winners who clear 50% of the vote in genuinely competitive seats are rare; Labour got 45.2% here in 2024 GE.",
+      "base_rate": "UK by-elections with 14 candidates rarely see any candidate cross 50%; the last time a Labour candidate crossed 50% in a contested by-election was Wakefield 2022 (48% Labour). Historical base rate ~20-30% on >50% in a multi-party UK by-election when the leader is polling 43-49%.",
       "key_evidence_for": [
-        "Convergent poll (Times, fieldwork to Jun 12): Burnham 49%, Kenyon (Reform) 37% — within MOE of majority",
-        "Burnham personal vote and high name recognition as ex-Mayor of GM",
-        "Labour ground operation in a Labour-held seat",
-        "Late deciders may break to the incumbent party in a high-profile contest"
+        "Convergent Opinion (2-12 Jun, N=525) has Burnham at 49% — within MoE ±4.3 of 50%.",
+        "Right vote is split: Reform 37%, Restore Britain 5%, Conservative 3% — fragmentation could shave Reform tactical votes.",
+        "Burnham is a high-profile celebrity politician (Greater Manchester mayor) — likely to outperform headline-named-Labour generic.",
+        "Lab+Co-op badge plus Burnham personal vote could push toward 50%+ at the high end of polling."
       ],
       "key_evidence_against": [
-        "Burnham polling at 49% (1pp short) with Reform at 37% — Reform historically over-performs polls in the North-West",
-        "Opinium poll shows only a 5-point lead — implies Burnham mid-40s, well short of majority",
-        "Multi-party fragmentation (Greens 5%, Restore 5%, Con 3%, LD 1%) makes a majority structurally hard",
-        "Failure log (Massie 2026-05-20): contested partisan races near 50% are not exploitable on polling-lead inside MOE alone"
+        "Other recent polls show Burnham lower: Survation showed +3 (Burnham ~43%), Opinium +5 with Burnham well under 50%.",
+        "Polling average across pollsters is ~46% Burnham — needs to outperform polls by 4pp on the day to cross 50%.",
+        "Reform is durably above 35% in every poll; even Restore tactical bleed wouldn't all flow to Labour.",
+        "MoE ±4.3 on a single poll means 49% could just as easily be 45-46% in reality.",
+        "14 candidates on the ballot inherently caps frontrunner share via vote splintering across novelty/protest options."
       ],
-      "crowd_signal": "Market at 25.1% (37 bettors) is the integrated estimate of crowd that knows latest polls — close to my estimate of ~28%.",
-      "bias_check": "Massie/Becerra lessons explicitly warn: a 3pp edge over a thin-pool partisan-race market is below the noise floor. Don't fade.",
-      "final_reasoning": "Edge ~3pp on a contested partisan race with thin liquidity — under the noise floor. Skip."
+      "crowd_signal": "Manifold 25% YES on >50% threshold. Betting odds (Betfair) have Burnham 1.18 to win the seat (~85% implied) — but winning the seat ≠ majority of vote.",
+      "bias_check": "Don't confuse 'Burnham wins seat' (high probability) with 'Burnham >50% vote' (much lower). The Convergent 49% is a single-poll outlier on the high end; the more representative central estimate is ~46%. Per Massie failure-log: narrow polling leads inside MoE on contested elections are not exploitable signal.",
+      "final_reasoning": "Polls cluster around 46% Burnham; crossing 50% requires day-of outperformance the polling spread doesn't support; 5pp YES edge against a fairly-priced threshold market is below noise floor."
     },
-    "sources_used": 9,
+    "sources_used": 15,
     "skip_trade": true,
-    "skip_reason": "Edge ~3pp on a thin-pool partisan race priced near my estimate — below the failure-log noise floor for partisan markets."
+    "skip_reason": "Vote-share threshold question on a multi-party by-election; polling average ~46% (below 50% threshold) makes the market's 25% reasonable; 5pp edge below noise floor for contested-election threshold markets."
   },
   {
-    "market_id": "EctSlER0EC",
-    "question": "Will cancellations at CDG exceed 100/day average over the week of June 7-13?",
-    "p_model": 0.15,
-    "p_market": 0.24,
-    "edge": 0.09,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Sustained 100+ cancellations/day for a week at CDG requires a major event (full-scale ATC strike or weather collapse). The June 18 ground-staff strike falls OUTSIDE the resolution window.",
-      "key_evidence_for": [
-        "Hypothetical: an undisclosed multi-day ATC slowdown during the window that produced 700+ total cancellations"
-      ],
-      "key_evidence_against": [
-        "Available daily reports show single-digit cancellations (June 7: 2; June 9: 9) — well under 100/day",
-        "The headline 'ground staff strike' is dated June 18, outside the June 7-13 window",
-        "Most disruption reporting cites DELAYS (161, 379) not cancellations",
-        "No ATC strike named for that specific week"
-      ],
-      "crowd_signal": "Market at 24% (9 bettors, low liquidity) — thin pool, not strong evidence either way; creator's exact data source for resolution unknown.",
-      "bias_check": "Failure log lesson (Mayweather/Yemen): when my partial data points strongly one way but I cannot fully verify the resolution data, and the pool is thin, default to skip — the crowd may know the creator's intended source.",
-      "final_reasoning": "Strong NO directionally but I cannot verify ALL 7 days' cancellation totals nor confirm the creator's exact resolution source. Pool thin (9 bettors). Skip — fade-on-incomplete-data is exactly the failure pattern the log warns about."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Cannot verify cancellation totals for all 7 days; thin pool (9 bettors) and unknown creator resolution source — fade-on-incomplete-data risk."
-  },
-  {
-    "market_id": "wBGHMo51UDy9jy0ywl8Q",
-    "question": "What percentage of planets with life will develop intelligent life (civilisation)?",
-    "p_model": 0.13,
-    "p_market": 0.13,
-    "edge": 0.0,
+    "market_id": "cSl98uE2dt",
+    "question": "Restore Britain ≥4% in Makerfield by-election?",
+    "p_model": 0.85,
+    "p_market": 0.84,
+    "edge": 0.01,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Unresolvable Fermi-paradox / Drake-equation question — n=1 data point (Earth) and no authoritative dataset.",
+      "base_rate": "Minor UK parties that poll 5-8% in late-cycle constituency polls typically land within 2-3pp of poll central estimate; probability of crossing 4% threshold from a 6% central poll average is ~80-90%.",
       "key_evidence_for": [
-        "Resolution will be by creator opinion if at all"
+        "Three recent polls (Convergent, Opinium, More in Common/UCL) all place Restore Britain at 5-8%.",
+        "Narrative momentum: media framing 'Restore set to sweep Burnham to victory' implies durable Restore vote share above the threshold.",
+        "Restore Britain is splitting Reform's right-wing base, which gives them a structural floor in this constituency cycle."
       ],
       "key_evidence_against": [
-        "No empirical method to measure intelligent-life fraction across exoplanets",
-        "Question has been open since 2023 with 21 bettors total — clearly opinion-driven",
-        "Failure log lesson 2026-04-24 (forks/spoons): skip undiscoverable-fact questions"
+        "Convergent (most recent, biggest sample) has Restore at the low end: 5% — just 1pp above the 4% threshold.",
+        "Minor parties frequently underperform polls by 1-3pp on election day (squeezed by 'wasted vote' tactical considerations).",
+        "Restore Britain is a brand-new party — historical baseline is weak; voters may revert to Reform UK at the last moment.",
+        "Small minor-party subsample sizes mean each poll's effective MoE on Restore is ~±3-4pp."
       ],
-      "crowd_signal": "Market price reflects bettor speculation; no information content.",
-      "bias_check": "Same trap as the sister question: elegant a priori reasoning is not an edge on an unresolvable question.",
-      "final_reasoning": "Unresolvable Fermi question. Skip."
+      "crowd_signal": "Manifold 84% YES — closely tracks the implied probability from a 6% poll central estimate with normal late-deflation.",
+      "bias_check": "Multiple polls all above 4% feels like strong signal but minor-party variance is large at this scale; the market at 84% already prices the consensus correctly. No mechanism to claim sharper edge.",
+      "final_reasoning": "Polls all above threshold but minor-party variance and late-deflation risk make 85% honest p_model; 1pp edge vs 84% market is well below noise floor — skip."
     },
-    "sources_used": 8,
+    "sources_used": 15,
     "skip_trade": true,
-    "skip_reason": "Unresolvable Fermi-paradox question with no authoritative resolution dataset (forks/spoons lesson)."
+    "skip_reason": "Edge ~1pp is below the 4% minimum edge floor; market is rationally priced given polling central estimate ~6% with normal minor-party late-deflation."
   },
   {
     "market_id": "EJnEexGdFWOQGJbI0LKV",
     "question": "Will Cristiano Ronaldo ever play in the UEFA Champions League again?",
-    "p_model": 0.04,
+    "p_model": 0.03,
     "p_market": 0.045,
+    "edge": 0.015,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Ronaldo plays for Al-Nassr (Saudi Pro League), which does not compete in UEFA Champions League; he has not played UCL since 2021-22. UCL eligibility requires returning to a European club qualifying for UCL, which becomes less likely each year at age 41+.",
+      "key_evidence_for": [
+        "Currently contracted to Al-Nassr; Saudi clubs do not enter UEFA competitions.",
+        "UCL season Sep-Jun; final already played; no further UCL fixtures before this market closes June 20."
+      ],
+      "key_evidence_against": [
+        "Resolution semantics of 'ever' with a hard close date are ambiguous — could be a creator-judgment market that resolves N/A or MKT rather than NO.",
+        "Edge is 1.5pp regardless of interpretation — below the 4% floor; no actionable bet."
+      ],
+      "crowd_signal": "Market at 4.5% YES — already deeply discounted; both sides arguably correctly priced.",
+      "bias_check": "Per failure-log 'unresolvable/ambiguous question' rule: 'ever' phrasing with near-date close has structural resolution risk regardless of any base-rate confidence.",
+      "final_reasoning": "Resolution semantics of 'ever' question with near-term close are structurally unclear and edge is below floor either way — skip."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4% minimum floor (1.5pp); 'ever play UCL again' wording vs near-term close date introduces resolution-semantics ambiguity — structural skip per failure-log unresolvable-question rule."
+  },
+  {
+    "market_id": "n0yhNS6nzl",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
+    "p_model": 0.14,
+    "p_market": 0.142,
+    "edge": 0.002,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Short-window (<60d) commodity-strike markets are dominated by path-dependent shocks (OPEC+, Iran/Israel/Houthi escalation, refinery outages, hurricane disruptions) the model cannot enumerate — failure-log mandates VERY_LOW confidence + skip_trade unless a specific calendar catalyst within the resolution window is named.",
+      "key_evidence_for": [],
+      "key_evidence_against": [],
+      "crowd_signal": "Manifold 14.2% — already prices low probability.",
+      "bias_check": "Direct failure-log lesson (gas $4.30 April 2026 loss of M$55) explicitly bars commodity-strike trades absent a named catalyst.",
+      "final_reasoning": "Short-window commodity strike — failure-log default skip_trade rule applies; no named catalyst within the 5-day resolution window."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Short-window commodity-strike market — failure-log explicit rule: default VERY_LOW + skip_trade for commodity-strike questions <60 days absent specific named catalyst within the resolution window."
+  },
+  {
+    "market_id": "SnOyRhNQZu",
+    "question": "Will Manifold look positively at the US bombing of Iranian nuclear sides on June 21st 2025 at their anniversary?",
+    "p_model": 0.43,
+    "p_market": 0.43,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Subjective 'will Manifold look positively' questions resolve based on creator interpretation of community sentiment with no authoritative ground truth.",
+      "key_evidence_for": [],
+      "key_evidence_against": [],
+      "crowd_signal": "Manifold 43% — essentially noise around 50/50.",
+      "bias_check": "Per failure-log forks-vs-spoons lesson: 'questions whose truth cannot be looked up in a reputable source — subjective comparative claims — must be classified as unresolvable/ambiguous and skipped, regardless of how elegant the argument seems.'",
+      "final_reasoning": "Subjective creator-judgment poll on community sentiment — failure-log unresolvable-question rule: skip."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Subjective 'look positively' poll with no authoritative resolution source — failure-log unresolvable-question rule applies; default VERY_LOW + skip_trade."
+  },
+  {
+    "market_id": "dw6cq26qur",
+    "question": "[Deltarune] Is Asriel dead?",
+    "p_model": 0.15,
+    "p_market": 0.145,
     "edge": 0.005,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Ronaldo is 41, contracted to Al-Nassr (Saudi Pro League / AFC) through 2027, with no UCL eligibility path while there. Market closes in 5.66 days.",
-      "key_evidence_for": [
-        "Hypothetical surprise transfer to a UCL club before close (no rumor reported)"
-      ],
-      "key_evidence_against": [
-        "Contract extended through 2027 with Al-Nassr",
-        "Al-Nassr competes in AFC Champions League Elite, not UEFA",
-        "Ronaldo public commitment ('Yes' on staying with Al-Nassr)",
-        "Market closes June 20 — no UCL match in window even if hypothetical transfer announced"
-      ],
-      "crowd_signal": "Market at 4.5% (28 bettors) reflects the same baseline I derive.",
-      "bias_check": "Edge ~0.5pp — below the noise floor and the 4pp edge threshold.",
-      "final_reasoning": "Negligible edge against a correctly-priced long-tail question. Skip."
+      "base_rate": "Video-game lore interpretation question on a partially-released narrative (Deltarune is still in active episodic release) — no authoritative resolution source beyond creator intent and community consensus.",
+      "key_evidence_for": [],
+      "key_evidence_against": [],
+      "crowd_signal": "Manifold 14.5% — community appears to think Asriel is not dead, but resolution criterion is fundamentally ambiguous.",
+      "bias_check": "Direct match to failure-log unresolvable-question rule: 'questions whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped.'",
+      "final_reasoning": "Video-game lore opinion question without authoritative resolution — failure-log default skip."
     },
-    "sources_used": 8,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.5pp against a correctly-priced 4.5% tail market — below noise floor."
-  },
-  {
-    "market_id": "l5ldZE6s6g",
-    "question": "Gelecek Sene Koşu olur mu?",
-    "p_model": 0.50,
-    "p_market": 0.452,
-    "edge": 0.048,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Turkish-language question with no context — 'Will there be a Koşu next year?' could refer to a race, run, event, or community-specific term. No public resolution criterion accessible to me.",
-      "key_evidence_for": [
-        "Hypothetical: an annual recurring event"
-      ],
-      "key_evidence_against": [
-        "Question is in Turkish without context translation; resolution criterion unclear",
-        "Only 7 bettors — extremely thin pool",
-        "No researchable referent without insider knowledge of the creator's community"
-      ],
-      "crowd_signal": "Market at 45% with 7 bettors — coin-flip with no signal content.",
-      "bias_check": "Same family as the Fermi questions: model has no path to the truth-of-resolution, so confident a priori reasoning is overreach.",
-      "final_reasoning": "Ambiguous / context-dependent question I cannot research. Skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Ambiguous Turkish-language question with no accessible resolution criterion; thin 7-bettor pool."
+    "skip_reason": "Video-game lore/opinion question with no authoritative ground truth — failure-log unresolvable-question rule: default VERY_LOW + skip_trade."
   }
 ]

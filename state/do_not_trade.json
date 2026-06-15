@@ -124,5 +124,26 @@
     "until": "2026-06-21T14:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-15T06:13:53.005639+00:00"
+  },
+  "EJnEexGdFWOQGJbI0LKV": {
+    "reason": "Edge below 4% minimum floor (1.5pp); 'ever play UCL again' wording vs near-term close date introduces resolution-semantics ambiguity \u2014 structural skip per failure-log unresolvable-question rule.",
+    "skip_type": "structural",
+    "until": "2026-06-20T21:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T12:19:49.246871+00:00"
+  },
+  "SnOyRhNQZu": {
+    "reason": "Subjective 'look positively' poll with no authoritative resolution source \u2014 failure-log unresolvable-question rule applies; default VERY_LOW + skip_trade.",
+    "skip_type": "structural",
+    "until": "2026-06-22T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T12:19:49.519652+00:00"
+  },
+  "dw6cq26qur": {
+    "reason": "Video-game lore/opinion question with no authoritative ground truth \u2014 failure-log unresolvable-question rule: default VERY_LOW + skip_trade.",
+    "skip_type": "structural",
+    "until": "2026-06-24T08:34:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-15T12:19:49.695198+00:00"
   }
 }
