@@ -1,9 +1,9 @@
 {
   "state": "READY",
-  "markets_count": 6,
+  "markets_count": 7,
   "postmortems_count": 0,
   "resolve_summary": {
-    "newly_resolved": 1,
+    "newly_resolved": 0,
     "still_open": 13,
     "skipped": 0,
     "metrics": {
@@ -12,7 +12,7 @@
       "brier_score": 0.1288948275862069,
       "open_count": 12,
       "skipped_count": 254,
-      "generated_at": "2026-06-16T06:08:49.604031+00:00"
+      "generated_at": "2026-06-16T12:10:38.252788+00:00"
     }
   },
   "bankroll_sync": {
@@ -28,5 +28,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-06-16T06:08:50.237203+00:00"
+  "run_start": "2026-06-16T12:10:38.606843+00:00"
 }
