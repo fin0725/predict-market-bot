@@ -2,209 +2,181 @@
   {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.48,
-    "p_market": 0.416,
-    "edge": 0.064,
-    "side": "YES",
-    "confidence": "LOW",
+    "p_model": 0.11,
+    "p_market": 0.2536,
+    "edge": -0.1436,
+    "side": "NO",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Government export-control suspensions of AI models are rare; analogous corporate compliance shutdowns (e.g. OpenAI EU pause, Bard EU rollouts) typically take 1-3 weeks to resolve depending on remediation complexity.",
+      "base_rate": "US export-control / national-security directives causing emergency model suspensions historically take 2-6 weeks to resolve, not days. Selective US-only re-enablement requires Anthropic to deploy citizenship-verification infrastructure that does not exist today; building/launching that in 3.7 days is implausible.",
       "key_evidence_for": [
-        "Government directive targets only foreign nationals, so a US-only restoration is technically straightforward and would not require export-control resolution",
-        "White House AI adviser David Sacks publicly said 'the Admin wants all of this to happen as soon as possible', signaling political pressure for fast restoration",
-        "Anthropic statement: 'working to restore access as soon as possible' and committed to share details within 24h",
-        "Anthropic has strong commercial incentive: Fable 5 is in enterprise plans (Harvey, AWS) and revenue loss compounds daily"
+        "isfable5back.com (live availability checker) confirms Fable 5 still offline as of 2026-06-16 06:11 UTC — fewer than 4 days before market close",
+        "Anthropic's own statement (anthropic.com/news/fable-mythos-access) gives NO timeline and says only 'working to restore as soon as possible' — a deliberately open-ended phrase a company uses when no near-term unlock is in sight",
+        "Reason for shutdown is structural: Anthropic 'could not selectively restrict foreign nationals in real time' (per TechRadar/Bloomberg). Fixing that requires identity-verification rollout, which is a multi-week engineering + compliance project",
+        "Underlying trigger is US gov't export-control directive citing national-security concerns over a demonstrated bypass — these reviews involve Commerce/BIS interagency process that does not move in days",
+        "Anthropic statement frames this as 'a misunderstanding' under negotiation — that's a dialogue-mode signal, not an imminent fix"
       ],
       "key_evidence_against": [
-        "Directive arrived June 12; only ~7 days from now to market close — tight window for safety remediation + legal review + engineering deploy",
-        "Suspension reason is a security jailbreak vulnerability, not just paperwork; safety fix is engineering-bound, not legal-bound",
-        "No specific restoration date committed in any Anthropic comms; 'as soon as possible' is open-ended PR language",
-        "Question wording is ambiguous: 'reenabled for Americans' could require partial or full restoration; creator-criteria risk"
+        "Market at 25.4% with vol_spike=58.8x means very active, informed trading — crowd may have leaked-timeline signal",
+        "Question is specifically 'reenabled for Americans' (not worldwide) — a US-only carve-out is theoretically lower friction than full restoration",
+        "Strong commercial incentive for Anthropic to move fast (US revenue loss); could prioritize emergency verification tooling",
+        "Polymarket has a parallel restoration-date market — market wisdom may know something public reporting doesn't"
       ],
-      "crowd_signal": "Market at 41.6% with vol_spike 55x; crowd is pricing this near coin-flip with slight NO lean — consistent with high genuine uncertainty.",
-      "bias_check": "Per Anthropic-valuation lesson (2026-04-17), velocity-pricing markets with event-driven catalysts I cannot enumerate require LOW confidence; per OpenAI super-app lesson (2026-05-01), strict-criteria questions ('reenabled') interpreted by creator are crowd-favored when source quality is uncertain.",
-      "final_reasoning": "Roughly coin-flip on Anthropic restoring US access by June 19; market is rationally priced and edge of 6pp is below noise floor for a regulatory event with uncertain timing."
+      "crowd_signal": "Market at 25.4% YES — reflects the crowd pricing some non-trivial probability of a fast US-only carve-out but not a base case. Heavy volume spike (58.8x) since the June 12 shutdown.",
+      "bias_check": "Failure log warns: on extreme institutional-action markets priced below ~30%, the crowd is integrating base rate AND friction. Inverse here: market at 25% on a fast unlock — same logic applies, the crowd may know I'm right but I should respect that some fast-track signal exists. Counter to my own thesis: I can't fully see the BIS/Commerce timeline.",
+      "final_reasoning": "Fable 5 still offline today with no announced restoration date, US export-control directives don't resolve in 3.7 days, and a US-only carve-out requires identity-verification infra Anthropic hasn't shipped — fade the 25% market down to ~11%."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Regulatory restoration timeline highly uncertain; 4-day window with no Anthropic timeline commitment; 6pp edge below noise floor for event-driven catalyst markets per Anthropic-valuation lesson"
+    "sources_used": 11,
+    "skip_trade": false
   },
   {
     "market_id": "y2nyOySApA",
     "question": "SEIU \"billionaire tax\" qualifies for the November 2026 California ballot",
-    "p_model": 0.88,
-    "p_market": 0.282,
-    "edge": 0.598,
+    "p_model": 0.55,
+    "p_market": 0.2996,
+    "edge": 0.2504,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "California initiatives that submit 175%+ of required signatures from a professional paid-gatherer operation qualify >95% of the time on random-sample verification; the random sample only needs ~70% validity rate to clear.",
+      "base_rate": "California initiatives that submit ≥1.5x the required signature count and use the random-sampling validation path typically qualify within 60 days. SEIU submitted 1.55M signatures (1.77x the 874,641 needed) on April 27 — 60 days lands on ~June 26, right at the market-close window.",
       "key_evidence_for": [
-        "SEIU-UHW submitted 1.55M signatures vs 874,641 required — 77% buffer, well above the 110% sampling threshold",
-        "Multiple major outlets (CBS, Fox, IMI Daily) headline that signature threshold is already 'cleared' or 'secured'",
-        "California Secretary of State has a hard verification deadline of June 25, 2026 — matches market close date, so resolution will be on the official certification",
-        "Ballotpedia tracking confirms April 27 submission; campaign reported reaching 25% of signatures by March, then escalated to 1.55M by April — sustained operation",
-        "Sponsor (SEIU-UHW) has run successful past CA initiatives; paid-gatherer validity rates typically 70-85%",
-        "OpenSecrets reports tech opposition is fighting the substantive ballot measure, not the qualification — implies qualification is expected"
+        "SEIU-UHW submitted 1,550,000 signatures on 2026-04-27 vs 874,641 required (1.77x buffer)",
+        "Baker Botts client alert + Ballotpedia + ABC7 all report 'on track to qualify' with no signal of validation problems",
+        "Random-sample verification (the standard CA pathway) is typically completed within 30 days; full-count fallback adds 30-60 days but rarely triggers when buffer exceeds 1.5x",
+        "Multiple outlets headlined 'secures enough signatures to make ballot' — already-celebrated outcome consistent with imminent certification"
       ],
       "key_evidence_against": [
-        "Random sample could theoretically fail if validity rate drops below ~56% (very rare for paid operations)",
-        "Sponsor could theoretically withdraw before certification (highly unlikely after spending campaign budget)",
-        "Court challenge to format/wording before certification (possible but unprecedented in this window)"
+        "Secretary of State's statutory deadline is June 25, the market close date — if certification happens to land June 26, market resolves NO",
+        "Market at 30% YES with 67 bettors suggests CA-process-savvy crowd thinks certification will slip past close — they may know the SoS calendar I don't",
+        "I cannot find a single source confirming OFFICIAL SoS qualification announcement as of today (June 16) — only campaign-side declarations",
+        "Per failure log lesson on the SuperApp case: when market sits 25+pp below my view on a strict-criterion question, the crowd has read the resolution criterion (here: official certification, not 'expected to qualify') correctly"
       ],
-      "crowd_signal": "Market at 28.2% with 67 bettors and 87K volume; last bet June 15. Crowd appears not to have priced in the documented signature buffer — possibly stuck on pre-submission probability or wary of creator-criteria ambiguity (e.g. 'qualifies' = certified vs filed).",
-      "bias_check": "Am I missing creator-criteria ambiguity? Question says 'qualifies for the November 2026 California ballot' — standard reading = SoS certification. June 25 close aligns with SoS deadline. If creator requires final ballot placement (not just certification), this might resolve N/A or NO; downgrading from HIGH to MEDIUM confidence to absorb that risk. Per OpenAI super-app lesson, strict-criteria markets with sub-Tier-1 source coverage should haircut confidence — but here Tier-1 outlets (CBS, Ballotpedia, Fox Business) explicitly use 'qualifies for ballot' language.",
-      "final_reasoning": "Documented 77% signature buffer + paid-gatherer baseline + SoS deadline aligned with market close = highly likely YES; market mispricing this at 28% is the bot's edge of the day."
+      "crowd_signal": "Manifold market at 29.96% YES with vol_spike=8.8x — modest activity, but the gap to my prior is large enough that the failure-log SuperApp pattern applies (crowd reading 'qualifies' strictly).",
+      "bias_check": "Strict-resolution criterion + 25pp gap + opaque regulatory timing = exactly the SuperApp / Powell-firing failure pattern. Default to LOW confidence + skip when I lack first-party SoS calendar visibility. My 'random sample done by now' reasoning is a base-rate inference, not a dated operational signal.",
+      "final_reasoning": "Skip: large gross edge but I'm guessing at the CA SoS certification timeline and the market-savvy crowd is pricing slippage past the June 25 deadline."
     },
-    "sources_used": 11,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Regulatory-process timing question (CA SoS certification deadline IS the market close date) with no first-party operational confirmation; per failure log, when market sits >25pp below my view on a strict-criterion process question, the crowd has read the criterion correctly — skip."
   },
   {
     "market_id": "UNsOOIL0LE",
     "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.84,
-    "p_market": 0.891,
-    "edge": 0.051,
+    "p_model": 0.72,
+    "p_market": 0.88,
+    "edge": -0.16,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "In Latin American runoffs, the first-round winner wins the runoff ~70-80% of the time when leading by 2-3pp; closer races (sub-3pp gap) historically split closer to 60-65% for the leader.",
+      "base_rate": "First-round leader wins Latin American runoffs ~60-65% of the time historically. Espriella led by 2.8pp (43.7 vs 40.9), which is real but not commanding. Anti-Petro right-wing consolidation in runoff typically adds 3-8pp to the right candidate, partially offset by center-left defectors breaking against the far right.",
       "key_evidence_for": [
-        "Espriella won first round 43.7% vs Cepeda 40.9% — 2.8pp lead",
-        "First-round winner advantage in Latin American runoffs",
-        "Cepeda is the leftist (Petro continuation); incumbent-fatigue dynamic favors Espriella",
-        "Espriella 'outperformed polls' in round one, indicating possibly hidden support"
+        "Right-wing won first round 43.7 vs left 40.9 — only 2.8pp margin, not 10+pp blowout",
+        "AS/COA poll tracker explicitly says 'Cepeda is slightly favored to win the competitive runoff'",
+        "Pre-election polling had Cepeda leading from January until election day — polls may still be reading right-wing momentum correctly for the runoff even after first-round upset",
+        "Espriella is far-right and polarizing; center-voter ABC ('anyone but extreme') dynamic favors Cepeda in runoff scenarios per Colombian historical pattern (2018 Duque had bigger 1st-round lead but barely won)"
       ],
       "key_evidence_against": [
-        "2.8pp first-round gap is small; runoff dynamics can flip with single debate/news cycle",
-        "5 days remaining to runoff (June 21) — long enough for late shocks",
-        "Far-right Espriella may face concentrated anti-establishment opposition in second round",
-        "Cepeda has institutional left/center-left coalition potential"
+        "Market at 88.5% (488 bettors, vol 21k+) is a strong consensus signal — failure log explicitly warns against fading >80% political markets without multiple post-market-move independent polls AND a mechanical miscalibration reason",
+        "Espriella outperformed pre-election polling by ~5-10pp in first round — same underestimation likely continues into runoff (shy right-wing voter effect)",
+        "Anti-Petro consolidation effect: right + center-right + business class collapses onto Espriella for ideological lockout of Petrism — historically 4-8pp boost in second round",
+        "Five days to runoff (June 21) — almost no late-news catalyst window for surprise"
       ],
-      "crowd_signal": "Market at 89.1% — strong consensus on Espriella win; 53 bettors, sustained vol_spike 21x. Crowd appears confident.",
-      "bias_check": "Per Republican-primary lesson (2026-05-20), markets in 60-75% range on rationally-priced races should not be faded with sub-5pp edge — here market is 89% with my model at 84%, only 5pp gap on a strict-criteria question with high crowd conviction. Per Virginia-referendum lesson (2026-04-22), markets >80% on political contests typically integrate signal (private polls, donor flows) I cannot see; require multiple disagreeing polls + mechanical reason — neither present.",
-      "final_reasoning": "Market is rationally priced on a small first-round lead; 5pp NO edge falls below the political-event noise floor and explicitly violates the >80% market fade rule from failure log."
+      "crowd_signal": "Manifold at 88% with vol_spike=21.6x — heavy informed money on Espriella post-first-round. Polymarket parallel markets show similar 85-90% range per AS/COA write-up.",
+      "bias_check": "Direct application of Virginia Redistricting Referendum failure log lesson: 'When a liquid market sits at 89% on a [statewide political race], it is typically integrating real-time early-vote telemetry, donor/PAC ad-spend signals, and late private polling that public polls lag by a week. Absent both (a) multiple post-market-move independent polls disagreeing AND (b) a mechanical reason the crowd could be miscalibrated, cap edge at ~5pp.' I have AS/COA's 'slightly favored' framing but not multiple post-first-round polls, and no mechanical miscalibration reason.",
+      "final_reasoning": "Skip: 16pp fade against a >80% political market with only one credible counter-source (AS/COA) — exactly the Virginia-referendum failure pattern I cannot afford to repeat."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Per failure_log Virginia-referendum lesson (2026-04-22) and Massie lesson (2026-05-20): do not fade rationally-priced political markets with sub-5pp edge when market >80%; no disagreeing polls or mechanical-mispricing evidence to override that rule."
+    "skip_reason": "Failure-log Virginia-referendum lesson: >80% political markets require multiple post-market-move independent polls disagreeing AND a mechanical miscalibration reason before fading. I have only AS/COA's 'slightly favored Cepeda' commentary — insufficient grounds for a 16pp fade."
   },
   {
     "market_id": "UIqUE80RhN",
     "question": "Will Andy Burnham win a majority of the vote in the Makerfield byelection?",
-    "p_model": 0.30,
-    "p_market": 0.252,
-    "edge": 0.048,
+    "p_model": 0.36,
+    "p_market": 0.2520,
+    "edge": 0.108,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "UK byelection winners exceed 50% of vote in roughly 20-30% of contested 6+ candidate races, even when leading polls; 'majority of vote' is meaningfully harder than 'win the seat'.",
+      "base_rate": "UK byelections with a high-profile parachute candidate against a strong insurgent (Reform UK) and right-wing vote-splitting typically resolve in the 42-52% range for the Labour winner. Crossing the 50% absolute-majority threshold depends on undecided break + right-flank split holding.",
       "key_evidence_for": [
-        "Convergent poll (June 2-12, N=525): Burnham 49%, just 1pp below majority — essentially on the threshold",
-        "Burnham is national celebrity (Greater Manchester mayor); name recognition concentrates anti-Reform vote",
-        "2024 GE Labour took 45.2% in the same seat; Burnham brand premium adds ~4-8pp",
-        "5 minor candidates (Green 5%, Restore 5%, Con 3%, LD 1%, Other 1%) splitting the residual vote — easier for Burnham to consolidate"
+        "Most recent poll (Convergent for The Times, fieldwork June 2-12) has Burnham at 49% — within MOE ±4.3pp of the 50% threshold",
+        "Right-wing split: Reform UK 37% + Conservative 3% = 40% combined right vote, vs Labour 49% — Burnham benefits from right fragmentation Reform alone can't consolidate",
+        "Trajectory is upward: Survation May 43% → Opinium narrow 5-point lead → Convergent June 49% — Burnham gaining ground as election approaches",
+        "Burnham is a uniquely high-profile parachute candidate (Greater Manchester mayor running for Labour leadership pathway) — the 'Burnham premium' adds 3-6pp over generic Labour byelection performance",
+        "Even Wakefield (Green) 5% + Restore 5% sit on Labour's left flank; in a binary final-day tactical-vote moment, some shift back to Labour"
       ],
       "key_evidence_against": [
-        "Opinium poll (June 3-11): Burnham only 5pp ahead, suggesting actual vote ~45% not 49%",
-        "Reform UK voters consistently more motivated to turn out in off-cycle byelections (Massie-type base-mobilization risk)",
-        "When asked about general election: 42% Reform vs 34% Labour — Burnham personal premium might collapse on actual ballot",
-        "'Majority of vote' is strict criterion; even strong Burnham win could fall at 47-49%"
+        "Convergent poll shows 49%, just BELOW 50% — coin flip on whether he actually crosses, and 'shy Reform voter' phenomenon typically depresses Reform polled support so true Reform may be ≥40%",
+        "Failure log Massie lesson: 'polling lead inside MOE + significant undecided ≠ exploitable signal' — applies here",
+        "Byelections have higher variance than general elections due to low turnout — protest-vote dynamics could lift Reform 3-5pp above polls",
+        "'Parachute candidate' resentment is real — Makerfield voters may resent being offered Burnham to clear a leadership path for him; depresses Labour share by 1-3pp",
+        "Thin Manifold liquidity (37 bettors, vol24h=5) — micro-pool, possibly mispriced rather than informed"
       ],
-      "crowd_signal": "Market at 25.2%, 37 bettors, 4.4K volume — modest activity. Crowd implicitly pricing low majority probability despite headline polling lead.",
-      "bias_check": "Per Massie lesson (2026-05-20), off-cycle elections favor most-motivated faction (here: Reform UK base); per Virginia-referendum lesson, markets pricing strict-criteria contests are integrating mechanical resolution risk. Two polls give 45-49% point estimates — both BELOW the majority threshold. Convergent's 49% has implicit standard error ~3pp, putting probability of crossing 50% at ~35-40%; Opinium's 5pp lead implies actual ~45% with probability of crossing 50% at ~15-20%. Blended p_model ~28-30%.",
-      "final_reasoning": "Polls show Burnham 45-49% (both BELOW majority), so true probability of crossing 50% is ~30%; sub-5pp edge over market is below the political-contest noise floor and Reform UK motivation creates downside risk."
+      "crowd_signal": "Market at 25.2% YES — fairly bearish on Burnham crossing 50%, consistent with treating Convergent 49% as ceiling rather than midpoint.",
+      "bias_check": "Massie failure-log pattern is the closest match: polling lead near tipping point + undecided + Trump-endorsement counter-factor. Here it's Reform-surge counter-factor + parachute-resentment risk. The lesson says cap edge at 3-5pp when both conditions hold. I'm calling 11pp YES edge but with LOW confidence — borderline.",
+      "final_reasoning": "Latest poll has Burnham at 49% within MOE of 50%, right-vote splits 4 ways, Burnham trajectory is upward — market at 25% is too bearish; small LOW-confidence YES position justified by ~11pp edge."
     },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Sub-5pp edge on a politically-contested race; per failure_log Massie and Virginia lessons, contested races with motivated opposition base require >10pp edge after polling/turnout adjustments — not present here."
-  },
-  {
-    "market_id": "Z5C8EhuIAh",
-    "question": "Will Corner House complete the perfect season and win the ABL Season 21 Championship?",
-    "p_model": 0.58,
-    "p_market": 0.579,
-    "edge": 0.001,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Perfect-season championship runs across documented professional sports leagues occur in roughly 5-10% of qualifying teams; minor/recreational league rates are unknown but generally lower variance.",
-      "key_evidence_for": [
-        "Market at 57.9% suggests Corner House is presumed favorite to win",
-        "Question presumes perfect season already in progress — implies Corner House has not yet lost"
-      ],
-      "key_evidence_against": [
-        "Cannot identify which 'ABL Season 21' this refers to (Academy/ASEAN/Australian/American Basketball League all candidates; none publicly documented as 'Season 21' in 2026)",
-        "Only 9 unique bettors — extremely thin pool with high creator-judgment risk",
-        "No reliable third-party source on team standings, championship format, or 'perfect season' definition",
-        "Question resolves in <27 hours — no time to find authoritative source"
-      ],
-      "crowd_signal": "9 bettors, 1817 volume — niche market; market price likely reflects creator and creator's friends, not broader information aggregation.",
-      "bias_check": "Per forks-vs-spoons lesson (2026-04-24), any question I cannot verify against an authoritative source must be classified as unresolvable and skipped regardless of how the prior looks; thin-pool creator-judgment risk per Lakers-Rockets lesson.",
-      "final_reasoning": "Cannot locate any public information on ABL Season 21 Corner House; thin 9-bettor pool with creator-judgment risk; unresolvable from public sources."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Cannot find authoritative information on 'ABL Season 21 Corner House' from public sources; thin 9-bettor pool; per forks-vs-spoons lesson, unresolvable questions default to VERY_LOW + skip."
+    "sources_used": 9,
+    "skip_trade": false
   },
   {
     "market_id": "n0yhNS6nzl",
     "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
-    "p_model": 0.10,
-    "p_market": 0.13,
-    "edge": 0.030,
-    "side": "NO",
+    "p_model": 0.15,
+    "p_market": 0.1252,
+    "edge": 0.0248,
+    "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "WTI 4-day price movements >40% are exceedingly rare absent named geopolitical catalyst (major war, OPEC+ surprise cut, Strait of Hormuz closure); base rate <5%.",
+      "base_rate": "Short-window (<60d) commodity strikes are explicitly flagged in the failure log as default-skip territory. The April 2026 gas-price strike loss (M$55) is the canonical case.",
       "key_evidence_for": [
-        "Pool heavily NO-skewed (M$2591 YES vs M$385 NO) — implied probability 13% — market consensus is unlikely",
-        "No identified imminent OPEC+ meeting or geopolitical catalyst in next 4 days"
+        "Iran/Israel tensions and Middle East risk premium typically baked into WTI spot",
+        "Hurricane season approach could disrupt Gulf supply"
       ],
       "key_evidence_against": [
-        "Path-dependent commodity moves can spike on unannouncable catalysts (Iran/Israel escalation, Gulf refinery outage)",
-        "Cannot enumerate all supply/demand shocks within window",
-        "Per failure_log lesson 2026-05-01: gas-$4.30 trade priced 2.5% on event market priced 8.16% — gas reached $4.30 and lost M$55"
+        "Failure log explicit rule: '<60d commodity-strike markets default to confidence VERY_LOW + skip_trade unless I can name (a) the specific calendar catalyst within the resolution window AND (b) a concrete supply/demand mechanic.' I have neither.",
+        "Market at 12.5% with only 18 bettors — thin, but the directionality is consistent with current WTI well below $94",
+        "Only 4.7 days to resolution — strike-price probability dominated by path-dependent shocks I cannot enumerate"
       ],
-      "crowd_signal": "Market at 12.96%, 17 bettors, 1972 volume — modest activity, market consensus consistent with my prior.",
-      "bias_check": "Per failure_log lesson 2026-05-01 (gas $4.30 commodity strike, M$55 loss): short-window commodity-strike markets default to VERY_LOW + skip_trade unless I can name (a) specific calendar catalyst within window AND (b) concrete supply/demand mechanic. I cannot name either.",
-      "final_reasoning": "Explicit failure_log rule: short-window commodity strikes are always VERY_LOW + skip absent named catalyst; honoring the rule."
+      "crowd_signal": "Manifold at 12.5% YES, no anomaly flag — calm consensus.",
+      "bias_check": "Direct failure-log rule application — skip.",
+      "final_reasoning": "Failure-log VERY_LOW skip rule: short-window commodity strike with no named calendar catalyst."
     },
-    "sources_used": 0,
+    "sources_used": 3,
     "skip_trade": true,
-    "skip_reason": "Per failure_log 2026-05-01 lesson (gas $4.30 strike, M$55 loss): short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless model can name specific calendar catalyst AND concrete supply/demand mechanic; neither identified."
+    "skip_reason": "Failure-log explicit rule: short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless I can name a specific calendar catalyst within the resolution window AND a concrete supply/demand mechanic. I have neither — skip per established rule."
   },
   {
     "market_id": "unyA626tQS",
     "question": "Will Toy Story 5 gross $162.5M or more domestically in its opening weekend?",
-    "p_model": 0.55,
-    "p_market": 0.531,
-    "edge": 0.019,
+    "p_model": 0.62,
+    "p_market": 0.52,
+    "edge": 0.1,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Major animated sequel openings hit their tracking midpoint within ±15% roughly 70% of the time; tracking-vs-actual miss rates trend toward downside for animated family films (TS4 tracked $140M, opened $121M = 14% miss).",
+      "base_rate": "Pixar legacy-franchise sequels in the post-Inside-Out-2 era have systematically outperformed pre-release tracking. Inside Out 2 opened to $154M vs $80-90M tracking — a +90% beat. Recent box-office tentpole tracking errors have skewed positive (under-projection) for animated family content with strong presales.",
       "key_evidence_for": [
-        "Recent tracking (Yahoo/Comingsoon/SlashFilm): $165-185M domestic opening — midpoint $175M, $12.5M above strike",
-        "Premiere reactions strongly positive; Oscar buzz; Taylor Swift end-credits song boosts marketing footprint",
-        "16-year gap from TS3 reset franchise novelty; multiple outlets call it 'biggest debut of 2026'",
-        "Father's Day weekend slot historically over-indexes family animation"
+        "Most recent tracking (Coming Soon, this week) revised UP to $165-185M opening — $162.5M is at the LOWER bound of this range",
+        "Deadline projects $150M as base case; BoxOfficePro $130-160M is the OLDEST and STALEST projection",
+        "Presales described as 'exploding' (Fiction Horizon), tracking momentum revising upward each week",
+        "Inside Out 2 set the recent Pixar precedent: $154M opening (Pixar franchise record). Toy Story is bigger IP than Inside Out — should clear $154M",
+        "Toy Story 4 opened to $120.9M in 2019 with weaker preview hype — Toy Story 5 ticket prices are ~25% higher, narrowing the unit-volume gap needed to hit $162.5M",
+        "Father's Day weekend release timing — strong family-attendance multiplier"
       ],
       "key_evidence_against": [
-        "Earlier Deadline forecast: $150M opening — substantially below strike",
-        "Toy Story 4 missed its high-end tracking by 13.6% in 2019",
-        "Sequel fatigue: TS4 underperformed TS3 ($120M vs $110M, basically flat in nominal terms)",
-        "Box office tracking inflated by studio PR; midpoint historically biased high by ~5-10%",
-        "Pixar 2026 slate has had mixed results; Inside Out 2 was exception not rule",
-        "Reviews embargo lifts June 16 — critic reception unknown at decision time"
+        "Pixar disappointments DO happen (Lightyear, Onward, Elemental opened far below tracking). Sequel ≠ guaranteed",
+        "Tracking error is bidirectional — could miss low as easily as high",
+        "$162.5M threshold sits above Inside Out 2's $154M record — requires beating Pixar's all-time best opening",
+        "Only 11 bettors on this Manifold market — thin liquidity, possibly mispriced not informed",
+        "Box office variance is huge — 1-week-out tracking standard error is often >$20M"
       ],
-      "crowd_signal": "Market at 53.1%, only 10 bettors, 227 volume — extremely thin pool. Crowd price near tracking midpoint suggests it's pricing the expected value but not the variance.",
-      "bias_check": "Per Lakers-Rockets lesson (2026-04-25), thin-liquidity strike markets pricing within 5pp of point-of-view-anchor (here: tracking midpoint) don't offer enough edge given high outcome variance. After applying TS4 13.6% historical miss to the $175M midpoint, expected actual is $151M — BELOW strike. p_model should drop to ~0.50 not 0.55.",
-      "final_reasoning": "Tracking midpoint $175M minus historical 10-15% miss = expected $150-160M, straddling the $162.5M strike; sub-2pp edge after bias correction, on a 10-bettor thin pool with high variance."
+      "crowd_signal": "Manifold near 52% — split crowd, modest activity. Public tracking journalists implying $150-175M range matches market positioning around the threshold midpoint.",
+      "bias_check": "Failure-log doesn't have a direct precedent for box-office threshold markets. Closest analog is sports-game variance lesson: 'on high-variance single-event markets, require >=8pp edge.' I'm calling 10pp — just clears the bar. Confidence LOW because tracking errors are real and the threshold is right at the recent record.",
+      "final_reasoning": "Tracking has revised upward to $165-185M midpoint $175M, $162.5M is at the lower bound, Pixar sequels recently over-perform tracking — small LOW-confidence YES is justified."
     },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Sub-2pp adjusted edge after applying historical animation-tracking miss rate to midpoint; per Lakers-Rockets lesson, thin sports/strike markets pricing within 5pp of available anchor don't offer enough edge given outcome variance."
+    "sources_used": 9,
+    "skip_trade": false
   }
 ]

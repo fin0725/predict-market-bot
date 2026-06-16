@@ -1,9 +1,9 @@
 # PolyBot Performance
 
-_Generated: 2026-06-16T00:08:37.767464+00:00_
+_Generated: 2026-06-16T06:08:49.604031+00:00_
 
-- Resolved predictions: **57**
-- Win rate: **71.9%**
-- Brier Score: **0.1311**
+- Resolved predictions: **58**
+- Win rate: **72.4%**
+- Brier Score: **0.1289**
 - Open predictions: **12**
-- Skipped predictions: **253**
+- Skipped predictions: **254**
