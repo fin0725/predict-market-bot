@@ -39,14 +39,54 @@
     "entered_at": "2026-06-14T00:14:23.220476+00:00",
     "expires_at": ""
   },
-  "6Olygg9g5l": {
-    "market_id": "6Olygg9g5l",
-    "question": "B.C. passes elevator reform?",
+  "I2l2s22u5L": {
+    "market_id": "I2l2s22u5L",
+    "question": "Will Fable be reenabled for Americans before June 20?",
     "side": "NO",
-    "entry_price": 0.15376731892597834,
-    "size": 58.91,
-    "p_model_at_entry": 0.07,
-    "entered_at": "2026-06-14T00:14:23.732974+00:00",
+    "entry_price": 0.16618368279350623,
+    "size": 56.49,
+    "p_model_at_entry": 0.08,
+    "entered_at": "2026-06-17T18:10:23.549410+00:00",
+    "expires_at": ""
+  },
+  "y2nyOySApA": {
+    "market_id": "y2nyOySApA",
+    "question": "SEIU \"billionaire tax\" qualifies for the November 2026 California ballot",
+    "side": "YES",
+    "entry_price": 0.3826143733886896,
+    "size": 56.49,
+    "p_model_at_entry": 0.72,
+    "entered_at": "2026-06-17T18:10:24.238532+00:00",
+    "expires_at": ""
+  },
+  "UNsOOIL0LE": {
+    "market_id": "UNsOOIL0LE",
+    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
+    "side": "NO",
+    "entry_price": 0.88,
+    "size": 56.49,
+    "p_model_at_entry": 0.7,
+    "entered_at": "2026-06-17T18:10:25.054393+00:00",
+    "expires_at": ""
+  },
+  "n0yhNS6nzl": {
+    "market_id": "n0yhNS6nzl",
+    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
+    "side": "NO",
+    "entry_price": 0.12379408600670876,
+    "size": 56.49,
+    "p_model_at_entry": 0.02,
+    "entered_at": "2026-06-17T18:10:25.868873+00:00",
+    "expires_at": ""
+  },
+  "unyA626tQS": {
+    "market_id": "unyA626tQS",
+    "question": "Will Toy Story 5 gross $162.5M or more domestically in its opening weekend?",
+    "side": "NO",
+    "entry_price": 0.5402209473037285,
+    "size": 56.49,
+    "p_model_at_entry": 0.38,
+    "entered_at": "2026-06-17T18:10:26.304989+00:00",
     "expires_at": ""
   }
 }
