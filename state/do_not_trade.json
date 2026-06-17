@@ -20,13 +20,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-13T06:12:24.068901+00:00"
   },
-  "A5uA9RL8lU": {
-    "reason": "Ambiguous resolution criteria (what counts as 'student ticket'?) + thin pool \u2014 forks-vs-spoons lesson applies",
-    "skip_type": "structural",
-    "until": "2026-06-16T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-13T12:14:09.733445+00:00"
-  },
   "2QIEugnp5S": {
     "reason": "Specific individual's Codeforces rating progression unresolvable from public sources; per lesson #2, default VERY_LOW + skip when crowd has insider data I cannot access.",
     "skip_type": "structural",

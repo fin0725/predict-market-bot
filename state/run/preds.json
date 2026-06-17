@@ -2,186 +2,199 @@
   {
     "market_id": "I2l2s22u5L",
     "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.28,
-    "p_market": 0.30,
-    "edge": 0.02,
+    "p_model": 0.18,
+    "p_market": 0.267,
+    "edge": 0.087,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Commerce Dept export-control directives historically take weeks-to-months to resolve via negotiation; emergency unwind in <8 days is rare. But Anthropic + Commerce already met Mon Jun 15, narrowing window.",
+      "base_rate": "US export-control directives lifted within 8 days of issuance are rare (<15% base rate); citizenship-verification infrastructure typically takes weeks not days.",
       "key_evidence_for": [
-        "Anthropic public statement Jun 13: 'working to restore access as soon as possible' — high motivation",
-        "Senior technical staff met with Commerce Mon Jun 15 to negotiate technical fix",
-        "Kalshi traders price ~58% restoration by July 1, implying meaningful weight on early restoration",
-        "Market closes Jun 19 23:59 UTC giving ~3.5 days from negotiation start"
+        "Anthropic has strong commercial incentive — Fable 5 is flagship and losing revenue daily",
+        "US persons are not the target of the directive — clearing the path is an engineering/verification problem",
+        "Anthropic issued formal statement engaging with the directive, signaling active resolution work"
       ],
       "key_evidence_against": [
-        "David Sacks (PCAST co-chair) revealed Anthropic refused both options Commerce offered (jailbreak fix or de-deploy) on Jun 13",
-        "Anthropic believes Commerce standard would 'halt all new model deployments' — fundamental disagreement, not a quick fix",
-        "Resolution criterion 'generally available in some sense' is subjective — even a partial American-only redeploy may not count",
-        "No concrete deal announced as of Jun 16; tight 3-day window for Commerce export-control resolution"
+        "Market creator IsaacKing (well-calibrated forecaster) explicitly estimates 25% himself",
+        "Multiple reports cite 'few weeks' for citizenship verification rollout — incompatible with a 3-day window",
+        "No official Anthropic timeline announced as of mid-June",
+        "69x volume spike partly attributed to bot YES-buying per moderator flag"
       ],
-      "crowd_signal": "Manifold 0.30 with vol_spike 66.6x and 500 bettors — high engagement, well-priced. Kalshi by-Jul-1 at 58% is consistent with sub-30% for by-Jun-20.",
-      "bias_check": "Tempting to bet NO on bureaucratic-slowness intuition, but Anthropic's public 'urgent' framing + active negotiation could surprise. Manifold likely correctly priced.",
-      "final_reasoning": "Market price closely matches Polymarket/Kalshi implied; subjective resolution + tight 3-day window + Anthropic-Commerce stalemate gives sub-4pp edge — skip."
+      "crowd_signal": "Manifold 26.7% sits near IsaacKing's own 25% estimate — efficient pricing; NO-side dominated by experienced forecasters",
+      "bias_check": "Recency bias toward 'dramatic news → fast resolution' is counter-cut by structural regulatory + infrastructure timelines. The 69x volume spike is partly bot manipulation, not informed flow.",
+      "final_reasoning": "Verification infrastructure takes weeks; only 3 days left and no announced timeline gives modest NO edge over the 26.7% market."
     },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "Edge below 4pp noise floor; subjective resolution criterion ('generally available in some sense'); fast-moving Commerce Dept negotiation with no clear catalyst within window."
+    "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "y2nyOySApA",
     "question": "SEIU \"billionaire tax\" qualifies for the November 2026 California ballot",
-    "p_model": 0.34,
-    "p_market": 0.38,
-    "edge": 0.04,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "p_model": 0.45,
+    "p_market": 0.419,
+    "edge": 0.031,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "California ballot initiatives that submit >150% of required signatures typically qualify (>85% historical base rate). But proponent-withdrawal under legislative-deal pressure is a recurring exception pattern.",
+      "base_rate": "California ballot measures with 1.77x signature buffer typically clear verification (~90%); affirmative withdrawal of submitted union initiatives is uncommon (~15% historical).",
       "key_evidence_for": [
-        "SEIU-UHW submitted 1.55M signatures Apr 27 — 177% of 874,641 required",
-        "Standard random-sample math: even at 60% validity, projects ~930K valid, above 110% threshold for auto-qualify",
-        "SEIU chief of staff Jun 16: 'far greater number resisting pressure' than opposing — public commitment to file",
-        "Resolution clause explicitly preserves YES if measure appears on ballot even if later voided in court"
+        "SEIU-UHW submitted 1.55M signatures vs 874,641 required (1.77x buffer)",
+        "SEIU-UHW has not publicly signaled willingness to withdraw — they remain the formal proponent",
+        "Default ballot placement unless affirmative withdrawal is filed by June 25 deadline"
       ],
       "key_evidence_against": [
-        "Bloomberg Jun 15: Newsom mounting 'last-ditch pressure campaign' to kill measure",
-        "Polymarket dropped 90% → 74% (Sun) → 31% (Tue Jun 16) — informed traders pricing high withdrawal risk",
-        "Newsweek Jun 16: SEIU under sustained pressure to withdraw before Jun 25 deadline",
-        "Two competing initiatives also submitted signatures, creating political bargaining leverage",
-        "Democratic-aligned labor groups split — some withdrawing support per SF Standard Jun 9"
+        "Newsom reportedly told a donor the measure would be 'negotiated away' before June 25",
+        "Broad opposition coalition assembled (teachers/construction/law-enforcement unions broke from SEIU-UHW)",
+        "Polymarket fell from ~90% to ~31% in early June on withdrawal-deal reporting"
       ],
-      "crowd_signal": "Manifold 0.38 vs Polymarket 0.31 — Polymarket (deeper, more informed on political negotiation) signals lower probability. Manifold may lag.",
-      "bias_check": "Static signature-math view biases too HIGH; this is a velocity market driven by political negotiation, exactly the failure pattern from Anthropic-vs-OpenAI lesson. Trust Polymarket's recent move.",
-      "final_reasoning": "Polymarket priced at 0.31 vs Manifold 0.38 — NO edge only ~4pp; political negotiation outcome by Jun 25 deadline is binary and unknowable; skip."
+      "crowd_signal": "Manifold 41.9% sits between Polymarket's bearish 31% (pricing deal heavily) and the signature-buffer baseline (~70%) — meaningful withdrawal risk priced",
+      "bias_check": "Polymarket's sharp drop to 31% is a yellow flag — liquid market integrating real news of a Newsom-brokered deal. Limiting edge to ~3pp acknowledges that Polymarket may know something Manifold doesn't.",
+      "final_reasoning": "Signatures clear easily; real binary is whether SEIU folds for a budget deal by June 25 — modest YES lean but Polymarket disagreement caps confidence."
     },
-    "sources_used": 13,
-    "skip_trade": true,
-    "skip_reason": "Sub-4pp NO edge vs Polymarket's 0.31. Fast-moving Newsom-vs-SEIU political negotiation with binary deadline outcome — velocity market per failure_log. Skip."
+    "sources_used": 9,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "UIqUE80RhN",
+    "question": "Will Andy Burnham win a majority of the vote in the Makerfield byelection?",
+    "p_model": 0.18,
+    "p_market": 0.242,
+    "edge": 0.062,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "UK byelection winners rarely clear 50% in fragmented 4+ party splits; base rate for 50%+ in modern multi-party byelections is ~20-25%.",
+      "key_evidence_for": [
+        "Burnham hit 49% in two of five polls (Convergent, Survation) — within 1pp of threshold",
+        "Strong personal 'Burnham premium' — celebrity-mayor halo lifts generic Labour 34% to 43-49%",
+        "Labour won 45.2% here in 2024; Burnham running ahead of that with full national machine"
+      ],
+      "key_evidence_against": [
+        "No poll has shown 50%+ — ceiling is 49% across five pollsters, average ~46%",
+        "Fragmented 14-candidate ballot with Reform 37-41% and a long tail of minors eating 8-12%",
+        "Reform 'throwing everything at it' — late Farage visits and full ground operation"
+      ],
+      "crowd_signal": "Manifold 24.2% is slightly more pessimistic than my 18% — market correctly prices structural difficulty of clearing 50% in a fragmented field",
+      "bias_check": "Recency bias risk from 49% Convergent outlier; possible 'shy Burnham' vote underrepresented. Counter: UK byelection polls often over-state insurgents, suggesting Burnham's poll ceiling is real.",
+      "final_reasoning": "Polls cluster 43-49% with a hard 49% ceiling; 14-way split makes >50% structurally rare; modest NO fade of the 24% market."
+    },
+    "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "UNsOOIL0LE",
     "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.86,
-    "p_market": 0.89,
-    "edge": 0.03,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.78,
+    "p_market": 0.134,
+    "edge": 0.646,
+    "side": "YES",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Runoff winner converges with first-round leader ~70% of the time when 1st-round margin >2pp. Espriella won first round 43.7% vs Cepeda 40.9% — 2.8pp lead.",
+      "base_rate": "Candidate leading by 4-8pp across all final pre-blackout runoff polls wins ~75-80% of the time in Latin American runoffs.",
       "key_evidence_for": [
-        "AtlasIntel Jun 10 runoff poll: Espriella 52.6% vs Cepeda 44.8% (+7.8pp)",
-        "First-round result Espriella 43.7% vs Cepeda 40.9% — favorite confirmed",
-        "Polymarket converges with Manifold at 0.89 — two independent liquid markets agree",
-        "Unified right-wing opposition backing Espriella post-1st-round per multiple endorsements",
-        "Petro government deeply unpopular; anti-incumbent breeze favors right candidate"
+        "Won first round May 31 with 43.7% vs Cepeda 40.9% — already 2.8pp ahead",
+        "Three final polls all show him leading the runoff: Guarumo +7.6, AtlasIntel +7.7, CNC +3.9",
+        "Endorsed by Uribe and Trump; first-round shy-voter effect (+14pp vs pre-vote polling) repeats",
+        "Polymarket (liquid) prices ~87.5% YES — Manifold's 13.4% is stale due to thin liquidity (53 bettors)"
       ],
       "key_evidence_against": [
-        "Pre-1st-round Invamer poll had Cepeda +7 head-to-head (52.4% vs 45.3%) — polling-house disagreement",
-        "Polarized Colombian electorate; runoff coalitions hard to predict",
-        "Espriella's 43.7% in 1st-round below the 50% needed; need to consolidate non-Espriella vote",
-        "Failure log Massie lesson: narrow polling leads with credible counter-pathway aren't exploitable signal"
+        "2022 precedent: right-wing Hernández led late polls vs Petro then lost the runoff — Colombian runoffs can swing late",
+        "CNC's ~4pt gap within polling MOE; 8-12% undecided could break against establishment-endorsed candidate",
+        "Campaign blackout means last 4 days are blind to new information"
       ],
-      "crowd_signal": "Both Polymarket and Manifold at 0.89 — strong liquid-market consensus. Failure_log Virginia lesson: do not fade >80% liquid-market consensus without hard mechanical evidence the crowd misses.",
-      "bias_check": "Tempted to fade based on polling disagreement (Invamer vs AtlasIntel), but liquid markets integrating runoff-specific signals (coalition endorsements, late polling I cannot see).",
-      "final_reasoning": "Polymarket + Manifold agree at 0.89 on a binary 5-day-out election — fade requires hard evidence I don't have; sub-4pp edge; skip."
+      "crowd_signal": "Manifold 13.4% is severely mispriced vs Polymarket 87.5%. Likely cause: market was created pre-first-round when de la Espriella was one of many candidates, then Manifold liquidity never updated. This is stale-pricing inefficiency, not crowd-wisdom signal.",
+      "bias_check": "Hernández-2022 precedent argues for trimming from Polymarket's 87% toward ~78%; recency bias on right-wing momentum cuts both ways. Polymarket as liquid alternative venue strongly confirms YES direction — not a 'forks-vs-spoons' situation where the gap signals unknowable resolution criteria.",
+      "final_reasoning": "Leads runoff polls 4-8pp with major endorsements; runoff is June 21 (4 days), market resolves June 22 — Manifold 13.4% is stale, Polymarket 87.5% confirms — strong YES at ~78%."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Polymarket and Manifold both at 0.89 — liquid-market consensus per Virginia-referendum lesson; <4pp edge; mixed polls but no mechanical reason crowd is wrong."
+    "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.83,
-    "p_market": 0.76,
-    "edge": 0.07,
+    "p_model": 0.82,
+    "p_market": 0.79,
+    "edge": 0.030,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Trump-endorsed GOP primary candidates in 2018-2024 won ~85% of contested primaries; endorsement typically adds 8-15pp in final 30 days. Constantino has the only Trump endorsement in this race.",
+      "base_rate": "Trump-endorsed candidates win contested GOP primaries ~85% of the time since 2022.",
       "key_evidence_for": [
-        "Trump personally endorsed Constantino in late April 2026 — the only candidate endorsed",
-        "GrayHouse poll post-endorsement: Constantino 43% vs Smullen 16% — 27pp lead, +51pp among MAGA voters",
-        "Lines.com / cityandstateny prediction market: Constantino 80.5% implied — informed market above Manifold",
-        "Constantino has viral campaign reach (Trump-sign-on-factory, social media presence) — name recognition advantage in low-turnout primary",
-        "Off-cycle GOP primary turnout systematically favors most-motivated faction (MAGA base) per failure_log Massie lesson"
+        "Trump endorsement April 2026; Gray House post-endorsement poll: +25 among all Rs, +51 among MAGA voters",
+        "Net favorability +35 vs Smullen's +13 (Stefanik's own pollster)",
+        "Self-funding capacity + viral Trump-supporter brand recognition predating the race"
       ],
       "key_evidence_against": [
-        "Smullen endorsed by 12 of 15 county GOP party chairs — establishment backing for incumbent assemblyman",
-        "Pre-endorsement McLaughlin poll (Smullen-commissioned) had Smullen +10",
-        "GrayHouse is Stefanik's pollster — potential pro-Constantino bias",
-        "41% undecided in GrayHouse poll — large enough to swing outcome if Smullen consolidates establishment vote",
-        "Constantino declined debates, may cede late-cycle persuasion to Smullen"
+        "NY GOP State Committee + majority of district county committees endorsed Smullen",
+        "Pre-endorsement McLaughlin poll had Smullen +10 — district has institutional lean",
+        "Constantino declined the CBS6 debate — perception risk"
       ],
-      "crowd_signal": "Manifold 0.76 with thin 9-bettor pool vs Lines.com / cityandstateny prediction-market consensus ~0.80. Manifold slightly under-pricing the Trump-endorsement lift.",
-      "bias_check": "Per Massie failure: when Trump endorses challenger and incumbent has narrow polling lead, MAGA mobilization closes the gap. Here Trump's candidate (Constantino) already has the lead — the same mechanism amplifies the favorite. Hubris check: don't fade other prediction markets, but Manifold under-pricing.",
-      "final_reasoning": "Trump endorsement + 27pp GrayHouse lead + GOP primary turnout dynamic strongly favor Constantino; Manifold 0.76 under-prices vs other markets ~0.80; YES edge 0.07."
+      "crowd_signal": "Manifold 79% aligns with Lines.com 75-81% implied — strong cross-venue consensus, market is roughly fair",
+      "bias_check": "Massie 2026-05-20 lesson warns against fading contested primaries >60d out, but this closes in 6 days post-endorsement, when Trump-endorsement effects are most reliable. Edge here (~3pp) is below typical actionable floor — small position even if it goes through.",
+      "final_reasoning": "Trump-endorsed MAGA outsider with favorability lead; 79% is fair, only 3pp YES edge — below actionable threshold but logged for calibration."
     },
-    "sources_used": 11,
+    "sources_used": 8,
     "skip_trade": false,
     "skip_reason": ""
   },
   {
     "market_id": "n0yhNS6nzl",
     "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
-    "p_model": 0.03,
-    "p_market": 0.12,
-    "edge": 0.09,
+    "p_model": 0.04,
+    "p_market": 0.116,
+    "edge": 0.076,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "WTI moves >17% in 4 days only during major supply shocks (~5-8% of any random 4-day window historically). Conditional on calm geopolitics (post-ceasefire), probability drops to ~1-2%.",
+      "base_rate": "WTI spot rallying ~24% over 3 trading days requires a major shock; base rate <5% historically.",
       "key_evidence_for": [
-        "Current WTI ~$80.47/bbl on Jun 16 (Trading Economics); strike $94 requires +16.7% in 4 days",
-        "US-Iran ceasefire announced this week; Strait of Hormuz reopening — bearish supply shock for prices",
-        "OPEC+ production cuts already priced in; no scheduled meeting before Jun 20",
-        "No Atlantic hurricane forecast, no major refinery outage reported, no calendar catalyst"
+        "Iran-Israel ceasefire is fragile (signed June 14-15) — collapse possible",
+        "WTI was $95.47 just 9 days ago (June 8) — proves the level is reachable on a shock",
+        "Hormuz physical reopening takes up to 30 days; sabotage or Houthi attack could spike prices"
       ],
       "key_evidence_against": [
-        "Geopolitical risk premium can spike on tail events (Israel-Iran escalation reversal, Hormuz incident)",
-        "Failure_log lesson: short-window commodity strikes have path-dependent shocks model cannot enumerate"
+        "WTI at ~$75.50 on June 16 (down 6%+ on the day) — needs ~24% rally in 3 days",
+        "US-Iran peace deal signed June 14; war-premium actively unwinding",
+        "Bearish double-top breakdown technical setup; OPEC+ already implementing 188k bpd June increase"
       ],
-      "crowd_signal": "Manifold 0.12 with thin 18-bettor pool. Polymarket June-WTI-strike markets exist with similar implied prob.",
-      "bias_check": "Tempted to take NO at 0.09 edge as 'easy money' — but failure_log $4.30 gas loss (M$55) was exactly this pattern: model priced commodity strike at 2.5% vs market 8%, market knew supply/demand signal model missed. Default skip.",
-      "final_reasoning": "Short-window commodity strike — per failure_log default to VERY_LOW + skip absent concrete calendar catalyst; no such catalyst in 4-day window; skip."
+      "crowd_signal": "Market 11.6% reflects residual fat-tail ceasefire-collapse risk; reasonable but slightly rich given 24% gap needed and unwinding momentum",
+      "bias_check": "Recency anchoring on $95 print from 9 days ago — but spot is now ~$19 below. Per the 2026-05-01 gas-price lesson: short-window commodity-strike with no named calendar catalyst should default skip.",
+      "final_reasoning": "No named calendar catalyst inside 3-day window; per commodity-strike lesson, skip rather than fade rich tail risk."
     },
-    "sources_used": 6,
+    "sources_used": 7,
     "skip_trade": true,
-    "skip_reason": "Short-window (<60d) commodity strike — failure_log default VERY_LOW + skip rule. No concrete calendar catalyst within Jun 16-20 window. Path-dependent shocks model cannot enumerate."
+    "skip_reason": "Short-window commodity-strike per 2026-05-01 gas-price lesson. No named calendar catalyst inside 3-day window with concrete supply/demand mechanic. The only path to YES is a low-probability Iran-ceasefire-collapse tail event — exactly the pattern the lesson warns against trading. VERY_LOW confidence."
   },
   {
     "market_id": "unyA626tQS",
     "question": "Will Toy Story 5 gross $162.5M or more domestically in its opening weekend?",
     "p_model": 0.62,
-    "p_market": 0.52,
-    "edge": 0.10,
+    "p_market": 0.522,
+    "edge": 0.098,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Pixar/Disney animated opens hit forecast midpoint ~55% of time. Latest tracking $165M-$185M (midpoint $175M) — threshold $162.5M sits below low end of range.",
+      "base_rate": "Pixar franchise sequels with 90%+ RT scores have opened in $155-220M range historically (Inside Out 2 $154M, Incredibles 2 $182M).",
       "key_evidence_for": [
-        "BoxOffice Pro Jun 12 long-range: $165M-$185M opening, threshold sits below the LOW bound",
-        "BoxOffice Pro upward revision from $150-175M (prev week) to $165-185M (Jun 12) — momentum building",
-        "First-choice audience interest tracking ahead of Inside Out 2 (which opened $154M, animated record)",
-        "Pre-sales 'exploding' per multiple outlets; biggest 3-day debut of 2026 YTD trajectory",
-        "Taylor Swift original song boosting marketing reach; Disney expecting nostalgic-adult + Gen-Z double-cohort",
-        "30-year franchise nostalgia (1995 original re-released in theaters ahead of TS5)"
+        "BoxOfficePro long-range forecast $165M-$185M (midpoint $175M), revised UP from $150-175M week prior — momentum signal",
+        "93% Rotten Tomatoes Certified Fresh; Taylor Swift song tie-in driving cultural buzz",
+        "Minimal competition (Death of Robin Hood projected <$10M); Father's Day + Juneteenth calendar boost"
       ],
       "key_evidence_against": [
-        "Earlier May tracking $130M-$160M — wide forecast uncertainty band, std dev ~$15-20M",
-        "Death of Robin Hood counter-programming same weekend may bite into adult audience",
-        "Recent Pixar variance: Lightyear ($51M flop), Elemental ($30M flop) — sequel premium not always reliable",
-        "Threshold $162.5M sits suspiciously close to tracking midpoint (~$165M) — market creator likely chose it as the coin-flip line",
-        "Box office openings have weather/discretionary spend variance; failure_log Atletico lesson: single high-variance events need >=15pp edge"
+        "Deadline tracking sits at $150M with explicit 'overshoots projection' caveat (TS4 tracked higher than its $120.9M actual)",
+        "Pixar's recent originals (Elemental $29.5M open, Elio disappointed) show audience is sequel-selective",
+        "$162.5M would be a franchise record by ~35% over TS4 — high bar"
       ],
-      "crowd_signal": "Manifold 0.52 with thin 14-bettor pool and only M$1000 liquidity — under-informed market. Tracking-implied probability ~0.60-0.70 not yet priced in.",
-      "bias_check": "Recency-biased toward latest tracking; downside risk if word-of-mouth from Thursday previews is mixed. But TS5 has highest-quality franchise pedigree of any 2026 Pixar release, and BoxOffice Pro forecast already integrates Lightyear/Elemental disappointment risk.",
-      "final_reasoning": "Latest BoxOffice Pro tracking $165-185M sits ABOVE the $162.5M threshold; thin Manifold pool under-pricing; YES edge 0.10 with MEDIUM confidence given single-event variance."
+      "crowd_signal": "Manifold 52% straddles tracking midpoint near $160-170M; slightly under-pricing the BoxOfficePro upward revision",
+      "bias_check": "Risk: Deadline's overshoot caveat materializes and actual lands $145-160M. Counter: BoxOfficePro is sequel-calibrated and revised UP, signaling pre-release momentum.",
+      "final_reasoning": "Tracking midpoint straddles $162.5M with strong reviews and minimal competition; only 5 sources successfully extracted — skipping per source-count rule despite real edge."
     },
-    "sources_used": 13,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Only 5 sources successfully extracted (Deadline, Yahoo, BoxOfficePro, Rotten Tomatoes, ComingSoon/SlashFilm/CBR via snippets) — below the 8-source minimum. Prediction logged for calibration but not actionable."
   }
 ]
