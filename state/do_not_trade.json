@@ -75,12 +75,5 @@
     "until": "2026-06-24T08:34:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-15T12:19:49.695198+00:00"
-  },
-  "Z5C8EhuIAh": {
-    "reason": "Cannot find authoritative information on 'ABL Season 21 Corner House' from public sources; thin 9-bettor pool; per forks-vs-spoons lesson, unresolvable questions default to VERY_LOW + skip.",
-    "skip_type": "structural",
-    "until": "2026-06-17T03:00:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-16T00:15:07.782501+00:00"
   }
 }
