@@ -1,102 +1,70 @@
 [
   {
-    "market_id": "I2l2s22u5L",
-    "question": "Will Fable be reenabled for Americans before June 20?",
-    "p_model": 0.08,
-    "p_market": 0.18,
-    "edge": 0.10,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Anthropic disabled Fable 5 + Mythos 5 worldwide on June 13, 2026 under an emergency US Commerce Department directive. Re-enabling within a week of a regulatory pull, with a jailbreak vulnerability still unresolved and a nationality gate not yet built, is very rare. Comparable security suspensions historically take weeks-to-months to lift.",
-      "key_evidence_for": ["Pressure from US enterprise customers may push Anthropic and Commerce to move fast", "Only US-citizen re-enabling is needed (not full restoration)"],
-      "key_evidence_against": ["Trigger was a discovered jailbreak — Anthropic must demonstrate a fix before any re-enable", "Anthropic pulled access worldwide because they lacked a clean nationality gate — building one from scratch takes longer than 6 days", "No public statement from Anthropic giving a re-enable ETA before June 20", "Commerce Department directives historically take weeks to relax even after technical fixes"],
-      "crowd_signal": "Market at 18% YES (vol_spike 87x — high engagement). Even bullish bettors are pricing this as unlikely.",
-      "bias_check": "I am long Anthropic narratively but the question is operational/regulatory, not technical capability. Discount any 'Anthropic moves fast' optimism — Commerce directives are the binding constraint.",
-      "final_reasoning": "Anthropic pulled Fable 5 globally on June 13 under Commerce directive with no public re-enable ETA; getting Americans back online in 2.5 days is highly unlikely."
-    },
-    "sources_used": 9,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "y2nyOySApA",
-    "question": "SEIU \"billionaire tax\" qualifies for the November 2026 California ballot",
-    "p_model": 0.72,
-    "p_market": 0.38,
-    "edge": 0.34,
+    "market_id": "nQlR8ANQhS",
+    "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
+    "p_model": 0.91,
+    "p_market": 0.86,
+    "edge": 0.05,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Statewide ballot initiatives with 1.5×-2× the required raw signatures historically qualify ~90% of the time. SEIU-UHW announced ~1.6 million signatures on April 26, 2026 against an 874,641 threshold (~183% margin) — well above the 110% random-sample bar.",
-      "key_evidence_for": ["CBS News, ABC7, KTVU FOX 2, IMI Daily, Santa Barbara Independent all reported in late April that the measure 'secures signatures' and 'heads to November ballot'", "Signatures were submitted April 27, 2026 — over 50 days ago, more than the 30-day county random-sample window", "Wikipedia article '2026 California billionaire tax' exists, indicating consensus the measure will go to voters", "Margin of 183% absorbs typical 30-40% invalid-signature rates with room to spare"],
-      "key_evidence_against": ["Per IMI Daily, no specific Secretary of State certification date has been publicly announced", "A recent hsjchronicle headline 'Ballot Deadline Looming, Faces Uncertain Path' suggests some residual procedural risk", "Market price of 38% implies traders see meaningful certification-timing risk before the June 25 close"],
-      "crowd_signal": "Market at 38% YES is well below where signature math suggests — possibly traders are pricing 'will be officially certified BY June 25' rather than 'will qualify eventually'. Vol_spike 9.5x indicates active price discovery.",
-      "bias_check": "Could be over-anchoring on raw signature count; the structural risk is timing not validity. Even at 72% my edge is large; reining in p_model from 0.85 to 0.72 to account for certification timing uncertainty.",
-      "final_reasoning": "1.6M signatures (183% of required) submitted 50+ days ago; major outlets have already reported the measure as ballot-bound — market at 38% looks significantly mispriced."
+      "base_rate": "Trump-endorsed candidates in low-turnout NY GOP primaries with a credible +20pp post-endorsement independent poll lead and 5 days until election historically win 88-93% of the time. Independent verification (Gray House post-endorsement) is the strongest single signal; internal polls (McLaughlin/Smullen) typically have 3-5pp self-bias.",
+      "key_evidence_for": [
+        "Trump endorsed Constantino in late April 2026 — Trump endorsements in GOP primaries historically move polling 8-15pp toward the endorsee (Massie lesson)",
+        "Gray House independent poll (post-endorsement): Constantino +25 overall, +51 among self-identified MAGA voters",
+        "Open seat to replace Stefanik; MAGA base in NY-21 is highly mobilized in low-turnout off-cycle primary",
+        "Constantino has self-financed major ad presence as Sticker Mule CEO; visibility is high",
+        "Lines.com/predictionedge.com aggregate at 80-82% — independent prediction markets corroborate Manifold's 86%",
+        "Resolution is in 5 days — limited time for adverse late events to erode a +25 independent lead"
+      ],
+      "key_evidence_against": [
+        "McLaughlin (Smullen-commissioned internal) poll: Smullen +10 — counter-signal, but internal polls are systematically biased",
+        "NY GOP State Committee + most county committees endorsed Smullen",
+        "Smullen has formal Assembly experience and institutional party machinery",
+        "Heated debate surfaced Constantino business-record attacks; possible late-breaking dirt risk",
+        "Late polling on contested partisan primaries can tighten 3-5pp in the final week"
+      ],
+      "crowd_signal": "Manifold 86%, Lines.com 81.5%, Polymarket and PredictionEdge 80-82% — full cross-market consensus is Constantino strong favorite. Manifold premium of ~4pp over peers suggests local edge.",
+      "bias_check": "Massie lesson cautioned against thin-edge primary fades. Here I'm on the favorite side, which inverts the risk — I'm at risk of overconfidence in the polling lead. However, conditions differ from Massie: resolution is 5 days out (not 60+), market is at 86% (not 60-75%), and the independent post-endorsement poll +25 was conducted while the endorsement effect was visible. The 4pp gap between my model and the market is modest and within calibration noise; this is a 'lean YES' rather than a high-conviction trade.",
+      "final_reasoning": "Trump endorsement plus +25pp independent post-endorsement poll lead with 5 days to primary makes Constantino a strong favorite; 91% model vs 86% market gives a 5pp YES edge, narrowly above the floor."
     },
-    "sources_used": 19,
+    "sources_used": 12,
     "skip_trade": false,
-    "skip_reason": null
+    "skip_reason": ""
   },
   {
-    "market_id": "UNsOOIL0LE",
-    "question": "Will Abelardo de la Espriella be the next president in Colombia?",
-    "p_model": 0.70,
-    "p_market": 0.88,
-    "edge": 0.18,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "In Colombian presidential runoffs, a 2.8-point first-round lead historically converts to a runoff win ~65-75% of the time. The 2022 Petro/Hernández runoff shows how second-round dynamics can flip narrow first-round leads.",
-      "key_evidence_for": ["De la Espriella outperformed first-round polls with 43.7% vs Cepeda's 40.9%", "Reuters reports De la Espriella leading in latest runoff polls", "Right-wing voter consolidation typically holds in Colombian runoffs", "Anti-Petro sentiment (Cepeda is the Petro-continuity candidate) is broad"],
-      "key_evidence_against": ["World Politics Review headline (June 11): 'Colombia's Presidential Runoff Tightens' — momentum may favor Cepeda", "16% of first-round voters chose other candidates; runoff redistribution is uncertain", "Foreign Policy in Focus framing the race as genuinely competitive", "AS/COA poll tracker data not fully accessible — cannot verify Reuters poll lead magnitude"],
-      "crowd_signal": "Market at 88% YES feels overconfident for a 2.8-point first-round margin without head-to-head poll specifics. Manifold's small Latin-America-politics betting base may be over-weighting first-round performance.",
-      "bias_check": "Limited specific poll data from this run — low-conviction trade. The runoff is June 21; outcome uncertainty is real, and 88% prices in near-certainty that the data doesn't support.",
-      "final_reasoning": "88% feels too high for a 2.8-point first-round lead with reports of a tightening runoff and missing head-to-head poll specifics."
-    },
-    "sources_used": 18,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "n0yhNS6nzl",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
-    "p_model": 0.02,
-    "p_market": 0.124,
-    "edge": 0.10,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "WTI moving ~25% in 3 days requires a tail geopolitical event (war, major supply shock). Historical base rate of 3-day +25% moves in WTI is <2% in any random window.",
-      "key_evidence_for": ["Trump 'could resume dropping bombs' rhetoric leaves open Iran-deal breakdown risk", "Iranian tankers running US blockade could re-escalate Strait of Hormuz risk"],
-      "key_evidence_against": ["fxdailyreport.com (June 17): WTI 'trading near $75.47', bearish momentum, path of least resistance downside", "Goldman Sachs cut 2026 WTI forecast to $79 average and lowered forward outlook", "US-Iran deal has reopened Strait of Hormuz per Investing.com — supply pressure now to the downside", "IEA warns of 2027 global crude surplus — structural overhang", "Finance Magnates analyst targets $72 next, not $94"],
-      "crowd_signal": "Market at 12.4% YES with low liquidity (M$1k) — likely tail-bet pricing from a small number of bettors hedging against Iran collapse. Vol is light (M$212/24h).",
-      "bias_check": "Could oil spike on a single headline (Strait closure, refinery attack)? Yes, but even then $94 by June 20 is a +25% jump from $75 in 3 days. The math is unforgiving regardless of narrative.",
-      "final_reasoning": "WTI at $75.47 with US-Iran deal pressuring lower; +25% in 3 days requires a catastrophic geopolitical event — 12.4% market price is generously high."
-    },
-    "sources_used": 17,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "unyA626tQS",
-    "question": "Will Toy Story 5 gross $162.5M or more domestically in its opening weekend?",
-    "p_model": 0.38,
-    "p_market": 0.54,
+    "market_id": "5C6q5h6A6c",
+    "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
+    "p_model": 0.45,
+    "p_market": 0.29,
     "edge": 0.16,
-    "side": "NO",
+    "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Pixar sequels in last 3 years opened: Inside Out 2 $154M, Elemental $29M, Lightyear $51M. Animated franchise tentpoles cluster around studio guidance; over-perform vs guidance by 10%+ happens ~30% of the time.",
-      "key_evidence_for": ["Variety: 'Eyes Record $150M-Plus Opening Weekend'", "Deadline: 'Eyes $275M Global Franchise Record Opening' — global record suggests strong open", "Pixar's most expensive movie ever — Disney heavily marketing", "Industry optimists project $160-175M ceiling", "4,400 North American theaters — wide distribution", "Toy Story franchise is the 'crown jewel of kid-friendly franchises'"],
-      "key_evidence_against": ["Studio's own baseline $145-150M (below $162.5M threshold)", "Deadline early look pinned at exactly $150M U.S. opening", "Boxoffice Pro forecast range $130-160M — $162.5M is at/above ceiling", "Inside Out 2 (recent best Pixar comp) opened at $154M, below the $162.5M bar", "Counterprogramming risk from Death of Robin Hood on same weekend"],
-      "crowd_signal": "Market at 54% YES with very thin liquidity (M$60/24h, 16 bettors) — likely undertraded and anchored to optimistic headlines. Real consensus from comps is below $162.5M.",
-      "bias_check": "Risk of recency bias from headline 'record-breaking' framing. The bar is specifically $162.5M, ABOVE Inside Out 2's $154M opening — the comp doesn't clear it.",
-      "final_reasoning": "Studio guidance is $145-150M and the best recent Pixar comp (Inside Out 2 at $154M) doesn't clear $162.5M — market at 54% is too bullish vs central tendency."
+      "base_rate": "In the new 48-team format with 8 of 12 best-third-place teams advancing, a 0W-3D team (3 points, non-negative GD) usually clears the third-place cut. Historical analog: 1990 Republic of Ireland advanced with 3 draws in the similar 'best-3rd' format. With 12 third-place candidates instead of 4-6, the bar is materially lower than in any prior World Cup. Estimated unconditional base rate: ~40-55%.",
+      "key_evidence_for": [
+        "Format: 8 of 12 third-place teams advance — most permissive third-place rule in WC history",
+        "Sources confirm 3 points with non-negative GD historically suffices for top-8 third-place finish",
+        "Groups B, G, H all have ALL FOUR teams sitting on 1 draw after Matchday 1 — four parallel paths to a 0W-3D outcome",
+        "Group K (DR Congo 1-1 Portugal) also produced a MD1 draw — fifth plausible draw-heavy group",
+        "Historical precedent: 1990 Ireland (3D advanced), 1994 multiple 3rd-place qualifiers with thin records",
+        "Question is a UNION bet ('any team' across 32 advancers) — even small per-team probabilities aggregate substantially",
+        "Manifold is thin (12 bettors, M$309 volume); cross-market structural mispricing plausible"
+      ],
+      "key_evidence_against": [
+        "Most groups (A, C, D, E, F, I, J, L) already produced decisive wins by MD1 — only 4 of 12 groups remain truly draw-heavy",
+        "8-team 3rd-place threshold often clusters at 3-4 points; 2 points (0W-2D-1L) usually misses cut",
+        "Base draw rate per WC match is only ~25-30%; remaining MD2/MD3 matches will mostly produce wins",
+        "Recent 32-team WCs (2018, 2022) saw no 0-win advancers due to stricter structure (irrelevant to format but speaks to crowd intuition)",
+        "Sports markets — even compound ones — can carry hidden resolution-criterion ambiguity (e.g., does an extra-time/penalty-shootout group-stage outcome count?). No knockout in group stage, so this risk is small but nonzero",
+        "Crowd at 29% may be integrating live group-stage data the model is sampling stale"
+      ],
+      "crowd_signal": "Manifold 29% on thin volume. No direct cross-market comparator surfaced. 29% implies crowd sees this as ~1-in-3.5; aligns directionally with my intuition that it's plausible but not majority — except I think they're underweighting the format change and current draw clustering.",
+      "bias_check": "Lakers/Atletico lessons warn against thin-edge sports trades, but those were single-match outcomes (high variance, low-N). This is a 'at-least-one of 32' structural question — much more statistically stable. Forks-vs-spoons lesson warns against unresolvable trivia, but this resolution criterion is mechanical (count wins of the 32 advancing teams). Real risk: I may be overweighting current draw clustering as predictive of remaining matches; mean-reversion to ~70% decisive matches is likely. Capping confidence at MEDIUM and p_model at 0.45 (not 0.55) to discount this.",
+      "final_reasoning": "48-team format with 8 best-third spots, plus 4 currently-all-drawn groups, give multiple plausible 0-win advancement paths; 45% model vs 29% market gives a 16pp YES edge on a structurally union bet."
     },
-    "sources_used": 19,
+    "sources_used": 13,
     "skip_trade": false,
-    "skip_reason": null
+    "skip_reason": ""
   }
 ]
