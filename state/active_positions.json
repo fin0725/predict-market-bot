@@ -19,16 +19,6 @@
     "entered_at": "2026-05-21T18:10:39.573795+00:00",
     "expires_at": ""
   },
-  "LEC5RUPghR": {
-    "market_id": "LEC5RUPghR",
-    "question": "Will the Federal Open Market Committee announce a decrease in the federal funds rate at the June 17, 2026, meeting?",
-    "side": "NO",
-    "entry_price": 0.07757953157118654,
-    "size": 54.3,
-    "p_model_at_entry": 0.03,
-    "entered_at": "2026-06-11T00:20:09.023545+00:00",
-    "expires_at": ""
-  },
   "5ZPCudLN5I": {
     "market_id": "5ZPCudLN5I",
     "question": "Will Claude Fable 5 be a accessible in a Claude max 20x subscription on June 23 2026?",

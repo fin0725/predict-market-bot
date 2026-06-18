@@ -2,69 +2,34 @@
   {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.91,
+    "p_model": 0.87,
     "p_market": 0.86,
-    "edge": 0.05,
+    "edge": 0.01,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Trump-endorsed candidates in low-turnout NY GOP primaries with a credible +20pp post-endorsement independent poll lead and 5 days until election historically win 88-93% of the time. Independent verification (Gray House post-endorsement) is the strongest single signal; internal polls (McLaughlin/Smullen) typically have 3-5pp self-bias.",
+      "base_rate": "Trump-endorsed candidates in open-seat GOP primaries 2022-2025 win ~80-90% in MAGA-leaning districts; NY-21 (Stefanik's North Country seat) is among the most MAGA-aligned NY districts.",
       "key_evidence_for": [
-        "Trump endorsed Constantino in late April 2026 — Trump endorsements in GOP primaries historically move polling 8-15pp toward the endorsee (Massie lesson)",
-        "Gray House independent poll (post-endorsement): Constantino +25 overall, +51 among self-identified MAGA voters",
-        "Open seat to replace Stefanik; MAGA base in NY-21 is highly mobilized in low-turnout off-cycle primary",
-        "Constantino has self-financed major ad presence as Sticker Mule CEO; visibility is high",
-        "Lines.com/predictionedge.com aggregate at 80-82% — independent prediction markets corroborate Manifold's 86%",
-        "Resolution is in 5 days — limited time for adverse late events to erode a +25 independent lead"
+        "Trump endorsed Constantino in April 2026; Jim Jordan toured Fulton County for him June 16; Rudy Giuliani and Roger Stone also aligned",
+        "Massive fundraising/self-funding edge: $7.45M raised / $3.13M cash on hand vs Smullen's $1.18M / $964K (per FEC June 3)",
+        "GrayHouse (Stefanik's regular pollster, Constantino-commissioned) showed Constantino 43-16 with 41% undecided and +51 among self-identified MAGA voters",
+        "70% of NY-21 Republicans prefer 'a political outsider' (GrayHouse cross-tab)",
+        "Polymarket 78%, Kalshi 85%, lines.com 79-82%, Manifold 86% — cross-platform consensus solidly favors Constantino",
+        "Constantino declining to debate Smullen is a confident-frontrunner move that has held"
       ],
       "key_evidence_against": [
-        "McLaughlin (Smullen-commissioned internal) poll: Smullen +10 — counter-signal, but internal polls are systematically biased",
-        "NY GOP State Committee + most county committees endorsed Smullen",
-        "Smullen has formal Assembly experience and institutional party machinery",
-        "Heated debate surfaced Constantino business-record attacks; possible late-breaking dirt risk",
-        "Late polling on contested partisan primaries can tighten 3-5pp in the final week"
+        "McLaughlin poll (Smullen-commissioned, mid-April, pre-Trump-endorsement) showed Smullen +10",
+        "Smullen has institutional infrastructure: state GOP, Conservative Party, and 12 of 15 county GOP chairs",
+        "Constantino has unpaid tax liens / business-practice attack lines that Smullen has used aggressively",
+        "Clinton Co. early-vote reports 60 extra voters/day above normal primary — base mobilization could cut either way",
+        "Manifold at 86% is HIGHER than Polymarket 78% (the deeper market), implying Manifold may be slightly overpriced"
       ],
-      "crowd_signal": "Manifold 86%, Lines.com 81.5%, Polymarket and PredictionEdge 80-82% — full cross-market consensus is Constantino strong favorite. Manifold premium of ~4pp over peers suggests local edge.",
-      "bias_check": "Massie lesson cautioned against thin-edge primary fades. Here I'm on the favorite side, which inverts the risk — I'm at risk of overconfidence in the polling lead. However, conditions differ from Massie: resolution is 5 days out (not 60+), market is at 86% (not 60-75%), and the independent post-endorsement poll +25 was conducted while the endorsement effect was visible. The 4pp gap between my model and the market is modest and within calibration noise; this is a 'lean YES' rather than a high-conviction trade.",
-      "final_reasoning": "Trump endorsement plus +25pp independent post-endorsement poll lead with 5 days to primary makes Constantino a strong favorite; 91% model vs 86% market gives a 5pp YES edge, narrowly above the floor."
+      "crowd_signal": "Four prediction markets converge in 78-86% YES band on Constantino. Manifold's 86% is at the top of the range, hinting at thin-pool premium (9 bettors). Polymarket's 78% is the more 'professional' price.",
+      "bias_check": "Last failure-log Trump-endorsement lesson (Massie KY-4, 2026-05-20) warned about fading Trump-endorsed challengers — here Trump's pick is the YES side, so direction is consistent with the lesson, but the Virginia-referendum rule still applies: at >80% market, require post-market-move independent polls disagreeing AND a mechanical miscalibration reason before fading. Neither exists here. On the YES side, edge is too thin to overcome the 14% downside on a single-event binary.",
+      "final_reasoning": "Trump-endorsed outsider with 7:1 fundraising and full MAGA-machine backing in a deep-MAGA district is fundamentally a 85-90% favorite, essentially what the market consensus already shows. Edge vs 86% Manifold is ~1pp — well below the 4% floor and below the noise on a thin 9-bettor pool. Skip."
     },
     "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
-  },
-  {
-    "market_id": "5C6q5h6A6c",
-    "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
-    "p_model": 0.45,
-    "p_market": 0.29,
-    "edge": 0.16,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "In the new 48-team format with 8 of 12 best-third-place teams advancing, a 0W-3D team (3 points, non-negative GD) usually clears the third-place cut. Historical analog: 1990 Republic of Ireland advanced with 3 draws in the similar 'best-3rd' format. With 12 third-place candidates instead of 4-6, the bar is materially lower than in any prior World Cup. Estimated unconditional base rate: ~40-55%.",
-      "key_evidence_for": [
-        "Format: 8 of 12 third-place teams advance — most permissive third-place rule in WC history",
-        "Sources confirm 3 points with non-negative GD historically suffices for top-8 third-place finish",
-        "Groups B, G, H all have ALL FOUR teams sitting on 1 draw after Matchday 1 — four parallel paths to a 0W-3D outcome",
-        "Group K (DR Congo 1-1 Portugal) also produced a MD1 draw — fifth plausible draw-heavy group",
-        "Historical precedent: 1990 Ireland (3D advanced), 1994 multiple 3rd-place qualifiers with thin records",
-        "Question is a UNION bet ('any team' across 32 advancers) — even small per-team probabilities aggregate substantially",
-        "Manifold is thin (12 bettors, M$309 volume); cross-market structural mispricing plausible"
-      ],
-      "key_evidence_against": [
-        "Most groups (A, C, D, E, F, I, J, L) already produced decisive wins by MD1 — only 4 of 12 groups remain truly draw-heavy",
-        "8-team 3rd-place threshold often clusters at 3-4 points; 2 points (0W-2D-1L) usually misses cut",
-        "Base draw rate per WC match is only ~25-30%; remaining MD2/MD3 matches will mostly produce wins",
-        "Recent 32-team WCs (2018, 2022) saw no 0-win advancers due to stricter structure (irrelevant to format but speaks to crowd intuition)",
-        "Sports markets — even compound ones — can carry hidden resolution-criterion ambiguity (e.g., does an extra-time/penalty-shootout group-stage outcome count?). No knockout in group stage, so this risk is small but nonzero",
-        "Crowd at 29% may be integrating live group-stage data the model is sampling stale"
-      ],
-      "crowd_signal": "Manifold 29% on thin volume. No direct cross-market comparator surfaced. 29% implies crowd sees this as ~1-in-3.5; aligns directionally with my intuition that it's plausible but not majority — except I think they're underweighting the format change and current draw clustering.",
-      "bias_check": "Lakers/Atletico lessons warn against thin-edge sports trades, but those were single-match outcomes (high variance, low-N). This is a 'at-least-one of 32' structural question — much more statistically stable. Forks-vs-spoons lesson warns against unresolvable trivia, but this resolution criterion is mechanical (count wins of the 32 advancing teams). Real risk: I may be overweighting current draw clustering as predictive of remaining matches; mean-reversion to ~70% decisive matches is likely. Capping confidence at MEDIUM and p_model at 0.45 (not 0.55) to discount this.",
-      "final_reasoning": "48-team format with 8 best-third spots, plus 4 currently-all-drawn groups, give multiple plausible 0-win advancement paths; 45% model vs 29% market gives a 16pp YES edge on a structurally union bet."
-    },
-    "sources_used": 13,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_trade": true,
+    "skip_reason": "Edge below 4% floor — cross-platform consensus (78-86% YES) already integrates Trump endorsement, fundraising edge, partisan polls, and frontrunner status; my p_model 0.87 is within noise of the 0.86 market on a thin 9-bettor pool."
   }
 ]
