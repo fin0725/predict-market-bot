@@ -2,35 +2,33 @@
   {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.83,
+    "p_model": 0.82,
     "p_market": 0.85,
-    "edge": 0.02,
+    "edge": 0.03,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Trump-endorsed candidates in contested GOP primaries 2020-2024 have won ~85-90% of the time. NY-21 sits in Trump-aligned Adirondack/North Country geography that voted heavily for Trump in 2024.",
+      "base_rate": "Trump-endorsed candidates in contested rural-NY GOP primaries historically win ~70-85% of the time, especially when the endorsement comes 60+ days before voting and the district is Trump-friendly (NY-21 was R+8, voted Trump +20 in 2024).",
       "key_evidence_for": [
-        "Trump endorsed Constantino in late April 2026 (only Republican to receive endorsement)",
-        "Gray House post-endorsement poll: Constantino +25 overall, +51 among MAGA voters",
-        "Self-funded businessman; built giant 'Vote for Trump' sign on Amsterdam factory in 2024 (high name ID)",
-        "Sticker Mule employs 1,000+ in the district — local economic profile",
-        "Rudy Giuliani video endorsement; Constantino has adopted Trump style/mannerisms generating 'MAGA-like enthusiasm'",
-        "Polymarket 78-79%, Kalshi 85%, Manifold 85% — tight cross-market consensus"
+        "Trump endorsed Constantino in April 2026, ~2 months before the primary — well past the 30-day endorsement-bump window where +8-15pp polling shifts typically materialize.",
+        "Gray House poll (late April, n=450, post-endorsement) shows Constantino +25 overall, +51 among MAGA Republicans; same pollster Stefanik used.",
+        "Constantino has very high name recognition from large pro-Trump billboards along the NY Thruway during 2024, plus backing from Roger Stone and Rudy Giuliani.",
+        "Cross-market consensus: Polymarket at 82% YES, Manifold at 85% YES — independent markets aligned on the same conclusion.",
+        "District is heavily Trump-aligned rural NY; off-cycle GOP primaries historically favor the most-motivated faction (MAGA base), which is exactly Constantino's coalition."
       ],
       "key_evidence_against": [
-        "Smullen has 12 of 15 county GOP chairs + NYS Republican State Committee + Conservative Party (ground game advantage)",
-        "Smullen submitted 8,988 Republican petition signatures (organized field operation)",
-        "Pre-endorsement McLaughlin poll: Smullen +10",
-        "Off-cycle primary turnout often favors most-organized base; institutional ballots/lists matter when overall turnout is low",
-        "Gray House poll is Constantino-internal — partisan source bias",
-        "~25% undecided in both internal polls; 5 days until June 23"
+        "Smullen has institutional backing: 12 of 15 county GOP committees, the state Republican Party, and the NY Conservative Party ballot line.",
+        "McLaughlin and Associates poll (mid-April, n=300, pre-endorsement) had Smullen +10 — establishes a real establishment-vote floor before the Trump bump landed.",
+        "Smullen is a sitting State Assemblyman with a conventional retail-politics ground game; Constantino is a first-time candidate with no organizational machine.",
+        "Early-voting turnout in Clinton County tracking only ~10-15% — low-turnout primaries can favor the candidate with the more organized voter-contact operation (Smullen).",
+        "The two public polls disagree by 35pp on the margin — genuine uncertainty about the true state of the race."
       ],
-      "crowd_signal": "Three independent markets (Manifold 85, Kalshi 85, Polymarket 79) cluster tightly around 80-85%, integrating Trump endorsement, polling shift, and Constantino's name ID. Manifold pool is thin (9 bettors, M$1125 liquidity, 3.8x volume spike anomaly).",
-      "bias_check": "Massie KY-4 (2026-05-20) lesson: Trump endorsements move polling 8-15pp in final 30 days and convert deficits to wins — cuts BOTH ways here: it supports the YES side (Trump backed Constantino) but the market has clearly already absorbed it. Becerra+Steyer (2026-06-10) lesson: thin pools (9 bettors) require ≥15pp edge after adjustments. OpenAI super-app and Anthropic-valuation lessons: don't fade markets that are integrating velocity signal the model has absorbed late. Risk of overconfidence on either side given partisan poll quality and institutional Smullen ground game.",
-      "final_reasoning": "Trump endorsement on a 5-day-out GOP primary with cross-market consensus at 80-85% — market has correctly priced the endorsement effect. p_model 0.83 vs market 0.85 gives only ~2pp edge on NO, well below the noise floor for thin (9-bettor) Manifold pools. Skip."
+      "crowd_signal": "Strong cross-market consensus at 82-85% YES across two independent venues (Polymarket and Manifold), validated by the Gray House +25 poll and the 60-day-old Trump endorsement. Manifold pool is thin (9 bettors, M$4.3k vol, vol_spike=3.8x) so Manifold alone is noisy, but Polymarket alignment removes the thin-pool concern.",
+      "bias_check": "Failure log lesson 2026-05-20 (Massie) explicitly warns against fading partisan-primary markets in the 60-85% band with sub-5pp edge — that exact setup. Also: I am tempted to weight the McLaughlin +10 Smullen poll heavily because it produced a clean directional contrast, but it predates the Trump endorsement and the bump from Truth-Social-level mobilization isn't in that sample. The 2026-04-22 Virginia-referendum lesson also applies: 80%+ markets typically integrate signals (late polling, internal early-vote data, ad-spend) that the model can't see.",
+      "final_reasoning": "Trump-endorsed Constantino at 82-85% across two markets with one major poll showing +25 — edge too thin to fade (3pp NO) and too thin to chase (need >89% to clear edge floor on YES), so skip per Massie partisan-primary lesson."
     },
-    "sources_used": 9,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge ~2pp on NO is below the 5pp noise floor per Massie/Becerra lessons; thin pool (9 bettors, M$1125 liquidity); market has already absorbed Trump endorsement and post-endorsement polling shift; no operational counter-signal (no independent late poll, no defection, no candidate-specific early-vote split)."
+    "skip_reason": "Edge of only 3pp on NO side is below the 4% noise floor for contested partisan primaries; cross-market consensus (Polymarket 82% / Manifold 85%) plus Trump endorsement plus Gray House +25 poll make the market rationally priced. Per failure-log Massie lesson, contested partisan primaries within 5pp edge are skips, not bets — especially with dueling public polls and no operational signal (early-vote tallies, defection, late independent poll) the crowd hasn't already absorbed."
   }
 ]

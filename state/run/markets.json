@@ -26,12 +26,12 @@
     "lastUpdatedTime": 1781778733974,
     "lastBetTime": 1781778733974,
     "lastCommentTime": 1778568771946,
-    "days_to_close": 5.49,
-    "hours_to_close": 131.88,
+    "days_to_close": 5.25,
+    "hours_to_close": 125.9,
     "close_date": "2026-06-23 23:59 UTC",
     "anomaly_flagged": true,
     "anomaly_reasons": "vol_spike=3.8x",
-    "opportunity_score": 476.5816,
-    "scan_time": "2026-06-18 12:06 UTC"
+    "opportunity_score": 498.3681,
+    "scan_time": "2026-06-18 18:04 UTC"
   }
 ]
