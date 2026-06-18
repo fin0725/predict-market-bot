@@ -11,27 +11,27 @@
     "slug": "ny21-republican-primary-winner",
     "url": "https://manifold.markets/JackyP/ny21-republican-primary-winner",
     "pool": {
-      "NO": 2792.8662044795233,
-      "YES": 421.5370948735648
+      "NO": 2686.5255531022276,
+      "YES": 439.56124216699635
     },
-    "probability": 0.86,
+    "probability": 0.85,
     "p": 0.4811025273266559,
     "totalLiquidity": 1125,
     "outcomeType": "BINARY",
     "mechanism": "cpmm-1",
-    "volume": 4296.270887117513,
-    "volume24Hours": 520.8275550323409,
+    "volume": 4314.295034410944,
+    "volume24Hours": 538.8517023257724,
     "isResolved": false,
     "uniqueBettorCount": 9,
-    "lastUpdatedTime": 1781721692330,
-    "lastBetTime": 1781721692330,
+    "lastUpdatedTime": 1781778733974,
+    "lastBetTime": 1781778733974,
     "lastCommentTime": 1778568771946,
-    "days_to_close": 5.75,
-    "hours_to_close": 137.88,
+    "days_to_close": 5.49,
+    "hours_to_close": 131.88,
     "close_date": "2026-06-23 23:59 UTC",
     "anomaly_flagged": true,
     "anomaly_reasons": "vol_spike=3.8x",
-    "opportunity_score": 453.6212,
-    "scan_time": "2026-06-18 06:06 UTC"
+    "opportunity_score": 476.5816,
+    "scan_time": "2026-06-18 12:06 UTC"
   }
 ]

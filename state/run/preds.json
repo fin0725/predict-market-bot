@@ -2,34 +2,35 @@
   {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.87,
-    "p_market": 0.86,
-    "edge": 0.01,
-    "side": "YES",
+    "p_model": 0.83,
+    "p_market": 0.85,
+    "edge": 0.02,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Trump-endorsed candidates in open-seat GOP primaries 2022-2025 win ~80-90% in MAGA-leaning districts; NY-21 (Stefanik's North Country seat) is among the most MAGA-aligned NY districts.",
+      "base_rate": "Trump-endorsed candidates in contested GOP primaries 2020-2024 have won ~85-90% of the time. NY-21 sits in Trump-aligned Adirondack/North Country geography that voted heavily for Trump in 2024.",
       "key_evidence_for": [
-        "Trump endorsed Constantino in April 2026; Jim Jordan toured Fulton County for him June 16; Rudy Giuliani and Roger Stone also aligned",
-        "Massive fundraising/self-funding edge: $7.45M raised / $3.13M cash on hand vs Smullen's $1.18M / $964K (per FEC June 3)",
-        "GrayHouse (Stefanik's regular pollster, Constantino-commissioned) showed Constantino 43-16 with 41% undecided and +51 among self-identified MAGA voters",
-        "70% of NY-21 Republicans prefer 'a political outsider' (GrayHouse cross-tab)",
-        "Polymarket 78%, Kalshi 85%, lines.com 79-82%, Manifold 86% — cross-platform consensus solidly favors Constantino",
-        "Constantino declining to debate Smullen is a confident-frontrunner move that has held"
+        "Trump endorsed Constantino in late April 2026 (only Republican to receive endorsement)",
+        "Gray House post-endorsement poll: Constantino +25 overall, +51 among MAGA voters",
+        "Self-funded businessman; built giant 'Vote for Trump' sign on Amsterdam factory in 2024 (high name ID)",
+        "Sticker Mule employs 1,000+ in the district — local economic profile",
+        "Rudy Giuliani video endorsement; Constantino has adopted Trump style/mannerisms generating 'MAGA-like enthusiasm'",
+        "Polymarket 78-79%, Kalshi 85%, Manifold 85% — tight cross-market consensus"
       ],
       "key_evidence_against": [
-        "McLaughlin poll (Smullen-commissioned, mid-April, pre-Trump-endorsement) showed Smullen +10",
-        "Smullen has institutional infrastructure: state GOP, Conservative Party, and 12 of 15 county GOP chairs",
-        "Constantino has unpaid tax liens / business-practice attack lines that Smullen has used aggressively",
-        "Clinton Co. early-vote reports 60 extra voters/day above normal primary — base mobilization could cut either way",
-        "Manifold at 86% is HIGHER than Polymarket 78% (the deeper market), implying Manifold may be slightly overpriced"
+        "Smullen has 12 of 15 county GOP chairs + NYS Republican State Committee + Conservative Party (ground game advantage)",
+        "Smullen submitted 8,988 Republican petition signatures (organized field operation)",
+        "Pre-endorsement McLaughlin poll: Smullen +10",
+        "Off-cycle primary turnout often favors most-organized base; institutional ballots/lists matter when overall turnout is low",
+        "Gray House poll is Constantino-internal — partisan source bias",
+        "~25% undecided in both internal polls; 5 days until June 23"
       ],
-      "crowd_signal": "Four prediction markets converge in 78-86% YES band on Constantino. Manifold's 86% is at the top of the range, hinting at thin-pool premium (9 bettors). Polymarket's 78% is the more 'professional' price.",
-      "bias_check": "Last failure-log Trump-endorsement lesson (Massie KY-4, 2026-05-20) warned about fading Trump-endorsed challengers — here Trump's pick is the YES side, so direction is consistent with the lesson, but the Virginia-referendum rule still applies: at >80% market, require post-market-move independent polls disagreeing AND a mechanical miscalibration reason before fading. Neither exists here. On the YES side, edge is too thin to overcome the 14% downside on a single-event binary.",
-      "final_reasoning": "Trump-endorsed outsider with 7:1 fundraising and full MAGA-machine backing in a deep-MAGA district is fundamentally a 85-90% favorite, essentially what the market consensus already shows. Edge vs 86% Manifold is ~1pp — well below the 4% floor and below the noise on a thin 9-bettor pool. Skip."
+      "crowd_signal": "Three independent markets (Manifold 85, Kalshi 85, Polymarket 79) cluster tightly around 80-85%, integrating Trump endorsement, polling shift, and Constantino's name ID. Manifold pool is thin (9 bettors, M$1125 liquidity, 3.8x volume spike anomaly).",
+      "bias_check": "Massie KY-4 (2026-05-20) lesson: Trump endorsements move polling 8-15pp in final 30 days and convert deficits to wins — cuts BOTH ways here: it supports the YES side (Trump backed Constantino) but the market has clearly already absorbed it. Becerra+Steyer (2026-06-10) lesson: thin pools (9 bettors) require ≥15pp edge after adjustments. OpenAI super-app and Anthropic-valuation lessons: don't fade markets that are integrating velocity signal the model has absorbed late. Risk of overconfidence on either side given partisan poll quality and institutional Smullen ground game.",
+      "final_reasoning": "Trump endorsement on a 5-day-out GOP primary with cross-market consensus at 80-85% — market has correctly priced the endorsement effect. p_model 0.83 vs market 0.85 gives only ~2pp edge on NO, well below the noise floor for thin (9-bettor) Manifold pools. Skip."
     },
-    "sources_used": 12,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge below 4% floor — cross-platform consensus (78-86% YES) already integrates Trump endorsement, fundraising edge, partisan polls, and frontrunner status; my p_model 0.87 is within noise of the 0.86 market on a thin 9-bettor pool."
+    "skip_reason": "Edge ~2pp on NO is below the 5pp noise floor per Massie/Becerra lessons; thin pool (9 bettors, M$1125 liquidity); market has already absorbed Trump endorsement and post-endorsement polling shift; no operational counter-signal (no independent late poll, no defection, no candidate-specific early-vote split)."
   }
 ]
