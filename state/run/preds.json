@@ -1,34 +1,58 @@
 [
   {
-    "market_id": "nQlR8ANQhS",
-    "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.82,
-    "p_market": 0.85,
-    "edge": 0.03,
-    "side": "NO",
-    "confidence": "LOW",
+    "market_id": "6tQNIPcS6E",
+    "question": "Will Brad Lander win the NY10 Democratic House Primary?",
+    "p_model": 0.985,
+    "p_market": 0.977,
+    "edge": 0.008,
+    "side": "YES",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Trump-endorsed candidates in contested rural-NY GOP primaries historically win ~70-85% of the time, especially when the endorsement comes 60+ days before voting and the district is Trump-friendly (NY-21 was R+8, voted Trump +20 in 2024).",
+      "base_rate": "Primary challengers vs incumbents typically lose (base rate ~10-15%), but when challengers lead by 30+ points in late polling with high-profile endorsements and the primary is days away, the conditional base rate flips dramatically — typically 95%+.",
       "key_evidence_for": [
-        "Trump endorsed Constantino in April 2026, ~2 months before the primary — well past the 30-day endorsement-bump window where +8-15pp polling shifts typically materialize.",
-        "Gray House poll (late April, n=450, post-endorsement) shows Constantino +25 overall, +51 among MAGA Republicans; same pollster Stefanik used.",
-        "Constantino has very high name recognition from large pro-Trump billboards along the NY Thruway during 2024, plus backing from Roger Stone and Rudy Giuliani.",
-        "Cross-market consensus: Polymarket at 82% YES, Manifold at 85% YES — independent markets aligned on the same conclusion.",
-        "District is heavily Trump-aligned rural NY; off-cycle GOP primaries historically favor the most-motivated faction (MAGA base), which is exactly Constantino's coalition."
+        "Emerson College poll (May 16-17, 2026): Lander 57%, Goldman 23% — 34-point lead with ±4.6% MOE among 450 likely Dem primary voters",
+        "Voters under 40 break for Lander 73-15 (turnout-friendly demographic in low-turnout primary)",
+        "Endorsed by NYC Mayor Zohran Mamdani and Senator Bernie Sanders — strong progressive coalition signal",
+        "Polymarket (much deeper liquidity than Manifold) prices Lander at 99% with Goldman at 1%",
+        "City & State and Hill reporting Goldman trailing even in his own supportive super-PAC poll",
+        "Primary is June 23, 2026 — only 5 days away, leaving little time for a swing",
+        "Lander has higher name recognition from 2025 mayoral run and former NYC Comptroller role"
       ],
       "key_evidence_against": [
-        "Smullen has institutional backing: 12 of 15 county GOP committees, the state Republican Party, and the NY Conservative Party ballot line.",
-        "McLaughlin and Associates poll (mid-April, n=300, pre-endorsement) had Smullen +10 — establishes a real establishment-vote floor before the Trump bump landed.",
-        "Smullen is a sitting State Assemblyman with a conventional retail-politics ground game; Constantino is a first-time candidate with no organizational machine.",
-        "Early-voting turnout in Clinton County tracking only ~10-15% — low-turnout primaries can favor the candidate with the more organized voter-contact operation (Smullen).",
-        "The two public polls disagree by 35pp on the margin — genuine uncertainty about the true state of the race."
+        "20% undecided in Emerson poll — late break could narrow the gap",
+        "Goldman has institutional backing (Hochul, Jeffries) and incumbent fundraising advantage",
+        "Israel/AIPAC controversy is a wild card with some Jewish Dem voters",
+        "Small primary electorate increases variance vs poll point estimates"
       ],
-      "crowd_signal": "Strong cross-market consensus at 82-85% YES across two independent venues (Polymarket and Manifold), validated by the Gray House +25 poll and the 60-day-old Trump endorsement. Manifold pool is thin (9 bettors, M$4.3k vol, vol_spike=3.8x) so Manifold alone is noisy, but Polymarket alignment removes the thin-pool concern.",
-      "bias_check": "Failure log lesson 2026-05-20 (Massie) explicitly warns against fading partisan-primary markets in the 60-85% band with sub-5pp edge — that exact setup. Also: I am tempted to weight the McLaughlin +10 Smullen poll heavily because it produced a clean directional contrast, but it predates the Trump endorsement and the bump from Truth-Social-level mobilization isn't in that sample. The 2026-04-22 Virginia-referendum lesson also applies: 80%+ markets typically integrate signals (late polling, internal early-vote data, ad-spend) that the model can't see.",
-      "final_reasoning": "Trump-endorsed Constantino at 82-85% across two markets with one major poll showing +25 — edge too thin to fade (3pp NO) and too thin to chase (need >89% to clear edge floor on YES), so skip per Massie partisan-primary lesson."
+      "crowd_signal": "Polymarket 99% YES on much higher liquidity; Manifold 97.7% with only 3 bettors. Anomaly flag is structural (low-volume thin market), not a contrarian signal.",
+      "bias_check": "Risk of overweighting one Emerson poll. Cross-checked with PIX11 poll, super-PAC poll showing 5-point Goldman trail, and Polymarket consensus — all directionally consistent. No anti-incumbent overcorrection bias because Goldman is a recent (2022) incumbent without entrenched machine support.",
+      "final_reasoning": "Lander +34 in Emerson, Polymarket 99%, primary in 5 days — Manifold 97.7% slightly under, but edge is tiny (~0.8pp) and will likely fail the 4pp gate."
     },
-    "sources_used": 10,
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": null
+  },
+  {
+    "market_id": "2AApcNu0Cc",
+    "question": "Will Adam Chase or Ben Doyle endorse Alex Bores for Congress?",
+    "p_model": 0.35,
+    "p_market": 0.354,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Cannot establish a meaningful base rate for an endorsement-by-specific-individuals question where the individuals' identities and current relationship to the candidate are not publicly discoverable.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Neither 'Adam Chase' nor 'Ben Doyle' appears on Alex Bores' official endorsements page (alexbores.nyc/endorsements)",
+        "No NY Assembly member, state senator, council member, or district leader matching either name was findable in NY-12 / Manhattan political coverage"
+      ],
+      "crowd_signal": "Only 4 unique bettors, M$376 volume on M$1000 liquidity — micro-market driven by people who likely know the referenced individuals personally. Market price ~35% suggests the named individuals exist and have some non-zero chance of endorsing.",
+      "bias_check": "Without identifying the referenced individuals, any p_model is essentially uninformed. Defaulting near the market price avoids both overconfidence and contrarian noise.",
+      "final_reasoning": "Cannot identify Adam Chase or Ben Doyle in any public NY-12 / Bores campaign coverage — skipping as unresolvable on available sources."
+    },
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Edge of only 3pp on NO side is below the 4% noise floor for contested partisan primaries; cross-market consensus (Polymarket 82% / Manifold 85%) plus Trump endorsement plus Gray House +25 poll make the market rationally priced. Per failure-log Massie lesson, contested partisan primaries within 5pp edge are skips, not bets — especially with dueling public polls and no operational signal (early-vote tallies, defection, late independent poll) the crowd hasn't already absorbed."
+    "skip_reason": "Question references specific individuals (Adam Chase, Ben Doyle) whose identities and relationship to the Bores campaign are not publicly discoverable; <8 informative sources available."
   }
 ]
