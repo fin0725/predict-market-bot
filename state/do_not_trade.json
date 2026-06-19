@@ -54,5 +54,19 @@
     "until": "2026-06-24T08:34:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-15T12:19:49.695198+00:00"
+  },
+  "8R52Cn0nAq": {
+    "reason": "Structural: fight postponed to fall 2026 (Tyson broken hand), market closes 2026-06-24, resolves N/A or ambiguous per prior creator history; same market was previously in do_not_trade for this exact reason.",
+    "skip_type": "structural",
+    "until": "2026-06-24T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-19T06:12:10.121956+00:00"
+  },
+  "21Q0ITAxPH6eNyDYE9Ma": {
+    "reason": "Unresolvable subjective speculation about a Fortnite trailer silhouette; no authoritative ground truth, resolution depends on creator judgment (forks-vs-spoons lesson).",
+    "skip_type": "structural",
+    "until": "2026-06-29T03:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-19T06:12:10.503244+00:00"
   }
 }

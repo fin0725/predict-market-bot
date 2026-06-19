@@ -1,58 +1,150 @@
 [
   {
-    "market_id": "6tQNIPcS6E",
-    "question": "Will Brad Lander win the NY10 Democratic House Primary?",
-    "p_model": 0.985,
-    "p_market": 0.977,
-    "edge": 0.008,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Primary challengers vs incumbents typically lose (base rate ~10-15%), but when challengers lead by 30+ points in late polling with high-profile endorsements and the primary is days away, the conditional base rate flips dramatically — typically 95%+.",
-      "key_evidence_for": [
-        "Emerson College poll (May 16-17, 2026): Lander 57%, Goldman 23% — 34-point lead with ±4.6% MOE among 450 likely Dem primary voters",
-        "Voters under 40 break for Lander 73-15 (turnout-friendly demographic in low-turnout primary)",
-        "Endorsed by NYC Mayor Zohran Mamdani and Senator Bernie Sanders — strong progressive coalition signal",
-        "Polymarket (much deeper liquidity than Manifold) prices Lander at 99% with Goldman at 1%",
-        "City & State and Hill reporting Goldman trailing even in his own supportive super-PAC poll",
-        "Primary is June 23, 2026 — only 5 days away, leaving little time for a swing",
-        "Lander has higher name recognition from 2025 mayoral run and former NYC Comptroller role"
-      ],
-      "key_evidence_against": [
-        "20% undecided in Emerson poll — late break could narrow the gap",
-        "Goldman has institutional backing (Hochul, Jeffries) and incumbent fundraising advantage",
-        "Israel/AIPAC controversy is a wild card with some Jewish Dem voters",
-        "Small primary electorate increases variance vs poll point estimates"
-      ],
-      "crowd_signal": "Polymarket 99% YES on much higher liquidity; Manifold 97.7% with only 3 bettors. Anomaly flag is structural (low-volume thin market), not a contrarian signal.",
-      "bias_check": "Risk of overweighting one Emerson poll. Cross-checked with PIX11 poll, super-PAC poll showing 5-point Goldman trail, and Polymarket consensus — all directionally consistent. No anti-incumbent overcorrection bias because Goldman is a recent (2022) incumbent without entrenched machine support.",
-      "final_reasoning": "Lander +34 in Emerson, Polymarket 99%, primary in 5 days — Manifold 97.7% slightly under, but edge is tiny (~0.8pp) and will likely fail the 4pp gate."
-    },
-    "sources_used": 14,
-    "skip_trade": false,
-    "skip_reason": null
-  },
-  {
-    "market_id": "2AApcNu0Cc",
-    "question": "Will Adam Chase or Ben Doyle endorse Alex Bores for Congress?",
-    "p_model": 0.35,
-    "p_market": 0.354,
+    "market_id": "8R52Cn0nAq",
+    "question": "Will Floyd Mayweather beat Mike Tyson?",
+    "p_model": 0.5,
+    "p_market": 0.8362,
     "edge": 0.0,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Cannot establish a meaningful base rate for an endorsement-by-specific-individuals question where the individuals' identities and current relationship to the candidate are not publicly discoverable.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Neither 'Adam Chase' nor 'Ben Doyle' appears on Alex Bores' official endorsements page (alexbores.nyc/endorsements)",
-        "No NY Assembly member, state senator, council member, or district leader matching either name was findable in NY-12 / Manhattan political coverage"
+      "base_rate": "Mayweather-Tyson exhibition was originally scheduled for April 25 2026 in Congo, then pushed to fall 2026 after Tyson broke his hand. Market closes 2026-06-24 22:59 UTC, before any rescheduled bout. Same market was previously in do_not_trade.json with skip reason 'fight postponed, resolves N/A' (block expired 2026-05-15 but the structural ambiguity persists).",
+      "key_evidence_for": [
+        "Bad Left Hook: Mayweather vs Tyson punted to fall 2026",
+        "Complex.com: fight delayed to fall 2026 due to Tyson broken hand",
+        "World Boxing News: Mayweather's next confirmed fight is Pacquiao, Tyson bout dropped/uncertain",
+        "Mayweather faced Mike Zambidis (kickboxer) in Athens June 27, not Tyson",
+        "Original April 25 Congo date abandoned"
       ],
-      "crowd_signal": "Only 4 unique bettors, M$376 volume on M$1000 liquidity — micro-market driven by people who likely know the referenced individuals personally. Market price ~35% suggests the named individuals exist and have some non-zero chance of endorsing.",
-      "bias_check": "Without identifying the referenced individuals, any p_model is essentially uninformed. Defaulting near the market price avoids both overconfidence and contrarian noise.",
-      "final_reasoning": "Cannot identify Adam Chase or Ben Doyle in any public NY-12 / Bores campaign coverage — skipping as unresolvable on available sources."
+      "key_evidence_against": [
+        "No conflicting source indicates a Tyson bout will occur before 2026-06-24",
+        "Market vol_spike=8.2x likely reflects news of delay/cancellation, not an impending fight"
+      ],
+      "crowd_signal": "Market at 83.6% YES is stale or based on misinterpretation; with fight pushed past close date, this is structural skip territory rather than a tradable mispricing.",
+      "bias_check": "Resolution of a 'will A beat B' market when the fight does not occur by close is unclear on Manifold — creator may resolve N/A, NO, or extend. Past do_not_trade entry suggests creator-judgment risk.",
+      "final_reasoning": "Skip — fight pushed to fall 2026, market closes 2026-06-24, structurally ambiguous resolution risk per prior do_not_trade history."
     },
-    "sources_used": 5,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Question references specific individuals (Adam Chase, Ben Doyle) whose identities and relationship to the Bores campaign are not publicly discoverable; <8 informative sources available."
+    "skip_reason": "Structural: fight postponed to fall 2026 (Tyson broken hand), market closes 2026-06-24, resolves N/A or ambiguous per prior creator history; same market was previously in do_not_trade for this exact reason."
+  },
+  {
+    "market_id": "nQlR8ANQhS",
+    "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
+    "p_model": 0.83,
+    "p_market": 0.8453,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "NY-21 Republican primary closes 2026-06-23. Constantino (Sticker Mule founder) endorsed by Trump in late April 2026 vs Robert Smullen (NY State Assembly). Polymarket and City&State NY both show Constantino at 80-81.5%; Manifold at 84.5%.",
+      "key_evidence_for": [
+        "Trump endorsed Constantino late April 2026 (News10/MyChamplainValley)",
+        "Gray House poll: Constantino +25 among Republicans, +51 among MAGA voters",
+        "Polymarket implied prob ~80%",
+        "City&State NY prediction market: Constantino ~80%, Smullen ~17%",
+        "Predictionedge: Constantino ~81.5% implied",
+        "Lessons-learned (Massie 2026-05-20): Trump endorsement in GOP primaries moves polling 8-15pp toward endorsee in final 30 days"
+      ],
+      "key_evidence_against": [
+        "Smullen camp released a counter-poll showing Smullen +10 (called 'push poll' by opponents)",
+        "Smullen has institutional NY-21 base as sitting State Assembly member, retired USMC colonel",
+        "Off-cycle primary turnout high variance"
+      ],
+      "crowd_signal": "Manifold 84.5% is essentially in line with three independent prediction markets (80-82%); no exploitable gap.",
+      "bias_check": "Massie post-mortem explicitly says: don't fade Trump-endorsed challenger primaries on thin edges. Cross-market consensus at 80-82% means Manifold's 84.5% is at most a ~3pp NO edge — below noise floor for contested primaries.",
+      "final_reasoning": "Skip — cross-market consensus matches Manifold within 5pp; no exploitable edge on a Trump-endorsed favorite primary."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge too small: Manifold (84.5%) within 5pp of Polymarket/City&State/Predictionedge consensus (80-82%); Massie lesson — don't fade Trump-endorsed favorites in contested primaries on thin edges."
+  },
+  {
+    "market_id": "21Q0ITAxPH6eNyDYE9Ma",
+    "question": "Is this either Luffy or Quagmire? (Fortnite trailer speculation)",
+    "p_model": 0.5,
+    "p_market": 0.2127,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Subjective trailer-character-identification market. Resolution depends entirely on creator judgment about whether a silhouette/shadow in a Fortnite trailer 'is' Luffy or Quagmire — no authoritative source can confirm.",
+      "key_evidence_for": [
+        "Question explicitly speculative ('trailer speculation')",
+        "Resolution requires creator interpretation"
+      ],
+      "key_evidence_against": [
+        "No published Epic/Fortnite confirmation",
+        "Cannot fact-check via news/RSS"
+      ],
+      "crowd_signal": "Thin liquidity, 39 bettors, low volume — but no public ground truth to evaluate.",
+      "bias_check": "Forks-vs-spoons lesson (2026-04-24): questions without discoverable ground truth must be classified unresolvable + skipped regardless of how elegant the a priori argument seems.",
+      "final_reasoning": "Skip — unresolvable speculation; no authoritative source can confirm a silhouette's identity."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable subjective speculation about a Fortnite trailer silhouette; no authoritative ground truth, resolution depends on creator judgment (forks-vs-spoons lesson)."
+  },
+  {
+    "market_id": "2AApcNu0Cc",
+    "question": "Will Adam Chase or Ben Doyle endorse Alex Bores for Congress?",
+    "p_model": 0.4,
+    "p_market": 0.3114,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Very niche local NY political endorsement question — whether two named individuals (Adam Chase, Ben Doyle) will endorse Alex Bores' Congressional run before market close (2026-06-23).",
+      "key_evidence_for": [
+        "Endorsement decisions are partially observable via press releases",
+        "Thin Manifold pool may underprice insider info"
+      ],
+      "key_evidence_against": [
+        "Only 8 unique bettors → thin pool, low information density",
+        "Researching this requires niche local political reporting not surfaceable via WebSearch/RSS",
+        "Cannot reach sources_used >= 8 threshold"
+      ],
+      "crowd_signal": "8-bettor pool; not enough signal to update from.",
+      "bias_check": "Below sources_used threshold (>=8 required). Cannot research with available tools.",
+      "final_reasoning": "Skip — insufficient researchable sources; niche local-politics endorsement question with thin 8-bettor pool."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Insufficient sources (sources_used < 8): niche local political endorsement question, thin 8-bettor pool, no surfaceable reporting via WebSearch/RSS."
+  },
+  {
+    "market_id": "5C6q5h6A6c",
+    "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
+    "p_model": 0.33,
+    "p_market": 0.2363,
+    "edge": 0.0937,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Euro 2024 (24 teams, top 2 + 4 of 6 third-place advance): Slovenia advanced 0W 3D 0L = 3 points. WC 2026 (48 teams, top 2 + 8 of 12 third-place advance) is structurally equally permissive (8/12 = 66.7% = 4/6), but with 12 third-place candidates vs 6, the absolute chance of an outlier 0W qualifier is materially higher.",
+      "key_evidence_for": [
+        "Slovenia 2024 precedent: 0W 3D advanced via best-3rd-place mechanism (gov.si, ESPN)",
+        "Group G all four teams (Belgium, Egypt, Iran, NZ) drew openers 1-1/2-2 — multiple 0W paths still live",
+        "Group H all four teams (Spain, Saudi, Uruguay, Cabo Verde) drew openers — same pattern",
+        "12 third-place candidates vs 6 in Euros → more chances for an outlier 0W advancer",
+        "FIFA tiebreakers (points → GD → goals → conduct → FIFA rank) reward 3-point teams even without wins",
+        "Brazil currently 0W 1D in Group C, Netherlands 0W 1D in Group F (1 pt each, 2 matches left)",
+        "Portugal 0W 1D in Group K, with Uzbekistan and Congo remaining — could draw both",
+        "Anomaly_flagged=false on Manifold market means price is stable consensus, not a fast-moving update"
+      ],
+      "key_evidence_against": [
+        "Strong teams (Brazil/Netherlands/Portugal/Spain) face weaker opposition next and likely win at least once",
+        "8th-place third-place cutoff in 48-team format may require 4 points, pushing 0W 3D teams below the line",
+        "Tiebreakers (GD, goals scored) penalize all-draw teams in tight 3-point tiebreaker races",
+        "Pre-2024 expansion tournaments rarely produced 0W advancers (Euro 2016/2020: zero)",
+        "Each remaining match has only ~25-28% base draw rate; strong teams converting at least one win is the modal outcome"
+      ],
+      "crowd_signal": "Manifold 23.6% (1000 liquidity, 12 bettors, vol_spike=0) — stable consensus. Likely under-weights Slovenia-2024 precedent and the live Group G/H all-draws-on-matchday-1 pattern.",
+      "bias_check": "Soccer markets are high-variance; 9.4pp edge is just above the 8pp single-event noise floor. Historical lessons (Atletico-Arsenal, Lakers-Rockets) warn against thin edges on single matches — but this is a meta-event with 12 independent paths (one per group), which materially lowers variance versus a single-match bet. Slovenia precedent is fresh (24 months) and the structural mechanism (best-3rd advancement on 3 points via FIFA tiebreaker rules) is concrete.",
+      "final_reasoning": "Modest YES edge: ~33% vs market 23.6%, driven by Slovenia 2024 precedent + multiple live 0W paths from Group G/H all-draw matchday 1 + 8-of-12 third-place advancement structure."
+    },
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
