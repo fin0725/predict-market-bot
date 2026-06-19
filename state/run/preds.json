@@ -2,119 +2,95 @@
   {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.88,
-    "p_market": 0.845,
-    "edge": 0.035,
+    "p_model": 0.80,
+    "p_market": 0.80,
+    "edge": 0.0,
     "side": "YES",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Trump-endorsed challengers in GOP primaries win ~85-90% historically (2018-2024 endorsement boost is 8-15pp in final 30 days). NY-21 is a +12 R district where MAGA wing dominates.",
+      "base_rate": "Open-seat GOP primaries with Trump endorsement: 2018-2024 history shows ~75-85% win rate for the endorsee, especially in MAGA-heavy districts. NY-21 (Stefanik's vacated seat) is one of the most pro-Trump districts in New York.",
       "key_evidence_for": [
-        "Trump endorsed Constantino in late April 2026",
-        "Gray House poll: Constantino +25pp among all Republicans, +51pp among MAGA voters",
-        "Jim Jordan stumping for Constantino on 6/18 (3 days before primary)",
-        "Early voting already underway — late-week shifts unlikely",
-        "Manifold market at 84.5% reflects this consensus"
+        "Trump endorsed Constantino in late April 2026 — full ~2-month runway to mobilize MAGA base",
+        "Rep. Jim Jordan endorsed Constantino 5 days before primary — adds MAGA establishment validation",
+        "Gray House poll post-Trump-endorsement: Constantino +25 overall, +51 among MAGA voters",
+        "Sticker Mule HQ is in Amsterdam, NY (within NY-21) — local-employer brand recognition",
+        "Constantino has self-funding ability as Sticker Mule CEO"
       ],
       "key_evidence_against": [
-        "NY State GOP Committee endorsed Smullen weeks before Trump endorsement",
-        "12 of 15 county Republican chairs endorsed Smullen — establishment locked in",
-        "Times Union reports candidate event derailed by jeers — Constantino has detractors",
-        "Thin Manifold pool (10 bettors) means market price is noisy"
+        "NY GOP State Committee endorsed Smullen weeks before Trump's announcement",
+        "12 of 15 Republican county party chairs in district endorse Smullen — strong traditional machine",
+        "McLaughlin poll (Smullen-commissioned, April pre-Trump) had Smullen +10 — shows non-MAGA base preference",
+        "Allen Caruso also on ballot, potentially splitting the anti-Constantino vote both ways",
+        "Off-cycle June primary turnout favors organized party machine almost as much as motivated MAGA base"
       ],
-      "crowd_signal": "Multiple prediction markets converge: Manifold 84.5%, cityandstateny aggregator 75%, Polymarket implied ~81.5%. Lines.com prediction market matches. Crowd is confident YES.",
-      "bias_check": "Massie failure log warns against fading Trump-endorsed challenger races. Here we'd be betting WITH the market, not against it. But edge is only 3.5pp — below the 4pp minimum. Going long at 0.845 means risking 84.5 to win 15.5; need clear positive expected value, which 3.5pp does not deliver under the floor.",
-      "final_reasoning": "Trump-endorsed Constantino very likely wins with +25pp poll lead and Jim Jordan visit, but +3.5pp edge over an already-confident market is below the 4pp trade floor — skip."
+      "crowd_signal": "Manifold at 80% with thin 10-bettor pool and 4.0x volume spike; PredictionEdge/lines.com at 75-81.5%. All prediction markets are clustered tightly around 0.75-0.82, suggesting rational consensus integrating both endorsement signals.",
+      "bias_check": "Lesson from 2026-05-20 Massie post-mortem: 'Trump endorsement in GOP primary moves polling by 8-15pp in final 30 days' — already 2 months in. Market price 0.80 likely already integrates the full Trump bump plus county-chair counter-signal. Risk of overweighting Gray House +25 if it was Constantino-commissioned (independence unverified).",
+      "final_reasoning": "Market at 0.80 looks rationally priced — fully integrates Trump+Jordan endorsements offset by establishment/county-chair backing of Smullen; my p_model lands in the same 0.78-0.82 band so edge is effectively zero."
     },
-    "sources_used": 12,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge 3.5pp below 4pp minimum threshold; market correctly priced near my estimate."
+    "skip_reason": "EDGE_FAIL — p_model 0.80 matches p_market 0.80, no actionable edge. Contested partisan primary with rationally-priced dueling endorsements; per Massie lesson cap edge at ~3pp on this market type."
   },
   {
     "market_id": "6tQNIPcS6E",
     "question": "Will Brad Lander win the NY10 Democratic House Primary?",
-    "p_model": 0.96,
-    "p_market": 0.977,
-    "edge": -0.017,
+    "p_model": 0.98,
+    "p_market": 0.981,
+    "edge": 0.001,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Polling leader with 30+pp lead in final week of a primary wins ~95-98% of the time. Lander's surge after the Mamdani/Sanders endorsements turned a competitive race into a blowout.",
+      "base_rate": "Primary challenger leading incumbent by 30+ points in last public poll with <1 week to go: historical conversion rate >95% to victory.",
       "key_evidence_for": [
-        "Emerson May 2026 poll: Lander 57%, Goldman 23% — 34pp lead",
-        "Lander leads by 19pp in an earlier Demand Progress poll",
-        "Endorsements from NYC Mayor Mamdani and Sen. Bernie Sanders",
-        "Lander leads voters under 40 by 58pp (73-15) — high-propensity primary base",
-        "Multiple prediction markets converge at 97-99% YES"
+        "Latest Emerson/Demand Progress poll: Lander 57% vs Goldman 23% — 34pp lead",
+        "Endorsed by Mayor Zohran Mamdani — major in-district progressive validation",
+        "Lander served as NYC Comptroller (Jan 2022-Jan 2026), city-wide name recognition",
+        "Lines.com prediction market at 99%, Polymarket aligned at top-of-range",
+        "Goldman has lost ground with progressive base over Israel/Gaza positioning"
       ],
       "key_evidence_against": [
-        "Goldman is a sitting incumbent with name recognition and resources",
-        "Late-breaking news (Israel/ICE debate clashes) could shift narrative",
-        "Polling miss tail-risk on any specific race is always 2-3%"
+        "20% undecided in latest poll — even an 80-20 break to Goldman still leaves Lander +17",
+        "Goldman is incumbent with name recognition and fundraising advantage",
+        "Thin Manifold pool (4 bettors) — extreme-prob price could be slightly overconfident"
       ],
-      "crowd_signal": "Manifold 97.7%, Polymarket 99% on Lander — markets and polls fully aligned. Crowd consensus extremely tight.",
-      "bias_check": "Going YES at 0.977 means paying 97.7 to win 2.3 — almost no upside, large downside on any surprise. My fair estimate of ~0.96 is actually slightly below the market price, so the implied edge is negative. NO side would need p_model around 0.50 to be attractive, which is implausible given the polling.",
-      "final_reasoning": "Lander is the heavy favorite at 97.7%, but my fair estimate (0.96) sits slightly below market — no positive expected value either direction."
+      "crowd_signal": "Manifold 98.1%, lines.com 99%, Polymarket equivalent. Tight consensus across prediction markets.",
+      "bias_check": "Extreme-probability market lesson: when market is >95% confident, edge floor of 4pp is unreachable either direction. No actionable trade regardless of model direction.",
+      "final_reasoning": "Lander likely wins, but market at 0.981 fully integrates the polling lead — neither YES (would need p_model >1.02) nor NO (would need p_model <0.94, polling rules out) clears the 4pp edge floor."
     },
-    "sources_used": 11,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Negative edge on YES (-1.7pp); market priced at or slightly above my fair estimate, no positive EV."
-  },
-  {
-    "market_id": "2AApcNu0Cc",
-    "question": "Will Adam Chase or Ben Doyle endorse Alex Bores for Congress?",
-    "p_model": 0.30,
-    "p_market": 0.311,
-    "edge": -0.011,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Specific celebrity endorsement by a named deadline is hard to base-rate. Chase and Doyle (Jet Lag: The Game hosts) endorsed Mamdani previously, suggesting some pattern of NYC progressive endorsements, but past behavior is the only signal.",
-      "key_evidence_for": [
-        "Both hosts are NYC residents and have endorsed a progressive Democrat (Mamdani) before",
-        "Bores' Three Parks Dems profile lists him as a progressive option in NY-12"
-      ],
-      "key_evidence_against": [
-        "Bores' published endorsements list does not include either host as of June 19",
-        "Resolution criteria is creator-judgment-based, not a hard-source check",
-        "Election is on Tuesday June 23 — short window for new endorsements",
-        "Thin Manifold pool (8 bettors) means the 31% price is noisy"
-      ],
-      "crowd_signal": "Manifold at 31%. No other prediction market covers this. The vibe is 'plausible but not likely'.",
-      "bias_check": "This is a question whose resolution depends on the actions of two specific individuals within ~4 days, with no public commitment from them. Failure log lesson on undiscoverable-truth questions applies: when there's no authoritative source to verify, VERY_LOW + skip is the default.",
-      "final_reasoning": "Specific endorsement-by-individual question with no public signal in either direction and tiny pool — VERY_LOW confidence, skip."
-    },
-    "sources_used": 5,
-    "skip_trade": true,
-    "skip_reason": "Insufficient sources (5 < 8) and unresolvable in advance — neither host has publicly committed; VERY_LOW confidence."
+    "skip_reason": "EXTREME_PROB_NO_EDGE — Market at 0.981 cannot be faded (need p_model <0.94, polling rules out) and cannot be bought further (need p_model >1.02). Both sides below 4pp edge floor."
   },
   {
     "market_id": "5C6q5h6A6c",
     "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
-    "p_model": 0.27,
-    "p_market": 0.236,
-    "edge": 0.034,
+    "p_model": 0.40,
+    "p_market": 0.349,
+    "edge": 0.051,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "In the 48-team format, 8 of 12 third-place teams advance, so a team with 3 points (typically from 3 draws) often qualifies. Historically rare but mathematically reachable: roughly 1-in-3 to 1-in-4 chance over a tournament.",
+      "base_rate": "Euro 2016 precedent (24-team format, 4 best 3rd-place advance): Portugal advanced with 0W3D = 3 pts and won the trophy. 48-team WC with 8 best 3rd-place is more permissive — historically a team with 3 points has a meaningful chance of being among the best 8 third-placers.",
       "key_evidence_for": [
-        "Three groups (B, G, H) have all 4 teams tied at 1 point after Day 1 — each opening matchday produced two draws",
-        "12 teams currently sit on 1 draw with 2 matches still to play",
-        "48-team format expands knockout pool, lowering the third-place advancement cutoff to ~3 points",
-        "Historic draw rate in WC group stage is ~25-28% per match — multiple teams plausibly stack 3 draws"
+        "Group G after MD1: all four teams (NZ, Iran, Belgium, Egypt) drew 0-0/1-1 — every team is 0W1D",
+        "Group H after MD1: all four teams (Uruguay, Saudi Arabia, Spain, Cape Verde) drew — every team is 0W1D",
+        "Group C also has Brazil, Morocco at 0W1D after one match each",
+        "Two entire groups starting all-draws is unusual — substantially raises probability a 3rd-place finisher emerges with 0W",
+        "8 of 12 third-place teams advance — only the 4 weakest 3rd-placers are eliminated, so threshold is forgiving"
       ],
       "key_evidence_against": [
-        "For a team to lock 3 draws, several follow-on matches in the same group must also end level — group dynamics correlate against this",
-        "8-of-12 third-place cutoff often resolves at 4 points when goal differences cluster",
-        "Most groups already have at least one team with a win (3 points), shrinking the pool of 3-draw candidates"
+        "Two matchdays remain per team — most current 0W teams will likely either win or lose at least one of those",
+        "Tiebreakers heavily favor teams with at least 1 win (goal difference typically higher for winners)",
+        "A 3rd-place team with 0W3D = 3pts usually loses tiebreaker to 3rd-placers with 1W1D1L = 4 pts",
+        "Strong teams in Groups G and H (Belgium, Spain, Uruguay) tend to convert draws into wins in later matchdays as group dynamics clarify",
+        "Single soccer matches and tournament outcomes are extremely variance-prone (per Atletico/Arsenal lesson)"
       ],
-      "crowd_signal": "Manifold at 23.6% with 12 bettors — thin but converged. No major prediction market alternative.",
-      "bias_check": "Failure log warns against thin-edge soccer bets (Atletico-Arsenal: 'require ≥15pp edge AND a concrete fundamental'). My 3.4pp edge is well below that bar and based on rough combinatorics, not a hard mechanical insight. Variance across 12 groups is enormous.",
-      "final_reasoning": "Plausibly slightly underpriced given 12 teams sitting on 1pt after MD1, but +3.4pp edge is below the 4pp floor and far below the 15pp soccer-edge bar — skip."
+      "crowd_signal": "Manifold 34.9% with 13 unique bettors, 50 24h volume, 359 total volume — very thin liquidity, anomaly-not-flagged but uncertainty is high.",
+      "bias_check": "Lesson from Atletico-Arsenal: soccer outcomes need >=15pp edge AND a concrete fundamental the market hasn't absorbed. Here my edge is only 5pp, and the 'fundamental' (Groups G/H all-draw openers) is publicly visible — Manifold likely already prices it. Lesson from US-strikes-Yemen: avoid extrapolating base rates without fresh tournament-specific signal.",
+      "final_reasoning": "Slight YES lean from Groups G/H all-draw openers giving multiple 0W candidates, but 5pp edge against a thin market is below the soccer-outcome noise floor and confidence is LOW — skip."
     },
-    "sources_used": 8,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Edge 3.4pp below 4pp floor; soccer variance too high for marginal-edge trade per failure log."
+    "skip_reason": "LOW_CONFIDENCE_THIN_EDGE — Tournament-wide outcome depends on ~24 remaining group-stage match results; only 5pp edge vs market; thin Manifold pool (13 bettors); sources_used=6 below the 8-source threshold for confident trading; per soccer-outcome lesson skip below 15pp edge."
   }
 ]
