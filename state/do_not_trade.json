@@ -68,5 +68,12 @@
     "until": "2026-06-29T03:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-19T06:12:10.503244+00:00"
+  },
+  "2AApcNu0Cc": {
+    "reason": "Insufficient sources (5 < 8) and unresolvable in advance \u2014 neither host has publicly committed; VERY_LOW confidence.",
+    "skip_type": "structural",
+    "until": "2026-06-23T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-19T12:12:08.726862+00:00"
   }
 }

@@ -1,150 +1,120 @@
 [
   {
-    "market_id": "8R52Cn0nAq",
-    "question": "Will Floyd Mayweather beat Mike Tyson?",
-    "p_model": 0.5,
-    "p_market": 0.8362,
-    "edge": 0.0,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Mayweather-Tyson exhibition was originally scheduled for April 25 2026 in Congo, then pushed to fall 2026 after Tyson broke his hand. Market closes 2026-06-24 22:59 UTC, before any rescheduled bout. Same market was previously in do_not_trade.json with skip reason 'fight postponed, resolves N/A' (block expired 2026-05-15 but the structural ambiguity persists).",
-      "key_evidence_for": [
-        "Bad Left Hook: Mayweather vs Tyson punted to fall 2026",
-        "Complex.com: fight delayed to fall 2026 due to Tyson broken hand",
-        "World Boxing News: Mayweather's next confirmed fight is Pacquiao, Tyson bout dropped/uncertain",
-        "Mayweather faced Mike Zambidis (kickboxer) in Athens June 27, not Tyson",
-        "Original April 25 Congo date abandoned"
-      ],
-      "key_evidence_against": [
-        "No conflicting source indicates a Tyson bout will occur before 2026-06-24",
-        "Market vol_spike=8.2x likely reflects news of delay/cancellation, not an impending fight"
-      ],
-      "crowd_signal": "Market at 83.6% YES is stale or based on misinterpretation; with fight pushed past close date, this is structural skip territory rather than a tradable mispricing.",
-      "bias_check": "Resolution of a 'will A beat B' market when the fight does not occur by close is unclear on Manifold — creator may resolve N/A, NO, or extend. Past do_not_trade entry suggests creator-judgment risk.",
-      "final_reasoning": "Skip — fight pushed to fall 2026, market closes 2026-06-24, structurally ambiguous resolution risk per prior do_not_trade history."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Structural: fight postponed to fall 2026 (Tyson broken hand), market closes 2026-06-24, resolves N/A or ambiguous per prior creator history; same market was previously in do_not_trade for this exact reason."
-  },
-  {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.83,
-    "p_market": 0.8453,
-    "edge": 0.0,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.88,
+    "p_market": 0.845,
+    "edge": 0.035,
+    "side": "YES",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "NY-21 Republican primary closes 2026-06-23. Constantino (Sticker Mule founder) endorsed by Trump in late April 2026 vs Robert Smullen (NY State Assembly). Polymarket and City&State NY both show Constantino at 80-81.5%; Manifold at 84.5%.",
+      "base_rate": "Trump-endorsed challengers in GOP primaries win ~85-90% historically (2018-2024 endorsement boost is 8-15pp in final 30 days). NY-21 is a +12 R district where MAGA wing dominates.",
       "key_evidence_for": [
-        "Trump endorsed Constantino late April 2026 (News10/MyChamplainValley)",
-        "Gray House poll: Constantino +25 among Republicans, +51 among MAGA voters",
-        "Polymarket implied prob ~80%",
-        "City&State NY prediction market: Constantino ~80%, Smullen ~17%",
-        "Predictionedge: Constantino ~81.5% implied",
-        "Lessons-learned (Massie 2026-05-20): Trump endorsement in GOP primaries moves polling 8-15pp toward endorsee in final 30 days"
+        "Trump endorsed Constantino in late April 2026",
+        "Gray House poll: Constantino +25pp among all Republicans, +51pp among MAGA voters",
+        "Jim Jordan stumping for Constantino on 6/18 (3 days before primary)",
+        "Early voting already underway — late-week shifts unlikely",
+        "Manifold market at 84.5% reflects this consensus"
       ],
       "key_evidence_against": [
-        "Smullen camp released a counter-poll showing Smullen +10 (called 'push poll' by opponents)",
-        "Smullen has institutional NY-21 base as sitting State Assembly member, retired USMC colonel",
-        "Off-cycle primary turnout high variance"
+        "NY State GOP Committee endorsed Smullen weeks before Trump endorsement",
+        "12 of 15 county Republican chairs endorsed Smullen — establishment locked in",
+        "Times Union reports candidate event derailed by jeers — Constantino has detractors",
+        "Thin Manifold pool (10 bettors) means market price is noisy"
       ],
-      "crowd_signal": "Manifold 84.5% is essentially in line with three independent prediction markets (80-82%); no exploitable gap.",
-      "bias_check": "Massie post-mortem explicitly says: don't fade Trump-endorsed challenger primaries on thin edges. Cross-market consensus at 80-82% means Manifold's 84.5% is at most a ~3pp NO edge — below noise floor for contested primaries.",
-      "final_reasoning": "Skip — cross-market consensus matches Manifold within 5pp; no exploitable edge on a Trump-endorsed favorite primary."
+      "crowd_signal": "Multiple prediction markets converge: Manifold 84.5%, cityandstateny aggregator 75%, Polymarket implied ~81.5%. Lines.com prediction market matches. Crowd is confident YES.",
+      "bias_check": "Massie failure log warns against fading Trump-endorsed challenger races. Here we'd be betting WITH the market, not against it. But edge is only 3.5pp — below the 4pp minimum. Going long at 0.845 means risking 84.5 to win 15.5; need clear positive expected value, which 3.5pp does not deliver under the floor.",
+      "final_reasoning": "Trump-endorsed Constantino very likely wins with +25pp poll lead and Jim Jordan visit, but +3.5pp edge over an already-confident market is below the 4pp trade floor — skip."
     },
-    "sources_used": 9,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge too small: Manifold (84.5%) within 5pp of Polymarket/City&State/Predictionedge consensus (80-82%); Massie lesson — don't fade Trump-endorsed favorites in contested primaries on thin edges."
+    "skip_reason": "Edge 3.5pp below 4pp minimum threshold; market correctly priced near my estimate."
   },
   {
-    "market_id": "21Q0ITAxPH6eNyDYE9Ma",
-    "question": "Is this either Luffy or Quagmire? (Fortnite trailer speculation)",
-    "p_model": 0.5,
-    "p_market": 0.2127,
-    "edge": 0.0,
+    "market_id": "6tQNIPcS6E",
+    "question": "Will Brad Lander win the NY10 Democratic House Primary?",
+    "p_model": 0.96,
+    "p_market": 0.977,
+    "edge": -0.017,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Subjective trailer-character-identification market. Resolution depends entirely on creator judgment about whether a silhouette/shadow in a Fortnite trailer 'is' Luffy or Quagmire — no authoritative source can confirm.",
+      "base_rate": "Polling leader with 30+pp lead in final week of a primary wins ~95-98% of the time. Lander's surge after the Mamdani/Sanders endorsements turned a competitive race into a blowout.",
       "key_evidence_for": [
-        "Question explicitly speculative ('trailer speculation')",
-        "Resolution requires creator interpretation"
+        "Emerson May 2026 poll: Lander 57%, Goldman 23% — 34pp lead",
+        "Lander leads by 19pp in an earlier Demand Progress poll",
+        "Endorsements from NYC Mayor Mamdani and Sen. Bernie Sanders",
+        "Lander leads voters under 40 by 58pp (73-15) — high-propensity primary base",
+        "Multiple prediction markets converge at 97-99% YES"
       ],
       "key_evidence_against": [
-        "No published Epic/Fortnite confirmation",
-        "Cannot fact-check via news/RSS"
+        "Goldman is a sitting incumbent with name recognition and resources",
+        "Late-breaking news (Israel/ICE debate clashes) could shift narrative",
+        "Polling miss tail-risk on any specific race is always 2-3%"
       ],
-      "crowd_signal": "Thin liquidity, 39 bettors, low volume — but no public ground truth to evaluate.",
-      "bias_check": "Forks-vs-spoons lesson (2026-04-24): questions without discoverable ground truth must be classified unresolvable + skipped regardless of how elegant the a priori argument seems.",
-      "final_reasoning": "Skip — unresolvable speculation; no authoritative source can confirm a silhouette's identity."
+      "crowd_signal": "Manifold 97.7%, Polymarket 99% on Lander — markets and polls fully aligned. Crowd consensus extremely tight.",
+      "bias_check": "Going YES at 0.977 means paying 97.7 to win 2.3 — almost no upside, large downside on any surprise. My fair estimate of ~0.96 is actually slightly below the market price, so the implied edge is negative. NO side would need p_model around 0.50 to be attractive, which is implausible given the polling.",
+      "final_reasoning": "Lander is the heavy favorite at 97.7%, but my fair estimate (0.96) sits slightly below market — no positive expected value either direction."
     },
-    "sources_used": 0,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "Unresolvable subjective speculation about a Fortnite trailer silhouette; no authoritative ground truth, resolution depends on creator judgment (forks-vs-spoons lesson)."
+    "skip_reason": "Negative edge on YES (-1.7pp); market priced at or slightly above my fair estimate, no positive EV."
   },
   {
     "market_id": "2AApcNu0Cc",
     "question": "Will Adam Chase or Ben Doyle endorse Alex Bores for Congress?",
-    "p_model": 0.4,
-    "p_market": 0.3114,
-    "edge": 0.0,
+    "p_model": 0.30,
+    "p_market": 0.311,
+    "edge": -0.011,
     "side": "YES",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Very niche local NY political endorsement question — whether two named individuals (Adam Chase, Ben Doyle) will endorse Alex Bores' Congressional run before market close (2026-06-23).",
+      "base_rate": "Specific celebrity endorsement by a named deadline is hard to base-rate. Chase and Doyle (Jet Lag: The Game hosts) endorsed Mamdani previously, suggesting some pattern of NYC progressive endorsements, but past behavior is the only signal.",
       "key_evidence_for": [
-        "Endorsement decisions are partially observable via press releases",
-        "Thin Manifold pool may underprice insider info"
+        "Both hosts are NYC residents and have endorsed a progressive Democrat (Mamdani) before",
+        "Bores' Three Parks Dems profile lists him as a progressive option in NY-12"
       ],
       "key_evidence_against": [
-        "Only 8 unique bettors → thin pool, low information density",
-        "Researching this requires niche local political reporting not surfaceable via WebSearch/RSS",
-        "Cannot reach sources_used >= 8 threshold"
+        "Bores' published endorsements list does not include either host as of June 19",
+        "Resolution criteria is creator-judgment-based, not a hard-source check",
+        "Election is on Tuesday June 23 — short window for new endorsements",
+        "Thin Manifold pool (8 bettors) means the 31% price is noisy"
       ],
-      "crowd_signal": "8-bettor pool; not enough signal to update from.",
-      "bias_check": "Below sources_used threshold (>=8 required). Cannot research with available tools.",
-      "final_reasoning": "Skip — insufficient researchable sources; niche local-politics endorsement question with thin 8-bettor pool."
+      "crowd_signal": "Manifold at 31%. No other prediction market covers this. The vibe is 'plausible but not likely'.",
+      "bias_check": "This is a question whose resolution depends on the actions of two specific individuals within ~4 days, with no public commitment from them. Failure log lesson on undiscoverable-truth questions applies: when there's no authoritative source to verify, VERY_LOW + skip is the default.",
+      "final_reasoning": "Specific endorsement-by-individual question with no public signal in either direction and tiny pool — VERY_LOW confidence, skip."
     },
-    "sources_used": 0,
+    "sources_used": 5,
     "skip_trade": true,
-    "skip_reason": "Insufficient sources (sources_used < 8): niche local political endorsement question, thin 8-bettor pool, no surfaceable reporting via WebSearch/RSS."
+    "skip_reason": "Insufficient sources (5 < 8) and unresolvable in advance — neither host has publicly committed; VERY_LOW confidence."
   },
   {
     "market_id": "5C6q5h6A6c",
     "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
-    "p_model": 0.33,
-    "p_market": 0.2363,
-    "edge": 0.0937,
+    "p_model": 0.27,
+    "p_market": 0.236,
+    "edge": 0.034,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Euro 2024 (24 teams, top 2 + 4 of 6 third-place advance): Slovenia advanced 0W 3D 0L = 3 points. WC 2026 (48 teams, top 2 + 8 of 12 third-place advance) is structurally equally permissive (8/12 = 66.7% = 4/6), but with 12 third-place candidates vs 6, the absolute chance of an outlier 0W qualifier is materially higher.",
+      "base_rate": "In the 48-team format, 8 of 12 third-place teams advance, so a team with 3 points (typically from 3 draws) often qualifies. Historically rare but mathematically reachable: roughly 1-in-3 to 1-in-4 chance over a tournament.",
       "key_evidence_for": [
-        "Slovenia 2024 precedent: 0W 3D advanced via best-3rd-place mechanism (gov.si, ESPN)",
-        "Group G all four teams (Belgium, Egypt, Iran, NZ) drew openers 1-1/2-2 — multiple 0W paths still live",
-        "Group H all four teams (Spain, Saudi, Uruguay, Cabo Verde) drew openers — same pattern",
-        "12 third-place candidates vs 6 in Euros → more chances for an outlier 0W advancer",
-        "FIFA tiebreakers (points → GD → goals → conduct → FIFA rank) reward 3-point teams even without wins",
-        "Brazil currently 0W 1D in Group C, Netherlands 0W 1D in Group F (1 pt each, 2 matches left)",
-        "Portugal 0W 1D in Group K, with Uzbekistan and Congo remaining — could draw both",
-        "Anomaly_flagged=false on Manifold market means price is stable consensus, not a fast-moving update"
+        "Three groups (B, G, H) have all 4 teams tied at 1 point after Day 1 — each opening matchday produced two draws",
+        "12 teams currently sit on 1 draw with 2 matches still to play",
+        "48-team format expands knockout pool, lowering the third-place advancement cutoff to ~3 points",
+        "Historic draw rate in WC group stage is ~25-28% per match — multiple teams plausibly stack 3 draws"
       ],
       "key_evidence_against": [
-        "Strong teams (Brazil/Netherlands/Portugal/Spain) face weaker opposition next and likely win at least once",
-        "8th-place third-place cutoff in 48-team format may require 4 points, pushing 0W 3D teams below the line",
-        "Tiebreakers (GD, goals scored) penalize all-draw teams in tight 3-point tiebreaker races",
-        "Pre-2024 expansion tournaments rarely produced 0W advancers (Euro 2016/2020: zero)",
-        "Each remaining match has only ~25-28% base draw rate; strong teams converting at least one win is the modal outcome"
+        "For a team to lock 3 draws, several follow-on matches in the same group must also end level — group dynamics correlate against this",
+        "8-of-12 third-place cutoff often resolves at 4 points when goal differences cluster",
+        "Most groups already have at least one team with a win (3 points), shrinking the pool of 3-draw candidates"
       ],
-      "crowd_signal": "Manifold 23.6% (1000 liquidity, 12 bettors, vol_spike=0) — stable consensus. Likely under-weights Slovenia-2024 precedent and the live Group G/H all-draws-on-matchday-1 pattern.",
-      "bias_check": "Soccer markets are high-variance; 9.4pp edge is just above the 8pp single-event noise floor. Historical lessons (Atletico-Arsenal, Lakers-Rockets) warn against thin edges on single matches — but this is a meta-event with 12 independent paths (one per group), which materially lowers variance versus a single-match bet. Slovenia precedent is fresh (24 months) and the structural mechanism (best-3rd advancement on 3 points via FIFA tiebreaker rules) is concrete.",
-      "final_reasoning": "Modest YES edge: ~33% vs market 23.6%, driven by Slovenia 2024 precedent + multiple live 0W paths from Group G/H all-draw matchday 1 + 8-of-12 third-place advancement structure."
+      "crowd_signal": "Manifold at 23.6% with 12 bettors — thin but converged. No major prediction market alternative.",
+      "bias_check": "Failure log warns against thin-edge soccer bets (Atletico-Arsenal: 'require ≥15pp edge AND a concrete fundamental'). My 3.4pp edge is well below that bar and based on rough combinatorics, not a hard mechanical insight. Variance across 12 groups is enormous.",
+      "final_reasoning": "Plausibly slightly underpriced given 12 teams sitting on 1pt after MD1, but +3.4pp edge is below the 4pp floor and far below the 15pp soccer-edge bar — skip."
     },
-    "sources_used": 14,
-    "skip_trade": false,
-    "skip_reason": ""
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge 3.4pp below 4pp floor; soccer variance too high for marginal-edge trade per failure log."
   }
 ]
