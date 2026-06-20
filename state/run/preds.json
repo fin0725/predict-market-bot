@@ -2,92 +2,95 @@
   {
     "market_id": "RcNs5ch6qU",
     "question": "Strait of Hormuz traffic returns to normal by end of June? [Polymarket]",
-    "p_model": 0.05,
-    "p_market": 0.0804,
-    "edge": 0.03,
-    "side": "NO",
+    "p_model": 0.10,
+    "p_market": 0.0815,
+    "edge": 0.0185,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Post-conflict maritime corridors with mining/blockade damage typically take 3-12 months to return to pre-conflict throughput. US Navy estimated 6 months for full Hormuz mine clearance after the Feb 2026 US/Israel strikes on Iran.",
+      "base_rate": "Pre-conflict transit calls 75-125/day; resolution requires IMF Portwatch 7-day moving average >=60 for any date through 2026-06-30. As of mid-May 2026 the 7-day MA hovered around 11-12 calls. June 18 recorded 18 transits in a 24h window after the MoU, the highest of the conflict — but still <30% of the 60-call threshold.",
       "key_evidence_for": [
-        "US-Iran sea-lane deal signed Jun 17, 2026; CNBC reports tanker traffic 'jumps' (20+ tankers Thu Jun 19, highest since Jun 2)",
-        "Iranian supertankers switching transponders back on, two-way flows resuming",
-        "60-day toll-free period suggests political will on both sides to accelerate normalization"
+        "US-Iran MoU signed 2026-06-17 calls for full reopening of Hormuz without Iranian tolls for at least 60 days",
+        "First commercial vessels stranded inside Arabian Gulf transited 2026-06-18 (18 transits in the first window)",
+        "Pakistan announced Iran will 'promptly reopen' Hormuz and US blockade will cease",
+        "Trump publicly committed to reopening; first Chinese/European/Saudi/Japanese tonnage already moving"
       ],
       "key_evidence_against": [
-        "Al Jazeera: US military estimates 6 months for full mine clearance; analysts say complete certainty may be impossible",
-        "~2,000 ships stranded in the Gulf awaiting passage as of late April reporting",
-        "Insurers won't resume coverage on timeline alone — require durable ceasefire + naval security guarantees + no recent vessel attacks; war-risk premiums still 1-5% of hull (vs 0.25% pre-conflict)",
-        "Current ~20-26 tankers/day vs pre-conflict 100-138/day baseline → still ~20-25% of normal",
-        "Only 10 days remain until Jun 30 resolution; no realistic path to full pre-conflict throughput in that window"
+        "Industry executives and shipping experts warn it will take 'weeks' to clear the backlog",
+        "MoU text was still not finalized as of search (publication scheduled 2026-06-21)",
+        "Current 7-day MA ~11-12 needs a roughly 5x ramp in 10 days to clear 60",
+        "Insurance markets, P&I clubs and tanker operators typically lag ceasefires by 2-4 weeks before resuming normal transit volumes",
+        "Iranian-flagged and sanctioned tonnage dominate the first movers — Western tanker majors still cautious"
       ],
-      "crowd_signal": "Manifold at 8% YES with vol_spike=227x and 202 unique bettors — liquid, well-attended market. Crowd correctly pricing 'almost certainly NO' with some residual probability for loose interpretation of 'normal'.",
-      "bias_check": "Resolution criterion 'returns to normal' is undefined in the market title — Polymarket-linked, so the operative definition lives off-Manifold. The 8% YES residual likely reflects definitional uncertainty rather than crowd belief in physical recovery. My 5% estimate could be too low if 'normal' is defined as e.g. >50% of pre-conflict traffic (which the recovery trajectory could plausibly hit).",
-      "final_reasoning": "Directionally NO is almost certainly correct (6-month mine clearance + 2000 stranded ships + insurance lock-out), but the 3pp edge falls below the 4% floor and the Polymarket-defined 'normal' criterion is opaque — skip."
+      "crowd_signal": "Manifold 8.1% YES on 202 bettors / vol $227k; Polymarket parent market similarly priced. Kalshi parallel markets put 51% by Aug 1 and 68% by Sept 1, implying ~10-15% by June 30 — consistent with the Manifold price.",
+      "bias_check": "Recency bias toward MoU optimism could over-weight headline reopening news; the IMF Portwatch threshold is a mechanical bar (7-day MA >=60), not a vibe — even rapid ramp from 18 -> 80 transits/day would need ~5 consecutive high-volume days before the trailing MA clears 60. Failure_log lesson 2026-05-01 (gas $4.30 strike): short-window commodity/geopolitical strike questions where the model lacks specific path catalysts within the window default to LOW/VERY_LOW + skip; the 1.85pp edge here is below the 4pp execution floor and inside the noise band of a path-dependent maritime ramp-up.",
+      "final_reasoning": "MoU signing makes YES plausible but a 7-day moving average of >=60 transits in 10 days from a base of ~12-18 is a heroic ramp; market correctly priced near 8% — edge too thin to trade."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge ~3pp below 4% floor; Polymarket-linked resolution criterion ('returns to normal') is undefined and opaque, creating definitional resolution risk that could flip outcome even with directionally-correct read."
+    "skip_reason": "Edge 1.85pp is well below 4pp execution floor; short-window geopolitical commodity strike with path-dependent backlog clearance, per 2026-05-01 gas-strike lesson defaults to skip."
   },
   {
     "market_id": "6tQNIPcS6E",
     "question": "Will Brad Lander win the NY10 Democratic House Primary?",
-    "p_model": 0.9,
+    "p_model": 0.97,
     "p_market": 0.98,
-    "edge": 0.08,
+    "edge": 0.01,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Incumbent Dan Goldman vs challenger Brad Lander; primary 2026-06-23 (3 days out). Most recent May 2026 Emerson College/PIX11 poll: Lander 57% vs Goldman 23% with 20% undecided — a 34pp lead. Demand Progress poll showed +19. Early voting has been running 2026-06-13 through 2026-06-21.",
+      "key_evidence_for": [
+        "34pp Emerson polling lead, 73-15 among voters under 40, leads in every age group",
+        "Endorsements from Mayor Zohran Mamdani, Sen. Sanders, Rep. AOC, Sen. Warren, The Nation",
+        "Lander has higher citywide name recognition from 2025 mayoral run and Comptroller tenure",
+        "Early voting already underway in NY — a significant share of likely-Lander voters already locked in",
+        "Polymarket parallel market: 99% Lander; Kalshi similar"
+      ],
+      "key_evidence_against": [
+        "Goldman is the incumbent with Gov. Hochul and Leader Jeffries backing",
+        "Primary turnout can surprise vs polling — but a 34pp polling lead is well outside any plausible MOE",
+        "Manifold pool is thin (5 unique bettors) — price is mostly arbitraged from Polymarket"
+      ],
+      "crowd_signal": "Polymarket 99% Lander, Manifold 98% — rare cross-market agreement at the ceiling.",
+      "bias_check": "Massie 2026-05-20 lesson cautioned against thin edges on contested partisan primaries — applies symmetrically here: the market is rationally priced at the polling+endorsement ceiling, so any fade is noise. No catalyst could plausibly move 30+ points against Lander in 3 days. Model and market essentially agree; edge is rounding error.",
+      "final_reasoning": "Lander is the consensus heavy favorite; the 98% market matches my 97% read so there is no tradable edge either direction."
+    },
+    "sources_used": 11,
+    "skip_trade": true,
+    "skip_reason": "Edge 1pp on NO side is well below 4pp execution floor; market correctly pricing a 34pp polling lead with major progressive endorsements and early voting underway."
+  },
+  {
+    "market_id": "ISUuclN9C0",
+    "question": "Fable 5 reenabled for Americans by June 30?",
+    "p_model": 0.40,
+    "p_market": 0.5616,
+    "edge": 0.1616,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Incumbents win contested House primaries roughly 90-95% of the time absent scandal; however, NYC progressive challengers (e.g. AOC '18, Bowman '20) have flipped incumbents when polling-leads + endorsement-cascade align — base rate for a polling-favored progressive challenger with mayoral backing is harder to pin, perhaps 75-90%.",
+      "base_rate": "Fable 5 launched 2026-06-09, suspended worldwide 2026-06-12 by US Commerce Department export-control directive citing national security; 10 days remain until the 2026-06-30 11:59 PT resolution deadline. Resolution requires meaningfully usable access for US users via an official Anthropic channel (web/app, API, Claude Code, enterprise/team/max/pro). AWS reseller access explicitly does NOT count. Anthropic has now been suspended for 8 days with no announced restoration date.",
       "key_evidence_for": [
-        "Emerson/PIX11 poll: Lander 57%, Goldman 23% (+34pp lead)",
-        "Demand Progress poll: Lander +19pp over Goldman",
-        "Endorsement cascade: NYC Mayor Mamdani, Sen Sanders, Sen Warren, Public Advocate Jumaane Williams, The Nation, JFREJ",
-        "Progressive momentum post-Mamdani mayoral win (Jan 2026); Lander is comptroller with city-wide name recognition",
-        "Polymarket consensus: 81% YES (vs Manifold's thin-pool 98%) — directionally agrees Lander wins"
+        "Anthropic stated 2026-06-12 the models 'could return within days'",
+        "Anthropic dispatched senior technical engineers to DC for in-person 'crisis negotiation' with Commerce",
+        "Trump told reporters at G7 on 2026-06-18 negotiations are 'going fine' — first direct presidential comment",
+        "Massive commercial incentive: refund deadline for 2026-06-09 subscribers is 2026-06-20, creating pressure to ship a fix",
+        "Anthropic opened a Seoul office and is publicly framing the freeze as temporary"
       ],
       "key_evidence_against": [
-        "Goldman supportive-PAC poll (Schoen Cooperman, May 1-4): Lander +5pp within 4.5pp MOE; Goldman 'moved into the lead' when respondents shown positive Goldman + negative Lander messaging",
-        "Goldman institutional endorsements: Rep Pelosi, Minority Leader Jeffries, Gov Hochul, Comptroller Levine, Manhattan BP Hoylman-Sigal",
-        "Goldman is the incumbent — incumbency advantage in low-turnout primaries is real",
-        "Manifold pool is THIN: only 5 unique bettors, M$1000 liquidity — 98% likely reflects one or two motivated traders, not crowd consensus",
-        "Failure log: every politically-themed bot bet that faded a market consensus (Massie, Becerra+Steyer, Virginia Redistricting, OpenAI super-app, Yemen strike, Powell firing) lost"
+        "8 days already elapsed since 'within days' estimate with zero restoration",
+        "isfableback.org and Anthropic status pages: no ETA, no announced deal as of 2026-06-19",
+        "Suspension is global because Anthropic could not implement nationality-based access at scale — that engineering problem isn't solved by a negotiation alone",
+        "Export-control regimes (Huawei, TikTok, BIS rule rollbacks) historically take weeks-to-months to negotiate technical compliance frameworks",
+        "Resolution criterion is strict: requires actual restored access through an official Anthropic channel, not announcements or AWS reseller availability",
+        "Anthropic 2026-06-16 statement only commits to 'as soon as possible' — softer than initial 'within days'"
       ],
-      "crowd_signal": "Manifold 98% YES is unreliable (5 bettors). Polymarket 81% is the real prediction-market signal. Public polls show Lander +19/+34, but the only Goldman-side poll shows +5 within MOE. Fair value likely 85-92% YES.",
-      "bias_check": "I'm tempted by the Manifold/Polymarket arbitrage (98% vs 81%), but the Becerra+Steyer and Massie failure-log lessons explicitly warn against fading polling-favored politicians on thin-pool Manifold markets — especially when bias_check enumerates a credible counter-pathway (here: incumbency + institutional endorsements + Goldman PAC poll within MOE). The 8pp NO edge is below the 'specific-combo + thin-pool noise floor' threshold of 15pp suggested by the latest political failure.",
-      "final_reasoning": "Manifold's 98% is overpriced vs Polymarket 81% and likely fair value ~88%, giving nominal 8pp NO edge — but the directional read still favors Lander winning, failure-log strongly warns against fading polling-favored political markets, and Manifold pool is too thin (5 bettors, M$1000) to absorb a meaningful NO position without massive slippage."
+      "crowd_signal": "Manifold 56% YES on 71 unique bettors / $9.5k volume; vol_spike=3.2x suggests heavy recent trading. Search surfaced a parallel prediction market reporting ~37% by June 30 — meaningful 19pp downward signal from a deeper venue.",
+      "bias_check": "2026-05-01 OpenAI super-app lesson is directly on-point: strict-criteria question where the binary outcome depends on corporate/government event-driven catalysts the model cannot enumerate (security framework agreement + technical implementation + rollout); the lesson said the crowd often reads strict criteria more carefully than the model. 2026-04-17 Anthropic-valuation lesson: AI sector velocity questions default to LOW confidence absent named operational catalysts. Here we have a named catalyst (DC negotiation) and positive presidential signal, justifying LOW (not VERY_LOW) — but the 8-day-elapsed-without-resolution trajectory is real evidence the optimistic 'days' framing has slipped. Manifold price may be anchored on early Anthropic PR; the parallel 37% market and the trajectory both pull toward NO.",
+      "final_reasoning": "8 days into 'within days' suspension with no deal announced, strict 'official Anthropic channel' criteria, and parallel markets near 37% — Manifold's 56% looks anchored on early optimism; NO has meaningful edge but high event-driven uncertainty so LOW confidence."
     },
     "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Nominal 8pp NO edge but the underlying directional read (Lander wins) AGREES with the market — fading 98% only profits on Goldman/Kane upset. Failure-log shows every prior contested-primary fade lost. Plus Manifold pool is thin (5 bettors) so any meaningful NO position would hit severe slippage."
-  },
-  {
-    "market_id": "6AuR0pt2A5",
-    "question": "Will Lynas LAMP samarium oxide production exceed 5 tonnes Sm₂O₃ on June 30, 2026?",
-    "p_model": 0.03,
-    "p_market": 0.0084,
-    "edge": 0.022,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "New rare-earth separation lines typically ramp from first-output to 5-tonne/quarter scale over 6-18 months. Lynas achieved first-ever Sm₂O₃ output in mid-March 2026 (~3 months before resolution date) — too early to know throughput trajectory.",
-      "key_evidence_for": [
-        "Lynas Q1 FY26 production beat forecasts (3,233 tonnes total REO, record quarter)",
-        "A$180M HRE expansion designed for 5,000 t/year heavy rare earth capacity once fully commissioned",
-        "Samarium first production was ahead of original April 2026 schedule — suggests management is execution-ready"
-      ],
-      "key_evidence_against": [
-        "Samarium oxide is a small fraction of total HRE feed; even at design 5000 t/year HRE, samarium share is likely <20% (other HREs Tb, Dy, Ho dominate value)",
-        "First samarium output was March 2026 — three months is below typical commercial-ramp timeline to 5-tonne scale",
-        "No public Lynas quarterly samarium-specific tonnage disclosure; the only specific samarium figures are 'first commercial output' headlines",
-        "Question resolution criterion 'exceed 5 tonnes ON June 30' is ambiguous (cumulative? in-month? snapshot?) — without clarity, downside risk on any interpretation"
-      ],
-      "crowd_signal": "Manifold 0.84% YES with vol_spike=11x and 14 unique bettors — small but engaged crowd. Pool heavily YES-weighted (10867 vs 92 NO) suggests one large NO bettor moved price down, then others piled on. Market consensus: near-certain NO.",
-      "bias_check": "I have NO public source confirming 5 tonnes is or is not realistic — both directions are pure inference. The market may be priced by someone with industry knowledge (Lynas employee, rare-earth analyst) who has actual production data. Failure log explicitly warns: 'specific industrial production benchmarks — market often integrates inside knowledge'.",
-      "final_reasoning": "No public data on samarium-specific tonnage. Market may have inside-track information I cannot verify. Even my generous 3% estimate gives only 2.2pp edge — below 4% floor. Specific-milestone industrial question with insider-information risk → skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge ~2pp below 4% floor. Specific industrial production milestone with no public Sm₂O₃-specific tonnage data; market may be priced by industry insiders. Resolution criterion ambiguous (cumulative vs snapshot)."
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
