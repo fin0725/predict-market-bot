@@ -6,26 +6,12 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-11T12:17:50.790434+00:00"
   },
-  "2QIEugnp5S": {
-    "reason": "Specific individual's Codeforces rating progression unresolvable from public sources; per lesson #2, default VERY_LOW + skip when crowd has insider data I cannot access.",
-    "skip_type": "structural",
-    "until": "2026-06-19T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-13T18:12:27.745733+00:00"
-  },
   "St56zcg5N6": {
     "reason": "Failure log 2026-05-01 super-app lesson: large gap + ambiguous criteria + thin pool + sophisticated creator = likely strict reading I'm missing; skip.",
     "skip_type": "structural",
     "until": "2026-06-21T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-14T00:14:24.588888+00:00"
-  },
-  "9PRhPCPIdl": {
-    "reason": "Structurally unresolvable: market closes 2026-06-19 but FIFA World Cup 2026 final is 2026-07-19. Resolution criterion ambiguous (creator may extend, resolve N/A, or use creator-judgment). Add to do_not_trade as structural skip.",
-    "skip_type": "structural",
-    "until": "2026-06-19T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-15T00:16:47.610657+00:00"
   },
   "l5ldZE6s6g": {
     "reason": "Ambiguous Turkish-language question with no accessible resolution criterion; thin 7-bettor pool.",
@@ -75,5 +61,12 @@
     "until": "2026-06-23T22:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-19T12:12:08.726862+00:00"
+  },
+  "L5ZndnUCq8": {
+    "reason": "Unresolvable test market: question is literally 'test', 1 bettor, no resolution criterion \u2014 treat as ambiguous / N/A per do_not_trade structural filter.",
+    "skip_type": "structural",
+    "until": "2026-06-21T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-20T00:09:46.520798+00:00"
   }
 }
