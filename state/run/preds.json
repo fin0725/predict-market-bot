@@ -2,95 +2,180 @@
   {
     "market_id": "RcNs5ch6qU",
     "question": "Strait of Hormuz traffic returns to normal by end of June? [Polymarket]",
-    "p_model": 0.10,
-    "p_market": 0.0815,
-    "edge": 0.0185,
-    "side": "YES",
+    "p_model": 0.03,
+    "p_market": 0.057,
+    "edge": 0.027,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Pre-conflict transit calls 75-125/day; resolution requires IMF Portwatch 7-day moving average >=60 for any date through 2026-06-30. As of mid-May 2026 the 7-day MA hovered around 11-12 calls. June 18 recorded 18 transits in a 24h window after the MoU, the highest of the conflict — but still <30% of the 60-call threshold.",
+      "base_rate": "Major geopolitical disruptions historically take months-to-years to normalize after active conflict, not 10 days. Suez crises, Iran-Iraq tanker war, etc. show shipping never snaps back from <5% to 'normal' within a fortnight when permits, insurance, and security regimes are unresolved.",
       "key_evidence_for": [
-        "US-Iran MoU signed 2026-06-17 calls for full reopening of Hormuz without Iranian tolls for at least 60 days",
-        "First commercial vessels stranded inside Arabian Gulf transited 2026-06-18 (18 transits in the first window)",
-        "Pakistan announced Iran will 'promptly reopen' Hormuz and US blockade will cease",
-        "Trump publicly committed to reopening; first Chinese/European/Saudi/Japanese tonnage already moving"
+        "Conditional US-Iran ceasefire extended while talks continue (Anthropic-style 'going fine' rhetoric)",
+        "June 18 saw 25 commercial crossings — highest single-day since April 18 (5x first-10-days-of-June average)",
+        "Iran's new Persian Gulf Strait Authority is at least providing a permit framework rather than blanket closure"
       ],
       "key_evidence_against": [
-        "Industry executives and shipping experts warn it will take 'weeks' to clear the backlog",
-        "MoU text was still not finalized as of search (publication scheduled 2026-06-21)",
-        "Current 7-day MA ~11-12 needs a roughly 5x ramp in 10 days to clear 60",
-        "Insurance markets, P&I clubs and tanker operators typically lag ceasefires by 2-4 weeks before resuming normal transit volumes",
-        "Iranian-flagged and sanctioned tonnage dominate the first movers — Western tanker majors still cautious"
+        "Strait operating at ~5% of pre-war ~3,000 vessels/month since Feb 28, 2026 war",
+        "June 20 itself saw zero outbound commercial transit",
+        "Iran-imposed PGSA permit + Tehran-approved insurance regime is a hard structural impediment, not a flag-on-stick",
+        "House of Commons briefing + CNN '94 days of paralysis' both frame near-term reopening as remote",
+        "Khamenei assassinated in Feb; succession + ceasefire negotiations still active — political conditions for 'normal' do not exist"
       ],
-      "crowd_signal": "Manifold 8.1% YES on 202 bettors / vol $227k; Polymarket parent market similarly priced. Kalshi parallel markets put 51% by Aug 1 and 68% by Sept 1, implying ~10-15% by June 30 — consistent with the Manifold price.",
-      "bias_check": "Recency bias toward MoU optimism could over-weight headline reopening news; the IMF Portwatch threshold is a mechanical bar (7-day MA >=60), not a vibe — even rapid ramp from 18 -> 80 transits/day would need ~5 consecutive high-volume days before the trailing MA clears 60. Failure_log lesson 2026-05-01 (gas $4.30 strike): short-window commodity/geopolitical strike questions where the model lacks specific path catalysts within the window default to LOW/VERY_LOW + skip; the 1.85pp edge here is below the 4pp execution floor and inside the noise band of a path-dependent maritime ramp-up.",
-      "final_reasoning": "MoU signing makes YES plausible but a 7-day moving average of >=60 transits in 10 days from a base of ~12-18 is a heroic ramp; market correctly priced near 8% — edge too thin to trade."
+      "crowd_signal": "Manifold 5.7% YES, scanner flagged vol_spike=241x and anomaly. Polymarket cross-listed market — resolution criterion almost certainly tied to Polymarket's own threshold which I cannot verify. That single-source-of-truth risk dominates the small NO edge.",
+      "bias_check": "Failure log explicitly warns on short-window geopolitical/military markets: extrapolating active-conflict status is unreliable, and creator-specific 'normal' threshold may differ from my prior. Yemen post-mortem (88pp gap based on stale base rate) is exactly this category.",
+      "final_reasoning": "Conditions favor NO but the 2.7pp edge is below the 4pp floor and the Polymarket-defined 'normal' threshold introduces resolution-criterion risk; skip per geopolitical short-window default."
     },
-    "sources_used": 12,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge 1.85pp is well below 4pp execution floor; short-window geopolitical commodity strike with path-dependent backlog clearance, per 2026-05-01 gas-strike lesson defaults to skip."
+    "skip_reason": "Edge 2.7pp below 4pp floor; Polymarket-defined 'normal' threshold unverifiable; geopolitical short-window default to skip per failure log."
+  },
+  {
+    "market_id": "nQlR8ANQhS",
+    "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
+    "p_model": 0.80,
+    "p_market": 0.80,
+    "edge": 0.00,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "GOP primaries with a Trump endorsement in the final 60 days historically move 8-15pp toward the endorsee (per Massie post-mortem). Self-funder/celebrity-CEO candidates with statewide name recognition typically beat state-legislator opponents in MAGA-aligned districts.",
+      "key_evidence_for": [
+        "Trump endorsed Constantino late April 2026 — the dominant signal in NY-21 Republican electorate",
+        "NY-21 is rural North Country, demographically MAGA-friendly",
+        "Constantino is a self-funded multimillionaire with Sticker Mule name recognition + heavy ad spend",
+        "Constantino internal poll: +25 over Smullen overall, +51 among MAGA Republicans",
+        "Prediction markets consistently 75-82% (City and State, Polymarket, predictionedge)"
+      ],
+      "key_evidence_against": [
+        "NY GOP State Committee endorsed Smullen (institutional party signal)",
+        "Smullen internal poll: +10 (likely puff but indicates non-trivial base)",
+        "~25% undecided in both polls — late movement possible",
+        "Smullen is a retired Marine Colonel + sitting state assemblyman — credible candidate"
+      ],
+      "crowd_signal": "Manifold 80%, Polymarket and other prediction markets clustered 75-82% — broad consensus on Constantino. No divergence to exploit.",
+      "bias_check": "Massie post-mortem says: incumbent or institutionally-endorsed candidate vs Trump-endorsed challenger 60+ days out is 50/50 prior. Here Trump-endorsed candidate is the FRONTRUNNER and resolution is 3 days out — different regime, market signal is reliable.",
+      "final_reasoning": "Market consensus 80% is correct; my model agrees; zero edge means no trade."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Zero edge — model and market both ~80% YES."
   },
   {
     "market_id": "6tQNIPcS6E",
     "question": "Will Brad Lander win the NY10 Democratic House Primary?",
-    "p_model": 0.97,
+    "p_model": 0.94,
     "p_market": 0.98,
-    "edge": 0.01,
+    "edge": 0.04,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Incumbent Dan Goldman vs challenger Brad Lander; primary 2026-06-23 (3 days out). Most recent May 2026 Emerson College/PIX11 poll: Lander 57% vs Goldman 23% with 20% undecided — a 34pp lead. Demand Progress poll showed +19. Early voting has been running 2026-06-13 through 2026-06-21.",
+      "base_rate": "Challenger primaries vs sitting incumbents historically resolve in incumbent's favor 80%+ of the time. But Lander has unusual structural advantages: former NYC Comptroller + recent citywide mayoral run = name recognition exceeding the incumbent Goldman.",
       "key_evidence_for": [
-        "34pp Emerson polling lead, 73-15 among voters under 40, leads in every age group",
-        "Endorsements from Mayor Zohran Mamdani, Sen. Sanders, Rep. AOC, Sen. Warren, The Nation",
-        "Lander has higher citywide name recognition from 2025 mayoral run and Comptroller tenure",
-        "Early voting already underway in NY — a significant share of likely-Lander voters already locked in",
-        "Polymarket parallel market: 99% Lander; Kalshi similar"
+        "Lander +19pp over Goldman in most recent poll — well outside MOE",
+        "Endorsed by Mayor Mamdani — strong with NY-10 progressive base",
+        "Higher name recognition than Goldman (Comptroller + 2025 mayoral run, 3rd place)",
+        "Only 3 days to election — limited window for late movement"
       ],
       "key_evidence_against": [
-        "Goldman is the incumbent with Gov. Hochul and Leader Jeffries backing",
-        "Primary turnout can surprise vs polling — but a 34pp polling lead is well outside any plausible MOE",
-        "Manifold pool is thin (5 unique bettors) — price is mostly arbitraged from Polymarket"
+        "Goldman is a sitting incumbent with Hochul backing",
+        "Mamdani is polarizing — some anti-Mamdani Dems may vote Goldman as backlash",
+        "Third candidate Nickie Kane could siphon progressive votes",
+        "Single poll lead can mask sampling skew in low-turnout primary"
       ],
-      "crowd_signal": "Polymarket 99% Lander, Manifold 98% — rare cross-market agreement at the ceiling.",
-      "bias_check": "Massie 2026-05-20 lesson cautioned against thin edges on contested partisan primaries — applies symmetrically here: the market is rationally priced at the polling+endorsement ceiling, so any fade is noise. No catalyst could plausibly move 30+ points against Lander in 3 days. Model and market essentially agree; edge is rounding error.",
-      "final_reasoning": "Lander is the consensus heavy favorite; the 98% market matches my 97% read so there is no tradable edge either direction."
+      "crowd_signal": "Manifold 98%, Polymarket 99% — both essentially calling the race done. Anomaly flag triggered on extreme probability.",
+      "bias_check": "Massie post-mortem says 'a polling lead inside MOE is not exploitable' — but 19pp is far outside MOE. Fades-of-near-certain markets historically lose because crowd is integrating early-vote telemetry and ad-tracking I don't see.",
+      "final_reasoning": "NO edge 4pp barely at floor; failure log says high-conviction near-certain markets are usually correct because crowd has telemetry I lack; skip."
     },
-    "sources_used": 11,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge 1pp on NO side is well below 4pp execution floor; market correctly pricing a 34pp polling lead with major progressive endorsements and early voting underway."
+    "skip_reason": "NO edge ~4pp barely at floor; failure log warns extreme-probability markets are usually right because crowd has early-vote/ad telemetry the model lacks."
   },
   {
     "market_id": "ISUuclN9C0",
     "question": "Fable 5 reenabled for Americans by June 30?",
-    "p_model": 0.40,
-    "p_market": 0.5616,
-    "edge": 0.1616,
+    "p_model": 0.60,
+    "p_market": 0.62,
+    "edge": 0.02,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Fable 5 launched 2026-06-09, suspended worldwide 2026-06-12 by US Commerce Department export-control directive citing national security; 10 days remain until the 2026-06-30 11:59 PT resolution deadline. Resolution requires meaningfully usable access for US users via an official Anthropic channel (web/app, API, Claude Code, enterprise/team/max/pro). AWS reseller access explicitly does NOT count. Anthropic has now been suspended for 8 days with no announced restoration date.",
+      "base_rate": "Export-control-driven suspensions historically resolve in 2-8 weeks when both parties have strong incentive to restore commerce. Anthropic + administration both have skin in the game; absent technical-fix delay this should resolve YES within a 18-day window from June 12.",
       "key_evidence_for": [
-        "Anthropic stated 2026-06-12 the models 'could return within days'",
-        "Anthropic dispatched senior technical engineers to DC for in-person 'crisis negotiation' with Commerce",
-        "Trump told reporters at G7 on 2026-06-18 negotiations are 'going fine' — first direct presidential comment",
-        "Massive commercial incentive: refund deadline for 2026-06-09 subscribers is 2026-06-20, creating pressure to ship a fix",
-        "Anthropic opened a Seoul office and is publicly framing the freeze as temporary"
+        "Anthropic international chief publicly committed 'models back in days' on June 18",
+        "Trump from G7: negotiations 'going fine'",
+        "White House AI adviser David Sacks: ban 'might be temporary', wants restoration ASAP",
+        "Strong commercial pressure: refund deadline June 20 for paid subscribers",
+        "Anthropic opened Seoul office June 18 — signaling expectation of imminent return"
       ],
       "key_evidence_against": [
-        "8 days already elapsed since 'within days' estimate with zero restoration",
-        "isfableback.org and Anthropic status pages: no ETA, no announced deal as of 2026-06-19",
-        "Suspension is global because Anthropic could not implement nationality-based access at scale — that engineering problem isn't solved by a negotiation alone",
-        "Export-control regimes (Huawei, TikTok, BIS rule rollbacks) historically take weeks-to-months to negotiate technical compliance frameworks",
-        "Resolution criterion is strict: requires actual restored access through an official Anthropic channel, not announcements or AWS reseller availability",
-        "Anthropic 2026-06-16 statement only commits to 'as soon as possible' — softer than initial 'within days'"
+        "Conditioned on Anthropic remediating the jailbreak — Tom's Hardware reports Anthropic 'refused' to fix before export controls; if posture unchanged, remediation timeline uncertain",
+        "10 days is a tight window for jailbreak patch + government review + redeployment",
+        "'Days' rhetoric from companies under regulatory pressure is routinely overstated",
+        "No explicit deal as of June 17-20; talks ongoing without timeline"
       ],
-      "crowd_signal": "Manifold 56% YES on 71 unique bettors / $9.5k volume; vol_spike=3.2x suggests heavy recent trading. Search surfaced a parallel prediction market reporting ~37% by June 30 — meaningful 19pp downward signal from a deeper venue.",
-      "bias_check": "2026-05-01 OpenAI super-app lesson is directly on-point: strict-criteria question where the binary outcome depends on corporate/government event-driven catalysts the model cannot enumerate (security framework agreement + technical implementation + rollout); the lesson said the crowd often reads strict criteria more carefully than the model. 2026-04-17 Anthropic-valuation lesson: AI sector velocity questions default to LOW confidence absent named operational catalysts. Here we have a named catalyst (DC negotiation) and positive presidential signal, justifying LOW (not VERY_LOW) — but the 8-day-elapsed-without-resolution trajectory is real evidence the optimistic 'days' framing has slipped. Manifold price may be anchored on early Anthropic PR; the parallel 37% market and the trajectory both pull toward NO.",
-      "final_reasoning": "8 days into 'within days' suspension with no deal announced, strict 'official Anthropic channel' criteria, and parallel markets near 37% — Manifold's 56% looks anchored on early optimism; NO has meaningful edge but high event-driven uncertainty so LOW confidence."
+      "crowd_signal": "Manifold 62%, vol_spike 3.6x — actively traded with bid-ask reflecting genuine uncertainty rather than thin pool.",
+      "bias_check": "Failure log: Anthropic-valuation post-mortem flags AI sector velocity questions as inherently unpredictable; underlying state (export control lift) is event-driven and binary. A 2pp edge on this regime is noise.",
+      "final_reasoning": "Both sides have credible signals; model and market within 2pp; AI-sector velocity makes high-conviction edge impossible. Skip."
     },
-    "sources_used": 12,
+    "sources_used": 11,
+    "skip_trade": true,
+    "skip_reason": "Edge 2pp below 4pp floor; AI-sector velocity question with binary event-driven resolution — failure log default to skip."
+  },
+  {
+    "market_id": "nuchc9hQPz",
+    "question": "Same city wins 2+ major sports championships (2025-2026)?",
+    "p_model": 0.02,
+    "p_market": 0.079,
+    "edge": 0.059,
+    "side": "NO",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Same-metro multi-championship in a single major-sport cycle is historically rare (~10-15% in any given year) because winners diversify across the four major leagues. Boston 2018 (Sox+Pats) and LA 2020 (Dodgers+Lakers) are the conspicuous exceptions.",
+      "key_evidence_for": [
+        "Creator left a door open to include MLS Cup if 'enough demand' — Inter Miami winning could theoretically pair with a future Miami championship (Heat eliminated, Marlins not contending)",
+        "Some non-trivial creator-interpretation risk if a broader championship pool is admitted post-hoc"
+      ],
+      "key_evidence_against": [
+        "Creator explicitly enumerated 5 championships: WS 2025, SB 2026, NBA 2026, NHL 2026, CFP 2026",
+        "All 5 resolved in different metros: LA Dodgers, Seattle Seahawks, NY Knicks, Carolina Hurricanes, Indiana Hoosiers (Bloomington)",
+        "Even adding MLS Cup (Inter Miami) — Miami has only that single championship, doesn't trigger 2+",
+        "WNBA Aces (Las Vegas) — no other Vegas major championship",
+        "All 5 enumerated championships have FINAL resolved outcomes; only ambiguity is creator's optional-add-on",
+        "Closes June 30 — no further championships in window can change outcome"
+      ],
+      "crowd_signal": "Manifold 7.9% YES, vol_spike 11.6x. The 7.9% is most likely residual liquidity (small NO bettors don't bother flattening to ~2%) rather than any unresolved information.",
+      "bias_check": "Failure log warns on 'unresolvable trivia' (forks-vs-spoons) — but this question has a clear data source (5 enumerated finals all settled). Also warns on creator-judgment markets — modest risk here if creator admits MLS Cup AND a Miami championship materializes, but Inter Miami already won and no other Miami team is contending. Risk is small.",
+      "final_reasoning": "All 5 enumerated championships resolved in 5 different metros; NO is essentially locked in; 5.9pp edge is real residual mispricing."
+    },
+    "sources_used": 13,
     "skip_trade": false,
     "skip_reason": ""
+  },
+  {
+    "market_id": "zn0dUqAuSL",
+    "question": "Will Lynas LAMP NdPr oxide production exceed 3500 tonnes NdPr oxide on June 30, 2026?",
+    "p_model": 0.02,
+    "p_market": 0.033,
+    "edge": 0.013,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Lynas LAMP nameplate NdPr capacity is ~7,000 tonnes/year = ~1,750/quarter. A single-quarter 3,500-tonne output would require 2x nameplate, which is mechanically near-impossible without a multi-month capacity expansion completing inside the window.",
+      "key_evidence_for": [
+        "Q3 FY2026 total REO production 3,200 tonnes — strong overall throughput",
+        "Stretch run-rate target 10,500 tpa would be 2,625 NdPr/quarter — still below 3,500"
+      ],
+      "key_evidence_against": [
+        "Q3 FY2026 (Jan-Mar 2026) NdPr specifically was 1,996 tonnes per Lynas activities report",
+        "1,996 << 3,500 threshold — already public information, resolves NO once Q3 report is officially logged",
+        "Power cuts at Lynas flagged by Canaccord as FY2026 earnings risk — no operational tailwind"
+      ],
+      "crowd_signal": "Manifold 3.3% YES — crowd has correctly priced this near zero based on the published Q3 number.",
+      "bias_check": "This is an industrial-production strike with a specific, verifiable quarterly threshold — the kind of question failure log says to skip when ambiguous, but here the threshold is unambiguous and the actual published number is already below it. Risk: market resolves on 'LAMP not operational' clause which is also NO.",
+      "final_reasoning": "Quarterly NdPr ~2,000t is well below 3,500t threshold and already published; market correctly at 3.3%; edge 1.3pp is below floor."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge 1.3pp far below 4pp floor; market correctly pricing the already-public Q3 NdPr figure (1,996t < 3,500t threshold)."
   }
 ]
