@@ -48,13 +48,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-19T12:12:08.726862+00:00"
   },
-  "L5ZndnUCq8": {
-    "reason": "Unresolvable test market: question is literally 'test', 1 bettor, no resolution criterion \u2014 treat as ambiguous / N/A per do_not_trade structural filter.",
-    "skip_type": "structural",
-    "until": "2026-06-21T06:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-20T00:09:46.520798+00:00"
-  },
   "6AuR0pt2A5": {
     "reason": "Edge ~2pp below 4% floor. Specific industrial production milestone with no public Sm\u2082O\u2083-specific tonnage data; market may be priced by industry insiders. Resolution criterion ambiguous (cumulative vs snapshot).",
     "skip_type": "structural",
@@ -75,5 +68,12 @@
     "until": "2026-07-01T03:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-21T06:12:43.280675+00:00"
+  },
+  "n62UyALzPc": {
+    "reason": "Unresolvable/subjective question with creator-judgment resolution and prior controversial-close history; failure log lesson #2 (spoons rule) mandates skip on comparative/subjective claims regardless of edge.",
+    "skip_type": "structural",
+    "until": "2026-06-30T14:01:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-21T12:13:23.735160+00:00"
   }
 }
