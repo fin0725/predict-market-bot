@@ -6,13 +6,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-14T00:14:24.588888+00:00"
   },
-  "l5ldZE6s6g": {
-    "reason": "Ambiguous Turkish-language question with no accessible resolution criterion; thin 7-bettor pool.",
-    "skip_type": "structural",
-    "until": "2026-06-21T14:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-15T06:13:53.005639+00:00"
-  },
   "SnOyRhNQZu": {
     "reason": "Subjective 'look positively' poll with no authoritative resolution source \u2014 failure-log unresolvable-question rule applies; default VERY_LOW + skip_trade.",
     "skip_type": "structural",
