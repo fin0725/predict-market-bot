@@ -1,11 +1,4 @@
 {
-  "Zx8ItXm5Lq9Kk8kjSaUn": {
-    "reason": "Unresolvable question with no objective criterion ('bought by Russia' is a metaphor) \u2014 skip per April-24 forks-vs-spoons failure-log rule",
-    "skip_type": "structural",
-    "until": "2026-06-20T22:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-11T12:17:50.790434+00:00"
-  },
   "St56zcg5N6": {
     "reason": "Failure log 2026-05-01 super-app lesson: large gap + ambiguous criteria + thin pool + sophisticated creator = likely strict reading I'm missing; skip.",
     "skip_type": "structural",
@@ -19,13 +12,6 @@
     "until": "2026-06-21T14:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-15T06:13:53.005639+00:00"
-  },
-  "EJnEexGdFWOQGJbI0LKV": {
-    "reason": "Edge below 4% minimum floor (1.5pp); 'ever play UCL again' wording vs near-term close date introduces resolution-semantics ambiguity \u2014 structural skip per failure-log unresolvable-question rule.",
-    "skip_type": "structural",
-    "until": "2026-06-20T21:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-15T12:19:49.246871+00:00"
   },
   "SnOyRhNQZu": {
     "reason": "Subjective 'look positively' poll with no authoritative resolution source \u2014 failure-log unresolvable-question rule applies; default VERY_LOW + skip_trade.",
@@ -75,5 +61,12 @@
     "until": "2026-06-30T04:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-20T06:11:30.921588+00:00"
+  },
+  "cnlR6p5sZl": {
+    "reason": "Edge ~1pp below 4% floor; resolution criterion ambiguous (does MoU's nuclear language count as 'a nuclear deal'?) \u2014 exactly the strict-criterion + thin-edge case the failure-log OpenAI-super-app lesson warns about.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-21T00:12:43.959824+00:00"
   }
 }

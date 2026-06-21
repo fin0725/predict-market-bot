@@ -9,16 +9,6 @@
     "entered_at": "2026-05-13T08:51:33.536242+00:00",
     "expires_at": ""
   },
-  "stsCLONICN": {
-    "market_id": "stsCLONICN",
-    "question": "US Gas Price hits $4(NO) or $5(YES) Next?",
-    "side": "YES",
-    "entry_price": 0.44906102751481336,
-    "size": 55.89,
-    "p_model_at_entry": 0.73,
-    "entered_at": "2026-05-21T18:10:39.573795+00:00",
-    "expires_at": ""
-  },
   "5ZPCudLN5I": {
     "market_id": "5ZPCudLN5I",
     "question": "Will Claude Fable 5 be a accessible in a Claude max 20x subscription on June 23 2026?",
