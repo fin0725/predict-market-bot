@@ -2,238 +2,248 @@
   {
     "market_id": "O5N6AAz8QI",
     "question": "Starmer out before July?",
-    "p_model": 0.88,
-    "p_market": 0.8897,
-    "edge": 0.0,
-    "side": "YES",
+    "p_model": 0.65,
+    "p_market": 0.86,
+    "edge": -0.21,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "UK PM out within a 10-day window during an active leadership crisis. Manifold creator: 'an announcement of resignation/removal before the end date will immediately resolve to Yes, regardless of when the actual departure occurs.' So bar is announcement, not actual handover. Recent comparable: Truss (Oct 2022) announced 6 days after losing political support; May (May 2019) similar pattern after losing confidence.",
+      "base_rate": "Historical UK PM departures: Cameron 19 days from announcement to leaving, May 61 days, Johnson 61 days, Truss 5 days (crisis), Sunak 1 day (election loss). Most modern handover periods exceed 30 days when the trigger is internal party pressure.",
       "key_evidence_for": [
-        "Observer (Jun 20) reports Starmer expected to announce resignation Monday Jun 22 with departure timetable, after concluding position 'no longer tenable' following cabinet/donor/union consultations.",
-        "Andy Burnham won the Makerfield by-election Jun 18 with 54.8%, returning to Parliament and unlocking a formal leadership challenge.",
-        "95+ Labour MPs publicly called on Starmer to resign by mid-May after losing 1,100+ council seats to Reform UK.",
-        "Wes Streeting resigned as Health Secretary Jun 14, calling it 'dishonourable' to stay in cabinet — explicit cabinet defection.",
-        "Resolution criterion is permissive (announcement counts) — anything from a 'will not contest leadership' statement to a formal resignation triggers YES."
+        "Andy Burnham won Makerfield by-election June 18 (54.8%), enabling formal leadership challenge",
+        "Observer reports Starmer 'expected to resign Monday' and set out a departure timetable",
+        "100+ Labour MPs (~quarter of caucus) publicly want him to quit or set timetable",
+        "Three Ministry of Defence resignations in mid-June (Healey, Carns, Nash) deepened the crisis",
+        "Multiple outlets (PBS, NPR, Fox, JPost, CommonDreams) frame imminent departure as the baseline scenario"
       ],
       "key_evidence_against": [
-        "Starmer publicly says he will stand in a leadership challenge — fighting, not yielding.",
-        "Polymarket version trades around 67% YES — meaningful 22pp gap vs Manifold's 89% suggests two information environments disagree on resolution criterion or on whether the Observer report holds.",
-        "Multiple PMs have weathered 'expected to resign Monday' Sunday-paper reports without resigning (Johnson 2022 partygate cycles).",
-        "Leadership challenge mechanics under Labour rules typically take weeks; Starmer could survive a no-confidence vote with cabinet still backing him."
+        "Government source said Starmer 'remained focused on the job of governing'",
+        "Starmer himself stated he would stand in a leadership challenge",
+        "Even Truss-style crisis resignation took 5 days; May/Johnson/Cameron model takes 19-61 days from announcement to leaving office",
+        "'Setting out a timetable' is not the same as being out of office — caretaker PM typically remains in post during leadership election",
+        "Manifold market description doesn't clarify whether resignation announcement counts as 'out'"
       ],
-      "crowd_signal": "Manifold 89% with vol_spike=128.9x — heavy fresh volume into an over-priced YES, classic momentum/headline-chasing pattern. Polymarket much lower (~67%) — the Polymarket discrepancy is itself a yellow flag the Manifold price may be cresting on Observer-headline buying.",
-      "bias_check": "Tempting to fade Manifold YES given Polymarket disagreement and Starmer's public stance to fight. But the resolution criterion is permissive (announcement counts) and the Observer report is unusually specific (Monday timetable). The failure-log Starmer 'Will Trump fire Powell' lesson is the wrong analogue here — Powell-firing market was at 14.4% on extreme low-base-rate institutional action; here the market is at 89% on a high-base-rate political resignation amid acknowledged cabinet collapse. The right reference class is UK PMs in active leadership crisis post-losing-cabinet-backing — high resignation rate within weeks.",
-      "final_reasoning": "Manifold 89% is roughly fair given Observer Monday-resignation report + permissive 'announcement counts' resolution; Polymarket 67% disagreement and tiny edge below noise floor → skip."
+      "crowd_signal": "Manifold at 86.1% YES with vol_spike 133x — crowd has fully priced in the Observer's Monday-resignation report. Multiple liquid prediction venues likely converging here.",
+      "bias_check": "Risk of momentum-chasing: market spiked on a single newspaper report. Counter-bias: I'm anchoring on May/Johnson precedent of slow caretaker handover when Truss-style fast exit is also plausible given Burnham parliamentary entry. Resolution criterion ambiguity is the dominant uncertainty.",
+      "final_reasoning": "21pp model-vs-market gap but resolution criterion is ambiguous (announcement of departure vs actually leaving office), and >80% liquid market on fast-moving political event flags failure-log warning. Skip."
     },
-    "sources_used": 9,
+    "sources_used": 14,
     "skip_trade": true,
-    "skip_reason": "Edge ~0pp vs market; Polymarket-Manifold disagreement (67% vs 89%) signals one information environment is wrong and I cannot tell which; following the Atletico-Arsenal failure-log lesson that >10pp market disagreement is itself a signal to investigate before assuming a side."
+    "skip_reason": "Resolution criterion ambiguity — 'out before July' could mean either (a) announcing resignation/timetable by June 30 [likely YES] or (b) actually no longer being PM by June 30 [historically takes 19-61 days from announcement]. Cannot resolve the ambiguity without market description. Failure-log rule on >80% liquid political markets requires hard counter-signal not just interpretive doubt."
   },
   {
     "market_id": "RcNs5ch6qU",
     "question": "Strait of Hormuz traffic returns to normal by end of June? [Polymarket]",
-    "p_model": 0.015,
-    "p_market": 0.0592,
-    "edge": 0.0442,
+    "p_model": 0.03,
+    "p_market": 0.06,
+    "edge": -0.03,
     "side": "NO",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Major shipping lane reopens to full normalcy within 9 days of MoU signing, after 110+ days of paralysis and IRGC-laid sea mines. Historical analogs (Suez 2021 Ever Given, Hormuz tanker-war 1980s lulls) show partial reopening in days but full normalization in weeks-to-months.",
+      "base_rate": "WTO data: 95% reduction in crude oil ships, 99% reduction in LNG ships through the Strait since the Feb 2026 US-Israel-Iran conflict began. 'Returns to normal' = pre-conflict ~150-200 daily crossings vs the 25 verified on June 18 peak post-MoU.",
       "key_evidence_for": [
-        "US-Iran MoU signed Jun 17; Jun 17-18 window recorded 18 transits, highest single window of conflict.",
-        "Trump administration framing the reopening politically as a deliverable, creating pressure for visible normalization metrics."
+        "June 14 mediator MoU and June 17 Trump-Iran signing of 60-day ceasefire framework",
+        "June 18 saw 25 verified Hormuz crossings — first meaningful uptick"
       ],
       "key_evidence_against": [
-        "CNN headline Jun 2: '94 days of paralysis: The Strait of Hormuz remains choked off' — prewar baseline ~100 transits/day.",
-        "Bloomberg Jun 16: 'Why Restoring Strait of Hormuz Shipping Traffic Won't Be Easy' — explicit warning normalization is multi-week.",
-        "CNBC Jun 15 estimate: traffic could reach ~50% of prewar (40 vs 100 daily) WITHIN A MONTH if deal implemented — i.e. half-normal at best by mid-July, not full-normal by Jun 30.",
-        "Middle East Eye / PBS: minesweeping operations expected to continue 40-50 days before shipping companies confident; UK, France, Germany dispatching minesweepers, ops not yet complete.",
-        "Jun 20 status (Fortune, hstoday, hormuztracking): 0 commercial vessels actively moving eastbound, Traffic Separation Scheme still uncleared, operational risk environment not normalized, Iran-controlled lanes still in effect.",
-        "Jun 18 talks postponed in Switzerland — diplomatic process is not on a smooth glide path that would force normalization by Jun 30."
+        "Iran declared the Strait closed AGAIN on June 20 (yesterday), citing Israeli ops in Lebanon and US 'bad faith' on the truce",
+        "Even at the post-MoU peak (25 crossings), traffic was a fraction of pre-conflict levels",
+        "Insurance/routing/tanker repositioning makes resumption gradual — full normalization in 9 days near-impossible even with sustained ceasefire",
+        "MoU collapse signals are spreading; Switzerland talks coming but not yet productive"
       ],
-      "crowd_signal": "Manifold 5.9% YES with vol_spike=247.1x — high-volume crowd already correctly pricing NO; this is a confidence-confirmation trade, not a fade. The volume spike reflects fresh trading post-MoU re-pricing, not a structural mispricing.",
-      "bias_check": "Risk of false confidence on a geopolitical 'rapid resolution' bet — but here I am betting NO (status quo of incomplete normalization persists). Named mechanism (minesweeping 40-50 days, TSS uncleared, 0 commercial eastbound transits Jun 20) directly within the 9-day resolution window. Per failure-log rule on short-window commodity/geopolitical markets, the named catalyst (incomplete minesweeping, lane separation) is concrete and operational, not speculative.",
-      "final_reasoning": "Minesweeping needs 40-50 more days, Bloomberg/CNN/CNBC all flag multi-week normalization, Jun 20 traffic still near-zero — 9 days is mechanically insufficient for 'normal'."
+      "crowd_signal": "Manifold mirrors Polymarket at 6% YES — liquid cross-platform consensus.",
+      "bias_check": "Failure-log gas-strike rule for active geopolitical conflicts: 'cap edge at 5pp when the bullish leg requires the conflict to continue'. Reverse here (bearish leg requires conflict to continue) but same logic — conflict status can flip quickly. 3pp edge well below the 5pp cap.",
+      "final_reasoning": "Iran re-closed Strait yesterday and shipping is 95-99% off normal — almost certain NO, but my 3pp edge below market is too thin to trade given commodity-strike volatility rule."
     },
-    "sources_used": 9,
-    "skip_trade": false
-  },
-  {
-    "market_id": "cnlR6p5sZl",
-    "question": "US - Iran nuclear deal by end of June?",
-    "p_model": 0.08,
-    "p_market": 0.0928,
-    "edge": 0.0128,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Bilateral nuclear deal (not ceasefire MoU) within 9 days, where Iran enrichment status remains explicitly unresolved per CSIS/NPR.",
-      "key_evidence_for": [
-        "Jun 15 US-Iran MoU signed by Trump — a written agreement now exists between the two governments.",
-        "If resolver interprets the MoU's nuclear-program language as 'a nuclear deal,' market resolves YES."
-      ],
-      "key_evidence_against": [
-        "Al Jazeera/NPR/CSIS Jun 15-19 frame the MoU as a ceasefire/peace framework, NOT a nuclear deal — explicit description that nuclear program is 'to be negotiated over the next 60 days.'",
-        "Iran's uranium enrichment and HEU stockpile status remain explicitly UNRESOLVED in the signed text.",
-        "Jun 18 next technical-phase talks in Switzerland POSTPONED — diplomatic process not accelerating toward nuclear closure inside 9 days.",
-        "House of Commons Library and Axios characterize the MoU as 'one-page memo to end war' rather than JCPOA-class nuclear agreement."
-      ],
-      "crowd_signal": "Manifold 9.3% YES — already correctly pricing low probability of a true nuclear deal; vol_spike=213.2x reflects post-MoU resolution-criterion uncertainty rather than structural mispricing.",
-      "bias_check": "Edge to NO is ~1pp — well below the 4% edge floor. Question hinges on resolver interpretation of 'nuclear deal'; permissive reading could flip outcome. This is exactly the failure-log Atletico-Arsenal class of trade where the market is rationally pricing both sides.",
-      "final_reasoning": "MoU is explicitly a ceasefire framework with nuclear matters queued for 60-day talks; edge of ~1pp is below noise floor."
-    },
-    "sources_used": 9,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge ~1pp below 4% floor; resolution criterion ambiguous (does MoU's nuclear language count as 'a nuclear deal'?) — exactly the strict-criterion + thin-edge case the failure-log OpenAI-super-app lesson warns about."
+    "skip_reason": "Edge -3pp below market (NO side) is below the 4% execute floor; failure-log rule caps geopolitical-strike commodity-style edges at 5pp during active conflict."
   },
   {
     "market_id": "8NRPPhh6OL",
     "question": "Will Fable be reenabled for Europeans before July 1?",
     "p_model": 0.35,
-    "p_market": 0.4775,
-    "edge": 0.1275,
+    "p_market": 0.42,
+    "edge": -0.07,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Export-control directive specifically targeting foreign nationals reversed within ~10 days of Trump-Amodei G7 meeting. Historical base for Commerce Department directive reversals: typically weeks, not days.",
+      "base_rate": "US export control directives, once issued by Commerce/Pentagon under national-security authorities, historically take weeks to lift even after company remediation (Huawei chips Aug 2020, ZTE 2018: 3+ months). Three-day flash bans are exceptionally rare.",
       "key_evidence_for": [
-        "Korea JoongAng Daily quotes Anthropic exec: 'access could return in coming days' (mid-June).",
-        "Trump 'eased national security concerns' after Amodei G7 meeting at Évian-les-Bains.",
-        "Anthropic confirmed Fable 5 transitions to credit-based access Jun 23 (post-free-window), implying operational readiness for restoration."
+        "Anthropic on June 18 vowed 'models back in days' after opening Seoul office",
+        "Trump softened tone at G7 (June 17, Évian-les-Bains) after meeting Dario Amodei",
+        "Kalshi market prices ~57% chance Fable restoration before July 1 (any geography)",
+        "Anthropic CEO has direct White House access — accelerated negotiation possible"
       ],
       "key_evidence_against": [
-        "Jun 12 directive specifically blocked access for 'foreign nationals whether inside or outside the United States' — Europe is the directly-targeted class.",
-        "As of Jun 20-21, NO official restoration announcement — only diplomatic signals, no Commerce Department lift.",
-        "Restoration ordering: Manifold prices Americans-restored higher (57%) than Europeans-restored (48%), so Europe is the second-mover even in optimistic paths.",
-        "Anthropic's own blog statement frames re-enablement as conditional on directive removal — wholly outside Anthropic's control.",
-        "Trump-Amodei G7 'eased concerns' is pre-decisional; converting that into a Commerce-Department-cleared restoration of foreign-national access in 9 days is operationally aggressive."
+        "Directive specifically suspends access by 'any foreign national, whether inside or outside the United States' — Europeans are the direct target group",
+        "June 20 reporting: 'Directive Stands' even after Trump softened — political optics don't unlock it",
+        "Path to restoration requires fixing the underlying jailbreak bypass; David Sacks revealed Amodei refused both ban-prevention options",
+        "Even if Anthropic restores access globally, Europeans likely come after Americans (US national-security framing)",
+        "EU AI Act compliance adds independent friction on Europe-specific re-enablement"
       ],
-      "crowd_signal": "Manifold 47.75% YES with vol_spike=10.1x — high volume around a near-50/50 line, suggesting genuine resolution uncertainty rather than directional consensus. Crowd is pricing in fast G7-driven thaw.",
-      "bias_check": "Strong temptation to fade 47.75% down to ~30% based on static directive-mechanics analysis. But failure-log Anthropic-vs-OpenAI lesson explicitly warns: AI sector markets are velocity-pricing and 4-month windows can see dramatic shifts; even 10-day windows in active regulatory thaws can move 2-3x. The 47.75% may be correctly pricing in operational signals (Anthropic-Commerce dialogue, draft restoration plans, NSC review timelines) I cannot see.",
-      "final_reasoning": "Even after a permissive interpretation of recent G7 thaw, foreign-national carve-out lift in 9 days is operationally aggressive — but velocity risk on AI regulatory markets per failure-log makes the static-mechanics fade non-actionable."
+      "crowd_signal": "Manifold 41.8%, Kalshi-derived 57% before July 1 (any geography). Internally consistent if Americans-first scenario.",
+      "bias_check": "Anchoring risk: Anthropic's 'back in days' tweet may be optimistic PR. Counter-bias: I may underweight the speed of executive-branch policy reversal once Trump-Amodei have aligned interests.",
+      "final_reasoning": "7pp model-vs-market gap on a thin question whose narrowness (Europeans specifically) makes the gap consistent with foreign-restoration lag scenarios. Below 4pp execute floor doesn't apply since edge is 7pp, but resolution ambiguity around 'reenabled' and Europe-specific lag pattern means low confidence — skip."
     },
-    "sources_used": 8,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Per failure-log Anthropic-OpenAI valuation lesson: AI/regulatory markets where the state variable can flip overnight are velocity-pricing — a static 'directive-lift timeline' analysis does not generalize to event-driven catalysts (Trump-Amodei meetings, Commerce Department reviews) the model cannot enumerate. Drop to LOW + skip rather than emit 13pp fade."
+    "skip_reason": "7pp NO edge real but low confidence: resolution definition of 'reenabled' (paid tier? API? consumer?) unclear, plus executive-branch directive timing is fundamentally unpredictable. Failure-log meta-lesson on AI sector velocity-pricing markets says drop to LOW + skip when no concrete operational obstacle is named."
+  },
+  {
+    "market_id": "2tpuhSuC5I",
+    "question": "Will LME cobalt metal official cash settlement price exceed 55 USD per kg on June 30, 2026?",
+    "p_model": 0.93,
+    "p_market": 0.918,
+    "edge": 0.012,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Cobalt spot on June 18 closed at US$56,290/MT = $56.29/kg, ~2.3% above the $55 strike. LME cobalt has been firm-to-bullish all of 2026: opened at $56,414/MT and held there with low volatility. Fastmarkets projects 2026 deficit (~10,700 tonnes shortfall against 292,300 tonnes demand). DRC export quotas (96,000t hydroxide cap) are the binding constraint.",
+      "key_evidence_for": [
+        "Current spot $56.29/kg is above strike",
+        "Structural deficit market with DRC export-quota floor",
+        "9 trading days to expiry — short window limits downside drift",
+        "INN/Canadian Mining Report consensus: prices firm-to-bullish into year-end",
+        "DRC quota system locked in for 2 years — no near-term supply surge expected"
+      ],
+      "key_evidence_against": [
+        "Only ~2.3% above strike — a single bad print day could push below",
+        "Indonesian HPAL cobalt-as-nickel-byproduct ramping (potential 50,000+ tonnes 2026)",
+        "DRC reserves right to adjust quotas at will — surprise relaxation possible"
+      ],
+      "crowd_signal": "Manifold at 91.8% with 37-bettor thin pool but extreme_prob anomaly flag suggests the price is well-discovered.",
+      "bias_check": "Failure-log gas-strike rule on short-window commodity strikes: 'default to VERY_LOW + skip unless the model can name (a) specific calendar catalyst within the resolution window AND (b) a concrete supply/demand mechanic'. Here the mechanic exists (DRC quota), but the calendar catalyst is the inverse — I'd need a CATALYST for the price to break $55 down, and I see none. Different than failure-log scenario.",
+      "final_reasoning": "Cobalt is structurally above strike with deficit-market support; 91.8% is well-calibrated and my 1.2pp YES edge is below the 4% execute floor."
+    },
+    "sources_used": 15,
+    "skip_trade": true,
+    "skip_reason": "1.2pp YES edge below the 4% execute floor; market is well-calibrated at 91.8% for a price that's currently 2.3% above strike with 9 trading days to expiry."
+  },
+  {
+    "market_id": "R5VNv4bJN8ssGsfFzY5U",
+    "question": "Will 5,000+ Gazans starve to death as a result of the current conflict?",
+    "p_model": 0.30,
+    "p_market": 0.30,
+    "edge": 0.0,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Officially recorded starvation deaths: 422 in 2025, 475 by February 2026 — well under the 5,000 threshold. One independent analysis cites 'starvation and related health crises' surpassing 10,000 but figures are difficult to verify and the question asks specifically about 'starve to death' not combined causes.",
+      "key_evidence_for": [
+        "IPC has formally confirmed famine in Gaza (August 2025) — first ever Middle East designation",
+        "43,400 children at severe risk of death from malnutrition by end of June 2026 (per IPC May 2026 update, tripled from 14,100)",
+        "640,000+ in Catastrophic food insecurity, 1.14M in Emergency",
+        "Some analyses already report combined starvation/health-crisis deaths >10,000"
+      ],
+      "key_evidence_against": [
+        "Official recorded starvation deaths only ~475 (Feb 2026) — order of magnitude below 5,000",
+        "Resolution depends on which counting authority and what counts as 'starvation' vs 'related death' — undefined in question",
+        "Market closes June 30 — only 9 days for the official count to jump 10x",
+        "Manifold question is from March 2024 — outdated framing may not match current IPC reporting"
+      ],
+      "crowd_signal": "29.5% YES on Manifold with low betting (125 bettors, last comment 2026-04). Stale pool, not a strong signal.",
+      "bias_check": "Failure-log lesson on undiscoverable-ground-truth questions ('Are there more forks than spoons in the world'): 'any question whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped'. Here the resolution depends on how the creator interprets 'starve to death' — combined humanitarian death tallies vary 10x.",
+      "final_reasoning": "Question resolution criterion is undiscoverable: 'starve to death' has no single authoritative count, and the figure varies from 475 (official) to 10,000+ (analyst aggregates). Default to skip per failure-log rule."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Unresolvable/ambiguous question — no single authoritative source for 'starvation deaths' count, with credible figures ranging from 475 (official Gaza Health Ministry recorded) to 10,000+ (broader analytical aggregates). Failure-log rule on undiscoverable-ground-truth questions: skip."
+  },
+  {
+    "market_id": "P0R6uAC2nU",
+    "question": "Will Anthropic restore access to Fable 5 to all customers by the end of June?",
+    "p_model": 0.32,
+    "p_market": 0.36,
+    "edge": -0.04,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Executive-branch export-control directives historically take 30-90 days to lift after company remediation. Three-day flash-ban-then-restore is rare. 'All customers' (vs Americans-only) adds another constraint requiring the foreign-national restriction itself to be vacated.",
+      "key_evidence_for": [
+        "Anthropic public commitment (June 18 Seoul): 'models back in days'",
+        "Trump softened June 17 at G7 — direct CEO engagement is unusually fast policy track",
+        "Kalshi prices ~57% pre-July-1 restoration (any geography)",
+        "Anthropic vowed to fix the jailbreak as the path forward"
+      ],
+      "key_evidence_against": [
+        "June 20 reporting 'Directive Stands' despite Trump softening — political signals haven't translated to action",
+        "Underlying jailbreak vulnerability must be technically resolved AND government must accept the fix",
+        "'ALL customers' is the strictest interpretation — requires foreign-national restriction lifted not just Americans re-enabled",
+        "9 days to fix-validate-lift is operationally tight even with full cooperation",
+        "David Sacks: 'Amodei refused both options offered' before the ban — relationship was adversarial at start"
+      ],
+      "crowd_signal": "36% on Manifold for 'all customers' vs 56.6% for 'Americans only' on same platform — internally consistent: ~21pp of crowd weight on Americans-first-then-foreigners-delayed scenario.",
+      "bias_check": "Failure-log AI-sector velocity-pricing meta-rule: 'When fading such markets, require either a named operational obstacle pinning the variable OR drop to LOW confidence or skip'. The named obstacle here (Trump directive, jailbreak vulnerability) actually supports my NO lean, but the velocity of executive-branch reversal could flip it.",
+      "final_reasoning": "4pp NO edge below execute floor; resolution depends on bureaucratic timing of jailbreak fix + directive lift in 9 days; high uncertainty either way."
+    },
+    "sources_used": 12,
+    "skip_trade": true,
+    "skip_reason": "4pp NO edge sits exactly at the execute-floor boundary; AI-sector velocity-pricing rule from failure log says LOW confidence + skip when no concrete operational obstacle (named replacement candidate, leaked draft order, etc.) is visible."
   },
   {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.8,
+    "p_model": 0.80,
     "p_market": 0.77,
     "edge": 0.03,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Trump-endorsed Republican primary candidate in open-seat race with active early voting underway. Per failure-log Massie lesson: 2018-2024 Trump-endorsements in GOP primaries historically move polling 8-15pp in the final 30 days.",
+      "base_rate": "Trump GOP-primary endorsements move polling 8-15pp toward endorsee in final 30 days (per failure-log Massie post-mortem). Trump endorsed Constantino in late April 2026 — that effect should be fully baked into June 23 primary day.",
       "key_evidence_for": [
-        "Trump endorsed Constantino late April 2026 — explicit, public, social-media-amplified.",
-        "Lines.com prediction market has Constantino at 81.5% implied probability; PredictionEdge/CityAndState 80% range.",
-        "Early-voting reports (Clinton County) show turnout ~60/day above usual primary baseline — high-turnout dynamics favor most-motivated faction (MAGA base).",
-        "Constantino has dominant funding edge (Sticker Mule CEO, viral 2024 endorsement reputation, statewide name recognition)."
+        "Trump endorsed Constantino late April 2026",
+        "Gray House poll: +25pp Constantino lead among all Republicans, +51pp among MAGA",
+        "Jim Jordan campaigned for Constantino",
+        "Polymarket prices ~80% Constantino, Predyx ~81.5% — multi-venue consensus",
+        "Open seat (Stefanik vacated) — no incumbency advantage for either side",
+        "Off-cycle primary turnout favors most-motivated faction (MAGA base)"
       ],
       "key_evidence_against": [
-        "Smullen endorsed by NY Republican State Committee AND 12 of 15 county GOP committees — full party-infrastructure backing.",
-        "Conservative Party of NY backs Smullen — relevant for general-election ballot positioning, also signals establishment-tier support.",
-        "Heavy negative campaigning between candidates during early voting may have damped Constantino lead.",
-        "Only 12 unique bettors on the Manifold pool — thin liquidity, market price may not reflect deep consensus."
+        "NY GOP State Committee endorsed Smullen — institutional infrastructure mobilizes county committees",
+        "McLaughlin poll (mid-April, pre-Trump-endorsement): Smullen +10",
+        "Constantino declined some debates — may signal weakness with low-info voters",
+        "Manifold pool extremely thin (12 bettors) — price discovery weak",
+        "Smullen has Marine Corps + legislative record appeal to traditional GOP voters"
       ],
-      "crowd_signal": "Manifold 77% YES, prediction markets elsewhere 80-81% — broadly aligned around a strong-favorite frame. Vol_spike=4.3x is modest, indicating no late surprise.",
-      "bias_check": "Failure-log Massie lesson says 'incumbent vs Trump-endorsed challenger primary should default to a 50/50 prior absent operational evidence' — but this is an OPEN seat, not an incumbent race. Trump endorsement plus county/state-party split is exactly the canonical contested-primary frame; market at 77% is rationally pricing the Trump-endorsement lift on top of the establishment counter-mobilization. 3pp edge is below the 4% floor.",
-      "final_reasoning": "Constantino is a real favorite but market is correctly pricing him; 3pp edge on a thin 12-bettor pool with 2 days to resolution is below noise floor."
+      "crowd_signal": "Manifold 77% vs Polymarket ~80% vs Predyx ~81.5% — Manifold lags the more liquid prediction-market consensus by 3-4pp.",
+      "bias_check": "Failure-log Massie rule warns about thin-pool primary fades. Reverse case here: I'd be GOING WITH the market not fading it, and the 3pp edge is small. Also failure-log Lakers-Rockets rule: 'thin-liquidity sports markets that price within ~5pp don't offer enough edge'.",
+      "final_reasoning": "Constantino strongly favored (Trump endorsement + Gray House +25pp + multi-venue 80%+ consensus), but Manifold's 77% gives only 3pp edge which sits below the 4% execute floor; thin pool amplifies noise."
     },
-    "sources_used": 9,
+    "sources_used": 16,
     "skip_trade": true,
-    "skip_reason": "Edge 3pp below 4% floor on a thin 12-bettor pool; per failure-log NY-21-class 'contested-primary with split party endorsements' rule, the market is rationally priced and a sub-5pp tilt is not actionable signal."
+    "skip_reason": "3pp YES edge below the 4% execute floor on a 12-bettor thin Manifold pool. Failure-log lesson: 'sub-5pp edge on a contested primary is below the noise floor'."
   },
   {
     "market_id": "ISUuclN9C0",
     "question": "Fable 5 reenabled for Americans by June 30?",
     "p_model": 0.55,
-    "p_market": 0.5742,
-    "edge": 0.0242,
+    "p_market": 0.566,
+    "edge": -0.016,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Restoration of US-citizen access to a recently-suspended frontier AI model within ~10 days of POTUS easing concerns. Easier than European restoration (US-citizen access does not trigger foreign-national directive).",
+      "base_rate": "Export-control directive specifically targets foreign nationals — Americans aren't legally barred, so Americans-only re-enablement requires Anthropic to deploy access controls that allow US persons while blocking foreigners. Historically: 30-90 days lift, but Americans-only carve-out is operationally simpler than full restoration.",
       "key_evidence_for": [
-        "Trump 'eased national security concerns' at Amodei G7 meeting in Évian-les-Bains.",
-        "Korea JoongAng quotes Anthropic exec: restoration 'could return in coming days.'",
-        "Anthropic announced Fable 5 transitions to credit-based access Jun 23, implying readiness when directive lifts.",
-        "US-citizen-only restoration is the path of least resistance under the existing directive framing.",
-        "Kalshi market also prices ~57% for July restoration — cross-platform consensus."
+        "Directive language targets foreign nationals — US persons could be re-enabled via geo/identity gating without lifting the directive",
+        "Anthropic vowed 'back in days' (June 18) — strongest specifically for US restoration",
+        "Trump-Amodei alignment after G7 supports US-first restoration path",
+        "Kalshi market 57% pre-July-1 restoration (any geography)",
+        "Anthropic has Seoul office opening — investing in compliance infrastructure"
       ],
       "key_evidence_against": [
-        "As of Jun 20-21, NO official Commerce Department directive lift; only diplomatic 'easing.'",
-        "Anthropic's own statement says re-enablement is conditional on the legally-binding directive being removed.",
-        "Directive originated from competitor complaint to Commerce — withdrawal requires either formal Commerce action or POTUS executive override.",
-        "9 days is short for federal regulatory action even with high-level political will."
+        "June 20: 'Directive Stands' despite Trump tone shift",
+        "Anthropic disabled access GLOBALLY June 12 — implying they couldn't easily separate US from foreign nationals technically",
+        "Jailbreak must be fixed before any restoration",
+        "9 days to execute the fix + identity gating + government sign-off is tight",
+        "'Reenabled' interpretation: does API access for US-billing-address count? Consumer chat?"
       ],
-      "crowd_signal": "Manifold 57.4% YES, Kalshi ~57%, Polymarket has a comparable market — cross-platform consensus around a slight-favorite frame. Vol_spike=3.7x is modest.",
-      "bias_check": "Failure-log AI velocity lesson cuts both ways here — I should not fade a near-50/50 market on static-mechanics grounds, AND I should not chase YES on velocity vibes alone. The cross-platform agreement at ~57% suggests this is genuinely close to fair value.",
-      "final_reasoning": "Cross-platform consensus around 57% on a near-coinflip with ~10 days; my 2.4pp tilt is well below the 4% edge floor."
+      "crowd_signal": "Manifold 56.6% YES roughly matches Kalshi 57% on cross-geography pre-July-1 restoration — consensus.",
+      "bias_check": "Anchoring risk on 'directive still stands' — Anthropic could deploy US-only access controls without directive lift. Counter-bias: Anthropic's global-disable choice June 12 implies they don't have geo-gating yet ready.",
+      "final_reasoning": "Cross-market consensus around 56% for Americans-by-June-30 is well-discovered; my 1.6pp NO edge is far below the 4% execute floor."
     },
-    "sources_used": 9,
+    "sources_used": 13,
     "skip_trade": true,
-    "skip_reason": "Edge 2.4pp well below the 4% floor; cross-platform consensus (Manifold, Kalshi, Polymarket all near 57%) suggests fair value — no actionable signal."
-  },
-  {
-    "market_id": "nuchc9hQPz",
-    "question": "Same city wins 2+ major sports championships (2025-2026)?",
-    "p_model": 0.03,
-    "p_market": 0.0789,
-    "edge": 0.0489,
-    "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Across the 5 major US championship leagues (MLB, NFL, NBA, NHL, CFP) in a single season-cycle, P(same metro wins 2+) historically ~5-10% — depends on whether you count by exact-city or by metro. With all 5 already decided and confirmed different metros, the residual uncertainty is purely resolver-interpretation / market-creator dispute risk.",
-      "key_evidence_for": [
-        "Residual resolver-error risk: if creator chooses to add MLS Cup or interprets a metro boundary loosely (e.g. Long Island as 'New York'), an edge case could flip resolution."
-      ],
-      "key_evidence_against": [
-        "2025 World Series: LA Dodgers (Los Angeles metro) — confirmed.",
-        "Super Bowl LX (Feb 8, 2026): Seattle Seahawks (Seattle metro) — confirmed.",
-        "2026 NBA Finals: New York Knicks (New York metro) — confirmed.",
-        "2026 Stanley Cup: Carolina Hurricanes (Raleigh metro) — confirmed.",
-        "2026 CFP National Championship: Indiana (Bloomington / Indianapolis metro) — confirmed per market discussion.",
-        "All 5 covered leagues went to 5 different metros — the YES condition is mechanically impossible from the 5-league list.",
-        "Manifold market discussion explicitly states 'no surviving paths to YES' with one trader pricing residual ~3% purely for resolver error.",
-        "Creator stated MLS Cup not included unless demand surfaces — adding MLS retroactively to flip resolution is unprecedented."
-      ],
-      "crowd_signal": "Manifold 7.9% YES — the crowd already prices residual resolver-error risk, vol_spike=11.6x reflects late repricing toward NO as outcomes settled. This is a confidence-confirmation trade.",
-      "bias_check": "Edge appears large vs static fact-pattern, but I should resist overconfidence — Manifold creators do occasionally interpret resolution criteria unexpectedly. 3% residual probability is fair humility. The 5pp edge floor is comfortably cleared.",
-      "final_reasoning": "All 5 major-league championships in the 2025-26 cycle confirmed to 5 different metros (LA, Seattle, NY, Raleigh, Bloomington/Indy); only resolver-error risk remains."
-    },
-    "sources_used": 9,
-    "skip_trade": false
-  },
-  {
-    "market_id": "NQlELUPp5L",
-    "question": "SSI/Ilya ship an AI before July 2026?",
-    "p_model": 0.008,
-    "p_market": 0.0111,
-    "edge": 0.0031,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "A founder-stated 'no product until superintelligence' AI lab shipping a product within 10 days, against explicit founder strategy. Historical base rate near zero for labs with publicly-committed 'no-intermediate-products' policies.",
-      "key_evidence_for": [
-        "SSI just closed $6B at $32B valuation — pressure from investors for visible output could in theory accelerate a 'research preview' surprise.",
-        "Sutskever's public framing of a 'new research era beginning 2026' could be paired with a small demo if he wanted optionality."
-      ],
-      "key_evidence_against": [
-        "SSI strategy on record: 'first product will be the safe superintelligence, and it will not do anything else up until then.'",
-        "Inc / multiple sources Jun 2026: 'Sutskever has no immediate plans for SSI to release a product.'",
-        "Wikipedia / Startuphub: SSI is the highest-valued AI lab with NO commercially available product — strategic moat, not a bug.",
-        "10 days is operationally insufficient for an unannounced ship from a lab with zero public product surface."
-      ],
-      "crowd_signal": "Manifold 1.1% YES — extreme low, vol_spike=11.0x reflects small-volume betting against a tail event. Market already at near-floor of what it can price.",
-      "bias_check": "Edge of 0.3pp is essentially noise; even a tiny model miscalibration on a 1% tail event swamps the signal. No actionable trade here regardless of direction.",
-      "final_reasoning": "Market already correctly prices the near-zero tail; 0.3pp edge is below the 4% floor by an order of magnitude."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge 0.3pp far below 4% floor; market at 1.1% is correctly pricing a near-zero tail event per founder's explicit no-product strategy."
+    "skip_reason": "1.6pp NO edge well below the 4% execute floor; Manifold (56.6%) and Kalshi (~57%) consensus is internally consistent — no actionable mispricing."
   }
 ]
