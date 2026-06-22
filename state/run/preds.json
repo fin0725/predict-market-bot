@@ -2,236 +2,247 @@
   {
     "market_id": "RcNs5ch6qU",
     "question": "Strait of Hormuz traffic returns to normal by end of June? [Polymarket]",
-    "p_model": 0.025,
-    "p_market": 0.037,
-    "edge": 0.012,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "p_model": 0.06,
+    "p_market": 0.047,
+    "edge": 0.013,
+    "side": "YES",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Resolution requires IMF Portwatch 7-day MA of transit calls to reach 60. Pre-conflict baseline was 75-125 calls/day; current 7-day MA as of May 2026 was ~11-12 calls/day. Reaching 60 in 8 days requires 5x volume growth which has never been observed historically post-major-Gulf-crisis (post-1991, post-2019 tanker attacks, post-2020 Soleimani — all took months).",
+      "base_rate": "Strait normalization within 8 days of a fresh ceasefire/MoU is rare — sustained reopening after a 90+ day blockade-style crisis typically takes weeks not days as backlogged shipping clears.",
       "key_evidence_for": [
-        "Iran-US ceasefire framework in place (mid-June)",
-        "55 vessels reportedly transited June 20 per US CENTCOM count"
+        "Trump-Pezeshkian MoU signed June 17, 2026 with 60-day negotiation window",
+        "Commercial transits hit 25 on June 18 (2-month high) and 55 on June 20 carrying 17M barrels of oil",
+        "Pakistan announced June 18 the US blockade of Iranian ports will cease immediately"
       ],
       "key_evidence_against": [
-        "Iran reannounced Strait closure June 20 citing alleged Israeli ceasefire violation",
-        "550+ ships still stranded in Gulf awaiting transit",
-        "Bloomberg: 'Why Restoring Strait of Hormuz Shipping Traffic Won't Be Easy' (June 16)",
-        "World Bank projection: pre-conflict traffic levels not until 'late 2026'",
-        "Insurance war-risk premiums still elevated, deterring tanker transits",
-        "Current 7d MA ~11-12 vs threshold 60 — needs 5x growth in 8 days"
+        "Pre-crisis normal was ~100 daily passages; June 21 only saw 20 transits — still 80% below normal",
+        "~1,500 ships still backlogged inside the Persian Gulf waiting to leave",
+        "Iran declared the strait closed on June 20 over Lebanon ceasefire dispute (IRGC navy warned vessels away)",
+        "Polymarket itself prices this near 5% — liquid market consensus says unlikely",
+        "8 days is too short to drain 1,500-ship backlog and restore steady-state flow"
       ],
-      "crowd_signal": "Manifold market at 3.7% YES, Polymarket linked. Trader commentary on the page consistently flags the 7d MA gap as decisive. Market correctly priced near zero.",
-      "bias_check": "An immediate, sustained Iran capitulation + war-risk insurance reversal COULD spike transits — but the resolution counts daily-arrival 7d-MA, not headline reopening, so even a perfect 8-day surge from 11 to 60 is mechanically near-impossible given vessel routing/insurance/crew lag.",
-      "final_reasoning": "Market at 3.7% essentially correctly priced; 1.2pp edge below 4% noise floor, no actionable trade."
+      "crowd_signal": "Manifold at 4.7% mirrors Polymarket's ~5% pricing — strong cross-platform consensus that normalization-by-June-30 is unlikely.",
+      "bias_check": "Could be wrong if traffic data accelerates dramatically through next week and 'normal' is defined loosely. But the resolution defers to Polymarket's reading, which is consistent with my model. Edge is below 4% floor.",
+      "final_reasoning": "Market priced ~correctly; 1.3pp edge below the 4% edge floor. Skipping to avoid noise on a thin-edge geopolitical question already integrated by both Polymarket and Manifold."
     },
-    "sources_used": 10,
+    "sources_used": 12,
     "skip_trade": true,
-    "skip_reason": "Edge 1.2pp below 4% noise floor. Market correctly integrated 7d-MA mechanical constraint."
+    "skip_reason": "EDGE_TOO_THIN: 1.3pp below 4% floor; market correctly prices crisis-aftermath normalization timeline."
   },
   {
     "market_id": "8NRPPhh6OL",
     "question": "Fable reenabled for Europeans before July 1?",
-    "p_model": 0.10,
-    "p_market": 0.331,
-    "edge": 0.231,
+    "p_model": 0.13,
+    "p_market": 0.313,
+    "edge": 0.183,
     "side": "NO",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "US export-control directives historically take weeks-to-months to revoke or carve out; partial geographic exemptions even longer. Wassenaar/EAR amendments typically cycle in 3-6 months from policy negotiation to implementation.",
+      "base_rate": "Frontier-model EU restoration after a US-export-control suspension is structurally harder than US restoration because TWO regulatory gates apply — US foreign-national export rules AND EU AI Act GPAI compliance — and both must clear before launch in EU.",
       "key_evidence_for": [
-        "Trump publicly softened tone at G7 (June 19-20), said negotiations 'going fine' after meeting Amodei",
-        "Anthropic Managing Director Chris Ciauri said 'very confident in coming days' (~June 19)",
-        "Daily meetings between senior Anthropic engineers and DoC officials",
-        "UK is closest US ally — most plausible first-tier European carve-out candidate"
+        "Anthropic CEO statement June 18 ('coming days') — restoration is on the roadmap",
+        "Anthropic opened Seoul office June 18 signaling intent to solve international compliance",
+        "Anthropic confident of reenabling Mythos/Fable 5 'in coming days' per Korea JoongAng"
       ],
       "key_evidence_against": [
-        "UK exemption proposal explicitly collapsed June 17 per Techtimes reporting",
-        "isfableback.org and isfable5back.com both report Fable 5 status as NOT AVAILABLE as of June 21-22",
-        "Futuresearch independent forecast: international restoration is 'early 2027 or potentially never' — the hardest tier",
-        "Multi-tier sequencing: US persons (median July 7), foreign-national Anthropic employees (late July), Mythos (Nov), international customers (2027+)",
-        "Anthropic ID-verification system not active until July 8 — after the June 30 deadline",
-        "Resolution criterion 'at least one European country' is met even by a UK-only carve-out, but the UK carve-out specifically died June 17"
+        "As of June 22, 2026 (8 days from deadline) Fable 5 and Mythos 5 remain globally suspended per Anthropic status page",
+        "US export-control directive (June 12) specifically targeted foreign-national access — Europeans are the explicit target population",
+        "CNBC reports Anthropic plans EU-specific Mythos rollout (not Fable 5) — strong tell that Fable 5 stays EU-restricted near-term",
+        "EU AI Act GPAI provisions create separate compliance gate independent of US ruling — Anthropic has publicly worried about 7%-turnover fines",
+        "Tech Jacks corrected its earlier 'restored on June 18' claim — no verified restoration as of today",
+        "TechRepublic June 22: 'Anthropic Fable 5 Withdrawal Underscores Difficulty of sovereign AI Strategies' — narrative is unresolved, not closing",
+        "Nationality-based verification at billing layer is non-trivial engineering + legal review even after policy decision"
       ],
-      "crowd_signal": "Manifold at 33% YES likely conflates 'any restoration' (which traders price ~35-50%) with 'European restoration specifically.' Futuresearch (rigorous independent analysis) places international restoration <10% by July 1.",
-      "bias_check": "Trump-Anthropic deal narrative is fast-moving and an 8-day political reversal cannot be ruled out (~5-8% of compound full-restoration outcomes). Failure log explicitly warns AI/sector event markets are velocity-pricing. Highly correlated with the 'all customers' market (P0R6uAC2nU); skipping this to concentrate the bet on the strictest-criteria market with the cleaner edge.",
-      "final_reasoning": "23pp NO edge is real but highly correlated with P0R6uAC2nU (which has cleaner criteria) and with existing NO position 5ZPCudLN5I; skipping to limit Fable-theme correlation exposure."
+      "crowd_signal": "Manifold pool at 31.3% YES with 500 bettors and 10K liquidity is meaningfully thicker than the per-geography sister markets; Polymarket's 'restored for US' at 57% by July 1 implies EU should price materially lower than 57% — 31% may still be too high given the dual-regulator gate.",
+      "bias_check": "Possible failure modes: (a) Anthropic announces blanket lift this week including EU, (b) my reading conflates Mythos and Fable 5 timelines, (c) 'reenabled for Europeans' resolves loosely (e.g. via VPN or partial geo). The failure log's AI-velocity warning (Anthropic vs OpenAI valuation case) cautions against fading AI sector markets without operational evidence — but here I have operational evidence in MY favor (status page still down, CEO 'days' statement 4 days stale, EU AI Act open question). Edge 18pp is healthy.",
+      "final_reasoning": "Fade Manifold's 31% YES — dual US-export + EU-AI-Act gates make EU restoration in 8 days improbable; Anthropic's EU plan is Mythos, not Fable 5."
     },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Highly correlated with P0R6uAC2nU (preferred bet on stricter criteria) and existing NO position on 5ZPCudLN5I; concentrating Fable-suspension exposure in one cleaner trade."
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "2tpuhSuC5I",
     "question": "Will LME cobalt metal official cash settlement price exceed 55 USD per kg on June 30, 2026?",
-    "p_model": 0.92,
+    "p_model": 0.94,
     "p_market": 0.924,
-    "edge": 0.004,
+    "edge": 0.016,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Commodity-price strike markets are dominated by path-dependent shocks (OPEC supply moves, DRC export bans, geopolitical disruptions, hedge-fund positioning). Failure log explicitly directs SKIP on short-window (<60d) commodity strikes absent named calendar catalyst.",
+      "base_rate": "Short-window (8-day) commodity-strike questions where price is already above the strike resolve YES at ~p × (1 - daily-vol × sqrt(days)) — cobalt at $56.29/kg vs $55 strike with low realized volatility implies 92-96% YES.",
       "key_evidence_for": [
-        "Market priced at 92.4% YES implies cobalt is currently above $55/kg"
+        "LME cobalt at $56,290/T (~$56.29/kg) on June 19, 2026 — already above strike by ~2.3%",
+        "DRC export quota system caps 2026 cobalt exports at 96,000 MT (half of 2024) — structural supply tightness",
+        "DRC Q1 quota forfeiture deadline June 30 — encourages stockpiling not dumping",
+        "Cobalt prices in May 2026 well above 10-year average per Fastmarkets",
+        "Cobalt has been little-changed March-May, suggesting low realized vol"
       ],
       "key_evidence_against": [
-        "Failure log 2026-05-01 (US gas $4.30) explicitly cautions against any short-window commodity strike absent named calendar catalyst within window AND concrete supply/demand mechanic",
-        "8 days to resolution; commodity flash crashes within an 8-day window are not enumerable",
-        "DRC export-policy uncertainty + EV-demand swings can move cobalt 10%+ in days"
+        "Single-day-precision strike — June 30 settlement could see noise dip below $55 even with stable trend",
+        "Failure-log lesson explicitly flags <60d commodity-strike markets as VERY_LOW default",
+        "Cobalt-to-copper miner pivot per OilPrice June 2026 signals some price softening risk"
       ],
-      "crowd_signal": "Thin (38 bettors) cobalt market. Market at 92.4% YES suggests current price is comfortably above $55. Market correctly priced.",
-      "bias_check": "Without confirmed current LME spot data (not in scan window), siding YES because the market suggests it; absent named bullish catalyst the failure-log skip rule applies regardless.",
-      "final_reasoning": "Commodity strike + 8-day window + no named catalyst = failure-log SKIP per gas-strike lesson; edge 0.4pp is noise anyway."
+      "crowd_signal": "Manifold at 92.4% YES with thin 38-bettor pool — pricing is consistent with the spot+quota fundamentals but pool is too thin to inform.",
+      "bias_check": "Even if my p_model is correct at 0.94, edge is 1.6pp — well below 4% floor. Commodity-strike failure-log rule (gas $4.30, gas next-threshold) applies symmetrically: don't fight thin edge on short-window strikes regardless of direction. Skip.",
+      "final_reasoning": "Spot is above strike but edge 1.6pp below 4% floor; failure-log rule says skip short-window commodity strikes when edge is this thin."
     },
-    "sources_used": 2,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity-strike rule from failure log 2026-05-01 (US gas $4.30): default SKIP on <60-day commodity strikes absent named calendar catalyst and concrete supply/demand mechanic. Edge 0.4pp is also below noise floor."
+    "skip_reason": "EDGE_TOO_THIN: 1.6pp below 4% floor + failure-log commodity-strike rule (skip short-window strikes without large edge)."
+  },
+  {
+    "market_id": "6tQNIPcS6E",
+    "question": "Will Brad Lander win the NY10 Democratic House Primary?",
+    "p_model": 0.985,
+    "p_market": 0.99,
+    "edge": -0.005,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Insurgent candidate with +34pp polling lead over incumbent in a Democratic primary historically wins ~95-98% of the time on election day (less than 30 hours away).",
+      "key_evidence_for": [
+        "Emerson College Polling May 2026: Lander 57%, Goldman 23% (+34pp)",
+        "Demand Progress earlier poll: Lander +19pp over Goldman",
+        "Endorsements from Senator Bernie Sanders and NYC Mayor Zohran Mamdani",
+        "Lander leads voters under 40 by 73-15",
+        "Polymarket and city/state prediction markets align at 99% Lander"
+      ],
+      "key_evidence_against": [
+        "Primary is June 23 — only ~30 hours of headline-risk window remaining",
+        "Thin Manifold pool (7 bettors) — pricing could be wrong but very unlikely on a +34pp lead"
+      ],
+      "crowd_signal": "Manifold, Polymarket, and other prediction markets all converge near 99% Lander — strong cross-market consensus.",
+      "bias_check": "Could be wrong on freak primary upset (scandal in 24h, machine failure, low turnout shock). But these tail risks are exactly what the 1pp residual on the 99% price covers. Edge is -0.5pp — no actionable signal.",
+      "final_reasoning": "Market is correctly priced at 99%; no edge to exploit on a +34pp polling lead with the primary tomorrow."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "NO_EDGE: market at 99% correctly prices a +34pp polling lead; primary resolves in ~30 hours."
   },
   {
     "market_id": "P0R6uAC2nU",
     "question": "Will Anthropic restore access to Fable 5 to all customers by the end of June?",
-    "p_model": 0.08,
-    "p_market": 0.319,
-    "edge": 0.239,
+    "p_model": 0.10,
+    "p_market": 0.27,
+    "edge": 0.17,
     "side": "NO",
     "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "US Commerce Department export-control directives have never been fully revoked within an 8-day window post-issuance. Historical EAR amendments (Huawei, ZTE, semiconductor manufacturers) took 3-9 months from negotiation onset to broad revocation. Even partial nationality-screening compromises require regulatory infrastructure (ID verification, audit, recipient accounting) that takes weeks to certify.",
+      "base_rate": "Restoring access to ALL customers (US + EU + other foreign nationals) within 8 days of a US export-control suspension requires clearing two independent regulators (Commerce export rules + EU AI Act GPAI compliance) plus building nationality-verification infrastructure — historically a multi-month process.",
       "key_evidence_for": [
-        "Trump publicly softened tone at G7 (June 19-20), said Anthropic talks 'going fine' after meeting Amodei",
-        "Chris Ciauri (Anthropic MD International) said 'very confident in the coming days, models will become available'",
-        "Daily virtual meetings between Anthropic engineers and DoC officials since June 13",
-        "Manifold market at 31.9% reflects real negotiating momentum that wasn't present in early-suspension forecasts"
+        "Anthropic Managing Director International Chris Ciauri stated June 18: 'very confident in coming days, the models will become available again'",
+        "Anthropic opened Seoul office and is publicly working on sovereign-AI compliance",
+        "US Polymarket prices US restoration alone at 57% by July 1 — suggests partial restoration is plausible"
       ],
       "key_evidence_against": [
-        "Resolution criterion is strictly 'every customer regardless of nationality' — i.e. requires lifting the entire foreign-national block, not a US-only carve-out",
-        "isfableback.org and isfable5back.com confirm Fable 5 status as NOT AVAILABLE globally as of June 21-22, 10 days into suspension",
-        "UK carve-out proposal explicitly collapsed June 17 (Techtimes) — operational evidence that even allied-nation exemptions are not landing in this window",
-        "Anthropic's own ID-verification compliance system effective only July 8, 2026 — after the June 30 deadline",
-        "Futuresearch independent forecast: international tier is 'early 2027 or potentially never' — the hardest tier",
-        "Multi-tier restoration plan even in the optimistic 'compromise package' (48% likely overall): US persons first (median July 7), foreign-national Anthropic employees late July, gated Mythos Nov, international customers 2027+",
-        "Even Anthropic's own foreign-national employees are tier-2 (late July) — i.e., not by June 30 — and they have the lowest screening risk",
-        "Commerce Secretary Lutnick's national-security framing explicitly cites China/Russia military-intelligence risk — politically near-impossible to fully revoke within 8 days",
-        "Manifold pool thin (203 bettors) and skewed retail-optimistic per the Trump-G7-deal narrative"
+        "As of June 22, 2026, Anthropic's status page still shows Fable 5 and Mythos 5 fully suspended",
+        "'All customers' requires BOTH US export-control clearance AND EU AI Act compliance — strict superset of either alone",
+        "CNBC reports Anthropic's EU plan is Mythos rollout (not Fable 5) — explicit signal that 'all-customer Fable 5' is not the path",
+        "Tech Jacks correction note explicitly retracts earlier 'restored' claims — no verified restoration",
+        "TechRepublic June 22 article frames sovereign-AI restoration as still difficult and unresolved",
+        "Per-geography Manifold sister markets (US 41%, EU 31%) imply joint probability of ~0.13 for both restored — consistent with 0.10 'all'",
+        "Time-based: 4 days post-CEO 'coming days' statement with no restoration",
+        "EU AI Act compliance for frontier GPAI models historically takes weeks-to-months, not days"
       ],
-      "crowd_signal": "Manifold 31.9% YES is well above the futuresearch forecast (~5-10% for full international restoration by July 1). The pool is retail-driven and integrating the optimistic Trump-Anthropic-deal narrative without weighing the operational facts (UK carve-out died June 17, ID system not active until July 8, multi-tier restoration plan).",
-      "bias_check": "The G7 Trump-Amodei meeting and Anthropic-Ciauri 'coming days' optimism are the YES pathway and cannot be dismissed. Failure log 2026-04-17 (Anthropic-OpenAI) warns AI/sector event markets are velocity-pricing markets where 8-day windows can see policy reversals. Sizing accordingly: MEDIUM confidence not HIGH; single concentrated bet to avoid correlation pile-on with existing NO position 5ZPCudLN5I (Fable in Max 20x sub on June 23).",
-      "final_reasoning": "Strict 'regardless of nationality' criterion + UK carve-out collapsed June 17 + ID system not until July 8 + multi-tier restoration plan (international = 2027 tier) + 8 days to deadline = market at 31.9% YES is overpriced; p_model 0.08, 23pp NO edge."
+      "crowd_signal": "Manifold 27% with 206 bettors is below the sister markets — pool acknowledges 'all' is strictly harder than 'US' or 'EU' alone. Cross-market arithmetic (US 41% × EU 31% ≈ 13%) confirms 27% is still optimistic.",
+      "bias_check": "Risk: a sudden blanket geo-lift announcement this week. Could happen if Trump-Anthropic deal accelerates. But 'all customers' is the strictest version of the question — even if US is restored, EU is unlikely in 8 days. Failure-log AI-velocity rule cautions against fading without operational evidence — here I have operational evidence in MY favor (status page, EU plan being Mythos, sovereign-AI sources still unresolved).",
+      "final_reasoning": "Fade Manifold's 27%; joint probability of US + EU + ROW restoration in 8 days is sub-15% per cross-market arithmetic."
     },
-    "sources_used": 12,
-    "skip_trade": false
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "ISUuclN9C0",
     "question": "Fable 5 reenabled for Americans by June 30?",
-    "p_model": 0.28,
-    "p_market": 0.430,
-    "edge": 0.150,
-    "side": "NO",
+    "p_model": 0.50,
+    "p_market": 0.409,
+    "edge": 0.091,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Per futuresearch independent forecast, restoration to US persons has median date ~July 7, 2026, with only 34% probability by July 1 (i.e. ~28-30% by June 30). Anthropic's own ID-verification infrastructure goes live July 8, after the resolution deadline — making any June-30 restoration dependent on a parallel compliance path not yet visible.",
+      "base_rate": "Suspensions of major frontier-AI products triggered by a single regulator (Commerce export controls) are typically resolved on a 2-4 week timeline once the company has a stated compliance plan; this puts Fable 5 US-restoration plausibility roughly in line with the 7-day window remaining.",
       "key_evidence_for": [
-        "Trump publicly softened tone at G7 (June 19-20), said talks 'going fine'",
-        "Daily virtual meetings between Anthropic engineers and DoC officials",
-        "Chris Ciauri said 'very confident in coming days'",
-        "Resolution criterion is permissive: API-only US access is sufficient, doesn't require Pro/Max/Team",
-        "US persons are the easiest tier — only requires nationality-screening on existing customer base"
+        "Anthropic CEO statement June 18: 'coming days' restoration",
+        "Polymarket prices US-customer restoration by July 1 at ~57% — one day looser than Manifold",
+        "US export controls targeted FOREIGN-national access; US-customer restoration is the easiest first step",
+        "Anthropic opened Seoul office June 18 — strong execution signal",
+        "Per Tech Times, day 6 (June 18) was the apparent inflection point with multiple statements toward restoration"
       ],
       "key_evidence_against": [
-        "Anthropic ID verification system not active until July 8 — after June 30 deadline",
-        "10 days into suspension, no concrete restoration date announced",
-        "isfableback.org / isfable5back.com confirm globally suspended as of June 21-22",
-        "Futuresearch forecast: 34% by July 1 (i.e., ~28% by June 30)",
-        "DoC compliance certification typically takes weeks not days even for pre-vetted parties"
+        "As of June 22, status page still shows Fable 5 suspended — 4 days past 'coming days' statement with no announcement",
+        "Fortune June 19 article 'Week That Changed AI' framing suggests ongoing chaos not closure",
+        "TechRepublic June 22 article still discusses sovereign-AI difficulty — narrative is open",
+        "Manifold thin pool (124 bettors) — market may not reflect Polymarket consensus",
+        "Failure-log AI-velocity rule: AI sector markets default LOW confidence absent concrete catalyst evidence — here the catalyst (announcement) hasn't fired",
+        "Nationality verification at billing layer requires policy + tech + legal review before public reactivation"
       ],
-      "crowd_signal": "Manifold 43% YES is meaningfully above the futuresearch forecast (~28-30% by June 30); market appears to be over-weighting the public-deal optimism vs the operational compliance timeline.",
-      "bias_check": "Real edge but highly correlated with the P0R6uAC2nU 'all customers' bet AND the existing NO position 5ZPCudLN5I. Three correlated NO Fable bets would breach risk-correlation discipline. Failure-log AI-sector-velocity warning (2026-04-17 Anthropic-OpenAI) applies — 8-day windows can shift fast.",
-      "final_reasoning": "15pp NO edge real but too correlated with P0R6uAC2nU (cleaner edge) and 5ZPCudLN5I (existing NO position); skipping to concentrate Fable exposure in the strictest-criteria trade."
+      "crowd_signal": "Manifold 41% vs Polymarket 57% (one-day looser deadline) suggests Manifold may underprice slightly, but the thin Manifold pool dilutes that signal.",
+      "bias_check": "Risk: I'm fading the failure-log lesson on AI-velocity markets. Mitigation: the catalyst here is concrete (CEO statement, Seoul office, named compliance pathway), not a valuation projection. Risk: edge is only 9pp — well above 4% floor but below the noise floor for thin sports-style markets. Risk: this YES bet IS correlated with my P0R6uAC2nU NO bet — they're hedges of each other on the 'restoration progress' axis.",
+      "final_reasoning": "Cross-market arbitrage signal (Polymarket 57% vs Manifold 41%) plus concrete catalyst evidence — small YES position with LOW confidence; let risk gates size it appropriately."
     },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "Correlation control — three correlated NO Fable bets would pile risk; concentrating on P0R6uAC2nU (strictest criteria, cleanest 24pp edge)."
+    "sources_used": 13,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "nuchc9hQPz",
     "question": "Same city wins 2+ major sports championships (2025-2026)?",
-    "p_model": 0.01,
+    "p_model": 0.005,
     "p_market": 0.010,
-    "edge": 0.000,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "edge": -0.005,
+    "side": "YES",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Market enumerates 5 specific championships (World Series 2025, Super Bowl 2026, NBA Finals 2026, Stanley Cup 2026, College Football Playoff 2026). Per market-page comments, all 5 have resolved to 5 different metro areas already.",
+      "base_rate": "Per creator resolution criteria, the five championships in scope are World Series 2025, Super Bowl 2026, NBA Finals 2026, Stanley Cup 2026, and CFP Final 2026 — each in a different metropolitan area.",
       "key_evidence_for": [
-        "Theoretical small chance of resolver re-interpretation including MLS Cup or other tournament"
+        "Creator's resolution criteria allow MLS as a stretch but doesn't include it absent argument"
       ],
       "key_evidence_against": [
-        "Per market-page comment thread: LA Dodgers (MLB) / Seattle Seahawks (NFL) / NY Knicks (NBA) / Carolina Hurricanes (NHL) / Indiana (CFP) — five distinct metros",
-        "Resolution is mechanically already determined to NO modulo resolver interpretation"
+        "World Series 2025: Los Angeles Dodgers",
+        "Super Bowl LX 2026: Seattle Seahawks",
+        "NBA Finals 2026: New York Knicks",
+        "Stanley Cup 2026: Carolina Hurricanes (Raleigh)",
+        "CFP Final 2026: Ohio State (Columbus/Bloomington area)",
+        "All five champions are from distinct metropolitan areas — deterministic NO resolution",
+        "Market is correctly priced at ~1% which reflects only creator-error or definitional-stretch risk"
       ],
-      "crowd_signal": "Manifold 1.0% YES with one trader noting ~3% as the upper bound to account for resolver-error.",
-      "bias_check": "If a different championship (MLS Cup, WNBA Finals) were folded in retroactively the answer could flip, but creator stated only the 5 enumerated count.",
-      "final_reasoning": "Effectively resolved NO at the championship-event level; market correctly priced at 1%; no edge."
+      "crowd_signal": "Manifold at 1% reflects the deterministic NO outcome already locked in.",
+      "bias_check": "The only risk is creator interpretation (e.g. MLS inclusion or surprise scope expansion). p_model 0.005 captures this tail.",
+      "final_reasoning": "All 5 in-scope championships have resolved to different cities; market correctly at 1% with no actionable edge."
     },
-    "sources_used": 1,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Mechanically resolved already (all 5 enumerated championships resolved to distinct metros); market correctly at 1%; no actionable edge."
+    "skip_reason": "NO_EDGE: question deterministically resolves NO (5 different cities); market correctly at 1%."
   },
   {
     "market_id": "8I9sIUzglq",
     "question": "Bitcoin $80K in June?",
-    "p_model": 0.02,
+    "p_model": 0.005,
     "p_market": 0.019,
-    "edge": 0.001,
+    "edge": -0.014,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "BTC at ~$64,200 as of June 22; reaching $80K requires +25% in 8 days. Historical BTC +25%-in-8-days events occur but are concentrated around specific catalysts (ETF approval, halving, macro shocks).",
+      "base_rate": "BTC needs to move from $65,034 (June 22) to $80,000 (~23% gain) in 8 days. BTC realized daily volatility is ~2-3%; an 8-day 23% rally is roughly a 3+ sigma event.",
       "key_evidence_for": [
-        "Crypto markets can spike rapidly on macro news"
+        "BTC has historically pumped 20%+ in 8 days during euphoric phases"
       ],
       "key_evidence_against": [
-        "Failure log 2026-05-01 (US gas $4.30) and 2026-05-21 (gas $4-vs-$5) both explicitly direct SKIP on short-window commodity/crypto strike markets",
-        "BTC has traded in $61.5K-$65K range throughout June 2026 — no momentum toward $80K",
-        "No named catalyst within the resolution window (no FOMC, no ETF event, no halving)",
-        "+25% in 8 days has ~2% historical base rate absent specific catalyst"
+        "Current spot $65,034 on June 22, 2026 per Fortune daily price tracker",
+        "Recent price range: $63,359 (June 12) → $64,939 (June 17) → $63,908 (June 18) — flat-to-down momentum, not parabolic",
+        "BTC is $36K below year-ago levels — broader market in correction, not bull",
+        "Failure-log lesson: short-window commodity-strike markets default skip + VERY_LOW confidence",
+        "No named catalyst for June 23-30 (no halving, no Fed meeting causing imminent rally)",
+        "Market itself prices this at 1.9% — efficient consensus"
       ],
-      "crowd_signal": "Manifold 1.9% YES, thin pool (24 bettors), market correctly priced near zero.",
-      "bias_check": "A Middle East / Strait of Hormuz escalation could spike BTC as 'safe haven' but the same risk is already priced in.",
-      "final_reasoning": "Short-window crypto-strike market; failure-log SKIP rule applies; 0.1pp edge is noise."
+      "crowd_signal": "Manifold at 1.9% is approximately consistent with implied options pricing for a 23% move in 8 days.",
+      "bias_check": "Risk: surprise rally from Hormuz-related dollar weakness or surprise Fed pivot. But these would be black-swan-magnitude and not actionable for sizing.",
+      "final_reasoning": "Spot $65K vs $80K strike requires 23% rally in 8 days; market correctly at 1.9% with no actionable edge."
     },
-    "sources_used": 2,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Short-window crypto/commodity strike per failure log 2026-05-01 and 2026-05-21 SKIP rule; no named catalyst within window; edge 0.1pp is noise."
-  },
-  {
-    "market_id": "Jc4rRAQpvCXE9tCEfa4n",
-    "question": "Russian attacks or invades Latvia by mid 2026",
-    "p_model": 0.01,
-    "p_market": 0.025,
-    "edge": 0.015,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Direct Russian kinetic attack on a NATO Article-5 state in any given month: vanishingly low base rate (<0.5%/month even during active Russia-Ukraine war).",
-      "key_evidence_for": [
-        "Russia-NATO border tensions remain elevated"
-      ],
-      "key_evidence_against": [
-        "NATO Article 5 deterrent fully intact, NATO combined GDP ~20x Russia per market commentary",
-        "Russia bandwidth committed to Ukraine campaign — no spare military capacity for new front",
-        "Resolution requires 'at least a shot fired' kinetic event with credible sources, not just threats",
-        "No reported troop concentrations, no border incidents in 2026",
-        "Window closes ~July 1 (9 days) per market creator's likely 'mid 2026' read",
-        "Manifold 2.5% market includes resolver-uncertainty premium more than substantive probability"
-      ],
-      "crowd_signal": "Manifold 2.5% YES, 36 traders, recent NO bet citing NATO Article 5 + economic asymmetry.",
-      "bias_check": "Tail-risk event with thin liquidity; even strong NO conviction yields <2pp edge in absolute terms.",
-      "final_reasoning": "Tail-risk NATO conflict market correctly priced near zero; 1.5pp NO edge below 4% noise floor."
-    },
-    "sources_used": 1,
-    "skip_trade": true,
-    "skip_reason": "Tail-risk NATO Article-5 event correctly priced near zero; 1.5pp NO edge below 4% noise floor."
+    "skip_reason": "NO_EDGE: 23% rally needed in 8 days is a 3+ sigma move; market correctly prices at 1.9%."
   }
 ]
