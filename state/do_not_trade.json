@@ -1,11 +1,4 @@
 {
-  "SnOyRhNQZu": {
-    "reason": "Subjective 'look positively' poll with no authoritative resolution source \u2014 failure-log unresolvable-question rule applies; default VERY_LOW + skip_trade.",
-    "skip_type": "structural",
-    "until": "2026-06-22T06:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-15T12:19:49.519652+00:00"
-  },
   "dw6cq26qur": {
     "reason": "Video-game lore/opinion question with no authoritative ground truth \u2014 failure-log unresolvable-question rule: default VERY_LOW + skip_trade.",
     "skip_type": "structural",

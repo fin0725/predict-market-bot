@@ -1,24 +1,24 @@
 {
   "state": "READY",
   "markets_count": 8,
-  "postmortems_count": 0,
+  "postmortems_count": 1,
   "resolve_summary": {
-    "newly_resolved": 0,
-    "still_open": 17,
+    "newly_resolved": 1,
+    "still_open": 16,
     "skipped": 0,
     "metrics": {
-      "resolved_count": 61,
-      "win_rate": 0.7213114754098361,
-      "brier_score": 0.13760819672131144,
-      "open_count": 14,
-      "skipped_count": 272,
-      "generated_at": "2026-06-22T06:06:51.089651+00:00"
+      "resolved_count": 62,
+      "win_rate": 0.7096774193548387,
+      "brier_score": 0.14623387096774196,
+      "open_count": 13,
+      "skipped_count": 273,
+      "generated_at": "2026-06-22T12:07:13.351809+00:00"
     }
   },
   "bankroll_sync": {
     "synced": true,
     "previous_bankroll": 973.605823653151,
-    "new_bankroll": 973.605823653151,
+    "new_bankroll": 973.6058236531518,
     "delta": 0.0,
     "peak_bumped": false,
     "new_peak": 1178.255776652063
@@ -28,5 +28,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-06-22T06:06:51.375241+00:00"
+  "run_start": "2026-06-22T12:07:13.662391+00:00"
 }
