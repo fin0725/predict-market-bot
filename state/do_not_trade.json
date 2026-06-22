@@ -1,11 +1,4 @@
 {
-  "St56zcg5N6": {
-    "reason": "Failure log 2026-05-01 super-app lesson: large gap + ambiguous criteria + thin pool + sophisticated creator = likely strict reading I'm missing; skip.",
-    "skip_type": "structural",
-    "until": "2026-06-21T23:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-14T00:14:24.588888+00:00"
-  },
   "SnOyRhNQZu": {
     "reason": "Subjective 'look positively' poll with no authoritative resolution source \u2014 failure-log unresolvable-question rule applies; default VERY_LOW + skip_trade.",
     "skip_type": "structural",
@@ -68,5 +61,12 @@
     "until": "2026-06-30T14:01:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-21T12:13:23.735160+00:00"
+  },
+  "O5N6AAz8QI": {
+    "reason": "Liquid political market (M$1.47M, 684 bettors) at 90% with imminent resignation-announcement signal; sub-5pp fade-edge below noise floor per failure-log rationally-priced-contested-race rule, plus ambiguous resolution criterion (announce vs leave office vs successor sworn in).",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-22T00:14:05.006129+00:00"
   }
 }
