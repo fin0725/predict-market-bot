@@ -39,16 +39,6 @@
     "entered_at": "2026-06-17T18:10:25.054393+00:00",
     "expires_at": ""
   },
-  "n0yhNS6nzl": {
-    "market_id": "n0yhNS6nzl",
-    "question": "Will the WTI Crude Oil Spot Price be above $94 on June 20, 2026?",
-    "side": "NO",
-    "entry_price": 0.12379408600670876,
-    "size": 56.49,
-    "p_model_at_entry": 0.02,
-    "entered_at": "2026-06-17T18:10:25.868873+00:00",
-    "expires_at": ""
-  },
   "8NRPPhh6OL": {
     "market_id": "8NRPPhh6OL",
     "question": "Fable reenabled for Europeans before July 1?",

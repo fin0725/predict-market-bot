@@ -103,5 +103,26 @@
     "until": "2026-06-30T04:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-23T12:14:31.479644+00:00"
+  },
+  "R5cyE6OtE6": {
+    "reason": "Edge ~3pp NO is below noise floor; resolution depends on creator interpretation of Dropbox co-CEO transition (ambiguous)",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-23T18:13:49.495785+00:00"
+  },
+  "ZEQRu5IuO2": {
+    "reason": "Market close date (July 1 2026) and title resolution window (mid 2027) inconsistent \u2014 resolution timing unresolvable from public market metadata",
+    "skip_type": "structural",
+    "until": "2026-07-01T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-23T18:13:51.446561+00:00"
+  },
+  "5tnnSQI0UU": {
+    "reason": "C-SPAN 2025 survey postponed indefinitely (per Public Seminar); no 'next' survey released or scheduled before July 2 close \u2014 market unresolvable in near term",
+    "skip_type": "structural",
+    "until": "2026-07-02T23:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-23T18:13:53.460872+00:00"
   }
 }
