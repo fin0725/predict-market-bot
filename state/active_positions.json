@@ -49,14 +49,34 @@
     "entered_at": "2026-06-17T18:10:25.868873+00:00",
     "expires_at": ""
   },
-  "unyA626tQS": {
-    "market_id": "unyA626tQS",
-    "question": "Will Toy Story 5 gross $162.5M or more domestically in its opening weekend?",
+  "8NRPPhh6OL": {
+    "market_id": "8NRPPhh6OL",
+    "question": "Fable reenabled for Europeans before July 1?",
     "side": "NO",
-    "entry_price": 0.5402209473037285,
-    "size": 56.49,
-    "p_model_at_entry": 0.38,
-    "entered_at": "2026-06-17T18:10:26.304989+00:00",
+    "entry_price": 0.24571259724660854,
+    "size": 54.64,
+    "p_model_at_entry": 0.08,
+    "entered_at": "2026-06-23T00:14:51.987372+00:00",
+    "expires_at": ""
+  },
+  "P0R6uAC2nU": {
+    "market_id": "P0R6uAC2nU",
+    "question": "Will Anthropic restore access to Fable 5 to all customers by the end of June?",
+    "side": "NO",
+    "entry_price": 0.19604698641674337,
+    "size": 54.64,
+    "p_model_at_entry": 0.08,
+    "entered_at": "2026-06-23T00:14:52.909808+00:00",
+    "expires_at": ""
+  },
+  "ISUuclN9C0": {
+    "market_id": "ISUuclN9C0",
+    "question": "Fable 5 reenabled for Americans by June 30?",
+    "side": "YES",
+    "entry_price": 0.30803725474985894,
+    "size": 44.2,
+    "p_model_at_entry": 0.42,
+    "entered_at": "2026-06-23T00:14:54.853717+00:00",
     "expires_at": ""
   }
 }
