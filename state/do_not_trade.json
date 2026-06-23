@@ -75,5 +75,33 @@
     "until": "2026-06-30T04:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-23T00:14:51.524534+00:00"
+  },
+  "CcuuQ20yuU": {
+    "reason": "Failure-log rule: short-window commodity-strike markets default to VERY_LOW + skip_trade; resolution criteria ambiguous.",
+    "skip_type": "structural",
+    "until": "2026-07-01T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-23T12:14:30.332544+00:00"
+  },
+  "6yCLULp9IS": {
+    "reason": "Failure-log commodity-strike rule: VERY_LOW + skip; resolution criteria ambiguous.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-23T12:14:30.926963+00:00"
+  },
+  "8I9sIUzglq": {
+    "reason": "Failure-log commodity-strike rule: VERY_LOW + skip; resolution criteria ambiguous.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-23T12:14:31.116334+00:00"
+  },
+  "zn0dUqAuSL": {
+    "reason": "Inadequate sources (<8); niche industrial production data not publicly trackable; resolution criteria ambiguous.",
+    "skip_type": "structural",
+    "until": "2026-06-30T04:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-23T12:14:31.479644+00:00"
   }
 }

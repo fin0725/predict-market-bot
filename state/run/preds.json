@@ -2,235 +2,229 @@
   {
     "market_id": "nQlR8ANQhS",
     "question": "Will Sticker Mule CEO Anthony Constantino win the NY-21 Republican Primary?",
-    "p_model": 0.85,
+    "p_model": 0.92,
     "p_market": 0.95,
-    "edge": 0.1,
+    "edge": 0.03,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Trump-endorsed candidates in open GOP primaries in heavily MAGA districts (Stefanik's NY-21 voted Trump +20 in 2024) win 80-90% of contested 2-way races since 2022, especially when Trump endorses early enough to mobilize the base.",
+      "base_rate": "Trump-endorsed challengers/candidates in GOP primaries win ~75-85% historically (2018-2024), especially in MAGA-heavy districts like NY-21 (Stefanik's former North Country seat).",
       "key_evidence_for": [
-        "Trump endorsed Constantino in late April 2026",
+        "Trump endorsed Constantino in late April 2026, citing his pro-Trump activism",
         "Gray House post-endorsement poll: Constantino +25 overall, +51 among MAGA voters",
-        "NY-21 is Stefanik's old district, deeply Trump-aligned",
-        "Constantino self-funded with significant ad spend",
-        "Market priced 95% just hours from poll close — high-resolution real-time signal"
+        "Other prediction markets (Polymarket, lines.com, cityandstateny) price Constantino at 81-90%",
+        "Smullen's institutional backing (NY GOP Chair Cox + 12/15 county chairs + Conservative Party line) was inadequate to flip the post-endorsement polling lead"
       ],
       "key_evidence_against": [
-        "State GOP and 12 of 15 county committees endorsed Smullen",
-        "Mid-April McLaughlin poll showed Smullen +10 (pre-Trump-endorsement)",
-        "Smullen has Assembly experience and party-establishment ground game"
+        "Only one post-endorsement poll (Gray House) — single-pollster risk",
+        "McLaughlin pre-endorsement poll had Smullen +10 (now stale)",
+        "Smullen has serious establishment ground-game advantages in a low-turnout primary",
+        "Recent campaign ugliness (tax-lien attacks, family-related accusations) could move marginal voters"
       ],
-      "crowd_signal": "Market at 95% YES with 4360 in 24h volume on a market closing today is integrating real-time signal (early-vote tallies, internal polls, county turnout) that pre-poll public data lacks.",
-      "bias_check": "Per failure log (Virginia Referendum and Massie lessons), fading >80% markets within hours of resolution is consistently wrong — markets at this price integrate signal the model cannot see. Trump-endorsed challenger lesson (Massie) says default 50/50 prior on incumbent vs Trump-challenger, but this is an OPEN seat with no incumbent, so the Trump-endorsed candidate prior should be much higher (~80%).",
-      "final_reasoning": "Market at 95% on a Trump-endorsed candidate hours from poll close is rationally priced; my 0.85 prior gives only 10pp NO edge against real-time signal the model lacks — below the failure-log noise floor for politically-contested races near close."
+      "crowd_signal": "Manifold at 95% YES with 15 bettors and M$9.7K volume; cross-market consensus 81-95%; market is rationally integrating Trump-endorsement evidence.",
+      "bias_check": "Failure log Massie case explicitly warns: Trump endorsements in GOP primaries move polling 8-15pp in final 30 days; do not fade incumbent vs Trump-endorsed challenger primaries with thin edge. Hulu-style >80% market rule applies: cap edge at ~5pp against the market.",
+      "final_reasoning": "Market is correctly pricing Trump-endorsed Constantino as heavy favorite; my 3pp NO edge falls below the 4pp floor on a high-confidence political market — skip per failure-log Massie/Stefanik discipline."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Failure log >80% near-close markets rule: do not fade markets integrating real-time signal hours from resolution; my 0.85 is close to market and edge insufficient."
+    "skip_reason": "Edge below 4pp floor; failure-log rule: cap edge at ~5pp against >80% political markets where Trump endorsement is already integrated."
+  },
+  {
+    "market_id": "CcuuQ20yuU",
+    "question": "Bitcoin $82K in June?",
+    "p_model": 0.01,
+    "p_market": 0.012,
+    "edge": 0.002,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Bitcoin short-window strike markets default to VERY_LOW per failure log: outcomes dominated by path-dependent shocks (OPEC, geopolitical, ETF flows) the model cannot enumerate.",
+      "key_evidence_for": [
+        "Resolution criteria for these multi-strike threshold questions are ambiguous (touch vs close vs cross)",
+        "Market priced at 1.2% suggests crowd has read criteria and assigns very low probability of YES outcome"
+      ],
+      "key_evidence_against": [
+        "Without verified BTC price path in June and clear resolution wording, no actionable edge available",
+        "Failure log gas-strike rule applies analogously: <60-day commodity strikes are skip-default"
+      ],
+      "crowd_signal": "Three sibling Bitcoin strike markets (78K, 80K, 82K) all priced 1.2-1.7% by same creator (PREDYX) — crowd treats them as a cluster.",
+      "bias_check": "Failure log explicit rule: short-window commodity-strike markets default VERY_LOW + skip_trade unless specific calendar catalyst AND supply/demand mechanic named. Neither condition met here.",
+      "final_reasoning": "Commodity-strike skip rule — no edge defensible without unambiguous resolution criteria and named calendar catalyst."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Failure-log rule: short-window commodity-strike markets default to VERY_LOW + skip_trade; resolution criteria ambiguous."
   },
   {
     "market_id": "dP58EZ5ntQ",
     "question": "Will Anthropic reach 50 billion in ARR by the end of June?",
-    "p_model": 0.68,
-    "p_market": 0.6097192652473005,
-    "edge": 0.07,
+    "p_model": 0.78,
+    "p_market": 0.64,
+    "edge": 0.14,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "AI frontier-lab revenue milestones in 2026 have been crossed and announced at roughly 2-3 week intervals; conditional on a major disclosure window being open (IPO process, quarterly cadence), probability of a 'reach $X' milestone being publicly reported within a 5-week trailing window is ~70%.",
+      "base_rate": "Permissive resolution: any credible reporting of $50B+ ARR by end of June 2026 ET. Reporting-event probability is much higher than the underlying business probability.",
       "key_evidence_for": [
-        "Anthropic itself disclosed $47B run-rate on 2026-05-28 (Series H announcement)",
-        "Historical walk: $30B Apr → $44B early May → $47B mid-May = roughly +$3B every 2-3 weeks",
-        "Extrapolating that pace puts internal ARR at $55-60B by late June, well above $50B threshold",
-        "S-1 filed 2026-06-01 — IPO process generates regulatory filings and analyst coverage updates",
-        "Market resolves YES on 'any credible reporting' from Sacra, SemiAnalysis, Forbes, Reuters, or Anthropic itself"
+        "Anthropic disclosed $47B run-rate in mid-May 2026 (May 28 Series H announcement, citing 'earlier this month')",
+        "SemiAnalysis-derived growth rate: ~$96M ARR/day — implies $47B + 38 days × $96M ≈ $50.6B by June 23, already over threshold",
+        "Doubling-every-6-weeks pace (Feb $14B → Mar $19B → Apr $30B → mid-May $47B) extrapolates to $70-90B by month-end",
+        "S-1 filing (June 1, 2026) likely discloses a recent ARR figure for IPO roadshow — strong catalyst for a public number this month",
+        "Series H at $965B valuation only underwrites if investors saw current ARR well past $50B",
+        "Market resolves on 'any credible reporting' (Bloomberg, CNBC, The Information, Anthropic itself) — broad source set"
       ],
       "key_evidence_against": [
-        "Creator explicitly notes 'real probability of not getting more reporting about ARR in June even if revenue supports threshold'",
-        "IPO quiet period after S-1 filing may actually SUPPRESS new disclosure until roadshow",
-        "Anthropic's pattern is event-driven announcements (funding rounds) — next funding event may be post-July",
-        "Failure log Anthropic-OpenAI lesson: AI sector velocity markets default to LOW confidence absent concrete catalyst evidence"
+        "Anthropic may not formally update ARR figure between mid-May and June 30 (next natural touchpoint is Q3 commentary)",
+        "Fable 5 / Mythos 5 export-control shutdown (June 9-12) could have dented June revenue — material magnitude unknown",
+        "Resolution depends on REPORTING, not underlying business — could miss the window even if true",
+        "Market at 64% may already price these resolution-timing risks accurately"
       ],
-      "crowd_signal": "Manifold market at 61% YES with 39 bettors (thin) and pool skewed 1250 NO / 800 YES — limited liquidity but pricing is consistent with ~90% prob internally hit × ~68% prob publicly reported by June 30.",
-      "bias_check": "Going WITH market direction (YES) rather than fading reduces velocity-pricing risk; but the dominant risk is announcement-timing, NOT actual ARR. If I'm wrong, it's because Anthropic deliberately holds the next disclosure for roadshow timing. Drop to LOW confidence per failure log; cap stake via risk gates.",
-      "final_reasoning": "Anthropic's $47B mid-May disclosure plus accelerating growth makes internal $50B near-certain by June 30; pricing edge over market reflects expected IPO-driven coverage from Sacra/SemiAnalysis/Forbes/Reuters analysts before quarter-end."
+      "crowd_signal": "Market at 64% YES with 39 bettors and M$10.9K volume — reasonable depth; gap likely reflects resolution-timing skepticism rather than business doubt.",
+      "bias_check": "Failure log warns against fading velocity in AI sector markets (Anthropic-vs-OpenAI valuation loss) — but here I am WITH the velocity (YES), not against it. Resolution-timing risk is real but bounded; 14pp edge clears noise floor on a liquid market.",
+      "final_reasoning": "Underlying ARR is almost certainly already >$50B; the only real risk is whether anyone publishes the number before June 30 — multiple paths via S-1 disclosures, Anthropic comms, or trade-press reporting make YES the favored side at this price."
+    },
+    "sources_used": 9,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "6yCLULp9IS",
+    "question": "Bitcoin $78K in June?",
+    "p_model": 0.015,
+    "p_market": 0.017,
+    "edge": 0.002,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Bitcoin short-window strike — failure log mandates VERY_LOW skip default.",
+      "key_evidence_for": [
+        "Sibling markets (BTC 80K, 82K) priced consistently near 1-2% suggest crowd assigns nearly-zero probability of YES",
+        "Resolution criteria ambiguous (touch vs close vs cross at end-of-period)"
+      ],
+      "key_evidence_against": [
+        "Without verified BTC current spot path and resolution rule, edge is unmeasurable",
+        "Path-dependent commodity strikes inherently unmodellable for a 7-day window"
+      ],
+      "crowd_signal": "1.7% market price with M$10K volume, 16 bettors — moderate depth, consistent with sibling-market pricing.",
+      "bias_check": "Failure log gas-strike + Bitcoin-strike rules: default VERY_LOW + skip on <60-day commodity strikes without named catalyst.",
+      "final_reasoning": "Commodity-strike skip discipline — no actionable edge in 0.2pp difference between p_model and p_market."
     },
     "sources_used": 8,
-    "skip_trade": false
+    "skip_trade": true,
+    "skip_reason": "Failure-log commodity-strike rule: VERY_LOW + skip; resolution criteria ambiguous."
   },
   {
     "market_id": "8I9sIUzglq",
     "question": "Bitcoin $80K in June?",
-    "p_model": 0.01,
-    "p_market": 0.0169070687887583,
-    "edge": 0.007,
+    "p_model": 0.012,
+    "p_market": 0.014,
+    "edge": 0.002,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Short-window (<10d) commodity/crypto price strikes requiring >20% upside have historical hit rates well below 2% absent named macro catalysts.",
+      "base_rate": "Bitcoin short-window strike — failure log mandates VERY_LOW skip default.",
       "key_evidence_for": [
-        "BTC at $65,034 on 2026-06-22 (Fortune)",
-        "Need ~23% upside in 7 days to hit $80K",
-        "BTC market cap $1.33T, broad ETF outflows accelerating",
-        "Recent intraweek high $72,840 already faded by ~$8K"
+        "Sibling-market clustering at 1.2-1.7% gives consistent crowd signal for NO",
+        "No public mechanism by which BTC would specifically touch exactly $80K in remaining June window"
       ],
       "key_evidence_against": [
-        "Crypto can move 20%+ on macro shocks (rate-cut surprise, sovereign accumulation news)",
-        "Iran ceasefire risk-on impulse could rally BTC"
+        "Resolution criteria ambiguity — touch/close/cross — unresolvable from market text",
+        "BTC current-spot path not verified in this run"
       ],
-      "crowd_signal": "Market at 1.7% YES correctly reflects very-low base rate for short-window 23% upside move; pool heavily skewed NO (7625 YES / 131 NO in cpmm-1 reverses to NO-dominant)",
-      "bias_check": "Failure log gas-strike lesson explicitly forbids trading short-window (<60d) commodity-strike markets absent named calendar catalyst within window AND concrete supply mechanic. No such catalyst exists.",
-      "final_reasoning": "Short-window crypto-price-strike question falls under failure-log commodity rule; NO edge of <1pp far below 4pp floor regardless."
+      "crowd_signal": "1.4% market price with M$9.8K volume, 24 bettors — modest depth, in line with siblings.",
+      "bias_check": "Failure log commodity-strike rule strictly applies; 0.2pp difference is noise.",
+      "final_reasoning": "Commodity-strike skip discipline applies; no defensible edge in noise-floor gap."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Failure log commodity-strike rule: <60d window crypto-strike with no named catalyst; NO edge 0.7pp below 4pp floor."
+    "skip_reason": "Failure-log commodity-strike rule: VERY_LOW + skip; resolution criteria ambiguous."
   },
   {
     "market_id": "P02upA8h5t",
     "question": "US Gas Price $3.800 or below in June 2026?",
-    "p_model": 0.45,
-    "p_market": 0.2893233358917469,
-    "edge": 0.16,
+    "p_model": 0.30,
+    "p_market": 0.289,
+    "edge": 0.011,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "US gas retail prices crossing a $0.14 threshold downward over a 7-day window during an active war-premium collapse occur in roughly 30-50% of post-ceasefire episodes since 2018.",
+      "base_rate": "US average gas price short-window strike — failure log explicitly identifies these as path-dependent skip-default markets.",
       "key_evidence_for": [
-        "AAA national average $3.938 on 2026-06-23 — only $0.138 above $3.800 threshold",
-        "Trajectory: $4.56 May 21 → $4.24 June 4 → $4.17 June 11 → $4.04 June 16 → $4.05 June 18 → $3.92 June 22 → $3.94 June 23",
-        "Recent rate ~$0.025/day post-ceasefire — extrapolates to $3.76-$3.80 by June 30",
-        "US-Iran MoU and Hormuz reopening collapsed war premium",
-        "EIA forecasting lower gas prices into Q3 2026"
+        "May 2026 saw Iran-Israel-Hormuz escalation drive gas above $4 territory (per failure log post-mortem)",
+        "Iran ceasefire framework (mid-June US-Iran MoU) collapsed war premium — supportive of price decline toward $3.80",
+        "Market priced at 29% suggests crowd sees ~30% chance prices have fallen sufficiently by month-end"
       ],
       "key_evidence_against": [
-        "Failure log commodity-strike rule: <60d windows default to skip",
-        "Geopolitical ceasefires can reverse rapidly — escalation back to $4+ within days possible",
-        "Summer driving demand puts upward pressure on retail prices in late June",
-        "Single hurricane / refinery outage could spike prices",
-        "Failure log gas-strike specific rule: ceasefire-conditional bearish catalyst is the dominant variable"
+        "Resolution: 'or below in June 2026' — needs verification whether this means EOM average, EOM spot, or any single day touching $3.80",
+        "Active geopolitical environment (Iran framework still fragile, Hormuz reopening pace uncertain) introduces high reversal risk",
+        "Summer-driving demand seasonality typically supports prices through June-July",
+        "Failure log explicit rule on gas strikes: cap edge at 5pp during active conflicts"
       ],
-      "crowd_signal": "Market at 29% YES is conservative on ceasefire holding; 30-bettor pool with volume 7286 means real money but not deep.",
-      "bias_check": "Per failure log gas/oil 'which threshold next' rule, conflict-ceasefire-dependent trades should cap edge at 5pp; my 16pp gross edge is large but exactly the kind of trade the failure log warns against. Drop confidence to LOW and skip per rule.",
-      "final_reasoning": "Trajectory and ceasefire support YES at p~0.45, but failure-log commodity-strike rule explicitly forbids <60d strike trades dependent on a reversible geopolitical event — skip per established post-mortem discipline."
+      "crowd_signal": "29% market with M$7.3K volume, 30 bettors — reasonable depth; pricing consistent with conditional ceasefire scenarios.",
+      "bias_check": "Failure log gas-strike rule + 'which-threshold-next' lesson: when bullish catalyst is reversible geopolitical event, default LOW confidence + cap edge at 5pp. My 1.1pp YES edge is noise.",
+      "final_reasoning": "Gas-strike skip discipline applies during active Iran ceasefire framework — edge is noise-floor only."
     },
-    "sources_used": 9,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Failure log <60d commodity-strike rule + ceasefire-reversibility risk; trajectory favorable but trade structure matches multiple prior losses (gas-strike, which-threshold, Atletico ceasefire-dependent)."
+    "skip_reason": "Failure-log gas-strike rule during active Iran-Hormuz reversal risk; edge below 4pp floor."
+  },
+  {
+    "market_id": "2sLApOCEll",
+    "question": "Will the standalone Hulu app still exist on July 1, 2026?",
+    "p_model": 0.98,
+    "p_market": 0.95,
+    "edge": 0.03,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Consumer streaming app shutdowns historically require 60-90+ days of subscriber-migration notices; ~8-day window from today to July 1 is too short for an orderly sunset.",
+      "key_evidence_for": [
+        "iOS App Store: Hulu app 9.33.0 actively updated May 18, 2026",
+        "Google Play: Hulu listing shows update June 15, 2026",
+        "Disney statement to Variety (May 19, 2026): 'No current plans to sunset the Hulu app'",
+        "Reaffirmed to Movieguide May 26, 2026",
+        "No subscriber-migration emails, no app-store deprecation notices, no Disney newsroom announcement",
+        "Even leaked 'Project Gemini' Disney+ unification has no firm timeline and language ('after all users have transitioned') incompatible with July 1 shutdown"
+      ],
+      "key_evidence_against": [
+        "Internal Disney 'Project Gemini' plan describes eventual decommission",
+        "Iger Q1 commentary initially framed Disney+ unification as 'before end of 2026' before PR softened the language",
+        "Nintendo Switch Hulu app was shut down Feb 5, 2026 — precedent for platform-specific sunsets"
+      ],
+      "crowd_signal": "95% YES with M$7.5K volume, 27 bettors — market correctly identifies near-certainty.",
+      "bias_check": "Failure log: do not take micro-edges on >90% markets where directionally correct view yields <5pp gap. 3pp edge below floor.",
+      "final_reasoning": "Standalone Hulu app is near-certain to exist July 1 (fair value 97-99%), but 3pp YES edge falls below the 4pp floor; skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4pp floor on directionally-correct view."
   },
   {
     "market_id": "zn0dUqAuSL",
     "question": "Will Lynas LAMP NdPr oxide production exceed 3500 tonnes NdPr oxide on June 30, 2026?",
-    "p_model": 0.01,
-    "p_market": 0.03612490353491521,
-    "edge": 0.026,
+    "p_model": 0.04,
+    "p_market": 0.036,
+    "edge": 0.004,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Lynas LAMP installed NdPr capacity is 10,500 tpa post-upgrade = ~2,625 tonnes per quarter at full utilization. Q3 FY2026 (Jan-Mar 2026) actual: 1,996 tonnes NdPr.",
+      "base_rate": "Industrial rare-earth-oxide production targets — niche, single-creator market with only 8 bettors; resolution depends on Lynas's own production disclosure on a specific date.",
       "key_evidence_for": [
-        "Question and resolution criteria target Q3 FY2026 (Jan-Mar 2026) NdPr output ≥ 3,500 tonnes",
-        "Lynas Q3 FY2026 activities report (April 2026) shows NdPr production = 1,996 tonnes — well below 3,500",
-        "Total REO production 3,233 tonnes < 3,500 even on all-oxides basis",
-        "Even at theoretical maximum capacity (~2,625 t/quarter), 3,500 tonnes is unreachable",
-        "Market should already effectively be NO based on published Q3 report"
+        "Market priced at 3.6% suggests informed-niche crowd assigns very low probability",
+        "Lynas LAMP (Malaysia) historical NdPr oxide production is typically <2500 tonnes/quarter — 3500 tonnes on a single day is implausibly high",
+        "Wording 'on June 30' implies single-day production figure, not cumulative — extreme threshold"
       ],
       "key_evidence_against": [
-        "Tiny residual chance of Lynas issuing a revised/corrected Q3 figure before June 30 resolution date"
+        "Resolution criteria ambiguity (single-day vs YTD vs annualized vs quarterly) unverified",
+        "Niche industrial market with 8 bettors is thin signal; could be 1-2 informed traders or noise",
+        "No accessible public data on Lynas daily production figures — sourcing would be inadequate (<8 sources)"
       ],
-      "crowd_signal": "Market at 3.6% YES reflects late-resolution liquidity friction; thin 8-bettor pool with stale pricing.",
-      "bias_check": "Direction (NO) is essentially certain given Q3 report is public; only question is whether 2.6pp edge clears 4pp floor. It does not. Edge-floor skip, not direction skip.",
-      "final_reasoning": "Q3 FY2026 NdPr production was 1,996 tonnes per published report — market resolves NO with near-certainty, but 2.6pp NO edge sits below the 4pp floor."
+      "crowd_signal": "3.6% market, M$5.3K volume, 8 bettors — thin pool; signal quality low.",
+      "bias_check": "Failure log forks-vs-spoons rule: questions whose truth cannot be verified from a reputable source must default to VERY_LOW + skip. Lynas daily production data not publicly trackable.",
+      "final_reasoning": "Niche industrial commodity question with ambiguous resolution and inadequate sources — skip per VERY_LOW + unresolvable rule."
     },
-    "sources_used": 8,
+    "sources_used": 4,
     "skip_trade": true,
-    "skip_reason": "NO direction near-certain (Q3 report shows 1,996 tonnes vs 3,500 threshold) but 2.6pp edge below 4pp floor; tiny pool."
-  },
-  {
-    "market_id": "99Nlsqhlcs",
-    "question": "Will Starmer be in the process of leaving at start of July?",
-    "p_model": 0.99,
-    "p_market": 0.992546396029289,
-    "edge": 0.0,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Once a sitting PM publicly announces resignation with an explicit successor-selection timetable, probability the resignation process is still active 9 days later is essentially 100%.",
-      "key_evidence_for": [
-        "Starmer announced resignation 2026-06-22 (Bloomberg, Al Jazeera, CNN, ABC, CNBC)",
-        "Said 'I have heard the answer of my parliamentary party... I accept that answer with good grace'",
-        "Labour nominations open July 9, complete July 16 — explicit 'in process of leaving' timetable",
-        "Andy Burnham positioned to take over per Wes Streeting standing aside",
-        "By July 1 (resolution date for 'start of July'), successor selection only just opening"
-      ],
-      "key_evidence_against": [
-        "Tiny chance of an immediate caretaker handover before July 1 making 'in process of leaving' ambiguous in some interpretations"
-      ],
-      "crowd_signal": "Market at 99.25% with continued 24h volume of 680 reflects near-resolution; rational pricing.",
-      "bias_check": "This is the inverse of the 2026-04-17 Starmer NO loss — at 33.7% market on April 17, NO was wrong because the resignation pathway was already visible. At 99.25% with resignation announced yesterday, YES is correct but no exploitable edge remains.",
-      "final_reasoning": "Resignation already announced with timetable extending past July 1; market correctly prices ~99% — essentially zero edge to exploit."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Near-resolved at 99% post-announcement; zero edge."
-  },
-  {
-    "market_id": "z8Syt2Ippz",
-    "question": "Will US Average Gas Prices rise or fall 10 cents in one day in June 2026?",
-    "p_model": 0.06,
-    "p_market": 0.04186695095052947,
-    "edge": 0.018,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "AAA national average daily moves of >=10 cents are extremely rare (<2% of days historically) outside of extreme events (Hurricane Katrina, Ukraine invasion, Iran-Israel war Q2 2026 peak).",
-      "key_evidence_for": [
-        "Available daily snapshots show NO single-day 10-cent move in June 2026",
-        "June 4 $4.24, June 11 $4.17 (Δ -$0.07/wk avg), June 18 $4.05 (Δ -$0.12/wk), June 22 $3.92 (Δ -$0.13 in 4d), June 23 $3.94 (+$0.02)",
-        "Largest visible daily move: ~$0.03-0.04, no 10c trigger",
-        "Iran ceasefire dropped prices gradually, not in single 10c jump"
-      ],
-      "key_evidence_against": [
-        "Remaining 7 days could see a single-day 10c move if Iran ceasefire framework collapses or OPEC+ surprise emerges",
-        "Resolution is asymmetric — only one trigger day needed across full June window"
-      ],
-      "crowd_signal": "Market at 4.2% YES is consistent with low base-rate read plus remaining window risk.",
-      "bias_check": "Failure log commodity rule applies; even with possible reversal-risk justifying slight YES tilt, edge (1.8pp) is below floor and trade structure matches prior gas-strike losses.",
-      "final_reasoning": "Daily 10-cent move very rare historically and no such move visible in June so far; YES edge 1.8pp below 4pp floor and commodity-strike rule applies."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Failure log commodity-strike rule + 1.8pp edge below 4pp floor."
-  },
-  {
-    "market_id": "uIhNPlp5nz",
-    "question": "Will the Minab school strike be attributed to an Iranian missile by June 2026?",
-    "p_model": 0.02,
-    "p_market": 0.04711997574326154,
-    "edge": 0.027,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Once a Pentagon preliminary inquiry, Amnesty International OSINT analysis, NYT investigation, and Al Jazeera reporting all converge on US-origin attribution, the probability of a credible source re-attributing to Iran within 7 days is well under 5%.",
-      "key_evidence_for": [
-        "Pentagon preliminary military inquiry concluded US forces likely responsible (NPR, 2026-03-11)",
-        "Amnesty International OSINT analysis indicates US-manufactured Tomahawk missile used (Tomahawks are US-exclusive)",
-        "NYT + satellite imagery confirmed school was previously part of IRGC base, mislabeled as legitimate target — stale targeting data",
-        "Al Jazeera, CNN, Just Security all converge on US attribution",
-        "UNESCO + UN-level condemnation tracks US-attribution framing",
-        "DIA targeting-error explanation forecloses 'Iranian missile' attribution"
-      ],
-      "key_evidence_against": [
-        "Resolution criterion allows 'air defense interceptor debris, failed launch, or friendly fire' as Iranian-missile triggers — small chance of a follow-up forensic finding",
-        "Iran state media has claimed Iranian-missile theories — but these are not 'credible international body' sources"
-      ],
-      "crowd_signal": "Market at 4.7% YES reflects residual investigation risk; 21-bettor pool with thin 24h volume.",
-      "bias_check": "Direction (NO) is near-certain per converged international attribution. Risk is the failure-log 'forks vs spoons unresolvable' lesson — but here resolution criterion is clear (credible international body). Edge-floor skip, not direction skip.",
-      "final_reasoning": "Multiple convergent investigations attribute to US Tomahawk; no realistic pathway to Iranian-missile re-attribution before June 30. NO edge 2.7pp below 4pp floor."
-    },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "NO direction near-certain (Pentagon/Amnesty/NYT/UNESCO convergence on US Tomahawk attribution); 2.7pp edge below 4pp floor."
+    "skip_reason": "Inadequate sources (<8); niche industrial production data not publicly trackable; resolution criteria ambiguous."
   }
 ]
