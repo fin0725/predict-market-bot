@@ -145,5 +145,19 @@
     "until": "2026-07-01T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-24T00:11:48.715220+00:00"
+  },
+  "t0UOPctlln": {
+    "reason": "Unresolvable meta-market with creator-dictated outcome; no external ground truth.",
+    "skip_type": "structural",
+    "until": "2026-06-25T02:18:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T06:12:50.178829+00:00"
+  },
+  "P02upA8h5t": {
+    "reason": "Short-window commodity strike with ambiguous resolution interpretation (monthly avg vs spot touched); failure-log rule mandates skip.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T06:12:51.739692+00:00"
   }
 }

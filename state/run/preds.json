@@ -1,225 +1,228 @@
 [
   {
-    "market_id": "s2NLyA0UsZ",
-    "question": "Will the Virginia Redistricting Referendum be certified by June 30th?",
-    "p_model": 0.02,
-    "p_market": 0.041,
-    "edge": 0.021,
-    "side": "NO",
-    "confidence": "HIGH",
+    "market_id": "t0UOPctlln",
+    "question": "Free Lottery (radiation domination end)",
+    "p_model": 0.05,
+    "p_market": 0.0474,
+    "edge": 0.0026,
+    "side": "YES",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Virginia Redistricting Referendum was held April 21, 2026 and narrowly approved 51.5%-48.6%. Base rate for certification of a court-blocked referendum by a fixed near-term deadline: ~0%.",
+      "base_rate": "Manifold 'Free Lottery' meta-markets are creator-judgment-resolved with no external ground truth; the prompt 'radiation domination end' refers to cosmology jargon (radiation-dominated era) but the resolution is opaque.",
       "key_evidence_for": [],
       "key_evidence_against": [
-        "Virginia Supreme Court 4-3 ruling on May 8, 2026 voided the April 21 referendum election as procedurally unconstitutional",
-        "VA State Board of Elections explicitly stated it will take no further action; results remain unofficial",
-        "U.S. Supreme Court rejected the appeal on May 15, 2026, ending all legal pathways to salvage certification",
-        "No certification mechanism exists post-void; no path to flip in the next 6 days before June 30 close"
+        "No discoverable real-world ground truth for the question",
+        "Creator-dictated resolution mechanic",
+        "Failure log Apr-24 forks/spoons lesson: unanswerable trivia/joke markets default to skip"
       ],
-      "crowd_signal": "Market at 4.1% YES correctly prices the void+SCOTUS-rejection outcome. Crowd is calibrated.",
-      "bias_check": "Risk of N/A or MKT resolution if creator decides void = uncertifiable rather than 'definitively not certified'. Either way NO is the most likely resolution.",
-      "final_reasoning": "Court voided the election and SCOTUS rejected the appeal — certification path is mechanically closed, but market at 4.1% is already pricing this so edge is too thin to trade."
+      "crowd_signal": "Market priced at 4.7% with only 6 bettors and 20h to close; pool reflects creator's stated odds, not aggregated wisdom.",
+      "bias_check": "No mechanism to research this; treating it as an information-bearing market would be projection.",
+      "final_reasoning": "Unresolvable joke/meta-market — skip per failure log rule on unanswerable questions."
     },
-    "sources_used": 6,
+    "sources_used": 1,
     "skip_trade": true,
-    "skip_reason": "Edge only 2.1pp on NO — below the 4pp edge floor. Market is correctly priced; no actionable edge."
+    "skip_reason": "Unresolvable meta-market with creator-dictated outcome; no external ground truth."
   },
   {
-    "market_id": "s9CZcc65NL",
-    "question": "Did DOGE cause a data breach during 2025?",
-    "p_model": 0.55,
-    "p_market": 0.42,
-    "edge": 0.13,
-    "side": "YES",
-    "confidence": "LOW",
+    "market_id": "yu2OdIqPPU",
+    "question": "Will somebody managram me at least 1500 mana before market close?",
+    "p_model": 0.65,
+    "p_market": 0.798,
+    "edge": 0.148,
+    "side": "NO",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Retrospective question about whether DOGE caused a data breach during 2025. Multiple whistleblower complaints and reporting in 2025 alleged DOGE put millions of Americans' SSNs and personal data on insecure servers in violation of court orders.",
+      "base_rate": "Manifold-internal social-mechanic market: depends entirely on whether other Manifold users send the creator mana gifts, which is not researchable externally.",
       "key_evidence_for": [
-        "Whistleblower complaint (Time, NBC News, NARFE) alleged DOGE put 300M+ Americans' SSN data on a vulnerable server in June 2025",
-        "DOGE staffers reportedly accessed sensitive records during March-June 2025 despite court order prohibiting access, then created a second copy on an undisclosed private server",
-        "USAID employees were publicly doxxed after DOGE accessed personnel files in 2025",
-        "Cybersecurity Insiders and ABC News both characterized 2025 DOGE events as breach-class incidents"
+        "Vol spike 11.9x and price at 79.8% YES suggests creator or allies may already have committed to managramming"
       ],
       "key_evidence_against": [
-        "Social Security Administration said it is 'not aware of any compromise' to the server — disputes the 'breach' framing",
-        "Trump administration argues much of the data shared was already public",
-        "Definitional ambiguity: 'breach' typically requires external exfiltration, while documented events were internal-misuse / risky-server-exposure — creator interpretation will decide"
+        "Cannot research the creator's Manifold social network or commitment status",
+        "Self-fulfilling-prophecy dynamics on platform-internal markets are unanalyzable"
       ],
-      "crowd_signal": "137 bettors active, market 42% YES on a contested resolution — crowd is genuinely uncertain about how creator will rule on the definitional question",
-      "bias_check": "Resolution hinges on a creator-judgment definitional call ('did this rise to the level of a breach?'). Failure-log lesson: when interpretation is strict and the gap is moderate, skip — the crowd has read the criterion better than the model.",
-      "final_reasoning": "Strong public evidence of DOGE data-exposure incidents in 2025 but resolution depends on creator's strict definition of 'breach' — too ambiguous to bet on confidently."
+      "crowd_signal": "8 bettors, vol spike 11.9x — likely insiders bidding it up; thin pool.",
+      "bias_check": "Failure log: 'specific-combo + thin-pool' markets without exploitable mechanism → skip.",
+      "final_reasoning": "Platform-internal market with no external research path — skip."
     },
-    "sources_used": 6,
+    "sources_used": 1,
     "skip_trade": true,
-    "skip_reason": "Resolution criterion is creator-judgment on the word 'breach'. Failure-log rule on ambiguous-criterion + moderate gap: skip."
+    "skip_reason": "Manifold-internal social-mechanic market; no external research path."
   },
   {
     "market_id": "P02upA8h5t",
     "question": "US Gas Price $3.800 or below in June 2026?",
-    "p_model": 0.3,
-    "p_market": 0.272,
-    "edge": 0.028,
+    "p_model": 0.32,
+    "p_market": 0.2716,
+    "edge": 0.048,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Failure log policy: short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless a named calendar catalyst within the window is identified and a concrete supply/demand mechanic is articulated.",
+      "key_evidence_for": [
+        "AAA national average $3.926 on 2026-06-23, down from $4.044 a week ago — current trajectory of ~$0.12/wk decline could touch $3.80 by June 30",
+        "Iran-related supply-shock premium unwinding throughout 2026; Brent/WTI under $85 as of mid-June 2026",
+        "WTI fell from $95 (Jun-8) to $84.65 (Jun-15) per EIA — pass-through to retail gas is imminent"
+      ],
+      "key_evidence_against": [
+        "Question interpretation ambiguous: monthly average vs spot-touched-below; if monthly average, June already too high at ~$4.15",
+        "May 21 failure-log lesson: gas-strike questions with bullish/bearish leg tied to reversible geopolitical events do not satisfy the named-catalyst exemption",
+        "Hurricane-season Atlantic risk and Gulf-refinery outage risk are path-dependent shocks",
+        "Crude reversal could re-lift retail within 6 days if OPEC+ or Mideast news breaks"
+      ],
+      "crowd_signal": "27.2% YES with 30 bettors and vol spike 7.3x — crowd integrating the declining trend but discounting the path-dependence and the monthly-average interpretation.",
+      "bias_check": "I want to take YES because the trajectory looks clean, but failure-log gas-strike rule is explicit — 'satisfied exception' framing on commodity strikes during active geopolitical situations has burned the bot before (M$55.89 gas-threshold loss).",
+      "final_reasoning": "Failure log explicitly skips short-window commodity strikes; interpretation ambiguity makes 5pp edge insufficient."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Short-window commodity strike with ambiguous resolution interpretation (monthly avg vs spot touched); failure-log rule mandates skip."
+  },
+  {
+    "market_id": "95oeovro0l",
+    "question": "Voice activated text selection supported by AI agent on Android by mid-2026",
+    "p_model": 0.20,
+    "p_market": 0.18,
+    "edge": 0.02,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "AAA national average gas price; question asks if at some point in June 2026 the price hits $3.800 or below. Resolution closes June 30, 2026.",
+      "base_rate": "Strict-criterion tech-feature questions: resolution depends on the creator's interpretation of 'voice activated text selection by AI agent' — narrow feature description that may or may not be satisfied by Gemini Intelligence's Rambler, Circle to Search voice, or AppFunctions integrations.",
       "key_evidence_for": [
-        "AAA national average dropped to $3.99 on June 18, 2026 — first time below $4 since March 30; 4 straight weeks of declines",
-        "US granted Iran a 60-day license to sell oil internationally, increasing global supply",
-        "WTI crude at $73.40 on June 23, down to 3-month lows on US-Iran peace progress",
-        "Trend velocity ~$0.04-0.05/day would reach $3.80 well within the next 7 days if it continues"
+        "Google announced Gemini Intelligence on Android in May 2026 (announced May 12) — includes Rambler voice-to-message and AI agent capabilities",
+        "Gemini AppFunctions allow apps to expose data/functionality to AI agents via natural language",
+        "'Hey Google' wake-word activation of Gemini agent is rolled out on select Samsung and Google phones summer 2026"
       ],
       "key_evidence_against": [
-        "Iran-Israel ceasefire is fragile and could collapse, restoring the war premium in 1-2 days",
-        "OPEC+ may cut production to defend prices if WTI breaks below $70",
-        "Recent pace of decline cannot be linearly extrapolated; seasonal summer demand peaks in late June",
-        "Resolution criterion ambiguous: monthly average vs touch vs end-of-month — each yields very different probabilities"
+        "'Voice activated text selection' is a narrow phrase that may not match any named feature — Gemini Rambler is voice-to-message generation, not voice-selecting existing text on screen",
+        "Failure log May-1 OpenAI super-app lesson: strict-criterion questions where the market sits well below model price imply the crowd has read the resolution criterion correctly",
+        "Market at 18% YES with 11 bettors suggests the answer is not 'obviously yes' to people who've looked at the specific feature claim"
       ],
-      "crowd_signal": "Market 27.2% YES with 30 bettors — modest crowd integrating both the bearish trend and the geopolitical reversal risk",
-      "bias_check": "Failure-log 2026-05-01 and 2026-05-21 lessons: short-window commodity strikes are dominated by reversible geopolitical events. The bullish-leg-on-de-escalation rule applies — cap edge at ~5pp and default to skip when the YES thesis depends on ceasefire continuing.",
-      "final_reasoning": "Gas trending down toward $3.80 on Iran-deal supply relief, but commodity-strike failure-log rule and fragile ceasefire risk make this too vulnerable to bet on with confidence."
+      "crowd_signal": "Thin pool (11 bettors) at 18% YES; failure-log lesson says trust the strict-criterion price.",
+      "bias_check": "I am tempted to YES because Gemini Intelligence is broadly capable, but the specific phrase 'voice activated text selection' is not in any first-party Google announcement I found — only general agent/voice capabilities.",
+      "final_reasoning": "Strict-criterion question where crowd has likely read resolution carefully — skip."
     },
-    "sources_used": 7,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike on AAA price — failure-log rule mandates VERY_LOW/LOW confidence and skip when YES thesis depends on a reversible geopolitical regime (Iran ceasefire) continuing."
-  },
-  {
-    "market_id": "LSlUz6Rut6",
-    "question": "Will Xavier Becerra OR Tom Steyer win the 2026 California Governor election?",
-    "p_model": 0.4,
-    "p_market": 0.938,
-    "edge": 0.538,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "California gubernatorial primary held June 2, 2026. Top-two finishers: Becerra (D) 26.7%, Hilton (R, Trump-endorsed) 26.4%. Steyer 3rd at 21% — eliminated. Runoff election is July 28, 2026.",
-      "key_evidence_for": [
-        "Becerra IS in the runoff against Hilton; could win July 28 (CA D-leaning, but Hilton has Trump endorsement)",
-        "If creator interprets 'win the election' as 'advance to/win runoff' loosely, Becerra-advancement makes YES live"
-      ],
-      "key_evidence_against": [
-        "Steyer is OUT — only Becerra can satisfy the YES condition",
-        "General election is July 28, 2026 — AFTER the market's June 30 close — outcome is unknown at resolution time",
-        "Becerra vs Hilton runoff is a true coin flip; even if interpreted as 'Becerra wins', ~45-50% YES not 94%",
-        "Market price of 93.8% YES with only 13 bettors is dominated by stale early-market belief that Steyer would advance — has not been re-priced after the primary result"
-      ],
-      "crowd_signal": "13-bettor pool with last bet 6 days ago — market is stale, no liquidity has re-priced the Steyer-eliminated reality",
-      "bias_check": "Strong N/A risk: resolution close (June 30) is BEFORE the general election (July 28). Failure-log unresolvable-by-close rule applies. Even on most-favorable creator interpretation, Steyer-elimination caps YES at ~50% Becerra-wins, not 94%.",
-      "final_reasoning": "Steyer eliminated in June 2 primary and the runoff is July 28 — after market close — so this almost certainly resolves N/A or by stale criteria, despite a tempting 53pp NO edge."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Resolution date (June 30) is BEFORE the general election (July 28). High N/A risk; failure-log unresolvable-by-close rule mandates skip."
-  },
-  {
-    "market_id": "PWLI0RxA4PkvnflHOYsQ",
-    "question": "Will the current Israeli government last ~a full term?",
-    "p_model": 0.2,
-    "p_market": 0.903,
-    "edge": 0.703,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Netanyahu coalition formed Dec 2022; statutory end October 2026. 'Full term' is ambiguous — could mean reaching statutory election date, or completing 4 years, or some other interpretation.",
-      "key_evidence_for": [
-        "Coalition is still nominally in place as of June 2026 — no early election yet triggered",
-        "If creator interprets 'full term' as 'reaches October 2026 mandated election', NO would require dissolution in next 4 months"
-      ],
-      "key_evidence_against": [
-        "Dissolution bill passed preliminary reading 110-0 on May 20, 2026; House Committee passed 9-0 on June 1",
-        "Coalition collapsing over ultra-Orthodox military draft dispute; ultra-Orthodox parties have left/threatened to leave",
-        "Final approval of dissolution would trigger election within 90 days — likely in 2026 before statutory date",
-        "Question closes June 30, 2026 — but 'full term' cannot be definitively determined until at least October 2026 election or sooner",
-        "Market at 90.3% YES is anomalous given the dissolution-in-progress news — likely a stale/illiquid market (last comment 4+ years ago, last bet 5 days ago)"
-      ],
-      "crowd_signal": "25-bettor pool, last meaningful activity stale, last comment from 2023 — market is not actively re-pricing on current dissolution news",
-      "bias_check": "Question is structurally unresolvable by close: a 'full term' assessment cannot be made until at least the October 2026 statutory election. Failure-log unresolvable-by-close + ambiguous-criterion rules both apply. The 70pp gap is illusory because of resolution-date mismatch.",
-      "final_reasoning": "Dissolution bill is mid-process and 'full term' cannot be determined by June 30 close, so the tempting 70pp NO gap is unfishable due to resolution-date mismatch."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Question unresolvable by June 30 close (full-term determination requires statutory election in October 2026 or sooner). Ambiguous criterion + stale market. Skip per unresolvable rule."
-  },
-  {
-    "market_id": "EgP9ttn6pg",
-    "question": "Will Droopy Hit Platinum 1 On Stake us before June 30th 2026",
-    "p_model": 0.5,
-    "p_market": 0.479,
-    "edge": 0.021,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Niche question about a specific streamer (Droopy) reaching a specific VIP tier (Platinum 1) on Stake.us by a fixed date. No publicly accessible tracker for individual streamer VIP progression.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No public information found about Droopy's current Stake.us VIP tier or progression rate",
-        "Only 8 unique bettors — extremely thin liquidity, no information aggregation",
-        "Resolution depends on private VIP-tier data the creator has visibility into but the model does not",
-        "Stake.us VIP-tier progression depends on opaque wagering volume requirements that vary by streamer"
-      ],
-      "crowd_signal": "Market hovering near 50% with 8 bettors — pure noise, no informational signal",
-      "bias_check": "Failure-log 2026-04-24 lesson: any question whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped. This is the textbook case.",
-      "final_reasoning": "Niche streamer VIP-tier progression with no public tracker — undiscoverable ground truth, must default to skip per the failure-log unresolvable rule."
-    },
-    "sources_used": 4,
-    "skip_trade": true,
-    "skip_reason": "Undiscoverable ground truth (no public Stake.us VIP tracker for individual streamers) + thin 8-bettor pool. Skip per failure-log unresolvable rule."
+    "skip_reason": "Strict-criterion feature question; specific phrase not matched in first-party announcements; failure-log rule trusts thin-pool low price on strict criteria."
   },
   {
     "market_id": "5C6q5h6A6c",
     "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
-    "p_model": 0.45,
-    "p_market": 0.504,
-    "edge": 0.054,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "p_model": 0.55,
+    "p_market": 0.5042,
+    "edge": 0.046,
+    "side": "YES",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "2026 World Cup has 48 teams across 12 groups; top 2 plus 8 best 3rd-place advance to Round of 32. A 3rd-place team with 2 draws + 1 loss (2 points) could theoretically advance via tiebreakers if other 3rd-place teams have fewer points or worse GD.",
+      "base_rate": "Historic prior in 24-team formats with 4-of-6 best-third-place advancement (Euro 2016-2024): every such tournament has had at least one 3-point (0-win) team advance. WC 2026 is a new 48-team / 12-group / 8-of-12-best-third-place format — same 67% third-place advancement ratio as Euro 2016 — so historical priors map.",
       "key_evidence_for": [
-        "Several groups have shown drawing patterns (Switzerland-Qatar, Canada-Bosnia draws reported)",
-        "48-team format makes 3rd-place-no-wins more reachable than in 32-team World Cups historically",
-        "Group stage ends June 27 — resolution very near"
+        "Iran (0-2-1), Belgium (0-2-1), Uruguay (0-2-1), Cape Verde (0-2-1) all sit at 2 points with 0 wins heading into matchday 3",
+        "Each needs only a draw in matchday 3 to reach 3 points",
+        "Portugal won Euro 2016 having advanced from group stage with 0 wins (3 draws / 3 pts) — direct precedent for 0-win advancement in expanded format",
+        "8 of 12 third-place teams advance — bar for cutoff is plausibly 3 points",
+        "Multiple paths to YES: any of 4+ teams qualifying covers it"
       ],
       "key_evidence_against": [
-        "Historically extremely rare in 32-team World Cup format; new 48-team format only has one precedent",
-        "Best-3rd-place tiebreakers favor teams with at least one win (more points)",
-        "Need to see specific group-by-group standings — limited current data publicly aggregated"
+        "Each of those 4 teams could win matchday 3 instead of draw, eliminating them from the 0-win category",
+        "If cutoff for 8th-best third-place team is 4 points, a 3-point team won't make it",
+        "Failure log Lakers-Rockets lesson: thin-liquidity sports markets within ~5pp of fair value are below the noise floor",
+        "17 bettors is a thin pool; small edge against fair market price is not actionable"
       ],
-      "crowd_signal": "17 bettors, market hovering at 50.4% — thin pool, no clear consensus signal",
-      "bias_check": "Failure-log lesson on sports games: require >=8pp edge AND a specific fundamental the market hasn't priced. Here I have neither — only ~5pp edge and no specific group-stage standings data confirming which 3rd-place spots would qualify with 0 wins.",
-      "final_reasoning": "Sports market with insufficient current group-stage data, thin liquidity, and only ~5pp edge — fails both failure-log requirements (≥8pp edge + concrete fundamental)."
+      "crowd_signal": "Market at 50.4% with 17 bettors — coin-flip pricing on a question that historical precedent leans YES on; pool may be undercounting the structural advancement of 0-win teams in the new format.",
+      "bias_check": "I am leaning YES because of Euro 2016 precedent and multiple teams in position, but the actual probabilistic math (P[team draws] × P[stays 3rd-place] × P[3 points clears cutoff]) only gives ~5pp edge per team, and combining across teams compounds correlations — my edge is genuinely thin.",
+      "final_reasoning": "Multiple 0-2-1 teams in position to advance with 0 wins, but edge below failure-log noise floor — skip."
     },
-    "sources_used": 6,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Sports market with thin pool, insufficient current standings data, and only ~5pp edge — fails failure-log sports threshold (≥8pp edge + concrete fundamental)."
+    "skip_reason": "Edge ~5pp on a thin-pool sports market with matchday 3 still to play; below noise floor per failure-log Lakers/Rockets and Atletico/Arsenal lessons."
   },
   {
     "market_id": "qq90uR9yCL",
     "question": "Will the WTI Crude Oil Spot Price be above $76 on June 29, 2026?",
-    "p_model": 0.18,
-    "p_market": 0.375,
-    "edge": 0.195,
+    "p_model": 0.55,
+    "p_market": 0.3739,
+    "edge": 0.176,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Failure log policy: short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless a named calendar catalyst within the window is identified and a concrete supply/demand mechanic is articulated. WTI on 2026-06-15 (last EIA daily) was $84.65, trending down from $95 on Jun-8.",
+      "key_evidence_for": [
+        "WTI at $84.65 on Jun-15 (EIA) is well above $76 strike",
+        "Real-time oilprice.com snapshot shows WTI ~$72.50 in the most recent quote — already below $76",
+        "Mid-June trajectory: $95 → $84.65 → ~$72.50 = sustained ~$20+ decline through the month",
+        "Multiple news sources (Moomoo, Armenpress, Odessa American) confirming 'Oil Prices Down' headlines through Jun-23"
+      ],
+      "key_evidence_against": [
+        "5-day window: any geopolitical re-escalation (Iran, Houthis, Russia, OPEC+ surprise cut) could bounce WTI above $76",
+        "Failure log Apr-25 + May-21 lessons on commodity strikes: path-dependence dominates short-window outcomes",
+        "Real-time spot prices are highly volatile day-to-day",
+        "Snapshot conflict (EIA Jun-15 $84.65 vs oilprice.com real-time $72.50) shows fast recent decline — direction is bearish but the $76 line is uncomfortably close"
+      ],
+      "crowd_signal": "Market at 37.4% YES — crowd integrating the bearish trend and pricing modest YES probability; this is roughly where one would expect a 5-day strike question with WTI hovering near the threshold.",
+      "bias_check": "Tempted by what looks like a clean NO trade (WTI already below $76), but the failure log explicitly skips short-window commodity strikes, and the market may know something about late-week recovery signals (refinery demand, weekend gap risk).",
+      "final_reasoning": "Short-window commodity strike — failure-log rule mandates skip regardless of trajectory."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Short-window single-day commodity strike with high path-dependence; failure-log rule on commodity strikes mandates skip."
+  },
+  {
+    "market_id": "UNS2qUht9O",
+    "question": "Top car company licenses Tesla autopilot by mid 2027 for US markets",
+    "p_model": 0.22,
+    "p_market": 0.2669,
+    "edge": 0.047,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "WTI spot price on a specific calendar date — pure commodity strike with 6-day horizon. Current spot $73.40 on June 23, requires +$2.60 (+3.5%) in 6 days to hit YES.",
+      "base_rate": "Major automaker software-licensing deals are rare and announced with months of lead time. Tesla's only public-deal-precedent on tech licensing is the NACS (charging connector) standard. Autopilot/FSD licensing has been repeatedly floated by Musk since 2023 but no announced deal as of June 2026.",
       "key_evidence_for": [
-        "Iran-Israel ceasefire is fragile and could collapse rapidly, restoring war premium",
-        "OPEC+ may cut production to defend prices if WTI breaks below $70",
-        "6-day spot volatility typically $5-10/bbl range — $76 is reachable on a single bullish surprise"
+        "Musk has said publicly (2023 and onward) Tesla is open to licensing FSD/Autopilot",
+        "12-month resolution window covers significant industry-shift possibility",
+        "Industry pressure on legacy OEMs to match Tesla on autonomy is high"
       ],
       "key_evidence_against": [
-        "WTI fell to ~$73.40 on June 23 — lowest in nearly 3 months — on US-Iran peace progress",
-        "Washington granted Iran a 60-day license to sell oil, raising supply expectations",
-        "Trend velocity is bearish (~-$0.50/day over recent week), pulling expected price further below $76",
-        "No imminent named bullish catalyst (no OPEC+ meeting scheduled within window, ceasefire holding)"
+        "Zero specific licensing-deal announcements between Tesla and Ford/GM/Toyota in 2026 per news search",
+        "Tesla recently restructured by discontinuing standard Autopilot — internal product confusion makes a clean third-party license harder",
+        "Failure log Apr-17 lesson: AI/sector milestone markets where resolution depends on catalysts the model cannot enumerate require named operational evidence — none exists here",
+        "Long-horizon (12mo) softens the YES base rate; OEM product cycles + regulatory approval take >12mo"
       ],
-      "crowd_signal": "Market at 37.5% YES with 6 bettors and high 24h volume — thin pool but volatile, suggests recent re-pricing on Iran news",
-      "bias_check": "Failure-log 2026-05-01 and 2026-05-21 lessons: short-window commodity strike, NO-leg depends on Iran-ceasefire continuing (a reversible geopolitical regime). Same rule that flipped the 2026-05-21 gas trade — cap edge at 5pp and default to skip.",
-      "final_reasoning": "WTI trending well below $76 on Iran-supply news, but the NO bet depends on a fragile ceasefire holding for 6 more days — failure-log commodity-strike + reversible-geopolitics rule mandates skip."
+      "crowd_signal": "Market at 26.7% with 11 bettors — modest YES probability priced reasonably given Musk's open-to-licensing posture; not obviously mispriced.",
+      "bias_check": "I'd be tempted to fade NO at 27% but failure-log AI-sector rule + 12mo horizon + thin pool says skip.",
+      "final_reasoning": "AI-sector long-horizon milestone with no named catalyst; failure log mandates LOW + skip."
     },
-    "sources_used": 6,
+    "sources_used": 7,
     "skip_trade": true,
-    "skip_reason": "Short-window commodity strike where NO leg depends on Iran-ceasefire continuing — failure-log rule (2026-05-21) caps edge at 5pp and defaults to skip when bet leans on reversible geopolitical regime."
+    "skip_reason": "Long-horizon AI/tech sector milestone with no named operational catalyst; failure-log Apr-17 Anthropic-valuation rule mandates skip."
+  },
+  {
+    "market_id": "gtdnCZ9QzZ",
+    "question": "Will Vladimir Putin's approval rating decrease in June 2026?",
+    "p_model": 0.58,
+    "p_market": 0.60,
+    "edge": 0.02,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Putin's Levada approval was 79% in both April and May 2026; Levada described May-2026 as the lowest since the Feb-2022 invasion. Month-over-month polling moves for a leader on a slow decline are typically 0-3pp in either direction with ~50% base rate of a non-zero decrease.",
+      "key_evidence_for": [
+        "Meduza (June 9, 2026): 'Putin steps up public appearances amid falling approval ratings' — explicit acknowledgement of June decline trajectory",
+        "Six-month slow decline trend per Levada commentary",
+        "United Russia (party) approval has fallen by a third in 6 months to 16% per intelligence reporting — drag on Putin personally",
+        "Russia September election dynamics may be eroding state-media-supported sentiment"
+      ],
+      "key_evidence_against": [
+        "Levada April + May both held 79% — base rate of unchanged readings",
+        "Polling noise alone (~1-2pp) means a 'decrease' could be statistical artifact regardless of trend",
+        "Resolution depends entirely on Levada's June 2026 release, which is opaque internal data the model cannot peek at",
+        "Failure log Apr-17 + May-20 lessons: when market is rationally priced near my fair value, skip"
+      ],
+      "crowd_signal": "Market at 60% YES with 18 bettors — crowd has priced in the Meduza-style falling-approval-rating narrative; my model arrives at very similar fair value.",
+      "bias_check": "I want to be slightly NO because polling stickiness at 79% suggests June could also be 79%, but my fair value (58%) is within 2pp of market — no actionable edge.",
+      "final_reasoning": "Market is rationally priced within ~2pp of my fair value — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Market priced within 2pp of fair value; no actionable edge per failure-log noise-floor rule."
   }
 ]
