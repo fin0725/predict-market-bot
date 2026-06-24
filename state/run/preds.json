@@ -3,214 +3,160 @@
     "market_id": "dyZ9cLhCpg",
     "question": "Bitcoin $170K by mid 2026?",
     "p_model": 0.005,
-    "p_market": 0.0108,
-    "edge": -0.0058,
+    "p_market": 0.011,
+    "edge": 0.006,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "BTC on June 24 2026 trades around $62,520 (CoinDesk), $62,077 on Yahoo, and $62,741 on alternate sources. Reaching $170K by June 30 EOD requires a ~172% rise in 6 days. No trillion-dollar asset has ever moved 3x in a week.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "BTC at ~$62.5K on June 24 2026 — not in any uptrend large enough to close the gap",
-        "Down ~3.4% in the prior 24h, no momentum toward $170K",
-        "Multiple price-tracking sources (CoinDesk, Fortune, Yahoo, Statista) all confirm $60-63K range through June",
-        "6 days to close — a ~172% move in 6 days has never happened on a trillion-dollar asset",
-        "No fresh catalyst in news cycle that would trigger such a move"
-      ],
-      "crowd_signal": "Market at 1.08% with 30 bettors — already correctly prices the extreme tail; vol_spike likely reflects late-cycle exit liquidity rather than directional info.",
-      "bias_check": "No credible reversal pathway in 6 days — would require sovereign-treasury BTC adoption announcement or coordinated short-squeeze of unprecedented scale.",
-      "final_reasoning": "NO is essentially certain but market already prices it at 1%, so the |edge| of ~0.6pp sits well below the 4pp floor — skip."
+      "base_rate": "BTC has never moved 2.7x in 6 days; historical short-window strike base rate is sub-1%.",
+      "key_evidence_for": ["Some 2026 BTC bull-case predictions cited $170K+ targets, but mostly for late-2026 horizons."],
+      "key_evidence_against": ["BTC at $62,651 on June 24, 2026 per Fortune live price article.", "Yahoo Finance: BTC opened at lowest levels in two weeks.", "MetaMask showed $60,669 mid-day.", "BTC up only $401 from prior day — no momentum.", "Roughly $43,500 lower than this time last year per Fortune.", "No 6-day catalyst (no halving, no Fed cut window, no ETF approval pending).", "Requires ~17%/day compounding for 6 days — unprecedented.", "Market closes 2026-06-30; no time for thesis to develop."],
+      "crowd_signal": "Market at 1.08% YES; crowd correctly prices near-zero.",
+      "bias_check": "Edge ~0.6pp on NO is below the 4% floor and below noise on a thin commodity strike; failure-log gas-strike lesson applies (commodity strike + short window = default skip).",
+      "final_reasoning": "BTC at $62.6K can't realistically 2.7x in 6 days; edge below 4% floor — skip."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge (~0.6pp) below 4pp floor; market already correctly prices extreme tail."
-  },
-  {
-    "market_id": "yu2OdIqPPU",
-    "question": "Will somebody managram me at least 1500 mana before market close?",
-    "p_model": 0.7,
-    "p_market": 0.7572,
-    "edge": -0.0572,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Manifold-internal social-incentive market — outcome depends on community gifting (managrams) directed at the creator. No external data source can predict this.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Self-referential Manifold market — no observable signal outside the platform",
-        "vol_spike 12.3x reflects internal community engagement, not external info",
-        "Resolution depends on whether bettors themselves choose to gift — strongly self-fulfilling"
-      ],
-      "crowd_signal": "Market 75.7% reflects community-internal social dynamics that an outside model cannot reason about.",
-      "bias_check": "Per the failure-log 'forks vs spoons' rule (2026-04-24): markets whose ground truth cannot be looked up in any external source must be classified unresolvable and skipped, regardless of how plausible an a priori argument feels.",
-      "final_reasoning": "Manifold-internal social market with no external signal — unresolvable from outside, must skip per the unresolvability rule."
-    },
-    "sources_used": 2,
-    "skip_trade": true,
-    "skip_reason": "Manifold-internal social market; resolution depends on opaque community behavior; unresolvable from external research (per 'forks vs spoons' failure-log rule)."
-  },
-  {
-    "market_id": "dP58EZ5ntQ",
-    "question": "Will Anthropic reach 50 billion in ARR by the end of June?",
-    "p_model": 0.72,
-    "p_market": 0.5556,
-    "edge": 0.1644,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Anthropic disclosed $47B run-rate revenue in the May 28 2026 Series H announcement. 2026 ARR trajectory: $14B Feb → $19B Mar → $30B Apr → $44-47B May, doubling every ~6 weeks. Resolution requires CREDIBLE REPORTING (incl. Anthropic itself) of $50B+ by June 30 ET.",
-      "key_evidence_for": [
-        "$47B confirmed as of late May 2026 — only ~6% gap to $50B",
-        "Doubling every ~6 weeks through 2026 implies underlying ARR likely $60-90B+ by end of June",
-        "Anthropic filed confidential IPO on June 1 — pre-IPO firms routinely leak/disclose growth signals through press and roadshow chatter",
-        "Sacra, MindStudio, SimonWillison, the-ai-corner, TechCrunch, VentureBeat all actively track Anthropic ARR updates — any new figure surfaces within days",
-        "Moderator on the market itself notes Anthropic announced crossing $47B in May, framing $50B as 'mathematically feasible by month end'"
-      ],
-      "key_evidence_against": [
-        "IPO filing was confidential — formal new disclosures may not surface in next 6 days",
-        "Failure-log 2026-04-17 (Anthropic-OpenAI valuation): AI-sector velocity-pricing markets default to LOW confidence absent concrete catalyst evidence",
-        "Resolution depends on credible reporting, not underlying truth — a private-truth, public-no-disclosure scenario resolves NO",
-        "Only 6 days to resolution and the next regular Anthropic announcement window is uncertain"
-      ],
-      "crowd_signal": "Market 55.6% with vol_spike 11.1x and 45 bettors — liquid, integrating both growth velocity and disclosure-timing risk; sits between pure-velocity p>0.85 and pure-disclosure-timing p~0.30.",
-      "bias_check": "Failure log explicitly warns about Anthropic milestone markets after the 2026-04-17 loss. That loss was for going NO against velocity — here the velocity argument favors YES, so the prior bias works in same direction. Still, the lesson on sizing applies: cap confidence at LOW until the disclosure surfaces.",
-      "final_reasoning": "Underlying ARR almost certainly already above $50B given the doubling cadence; the real risk is disclosure timing within the next 6 days — small YES position at LOW confidence."
-    },
-    "sources_used": 12,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": "Edge ~0.6pp on NO is below 4% edge floor and noise floor for short-window crypto strikes (failure-log gas-strike rule applied conservatively)."
   },
   {
     "market_id": "6PpCI0gRLS",
     "question": "Mark Zuckerberg either divorced or separated by July 1, 2026",
-    "p_model": 0.015,
-    "p_market": 0.0332,
-    "edge": -0.0182,
+    "p_model": 0.007,
+    "p_market": 0.010,
+    "edge": 0.003,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Billionaire-CEO marriages of >12y duration have very low annualized divorce rates (~1-2%/year). Pro-rated to a 6-day window the prior is well under 0.1%.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No first-party announcement of divorce/separation as of June 24 2026",
-        "Recent public-relationship signals (statue commissioned for Chan, joint NYE photo) point to intact marriage",
-        "All 'red flag' coverage is from SEO/tabloid sites (Nicki Swift, FandomWire, IMDb news) — no Reuters/AP/WSJ confirmation",
-        "Chan still listed as spouse on Wikipedia and Chan Zuckerberg Initiative leadership",
-        "6-day window — insufficient time for a major celebrity-CEO announcement without prior leaks"
-      ],
-      "crowd_signal": "Market 3.3% with vol_spike 10.1x — speculation-driven traffic but already priced for tail risk.",
-      "bias_check": "Rumors are not operational signal; no credible reversal pathway in 6 days.",
-      "final_reasoning": "Strong NO but market already prices the tail; edge of ~1.8pp sits below the 4pp floor — skip."
+      "base_rate": "Public separation/divorce announcement for a high-profile CEO in a 7-day window with no preceding signals is sub-1%.",
+      "key_evidence_for": ["Social-media 'Zuckerberg divorce' speculation has trended periodically, per Nicki Swift/IMDb gossip aggregators.", "Quora speculation comparing to Bill/Melinda Gates split."],
+      "key_evidence_against": ["No credible news source reports an actual separation or divorce filing.", "Priscilla Chan Wikipedia notes she remains married to Mark Zuckerberg since 2012.", "No SEC disclosure, court filing, or first-person announcement found.", "Mid-tier gossip sites explicitly call it 'rumor' and 'speculation'.", "Failure-log forks/spoons rule: unresolvable subjective-claim risk if no authoritative announcement happens in window.", "Market is at 1.00% — crowd assigns near-zero probability."],
+      "crowd_signal": "1.00% YES on Manifold; trader consensus reflects no information leak.",
+      "bias_check": "Tabloid speculation is a known false-signal source; ignore unless first-party confirmation exists.",
+      "final_reasoning": "No verified separation news; market correctly prices ~1%; edge below floor — skip."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge (~1.8pp) below 4pp floor; market already correctly prices speculative tail."
+    "skip_reason": "Edge ~0.3pp below 4% floor; market correctly prices near-zero probability of public divorce announcement in 7 days."
   },
   {
-    "market_id": "0LCp6hhNII",
-    "question": "Will a Son of Xi Jingping claim power or be publicly acknowledged as a successor by mid 2026",
-    "p_model": 0.005,
-    "p_market": 0.0241,
-    "edge": -0.0191,
-    "side": "NO",
+    "market_id": "dP58EZ5ntQ",
+    "question": "Will Anthropic reach 50 billion in ARR by the end of June?",
+    "p_model": 0.82,
+    "p_market": 0.555,
+    "edge": 0.265,
+    "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "CCP succession has never followed a dynastic inheritance pattern in 70+ years. 21st Party Congress (likely successor-crystallization) is scheduled for 2027, not 2026.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Foreign Affairs, The Diplomat, WION, Octagon, factually.co succession analyses list Ding Xuexiang, Chen Jining, and other Politburo figures — Xi's son not mentioned in any",
-        "No public successor designated to Xi as of June 2026",
-        "Xi expected to seek another term; succession discussed for 2027-2032+ window",
-        "Xi's son is not publicly acknowledged in any mainstream Chinese politics literature",
-        "6-day window for an unprecedented dynastic announcement is vanishingly small"
-      ],
-      "crowd_signal": "Market 2.4% — correctly prices an extreme tail.",
-      "bias_check": "Question may be borderline unresolvable since 'son of Xi' is not a publicly recognized political figure — even if interpreted literally, edge is below the floor.",
-      "final_reasoning": "Strong NO and market already prices it correctly; |edge| of ~1.9pp below 4pp floor — skip."
+      "base_rate": "Anthropic's own Series H press release (May 28, 2026) states run-rate revenue 'crossed $47 billion earlier this month.' With documented ~6-week doubling, hitting $50B by June 30 requires only ~6.4% growth from May 28 — trivially small relative to the doubling pace.",
+      "key_evidence_for": ["Anthropic.com/news/series-h: 'our run-rate revenue crossed $47 billion earlier this month' (May 2026).", "Sacra estimates Anthropic hit $47B annualized revenue in May 2026, up from $9B at end of 2025.", "VentureBeat: Anthropic hit $30B revenue run rate after '80x growth' in early 2026.", "MindStudio: ARR doubled every 6 weeks in 2026 — $9B to $44B faster than any company in history.", "TechCrunch April 29, 2026: Anthropic raising $50B round at $900B valuation (signals investors price ARR trajectory consistent with $50B+).", "Anthropic filed confidentially for an IPO on June 1, 2026 — S-1 would disclose latest ARR.", "Linas Substack 2026 launch retrospective documents revenue trajectory consistent with $50B+ by June.", "gradually.ai Claude statistics show continued June 2026 enterprise growth.", "SaaStr: Anthropic passed OpenAI in revenue while spending 4x less to train models.", "Bitget News: annualized revenue doubles to $4.4B in two months — early-2026 acceleration baseline."],
+      "key_evidence_against": ["Anthropic has not (per available sources) put out a press release specifically calling out '$50B ARR'; resolution may hinge on a creator/community judgment about what counts as 'reach'.", "Failure-log Anthropic-valuation lesson warns AI sector velocity markets can fool both sides — but here velocity supports the YES side, not the NO side.", "Market only at 55.5% suggests the crowd sees some resolution-criterion risk."],
+      "crowd_signal": "Market at 55.5% YES is rising but appears under-updated on the May 28 Series H announcement. Volume spike (vol_24h 65 / 11.1x ratio in scanner anomaly tag) is consistent with crowd starting to adjust but not finished.",
+      "bias_check": "Failure-log Anthropic-valuation lesson: AI-sector velocity markets need concrete operational evidence — here we have Anthropic's own first-party Series H press release and a Sacra estimate at $47B in May; that is exactly the 'concrete operational evidence' the lesson requires. Strict-criterion resolution risk noted, but absent a perverse creator interpretation, hitting $50B from $47B in 4-5 weeks at 6-week-doubling pace is near-mechanical.",
+      "final_reasoning": "Anthropic was at $47B run-rate in May 2026 with 6-week doubling — $50B by June 30 is essentially mechanical; market at 55% under-prices the trajectory."
     },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge (~1.9pp) below 4pp floor; no public successor named, no Xi son referenced in any succession analysis."
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "qL2S9nZ8CA",
     "question": "Andrej Karpathy and Elon back working together by mid 2026",
-    "p_model": 0.005,
-    "p_market": 0.0236,
-    "edge": -0.0186,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Senior AI leaders rejoining a former employer within 4-6 weeks of publicly committing to a competitor is essentially unprecedented at this level.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Karpathy joined Anthropic on May 19, 2026 (CNBC, AI Magazine, CleanTechnica)",
-        "He explicitly chose Anthropic over Elon's public ask ('Andrej, my long lost brother, let us work together again!' — officechai)",
-        "Karpathy is building a pretraining team at Anthropic — fresh long-horizon commitment",
-        "Elon-Altman trial coverage (CNBC May 2026) shows AI-talent dynamics are adversarial, not collaborative",
-        "Anthropic-SpaceX/Colossus compute deal makes Karpathy a customer of Elon's compute, not a coworker",
-        "6-day window for a public reversal — would require Karpathy to walk away from a flagship Anthropic role he just took"
-      ],
-      "crowd_signal": "Market 2.4% — already correctly prices the tail.",
-      "bias_check": "No reversal mechanism identified within the resolution window.",
-      "final_reasoning": "Strong NO and market already prices it correctly; |edge| ~1.9pp below 4pp floor — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge (~1.9pp) below 4pp floor; Karpathy joined Anthropic May 19 2026 and explicitly declined Elon's public ask."
-  },
-  {
-    "market_id": "gkns0jdwio",
-    "question": "Will it become common to carry separate devices to enable AI listening to self outputs by mid 2026",
-    "p_model": 0.04,
-    "p_market": 0.0492,
-    "edge": -0.0092,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "'Common' has no measurable threshold; AI-wearable category (Humane Pin, Rabbit R1, Limitless) had high-profile failures in 2024-2025 and adoption stayed niche.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Subjective 'common' threshold — no measurement standard",
-        "No mainstream signal of mass adoption of dedicated AI-listening devices in 2026",
-        "Smartphones already host the same functionality — no obvious reason to carry a separate device"
-      ],
-      "crowd_signal": "Market 4.9% with 18 bettors — leaning NO but with low conviction, reflecting unresolvability rather than ground-truth disagreement.",
-      "bias_check": "Per 'forks vs spoons' failure-log rule, subjective-adoption questions must default to VERY_LOW + skip.",
-      "final_reasoning": "Subjective 'common' threshold + no measurement standard makes this unresolvable from external research; skip."
-    },
-    "sources_used": 2,
-    "skip_trade": true,
-    "skip_reason": "Subjective resolution ('common' undefined); unresolvable per 'forks vs spoons' failure-log rule on judgement-style markets."
-  },
-  {
-    "market_id": "6SPcRh0COn",
-    "question": "Will Dwarkesh interview Sundar Pichai by mid 2026",
-    "p_model": 0.03,
-    "p_market": 0.0936,
-    "edge": -0.0636,
+    "p_model": 0.003,
+    "p_market": 0.014,
+    "edge": 0.011,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Dwarkesh releases ~1-2 episodes/week. 6 days = at most 1-2 episodes. Top-tier CEO guests like Sundar are almost always pre-announced on Dwarkesh's Substack and X feed — absence of any pre-announcement is strong NO signal.",
-      "key_evidence_for": [
-        "Sundar has been doing more long-form podcasts in 2026 (Cheeky Pint April 7, Lex Fridman Jan 2026)",
-        "Dwarkesh has interviewed Google leaders before (Jeff Dean & Noam Shazeer episode) — Sundar is a plausible eventual guest"
-      ],
-      "key_evidence_against": [
-        "Recent Dwarkesh episodes (June 4 Imas/Trammell, May 22 Pope, May 15 Jang, May 8 Reich) do not include Sundar",
-        "Sundar already did Cheeky Pint April 7 — A-list CEOs rarely do back-to-back AI-podcast circuits absent a launch",
-        "Google I/O 2026 keynote is past — no obvious near-term launch driving a Sundar press push",
-        "Resolution requires actual release (not just recording) by June 30 EOD",
-        "Dwarkesh archive search shows no Sundar interview as of June 24 2026",
-        "Manifold market resolution criteria explicitly require the episode to be released (unreleased recordings don't count)"
-      ],
-      "crowd_signal": "Market 9.4% with only 10 bettors — thin liquidity. Directionally NO-biased; YES side appears to be small lottery-ticket bets rather than informed signal.",
-      "bias_check": "Failure-log warns about thin-pool fades with sub-5pp edges; this edge is 6.4pp, above the floor but still modest. Risk: a surprise release in the next 6 days would flip resolution to YES, so HIGH confidence sizing would be wrong. Cap at LOW.",
-      "final_reasoning": "Strong directional NO view (no announcement + 6-day window + Sundar already on the podcast circuit) but thin 10-bettor pool caps sizing at LOW confidence."
+      "base_rate": "Two engineers reuniting at the same company in a 6-day window absent any public signal is sub-1%.",
+      "key_evidence_for": ["Karpathy historically worked under Musk at Tesla 2017-2022 — prior working relationship exists."],
+      "key_evidence_against": ["CNBC May 19, 2026: Andrej Karpathy joined Anthropic to lead pretraining research — definitively NOT at Tesla or xAI.", "AI Magazine: Karpathy joins Anthropic confirmed.", "Wikipedia: Karpathy at Anthropic as of May 2026.", "Electrek: Musk's AI empire 'unraveling' with 9 of 12 xAI co-founders gone by March 2026 — no signal Karpathy joining.", "MIT Technology Review: Musk v. Altman trial week 1 coverage — no Karpathy involvement.", "CNBC: OpenAI trial coverage shows Musk's AI focus on litigation, not hiring.", "Karpathy now competes with Musk at Anthropic, not collaborates.", "Market closes 2026-06-30; reversing the Anthropic move and joining Tesla/xAI in 6 days is implausible."],
+      "crowd_signal": "Market at 1.4% YES reflects crowd consensus that this won't happen.",
+      "bias_check": "Edge ~1.1pp on NO is below the 4% floor; failure-log rule: thin-edge fades on rationally-priced markets are below noise.",
+      "final_reasoning": "Karpathy just joined Anthropic May 19; reunion with Musk in 6 days is implausible — but market already at 1.4%, edge too small."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge ~1.1pp below 4% floor; market correctly prices near-zero after Karpathy's May 19 Anthropic move."
+  },
+  {
+    "market_id": "ggqOdLIRd6",
+    "question": "Will Anthropic remove the data retention rule on Fable 5 before July?",
+    "p_model": 0.045,
+    "p_market": 0.067,
+    "edge": 0.022,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Companies rarely walk back stated safety/retention policies within weeks of issuing them, especially when motivated by trust-and-safety concerns.",
+      "key_evidence_for": ["Microsoft and other enterprise customers have pushed back on the policy (PYMNTS, CryptoBriefing, IndexBox) — supplies some commercial pressure for a rollback."],
+      "key_evidence_against": ["Anthropic's official support article (support.claude.com) keeps 30-day retention policy in force for Mythos-class models.", "Policy went into effect June 9, 2026 — only 15 days old at scan time; too soon for a public reversal.", "MLQ News confirms the 30-day policy unchanged.", "As of June 12, 2026, US export-control directive suspended Fable 5 access entirely — Anthropic is in restriction mode, not loosening mode.", "Lushbinary compliance guide describes the rule as stable enterprise-compliance baseline.", "Cybernews and Jessica Eaves Mathews substack frame the policy as a deliberate stance.", "Anthropic stated the rationale (catch novel attacks/jailbreaks) — not a stance easily rescinded mid-controversy.", "Question resolution-criterion ambiguity: does 'remove' require formal rescission, or could Fable 5's suspension count? Failure-log OpenAI-super-app lesson: strict-criterion + thin-edge case demands a skip."],
+      "crowd_signal": "Market at 6.7% YES correctly identifies low probability of rollback in 6 days.",
+      "bias_check": "Edge ~2.2pp on NO is below the 4% floor; resolution-criterion ambiguity is a second skip vector.",
+      "final_reasoning": "Anthropic just stood the rule up June 9 and won't rescind in 6 days; edge below floor + resolution ambiguity — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge ~2.2pp below 4% floor; resolution-criterion ambiguity (does Fable 5 suspension count as 'removing the data retention rule'?) per OpenAI-super-app failure-log lesson."
+  },
+  {
+    "market_id": "yIE285S5un",
+    "question": "Will The Amazing Digital Circus: The Last Act make over $100 million at the worldwide box office?",
+    "p_model": 0.04,
+    "p_market": 0.084,
+    "edge": 0.044,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Fathom limited-release theatrical events rarely cross $50M total; $100M is exceptional and requires sustained multi-week runs the format does not support.",
+      "key_evidence_for": ["The-Numbers, BoxOfficePro, Deadline, Nerdbot all describe a strong opening for Fathom: 'Standout Box Office Debut' and 'Eyes $6M+ Thursday, Beats Backrooms' on opening day.", "Series has a passionate online fandom that could surprise on long tail."],
+      "key_evidence_against": ["Box Office Mojo / The-Numbers: as of mid-June 2026, total worldwide gross is $37.6M ($23.4M domestic + $14.4M international).", "BoxOfficeWatch: second-weekend drop of 87% — classic limited-release crash.", "Theater count fell from 2,221 to 1,658 in week two — exhibitor commitment shrinking.", "1.8x multiplier opening-to-total implies steep falloff and limited remaining tail (~$50-60M total ceiling at current trajectory).", "Daily gross fell from millions to hundreds of thousands by week two.", "Fathom theatrical events are structured for 1-2 weekend runs, not 4+ weekend hold.", "Question resolves at market close 2026-07-01 — only 7 more days of runway.", "Market priced at 8.4% YES already accommodates upside surprise."],
+      "crowd_signal": "Market at 8.4% YES reflects crowd recognition that a $100M Fathom limited release is very unlikely.",
+      "bias_check": "Failure-log lesson: single-event high-variance entertainment markets need ≥8pp edge AND a specific catalyst — here edge is ~4.4pp and no concrete catalyst (no expansion to wide release announced).",
+      "final_reasoning": "At $37.6M with 87% week-2 drop, $100M by July 1 implies a tail no Fathom limited release sustains; market reasonably priced at 8.4%."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Edge ~4.4pp barely clears 4% floor but film is at $37.6M with 87% drop — high-variance single-event market with no concrete late-tail catalyst; skip per failure-log single-event entertainment rule."
+  },
+  {
+    "market_id": "AEzE0Qtd8A",
+    "question": "Will Alcoa announce Final Investment Decision for Wagerup gallium by June 30, 2026?",
+    "p_model": 0.10,
+    "p_market": 0.221,
+    "edge": 0.121,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Major industrial FIDs typically follow 12-18 months of formal feasibility work after initial funding; Alcoa's $200M government funding for feasibility was secured in October 2025 — only 8 months before the deadline.",
+      "key_evidence_for": ["Multiple sources (Quest Metals, Stockhead, Australian Manufacturing) state parties are 'targeting a final investment decision in 2026' — full year window.", "Strong cross-government backing (US/Australia/Japan) creates political incentive for a timely announcement.", "Joint Development Agreement with JAGA signed August 2025 — formal commercial structure exists.", "Trump-era critical minerals push (Boilingcold) adds momentum."],
+      "key_evidence_against": ["Alcoa press release Oct 2025: funds primarily for 'preparation of final feasibility studies and the development and construction of the project' — feasibility not yet complete.", "Alcoa Gallium Project Factsheet describes the project as still in early-development phase.", "No Alcoa press release or 8-K filing announcing FID as of late June 2026.", "Nimy Resources commentary (April 2026) treats Wagerup as 'in development' — no FID imminent signaling.", "Special-purpose vehicle creation between governments and Alcoa is sequenced AFTER feasibility — additional procedural step.", "Alcoa's typical quarterly earnings cycle would announce FID alongside Q2 earnings (late July) at earliest — June 30 is too soon.", "Industrial projects of this complexity rarely meet 'by month X' deadlines from initial-feasibility-funding stage in <12 months."],
+      "crowd_signal": "Market at 22.1% YES; crowd assigns meaningful probability but mostly NO.",
+      "bias_check": "Failure-log lesson: single-event corporate decisions are high-variance and can land suddenly; ~12pp edge isn't enough to overcome single-event variance + 6-day window. Also: 'targeting 2026' could plausibly mean H2 2026 (Q3-Q4), so a June 30 FID is genuinely uncertain.",
+      "final_reasoning": "Feasibility studies not yet complete per Alcoa's own materials; FID by June 30 is unlikely but single-event variance makes ~12pp edge too thin — skip."
     },
     "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_trade": true,
+    "skip_reason": "Single-event corporate decision; edge ~12pp insufficient versus high variance of announcement timing — failure-log single-event corporate rule (Anthropic-valuation lesson generalized: require named operational obstacle or skip)."
+  },
+  {
+    "market_id": "zlqtp5uCEI",
+    "question": "Will this market get between 20-60 unique traders by the end of June?",
+    "p_model": 0.55,
+    "p_market": 0.408,
+    "edge": 0.142,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "At 17 unique traders after 16 days since creation (~1.06 traders/day), 6 more days extrapolates to ~23 total — within the 20-60 band.",
+      "key_evidence_for": ["Current trajectory linearly extrapolates inside the 20-60 band.", "Bayesian (creator) is a known Manifold contributor whose markets attract some baseline attention.", "Meta markets tend to draw curiosity-driven bettors."],
+      "key_evidence_against": ["Market dynamics could anti-coordinate (resolve-NO from over-60 if too many people pile in).", "No external research sources apply — pure market-mechanics question.", "Last bet time and last comment time both several days stale — interest may have plateaued.", "Self-fulfilling/anti-fulfilling reflexivity unmodelable from outside.", "Manifold liquidity is low (M$1000 totalLiquidity) — small bets move the price."],
+      "crowd_signal": "Market at 40.8% YES; crowd undecided.",
+      "bias_check": "Failure-log forks/spoons rule: unresolvable from external research (no web/Reddit/RSS source can resolve this); also, the question's resolution depends on Manifold trader behavior, which is reflexive and self-referential.",
+      "final_reasoning": "Meta-market with no external research sources — must skip per ≥8-source rule and forks/spoons unresolvability rule."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Meta-market about its own trader count — no external research sources available, fails ≥8-source threshold, and reflexive resolution makes external analysis unreliable per failure-log forks/spoons rule."
   }
 ]

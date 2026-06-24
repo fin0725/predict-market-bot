@@ -5,14 +5,14 @@
   "resolve_summary": {
     "newly_resolved": 0,
     "still_open": 15,
-    "skipped": 0,
+    "skipped": 1,
     "metrics": {
       "resolved_count": 64,
       "win_rate": 0.703125,
       "brier_score": 0.14639414062500003,
-      "open_count": 12,
-      "skipped_count": 299,
-      "generated_at": "2026-06-24T12:07:31.150508+00:00"
+      "open_count": 13,
+      "skipped_count": 304,
+      "generated_at": "2026-06-24T18:05:23.746328+00:00"
     }
   },
   "bankroll_sync": {
@@ -28,5 +28,5 @@
     "skipped": 0,
     "results": []
   },
-  "run_start": "2026-06-24T12:07:32.371681+00:00"
+  "run_start": "2026-06-24T18:05:24.909517+00:00"
 }
