@@ -1,228 +1,216 @@
 [
   {
-    "market_id": "t0UOPctlln",
-    "question": "Free Lottery (radiation domination end)",
-    "p_model": 0.05,
-    "p_market": 0.0474,
-    "edge": 0.0026,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "market_id": "dyZ9cLhCpg",
+    "question": "Bitcoin $170K by mid 2026?",
+    "p_model": 0.005,
+    "p_market": 0.0108,
+    "edge": -0.0058,
+    "side": "NO",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Manifold 'Free Lottery' meta-markets are creator-judgment-resolved with no external ground truth; the prompt 'radiation domination end' refers to cosmology jargon (radiation-dominated era) but the resolution is opaque.",
+      "base_rate": "BTC on June 24 2026 trades around $62,520 (CoinDesk), $62,077 on Yahoo, and $62,741 on alternate sources. Reaching $170K by June 30 EOD requires a ~172% rise in 6 days. No trillion-dollar asset has ever moved 3x in a week.",
       "key_evidence_for": [],
       "key_evidence_against": [
-        "No discoverable real-world ground truth for the question",
-        "Creator-dictated resolution mechanic",
-        "Failure log Apr-24 forks/spoons lesson: unanswerable trivia/joke markets default to skip"
+        "BTC at ~$62.5K on June 24 2026 — not in any uptrend large enough to close the gap",
+        "Down ~3.4% in the prior 24h, no momentum toward $170K",
+        "Multiple price-tracking sources (CoinDesk, Fortune, Yahoo, Statista) all confirm $60-63K range through June",
+        "6 days to close — a ~172% move in 6 days has never happened on a trillion-dollar asset",
+        "No fresh catalyst in news cycle that would trigger such a move"
       ],
-      "crowd_signal": "Market priced at 4.7% with only 6 bettors and 20h to close; pool reflects creator's stated odds, not aggregated wisdom.",
-      "bias_check": "No mechanism to research this; treating it as an information-bearing market would be projection.",
-      "final_reasoning": "Unresolvable joke/meta-market — skip per failure log rule on unanswerable questions."
+      "crowd_signal": "Market at 1.08% with 30 bettors — already correctly prices the extreme tail; vol_spike likely reflects late-cycle exit liquidity rather than directional info.",
+      "bias_check": "No credible reversal pathway in 6 days — would require sovereign-treasury BTC adoption announcement or coordinated short-squeeze of unprecedented scale.",
+      "final_reasoning": "NO is essentially certain but market already prices it at 1%, so the |edge| of ~0.6pp sits well below the 4pp floor — skip."
     },
-    "sources_used": 1,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Unresolvable meta-market with creator-dictated outcome; no external ground truth."
+    "skip_reason": "Edge (~0.6pp) below 4pp floor; market already correctly prices extreme tail."
   },
   {
     "market_id": "yu2OdIqPPU",
     "question": "Will somebody managram me at least 1500 mana before market close?",
-    "p_model": 0.65,
-    "p_market": 0.798,
-    "edge": 0.148,
+    "p_model": 0.7,
+    "p_market": 0.7572,
+    "edge": -0.0572,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Manifold-internal social-mechanic market: depends entirely on whether other Manifold users send the creator mana gifts, which is not researchable externally.",
-      "key_evidence_for": [
-        "Vol spike 11.9x and price at 79.8% YES suggests creator or allies may already have committed to managramming"
-      ],
+      "base_rate": "Manifold-internal social-incentive market — outcome depends on community gifting (managrams) directed at the creator. No external data source can predict this.",
+      "key_evidence_for": [],
       "key_evidence_against": [
-        "Cannot research the creator's Manifold social network or commitment status",
-        "Self-fulfilling-prophecy dynamics on platform-internal markets are unanalyzable"
+        "Self-referential Manifold market — no observable signal outside the platform",
+        "vol_spike 12.3x reflects internal community engagement, not external info",
+        "Resolution depends on whether bettors themselves choose to gift — strongly self-fulfilling"
       ],
-      "crowd_signal": "8 bettors, vol spike 11.9x — likely insiders bidding it up; thin pool.",
-      "bias_check": "Failure log: 'specific-combo + thin-pool' markets without exploitable mechanism → skip.",
-      "final_reasoning": "Platform-internal market with no external research path — skip."
+      "crowd_signal": "Market 75.7% reflects community-internal social dynamics that an outside model cannot reason about.",
+      "bias_check": "Per the failure-log 'forks vs spoons' rule (2026-04-24): markets whose ground truth cannot be looked up in any external source must be classified unresolvable and skipped, regardless of how plausible an a priori argument feels.",
+      "final_reasoning": "Manifold-internal social market with no external signal — unresolvable from outside, must skip per the unresolvability rule."
     },
-    "sources_used": 1,
+    "sources_used": 2,
     "skip_trade": true,
-    "skip_reason": "Manifold-internal social-mechanic market; no external research path."
+    "skip_reason": "Manifold-internal social market; resolution depends on opaque community behavior; unresolvable from external research (per 'forks vs spoons' failure-log rule)."
   },
   {
-    "market_id": "P02upA8h5t",
-    "question": "US Gas Price $3.800 or below in June 2026?",
-    "p_model": 0.32,
-    "p_market": 0.2716,
-    "edge": 0.048,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Failure log policy: short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless a named calendar catalyst within the window is identified and a concrete supply/demand mechanic is articulated.",
-      "key_evidence_for": [
-        "AAA national average $3.926 on 2026-06-23, down from $4.044 a week ago — current trajectory of ~$0.12/wk decline could touch $3.80 by June 30",
-        "Iran-related supply-shock premium unwinding throughout 2026; Brent/WTI under $85 as of mid-June 2026",
-        "WTI fell from $95 (Jun-8) to $84.65 (Jun-15) per EIA — pass-through to retail gas is imminent"
-      ],
-      "key_evidence_against": [
-        "Question interpretation ambiguous: monthly average vs spot-touched-below; if monthly average, June already too high at ~$4.15",
-        "May 21 failure-log lesson: gas-strike questions with bullish/bearish leg tied to reversible geopolitical events do not satisfy the named-catalyst exemption",
-        "Hurricane-season Atlantic risk and Gulf-refinery outage risk are path-dependent shocks",
-        "Crude reversal could re-lift retail within 6 days if OPEC+ or Mideast news breaks"
-      ],
-      "crowd_signal": "27.2% YES with 30 bettors and vol spike 7.3x — crowd integrating the declining trend but discounting the path-dependence and the monthly-average interpretation.",
-      "bias_check": "I want to take YES because the trajectory looks clean, but failure-log gas-strike rule is explicit — 'satisfied exception' framing on commodity strikes during active geopolitical situations has burned the bot before (M$55.89 gas-threshold loss).",
-      "final_reasoning": "Failure log explicitly skips short-window commodity strikes; interpretation ambiguity makes 5pp edge insufficient."
-    },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Short-window commodity strike with ambiguous resolution interpretation (monthly avg vs spot touched); failure-log rule mandates skip."
-  },
-  {
-    "market_id": "95oeovro0l",
-    "question": "Voice activated text selection supported by AI agent on Android by mid-2026",
-    "p_model": 0.20,
-    "p_market": 0.18,
-    "edge": 0.02,
+    "market_id": "dP58EZ5ntQ",
+    "question": "Will Anthropic reach 50 billion in ARR by the end of June?",
+    "p_model": 0.72,
+    "p_market": 0.5556,
+    "edge": 0.1644,
     "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Strict-criterion tech-feature questions: resolution depends on the creator's interpretation of 'voice activated text selection by AI agent' — narrow feature description that may or may not be satisfied by Gemini Intelligence's Rambler, Circle to Search voice, or AppFunctions integrations.",
+      "base_rate": "Anthropic disclosed $47B run-rate revenue in the May 28 2026 Series H announcement. 2026 ARR trajectory: $14B Feb → $19B Mar → $30B Apr → $44-47B May, doubling every ~6 weeks. Resolution requires CREDIBLE REPORTING (incl. Anthropic itself) of $50B+ by June 30 ET.",
       "key_evidence_for": [
-        "Google announced Gemini Intelligence on Android in May 2026 (announced May 12) — includes Rambler voice-to-message and AI agent capabilities",
-        "Gemini AppFunctions allow apps to expose data/functionality to AI agents via natural language",
-        "'Hey Google' wake-word activation of Gemini agent is rolled out on select Samsung and Google phones summer 2026"
+        "$47B confirmed as of late May 2026 — only ~6% gap to $50B",
+        "Doubling every ~6 weeks through 2026 implies underlying ARR likely $60-90B+ by end of June",
+        "Anthropic filed confidential IPO on June 1 — pre-IPO firms routinely leak/disclose growth signals through press and roadshow chatter",
+        "Sacra, MindStudio, SimonWillison, the-ai-corner, TechCrunch, VentureBeat all actively track Anthropic ARR updates — any new figure surfaces within days",
+        "Moderator on the market itself notes Anthropic announced crossing $47B in May, framing $50B as 'mathematically feasible by month end'"
       ],
       "key_evidence_against": [
-        "'Voice activated text selection' is a narrow phrase that may not match any named feature — Gemini Rambler is voice-to-message generation, not voice-selecting existing text on screen",
-        "Failure log May-1 OpenAI super-app lesson: strict-criterion questions where the market sits well below model price imply the crowd has read the resolution criterion correctly",
-        "Market at 18% YES with 11 bettors suggests the answer is not 'obviously yes' to people who've looked at the specific feature claim"
+        "IPO filing was confidential — formal new disclosures may not surface in next 6 days",
+        "Failure-log 2026-04-17 (Anthropic-OpenAI valuation): AI-sector velocity-pricing markets default to LOW confidence absent concrete catalyst evidence",
+        "Resolution depends on credible reporting, not underlying truth — a private-truth, public-no-disclosure scenario resolves NO",
+        "Only 6 days to resolution and the next regular Anthropic announcement window is uncertain"
       ],
-      "crowd_signal": "Thin pool (11 bettors) at 18% YES; failure-log lesson says trust the strict-criterion price.",
-      "bias_check": "I am tempted to YES because Gemini Intelligence is broadly capable, but the specific phrase 'voice activated text selection' is not in any first-party Google announcement I found — only general agent/voice capabilities.",
-      "final_reasoning": "Strict-criterion question where crowd has likely read resolution carefully — skip."
+      "crowd_signal": "Market 55.6% with vol_spike 11.1x and 45 bettors — liquid, integrating both growth velocity and disclosure-timing risk; sits between pure-velocity p>0.85 and pure-disclosure-timing p~0.30.",
+      "bias_check": "Failure log explicitly warns about Anthropic milestone markets after the 2026-04-17 loss. That loss was for going NO against velocity — here the velocity argument favors YES, so the prior bias works in same direction. Still, the lesson on sizing applies: cap confidence at LOW until the disclosure surfaces.",
+      "final_reasoning": "Underlying ARR almost certainly already above $50B given the doubling cadence; the real risk is disclosure timing within the next 6 days — small YES position at LOW confidence."
+    },
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
+  },
+  {
+    "market_id": "6PpCI0gRLS",
+    "question": "Mark Zuckerberg either divorced or separated by July 1, 2026",
+    "p_model": 0.015,
+    "p_market": 0.0332,
+    "edge": -0.0182,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Billionaire-CEO marriages of >12y duration have very low annualized divorce rates (~1-2%/year). Pro-rated to a 6-day window the prior is well under 0.1%.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "No first-party announcement of divorce/separation as of June 24 2026",
+        "Recent public-relationship signals (statue commissioned for Chan, joint NYE photo) point to intact marriage",
+        "All 'red flag' coverage is from SEO/tabloid sites (Nicki Swift, FandomWire, IMDb news) — no Reuters/AP/WSJ confirmation",
+        "Chan still listed as spouse on Wikipedia and Chan Zuckerberg Initiative leadership",
+        "6-day window — insufficient time for a major celebrity-CEO announcement without prior leaks"
+      ],
+      "crowd_signal": "Market 3.3% with vol_spike 10.1x — speculation-driven traffic but already priced for tail risk.",
+      "bias_check": "Rumors are not operational signal; no credible reversal pathway in 6 days.",
+      "final_reasoning": "Strong NO but market already prices the tail; edge of ~1.8pp sits below the 4pp floor — skip."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Strict-criterion feature question; specific phrase not matched in first-party announcements; failure-log rule trusts thin-pool low price on strict criteria."
+    "skip_reason": "Edge (~1.8pp) below 4pp floor; market already correctly prices speculative tail."
   },
   {
-    "market_id": "5C6q5h6A6c",
-    "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
-    "p_model": 0.55,
-    "p_market": 0.5042,
-    "edge": 0.046,
-    "side": "YES",
+    "market_id": "0LCp6hhNII",
+    "question": "Will a Son of Xi Jingping claim power or be publicly acknowledged as a successor by mid 2026",
+    "p_model": 0.005,
+    "p_market": 0.0241,
+    "edge": -0.0191,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "CCP succession has never followed a dynastic inheritance pattern in 70+ years. 21st Party Congress (likely successor-crystallization) is scheduled for 2027, not 2026.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Foreign Affairs, The Diplomat, WION, Octagon, factually.co succession analyses list Ding Xuexiang, Chen Jining, and other Politburo figures — Xi's son not mentioned in any",
+        "No public successor designated to Xi as of June 2026",
+        "Xi expected to seek another term; succession discussed for 2027-2032+ window",
+        "Xi's son is not publicly acknowledged in any mainstream Chinese politics literature",
+        "6-day window for an unprecedented dynastic announcement is vanishingly small"
+      ],
+      "crowd_signal": "Market 2.4% — correctly prices an extreme tail.",
+      "bias_check": "Question may be borderline unresolvable since 'son of Xi' is not a publicly recognized political figure — even if interpreted literally, edge is below the floor.",
+      "final_reasoning": "Strong NO and market already prices it correctly; |edge| of ~1.9pp below 4pp floor — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge (~1.9pp) below 4pp floor; no public successor named, no Xi son referenced in any succession analysis."
+  },
+  {
+    "market_id": "qL2S9nZ8CA",
+    "question": "Andrej Karpathy and Elon back working together by mid 2026",
+    "p_model": 0.005,
+    "p_market": 0.0236,
+    "edge": -0.0186,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Senior AI leaders rejoining a former employer within 4-6 weeks of publicly committing to a competitor is essentially unprecedented at this level.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Karpathy joined Anthropic on May 19, 2026 (CNBC, AI Magazine, CleanTechnica)",
+        "He explicitly chose Anthropic over Elon's public ask ('Andrej, my long lost brother, let us work together again!' — officechai)",
+        "Karpathy is building a pretraining team at Anthropic — fresh long-horizon commitment",
+        "Elon-Altman trial coverage (CNBC May 2026) shows AI-talent dynamics are adversarial, not collaborative",
+        "Anthropic-SpaceX/Colossus compute deal makes Karpathy a customer of Elon's compute, not a coworker",
+        "6-day window for a public reversal — would require Karpathy to walk away from a flagship Anthropic role he just took"
+      ],
+      "crowd_signal": "Market 2.4% — already correctly prices the tail.",
+      "bias_check": "No reversal mechanism identified within the resolution window.",
+      "final_reasoning": "Strong NO and market already prices it correctly; |edge| ~1.9pp below 4pp floor — skip."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge (~1.9pp) below 4pp floor; Karpathy joined Anthropic May 19 2026 and explicitly declined Elon's public ask."
+  },
+  {
+    "market_id": "gkns0jdwio",
+    "question": "Will it become common to carry separate devices to enable AI listening to self outputs by mid 2026",
+    "p_model": 0.04,
+    "p_market": 0.0492,
+    "edge": -0.0092,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "'Common' has no measurable threshold; AI-wearable category (Humane Pin, Rabbit R1, Limitless) had high-profile failures in 2024-2025 and adoption stayed niche.",
+      "key_evidence_for": [],
+      "key_evidence_against": [
+        "Subjective 'common' threshold — no measurement standard",
+        "No mainstream signal of mass adoption of dedicated AI-listening devices in 2026",
+        "Smartphones already host the same functionality — no obvious reason to carry a separate device"
+      ],
+      "crowd_signal": "Market 4.9% with 18 bettors — leaning NO but with low conviction, reflecting unresolvability rather than ground-truth disagreement.",
+      "bias_check": "Per 'forks vs spoons' failure-log rule, subjective-adoption questions must default to VERY_LOW + skip.",
+      "final_reasoning": "Subjective 'common' threshold + no measurement standard makes this unresolvable from external research; skip."
+    },
+    "sources_used": 2,
+    "skip_trade": true,
+    "skip_reason": "Subjective resolution ('common' undefined); unresolvable per 'forks vs spoons' failure-log rule on judgement-style markets."
+  },
+  {
+    "market_id": "6SPcRh0COn",
+    "question": "Will Dwarkesh interview Sundar Pichai by mid 2026",
+    "p_model": 0.03,
+    "p_market": 0.0936,
+    "edge": -0.0636,
+    "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Historic prior in 24-team formats with 4-of-6 best-third-place advancement (Euro 2016-2024): every such tournament has had at least one 3-point (0-win) team advance. WC 2026 is a new 48-team / 12-group / 8-of-12-best-third-place format — same 67% third-place advancement ratio as Euro 2016 — so historical priors map.",
+      "base_rate": "Dwarkesh releases ~1-2 episodes/week. 6 days = at most 1-2 episodes. Top-tier CEO guests like Sundar are almost always pre-announced on Dwarkesh's Substack and X feed — absence of any pre-announcement is strong NO signal.",
       "key_evidence_for": [
-        "Iran (0-2-1), Belgium (0-2-1), Uruguay (0-2-1), Cape Verde (0-2-1) all sit at 2 points with 0 wins heading into matchday 3",
-        "Each needs only a draw in matchday 3 to reach 3 points",
-        "Portugal won Euro 2016 having advanced from group stage with 0 wins (3 draws / 3 pts) — direct precedent for 0-win advancement in expanded format",
-        "8 of 12 third-place teams advance — bar for cutoff is plausibly 3 points",
-        "Multiple paths to YES: any of 4+ teams qualifying covers it"
+        "Sundar has been doing more long-form podcasts in 2026 (Cheeky Pint April 7, Lex Fridman Jan 2026)",
+        "Dwarkesh has interviewed Google leaders before (Jeff Dean & Noam Shazeer episode) — Sundar is a plausible eventual guest"
       ],
       "key_evidence_against": [
-        "Each of those 4 teams could win matchday 3 instead of draw, eliminating them from the 0-win category",
-        "If cutoff for 8th-best third-place team is 4 points, a 3-point team won't make it",
-        "Failure log Lakers-Rockets lesson: thin-liquidity sports markets within ~5pp of fair value are below the noise floor",
-        "17 bettors is a thin pool; small edge against fair market price is not actionable"
+        "Recent Dwarkesh episodes (June 4 Imas/Trammell, May 22 Pope, May 15 Jang, May 8 Reich) do not include Sundar",
+        "Sundar already did Cheeky Pint April 7 — A-list CEOs rarely do back-to-back AI-podcast circuits absent a launch",
+        "Google I/O 2026 keynote is past — no obvious near-term launch driving a Sundar press push",
+        "Resolution requires actual release (not just recording) by June 30 EOD",
+        "Dwarkesh archive search shows no Sundar interview as of June 24 2026",
+        "Manifold market resolution criteria explicitly require the episode to be released (unreleased recordings don't count)"
       ],
-      "crowd_signal": "Market at 50.4% with 17 bettors — coin-flip pricing on a question that historical precedent leans YES on; pool may be undercounting the structural advancement of 0-win teams in the new format.",
-      "bias_check": "I am leaning YES because of Euro 2016 precedent and multiple teams in position, but the actual probabilistic math (P[team draws] × P[stays 3rd-place] × P[3 points clears cutoff]) only gives ~5pp edge per team, and combining across teams compounds correlations — my edge is genuinely thin.",
-      "final_reasoning": "Multiple 0-2-1 teams in position to advance with 0 wins, but edge below failure-log noise floor — skip."
+      "crowd_signal": "Market 9.4% with only 10 bettors — thin liquidity. Directionally NO-biased; YES side appears to be small lottery-ticket bets rather than informed signal.",
+      "bias_check": "Failure-log warns about thin-pool fades with sub-5pp edges; this edge is 6.4pp, above the floor but still modest. Risk: a surprise release in the next 6 days would flip resolution to YES, so HIGH confidence sizing would be wrong. Cap at LOW.",
+      "final_reasoning": "Strong directional NO view (no announcement + 6-day window + Sundar already on the podcast circuit) but thin 10-bettor pool caps sizing at LOW confidence."
     },
     "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "Edge ~5pp on a thin-pool sports market with matchday 3 still to play; below noise floor per failure-log Lakers/Rockets and Atletico/Arsenal lessons."
-  },
-  {
-    "market_id": "qq90uR9yCL",
-    "question": "Will the WTI Crude Oil Spot Price be above $76 on June 29, 2026?",
-    "p_model": 0.55,
-    "p_market": 0.3739,
-    "edge": 0.176,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Failure log policy: short-window (<60d) commodity-strike markets default to VERY_LOW + skip_trade unless a named calendar catalyst within the window is identified and a concrete supply/demand mechanic is articulated. WTI on 2026-06-15 (last EIA daily) was $84.65, trending down from $95 on Jun-8.",
-      "key_evidence_for": [
-        "WTI at $84.65 on Jun-15 (EIA) is well above $76 strike",
-        "Real-time oilprice.com snapshot shows WTI ~$72.50 in the most recent quote — already below $76",
-        "Mid-June trajectory: $95 → $84.65 → ~$72.50 = sustained ~$20+ decline through the month",
-        "Multiple news sources (Moomoo, Armenpress, Odessa American) confirming 'Oil Prices Down' headlines through Jun-23"
-      ],
-      "key_evidence_against": [
-        "5-day window: any geopolitical re-escalation (Iran, Houthis, Russia, OPEC+ surprise cut) could bounce WTI above $76",
-        "Failure log Apr-25 + May-21 lessons on commodity strikes: path-dependence dominates short-window outcomes",
-        "Real-time spot prices are highly volatile day-to-day",
-        "Snapshot conflict (EIA Jun-15 $84.65 vs oilprice.com real-time $72.50) shows fast recent decline — direction is bearish but the $76 line is uncomfortably close"
-      ],
-      "crowd_signal": "Market at 37.4% YES — crowd integrating the bearish trend and pricing modest YES probability; this is roughly where one would expect a 5-day strike question with WTI hovering near the threshold.",
-      "bias_check": "Tempted by what looks like a clean NO trade (WTI already below $76), but the failure log explicitly skips short-window commodity strikes, and the market may know something about late-week recovery signals (refinery demand, weekend gap risk).",
-      "final_reasoning": "Short-window commodity strike — failure-log rule mandates skip regardless of trajectory."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Short-window single-day commodity strike with high path-dependence; failure-log rule on commodity strikes mandates skip."
-  },
-  {
-    "market_id": "UNS2qUht9O",
-    "question": "Top car company licenses Tesla autopilot by mid 2027 for US markets",
-    "p_model": 0.22,
-    "p_market": 0.2669,
-    "edge": 0.047,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Major automaker software-licensing deals are rare and announced with months of lead time. Tesla's only public-deal-precedent on tech licensing is the NACS (charging connector) standard. Autopilot/FSD licensing has been repeatedly floated by Musk since 2023 but no announced deal as of June 2026.",
-      "key_evidence_for": [
-        "Musk has said publicly (2023 and onward) Tesla is open to licensing FSD/Autopilot",
-        "12-month resolution window covers significant industry-shift possibility",
-        "Industry pressure on legacy OEMs to match Tesla on autonomy is high"
-      ],
-      "key_evidence_against": [
-        "Zero specific licensing-deal announcements between Tesla and Ford/GM/Toyota in 2026 per news search",
-        "Tesla recently restructured by discontinuing standard Autopilot — internal product confusion makes a clean third-party license harder",
-        "Failure log Apr-17 lesson: AI/sector milestone markets where resolution depends on catalysts the model cannot enumerate require named operational evidence — none exists here",
-        "Long-horizon (12mo) softens the YES base rate; OEM product cycles + regulatory approval take >12mo"
-      ],
-      "crowd_signal": "Market at 26.7% with 11 bettors — modest YES probability priced reasonably given Musk's open-to-licensing posture; not obviously mispriced.",
-      "bias_check": "I'd be tempted to fade NO at 27% but failure-log AI-sector rule + 12mo horizon + thin pool says skip.",
-      "final_reasoning": "AI-sector long-horizon milestone with no named catalyst; failure log mandates LOW + skip."
-    },
-    "sources_used": 7,
-    "skip_trade": true,
-    "skip_reason": "Long-horizon AI/tech sector milestone with no named operational catalyst; failure-log Apr-17 Anthropic-valuation rule mandates skip."
-  },
-  {
-    "market_id": "gtdnCZ9QzZ",
-    "question": "Will Vladimir Putin's approval rating decrease in June 2026?",
-    "p_model": 0.58,
-    "p_market": 0.60,
-    "edge": 0.02,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Putin's Levada approval was 79% in both April and May 2026; Levada described May-2026 as the lowest since the Feb-2022 invasion. Month-over-month polling moves for a leader on a slow decline are typically 0-3pp in either direction with ~50% base rate of a non-zero decrease.",
-      "key_evidence_for": [
-        "Meduza (June 9, 2026): 'Putin steps up public appearances amid falling approval ratings' — explicit acknowledgement of June decline trajectory",
-        "Six-month slow decline trend per Levada commentary",
-        "United Russia (party) approval has fallen by a third in 6 months to 16% per intelligence reporting — drag on Putin personally",
-        "Russia September election dynamics may be eroding state-media-supported sentiment"
-      ],
-      "key_evidence_against": [
-        "Levada April + May both held 79% — base rate of unchanged readings",
-        "Polling noise alone (~1-2pp) means a 'decrease' could be statistical artifact regardless of trend",
-        "Resolution depends entirely on Levada's June 2026 release, which is opaque internal data the model cannot peek at",
-        "Failure log Apr-17 + May-20 lessons: when market is rationally priced near my fair value, skip"
-      ],
-      "crowd_signal": "Market at 60% YES with 18 bettors — crowd has priced in the Meduza-style falling-approval-rating narrative; my model arrives at very similar fair value.",
-      "bias_check": "I want to be slightly NO because polling stickiness at 79% suggests June could also be 79%, but my fair value (58%) is within 2pp of market — no actionable edge.",
-      "final_reasoning": "Market is rationally priced within ~2pp of my fair value — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Market priced within 2pp of fair value; no actionable edge per failure-log noise-floor rule."
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]

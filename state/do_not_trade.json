@@ -1,11 +1,4 @@
 {
-  "dw6cq26qur": {
-    "reason": "Video-game lore/opinion question with no authoritative ground truth \u2014 failure-log unresolvable-question rule: default VERY_LOW + skip_trade.",
-    "skip_type": "structural",
-    "until": "2026-06-24T08:34:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-15T12:19:49.695198+00:00"
-  },
   "8R52Cn0nAq": {
     "reason": "Structural: fight postponed to fall 2026 (Tyson broken hand), market closes 2026-06-24, resolves N/A or ambiguous per prior creator history; same market was previously in do_not_trade for this exact reason.",
     "skip_type": "structural",
@@ -159,5 +152,19 @@
     "until": "2026-06-30T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-24T06:12:51.739692+00:00"
+  },
+  "yu2OdIqPPU": {
+    "reason": "Manifold-internal social market; resolution depends on opaque community behavior; unresolvable from external research (per 'forks vs spoons' failure-log rule).",
+    "skip_type": "structural",
+    "until": "2026-07-01T04:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T12:14:46.019074+00:00"
+  },
+  "gkns0jdwio": {
+    "reason": "Subjective resolution ('common' undefined); unresolvable per 'forks vs spoons' failure-log rule on judgement-style markets.",
+    "skip_type": "structural",
+    "until": "2026-07-01T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T12:14:49.785330+00:00"
   }
 }
