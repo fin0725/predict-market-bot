@@ -20,13 +20,6 @@
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-19T06:12:10.503244+00:00"
   },
-  "2AApcNu0Cc": {
-    "reason": "Insufficient sources (5 < 8) and unresolvable in advance \u2014 neither host has publicly committed; VERY_LOW confidence.",
-    "skip_type": "structural",
-    "until": "2026-06-23T22:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-19T12:12:08.726862+00:00"
-  },
   "6AuR0pt2A5": {
     "reason": "Edge ~2pp below 4% floor. Specific industrial production milestone with no public Sm\u2082O\u2083-specific tonnage data; market may be priced by industry insiders. Resolution criterion ambiguous (cumulative vs snapshot).",
     "skip_type": "structural",
@@ -124,5 +117,33 @@
     "until": "2026-07-02T23:00:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-23T18:13:53.460872+00:00"
+  },
+  "s9CZcc65NL": {
+    "reason": "Resolution criterion is creator-judgment on the word 'breach'. Failure-log rule on ambiguous-criterion + moderate gap: skip.",
+    "skip_type": "structural",
+    "until": "2026-06-30T17:18:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T00:11:43.670506+00:00"
+  },
+  "LSlUz6Rut6": {
+    "reason": "Resolution date (June 30) is BEFORE the general election (July 28). High N/A risk; failure-log unresolvable-by-close rule mandates skip.",
+    "skip_type": "structural",
+    "until": "2026-06-30T02:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T00:11:45.019940+00:00"
+  },
+  "PWLI0RxA4PkvnflHOYsQ": {
+    "reason": "Question unresolvable by June 30 close (full-term determination requires statutory election in October 2026 or sooner). Ambiguous criterion + stale market. Skip per unresolvable rule.",
+    "skip_type": "structural",
+    "until": "2026-06-30T20:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T00:11:47.778662+00:00"
+  },
+  "EgP9ttn6pg": {
+    "reason": "Undiscoverable ground truth (no public Stake.us VIP tracker for individual streamers) + thin 8-bettor pool. Skip per failure-log unresolvable rule.",
+    "skip_type": "structural",
+    "until": "2026-07-01T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-24T00:11:48.715220+00:00"
   }
 }
