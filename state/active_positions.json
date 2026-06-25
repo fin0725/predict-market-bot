@@ -9,16 +9,6 @@
     "entered_at": "2026-05-13T08:51:33.536242+00:00",
     "expires_at": ""
   },
-  "5ZPCudLN5I": {
-    "market_id": "5ZPCudLN5I",
-    "question": "Will Claude Fable 5 be a accessible in a Claude max 20x subscription on June 23 2026?",
-    "side": "NO",
-    "entry_price": 0.401224777274517,
-    "size": 58.91,
-    "p_model_at_entry": 0.18,
-    "entered_at": "2026-06-14T00:14:23.220476+00:00",
-    "expires_at": ""
-  },
   "y2nyOySApA": {
     "market_id": "y2nyOySApA",
     "question": "SEIU \"billionaire tax\" qualifies for the November 2026 California ballot",
@@ -67,6 +57,26 @@
     "size": 44.2,
     "p_model_at_entry": 0.42,
     "entered_at": "2026-06-23T00:14:54.853717+00:00",
+    "expires_at": ""
+  },
+  "dP58EZ5ntQ": {
+    "market_id": "dP58EZ5ntQ",
+    "question": "Will Anthropic reach 50 billion in ARR by the end of June?",
+    "side": "YES",
+    "entry_price": 0.5481398022392094,
+    "size": 55.01,
+    "p_model_at_entry": 0.72,
+    "entered_at": "2026-06-25T18:12:12.357090+00:00",
+    "expires_at": ""
+  },
+  "5lhzQtyA0z": {
+    "market_id": "5lhzQtyA0z",
+    "question": "OpenAI images have a useful and hard to remove watermark, by mid 2026",
+    "side": "YES",
+    "entry_price": 0.8082196546924965,
+    "size": 55.01,
+    "p_model_at_entry": 0.88,
+    "entered_at": "2026-06-25T18:12:16.032662+00:00",
     "expires_at": ""
   }
 }
