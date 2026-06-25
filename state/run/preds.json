@@ -2,233 +2,221 @@
   {
     "market_id": "lgxNmHNmrYvowjnSyQAM",
     "question": "Will Lionel Messi play in the 2026 World Cup?",
-    "p_model": 0.998,
+    "p_model": 0.99,
     "p_market": 0.99,
-    "edge": 0.008,
+    "edge": 0.0,
     "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Question asks whether Messi will play in the 2026 WC. Messi is captain of Argentina and Argentina qualified. Base rate for a captain who has already been called up and is healthy is ~99%.",
+      "base_rate": "Active national-team captain who has publicly committed to playing in a major tournament very rarely withdraws within days of kickoff absent a serious injury.",
       "key_evidence_for": [
-        "NPR (2026-06-22): 'Magnificent Messi makes history, breaks all-time World Cup scoring record' — he has already played and scored in the tournament.",
-        "ESPN (2026-06-24): Messi got 'World Cup birthday treat' with Argentina squad.",
-        "Diario AS (2026-06-23): Argentina at the 2026 World Cup squad/list/schedule confirms Messi in squad.",
-        "MARCA (2026-06-24): Messi's 39th birthday gesture for Argentina at the WC.",
-        "Al Jazeera (2026-06-24): WC 2026 second-round group stage matches discussed — tournament in progress."
+        "FIFA, FOX Sports, NBC, SI, ESPN all confirm Messi is in Argentina's 26-man 2026 World Cup roster announced by Scaloni.",
+        "Argentina's group J opener vs Algeria scheduled June 16; tournament already underway by the time this market closes June 30.",
+        "Hamstring strain reported but 'not considered overly serious'; expected to captain."
       ],
       "key_evidence_against": [
-        "Resolution criteria may require Messi to play in a specific number of minutes; conceivable he is benched for remaining matches due to injury."
+        "Late-tournament catastrophic injury could theoretically prevent any participation, but only if it occurred before he ever stepped on the pitch in the tournament."
       ],
-      "crowd_signal": "Manifold market at 99.0%. Strong consensus that he will play / has played.",
-      "bias_check": "Per failure log (Virginia referendum lesson): when a market sits >99% with multiple post-event confirmations, the market is integrating completed-event information; don't fade.",
-      "final_reasoning": "Messi has already played and scored at the 2026 WC — resolution effectively settled; only 0.8pp edge YES vs market, below 4% threshold."
+      "crowd_signal": "Manifold price 99% YES with 66 unique bettors aligns with a near-certainty event.",
+      "bias_check": "Tournament kickoff already happened; this is essentially a resolved question awaiting close.",
+      "final_reasoning": "Messi confirmed in Argentina's 26-man squad with tournament underway; market at 99% YES gives effectively zero edge."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: 0.8pp YES edge below 4% threshold; market already prices completed event."
+    "skip_reason": "Market at 99% YES correctly prices a near-certainty; edge below 1pp threshold."
   },
   {
     "market_id": "dyZ9cLhCpg",
     "question": "Bitcoin $170K by mid 2026?",
-    "p_model": 0.002,
+    "p_model": 0.005,
     "p_market": 0.01,
-    "edge": 0.008,
+    "edge": 0.005,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Bitcoin must reach $170,000 by June 30, 2026 — 5 days from now. Current price ~$61,000 per Bitcoin Magazine 2026-06-24. Going from $61K to $170K in 5 days = 178% gain. Historically a 178% 5-day move has never happened on BTC; base rate ~0.1%.",
+      "base_rate": "Bitcoin would need to nearly triple in 5 trading days for this market to resolve YES; such a move has no historical precedent absent a catastrophic short-squeeze event.",
       "key_evidence_for": [
-        "Volatile crypto markets can occasionally have huge upside spikes in crisis periods."
+        "BTC trading near $62K as of June 24 2026 (CoinDesk, Fortune, Yahoo Finance).",
+        "Market closes June 30 2026 — only 5 days remaining.",
+        "$170K requires ~2.7x price move in <1 week."
       ],
       "key_evidence_against": [
-        "Bitcoin Magazine (2026-06-24): 'Bitcoin Price Crashes Toward $61,000 as Bloodbath Engulfs Crypto Stocks.'",
-        "Yahoo Finance (2026-06-24): BTC opened at lowest levels in about two weeks.",
-        "DailyForex (2026-06-24): 'Bearish Flag Points to Retreat.'",
-        "99Bitcoins (2026-06-24): 'When Will Bitcoin Price Find a Floor?' — trend is down.",
-        "marketpulse (2026-06-03) and FOREX.com (2026-06-01): BTC has been sub-$72K and falling.",
-        "Capital.com: ETF outflows narrative ongoing — supply pressure not demand."
+        "Extreme exogenous shocks (sovereign adoption surprise, mass short liquidation cascade) theoretically possible but vanishingly unlikely."
       ],
-      "crowd_signal": "Market at 1.0% YES — already prices essentially zero probability.",
-      "bias_check": "Per failure log (gas-price lesson): short-window commodity-strike markets are dangerous to fade tightly. Here the model is on the same side as the market, not fading it.",
-      "final_reasoning": "Bitcoin at ~$61K with 5 days to triple is essentially impossible; market already at 1%, so only 0.8pp NO edge — below the 4% threshold."
+      "crowd_signal": "Manifold 1% YES (99% NO) aligns with effective impossibility.",
+      "bias_check": "Failure log rule: short-window commodity strikes default to skip; this is a textbook case but in the trivial direction.",
+      "final_reasoning": "BTC at ~$62K needs 2.7x in 5 days — effectively impossible; market correctly at 99% NO with no exploitable edge."
     },
     "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: 0.8pp NO edge below 4% threshold; market already prices ~certain NO."
-  },
-  {
-    "market_id": "6PpCI0gRLS",
-    "question": "Mark Zuckerberg either divorced or separated by July 1, 2026",
-    "p_model": 0.003,
-    "p_market": 0.01,
-    "edge": 0.007,
-    "side": "NO",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Base rate of divorce/separation in a given 6-day window for a publicly-married billionaire = effectively zero absent prior signals.",
-      "key_evidence_for": [
-        "Long-married billionaire couples have separated before (Bezos)."
-      ],
-      "key_evidence_against": [
-        "E! Online (2026-05-04): Mark and Priscilla Chan made surprise debut at Met Gala together.",
-        "Page Six (2026-05-04): Joint Met Gala appearance covered favorably.",
-        "Business Insider (2025-01): 'The return of the wife guy' — Mark publicly affectionate.",
-        "No news outlet has reported any separation rumor; question requires divorce or separation announcement by July 1.",
-        "Resolution window is only 6 days from now."
-      ],
-      "crowd_signal": "Market at 1.0% YES — crowd correctly prices this near-zero.",
-      "bias_check": "Could a surprise separation be announced in next 6 days? Vanishingly low base rate and no precursor signals.",
-      "final_reasoning": "Zuckerbergs visibly together at Met Gala May 2026, zero separation rumors; market at 1% leaves only 0.7pp NO edge below threshold."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "EDGE_FAIL and insufficient sources (6 < 8); 0.7pp NO edge below threshold regardless."
+    "skip_reason": "Failure-log rule: short-window commodity strike — default skip. Edge sub-1pp anyway."
   },
   {
     "market_id": "NQlELUPp5L",
     "question": "SSI/Ilya ship an AI before July 2026?",
     "p_model": 0.01,
-    "p_market": 0.018,
-    "edge": 0.008,
+    "p_market": 0.0175,
+    "edge": 0.0075,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Stealth-mode AI labs rarely ship public products within 18 months of founding. SSI founded mid-2024; no shipped product reported through June 2026.",
+      "base_rate": "Stealth AI labs with publicly stated 'no product until mission complete' policies rarely ship surprise products within a 5-day window with no preceding announcements.",
       "key_evidence_for": [
-        "SSI raised $32B at high valuation — investors expect a product eventually."
+        "SSI's stated mission: no commercial product until safe superintelligence is built — Sutskever explicitly committed publicly.",
+        "Wikipedia + StartupHub + NeuronFeed all confirm SSI remains pre-product as of June 2026 with ~20 employees.",
+        "Sutskever's 'three eras' framing places 2026 at the start of a new research era — orthogonal to shipping.",
+        "No leaks, no API teaser, no demo videos, no benchmark posts heading into the 5-day window."
       ],
       "key_evidence_against": [
-        "StartupHub (2026-06-06): 'SSI: The $32B Bet on a Post-Scaling Future' — describes SSI as research bet, no product.",
-        "Bismarck Brief (2025-12-17): 'Ilya Sutskever and the End of the Age of Scaling' — research-focused framing.",
-        "Motley Fool (2025-11-20): 'Can You Invest in SSI Pre-IPO?' — no product yet, pre-revenue.",
-        "The Information (2026-01-02): 'Sutskever's Fate' in 2026 predictions — open question, not a shipped product.",
-        "TechCrunch (2026-01-24): 'AI labs: Are you even trying to make money?' calls out SSI for no revenue/product.",
-        "No press releases, no API, no product page from SSI."
+        "Surprise demo possible but unprecedented for a lab with this messaging discipline."
       ],
-      "crowd_signal": "Market at 1.8% YES — strong consensus they won't ship by July.",
-      "bias_check": "Could a surprise launch happen in 5 days? Extremely unlikely given consistent reporting of research-only focus.",
-      "final_reasoning": "SSI has not shipped any product per multiple recent reports; market correctly prices ~98% NO, leaving only 0.8pp NO edge — below threshold."
+      "crowd_signal": "1.75% YES on Manifold matches the no-product status.",
+      "bias_check": "Question is well-specified (ship = release any AI product); creator interpretation unlikely to flip resolution.",
+      "final_reasoning": "SSI publicly commits to no product before superintelligence and remains pre-product 5 days before close; market correctly near zero."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: 0.8pp NO edge below 4% threshold."
+    "skip_reason": "Market correctly prices SSI's stated no-product strategy; edge below 1pp."
   },
   {
     "market_id": "dP58EZ5ntQ",
     "question": "Will Anthropic reach 50 billion in ARR by the end of June?",
-    "p_model": 0.55,
+    "p_model": 0.66,
     "p_market": 0.556,
-    "edge": -0.006,
+    "edge": 0.104,
     "side": "YES",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Anthropic's Q2 2026 revenue is reportedly $10.9B (CNBC 2026-05-20). Q2 average implies ~$43.6B annualized; if June MRR is higher than Q2 average due to growth, run rate could be ~$48-54B by end of June.",
+      "base_rate": "Companies whose growth trajectory has crossed a threshold in a doubling-every-6-weeks regime typically see follow-on reporting within weeks; 5-day reporting windows are tighter than average but not unusual for AI-sector coverage cadence.",
       "key_evidence_for": [
-        "CNBC (2026-05-20): Anthropic 'set to hit $10.9 billion in revenue during second quarter.'",
-        "WSJ (2026-05-14): 'Anthropic Was Behind. Now It's the AI Boom's Front-Runner.'",
-        "Forbes (2026-05-29): 'Anthropic's Soaring Valuation Puts Its Growth Story To The Test.'",
-        "Stark Insider (2026-06-08): Anthropic + OpenAI filed for IPOs same week — would need to publish strong ARR numbers.",
-        "TechCrunch (2026-04-29): Anthropic could raise $50B round at $900B valuation — investors implying ~$50B+ ARR."
+        "Anthropic itself disclosed $47B run-rate in May 28 announcement (Simon Willison, MindStudio, SaaStr, AI-Corner all corroborate).",
+        "Doubling period reported at ~6 weeks; from $47B mid-May to today (~6 weeks) implies internal ARR ~$70B+.",
+        "Multiple credible third-party reporters (SemiAnalysis, The Information, SaaStr, Forbes) have been publishing Anthropic ARR figures monthly throughout 2026.",
+        "Confidential S-1 filed June 1 — IPO disclosures and pre-listing investor updates routinely surface new financials.",
+        "Resolution accepts ANY credible reporting, not only Anthropic itself — wide acceptance criterion.",
+        "TechCrunch leak: Anthropic in $50B funding round at $900B valuation in late April — investors getting fresh financials."
       ],
       "key_evidence_against": [
-        "Ed Zitron (2026-05-21): Anthropic's 'profitability swindle' — skeptical of headline numbers.",
-        "Memeburn (2026-06-24): Dario Amodei warns 'one wrong year could mean bankruptcy' — implies revenue not yet at safe scale.",
-        "Resolution criterion ambiguous: does it require Anthropic to publicly state ≥$50B ARR, or is computed Q2*4 sufficient?"
+        "Reporting timing is exogenous — the actual revenue mathematically being there doesn't guarantee a published number lands in 5 days.",
+        "Anthropic's prior announcements have been spaced ~5-8 weeks apart; next official drop may fall after June 30.",
+        "Failure-log caution on AI sector velocity markets: 'static gap does not generalize' — but here the gap is small and we're going WITH the market direction."
       ],
-      "crowd_signal": "Market at 55.6% YES — coin-flip with slight lean to YES.",
-      "bias_check": "Per failure log (Anthropic-OpenAI valuation lesson): AI sector velocity-pricing markets require named operational catalysts; static-snapshot extrapolation is exactly the failure mode. Also resolution depends on Anthropic's choice of disclosure timing.",
-      "final_reasoning": "Q2 revenue $10.9B implies borderline $50B ARR; market at 55.6% prices the same coin-flip — edge is negligible and AI-sector velocity-pricing rule says skip."
+      "crowd_signal": "55.6% YES on a moderately-traded (45 bettors) market reflects exactly this 'they're past $50B internally but will it be reported in time' uncertainty.",
+      "bias_check": "Failure log #2026-04-17 warned against fading AI valuation markets — here we are going with market direction, not fading. The recent $47B disclosure is the concrete catalyst evidence the failure log requested. Still cap at MEDIUM confidence because reporting-timing risk is real.",
+      "final_reasoning": "Anthropic already at $47B reported in May with 6-week doubling; credible report of $50B+ by June 30 is likely but not certain due to reporting-timing exogeneity."
     },
-    "sources_used": 11,
-    "skip_trade": true,
-    "skip_reason": "AI-sector velocity-pricing question per failure log; no named operational catalyst; near-zero edge."
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
   },
   {
     "market_id": "qL2S9nZ8CA",
     "question": "Andrej Karpathy and Elon back working together by mid 2026",
     "p_model": 0.005,
-    "p_market": 0.014,
-    "edge": 0.009,
+    "p_market": 0.01,
+    "edge": 0.005,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Karpathy left Tesla in 2017 and OpenAI in 2024 to found Eureka Labs. Probability of joining xAI/Tesla by June 30 = very low.",
+      "base_rate": "When a high-profile engineer publicly announces a competing employer, the probability of reversing within 5 days absent major news is negligible.",
       "key_evidence_for": [
-        "Hypothetical Musk recruitment of star AI talent is well-documented."
+        "CNBC, AI Magazine confirm Karpathy joined Anthropic as part of pretraining team in May 2026.",
+        "Musk's public X appeal ('my long lost brother, let us work together again') was explicitly rebuffed by Karpathy joining a competitor.",
+        "Anthropic and xAI are competing AI labs; cross-employment effectively impossible.",
+        "No reporting suggests Karpathy reconsidering."
       ],
       "key_evidence_against": [
-        "CNBC (2026-05-19): 'Anthropic hires OpenAI co-founder Andrej Karpathy, former Tesla AI leader.'",
-        "observer.com (2026-05-20): 'Dario Amodei Hires OpenAI Co-Founder Andrej Karpathy in Major Talent Win.'",
-        "CleanTechnica (2026-05-19): 'Tesla's Former AI Lead Goes To Anthropic.'",
-        "American Bazaar (2026-05-20): 'Anthropic hires OpenAI co-founder Andrej Karpathy.'",
-        "Karpathy joined Anthropic just ~5 weeks ago — physically incompatible with working for Musk now.",
-        "Musk and Anthropic are direct competitors via xAI."
+        "Karpathy could theoretically take a board seat or advisory role at xAI, but no signal of this."
       ],
-      "crowd_signal": "Market at 1.4% YES — strong consensus NO.",
-      "bias_check": "Could Karpathy abruptly switch within 5 days? Vanishingly unlikely after just joining a rival.",
-      "final_reasoning": "Karpathy joined Anthropic in May 2026, definitively not working with Musk; market at 1.4% leaves only 0.9pp NO edge below threshold."
+      "crowd_signal": "1% YES on Manifold correctly reflects this is essentially impossible by June 30.",
+      "bias_check": "Question wording 'back working together' is ambiguous (employee vs advisor vs collab) — even loose interpretations have no supporting evidence.",
+      "final_reasoning": "Karpathy joined Anthropic in May 2026 over Musk's public appeal; market correctly priced at 1% YES."
     },
-    "sources_used": 6,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL and insufficient sources (6 < 8); 0.9pp NO edge below threshold."
+    "skip_reason": "Market correctly at 1% YES given Karpathy publicly joined Anthropic over Musk's appeal; edge below 1pp."
+  },
+  {
+    "market_id": "0ro1dbilJ4pRABnZPNE3",
+    "question": "Was Alexei Navalny killed [see description]?",
+    "p_model": 0.9,
+    "p_market": 0.906,
+    "edge": 0.006,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Subjective creator-judgment questions about 'consensus in Western media' are dominated by creator interpretation, not enumerable evidence.",
+      "key_evidence_for": [
+        "Market resolution criterion explicitly relies on 'convincing evidence' + Western-media consensus + creator judgment.",
+        "Creator note signals expected YES resolution if no counterevidence surfaces by mid-2026.",
+        "Manifold price 90.6% YES with 43 bettors reflects creator's stated lean."
+      ],
+      "key_evidence_against": [
+        "Subjective resolution criterion = creator-judgment-driven; model has no advantage over crowd in predicting creator's call."
+      ],
+      "crowd_signal": "90.6% YES tracks the creator's pre-stated YES lean — market is pricing the creator's intent, not the underlying fact.",
+      "bias_check": "Failure log rule on subjective/unresolvable questions: default to skip regardless of how reasonable the surface argument is.",
+      "final_reasoning": "Subjective creator-judgment resolution criterion makes precise probability undiscoverable; skip per failure-log rule."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Subjective creator-judgment resolution criterion; failure-log rule says default skip on unresolvable / opinion-style questions."
   },
   {
     "market_id": "uIhNPlp5nz",
     "question": "Will the Minab school strike be attributed to an Iranian missile by June 2026?",
-    "p_model": 0.01,
+    "p_model": 0.02,
     "p_market": 0.048,
-    "edge": 0.038,
+    "edge": 0.028,
     "side": "NO",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "The Minab school strike has been attributed to a US airstrike by every major Western outlet and human rights org. The probability of an Iranian-missile attribution gaining mainstream traction in 5 days is essentially zero.",
+      "base_rate": "Once a major-outlet attribution consensus forms (US Tomahawk in this case), reversal to alternative attribution within days is extraordinarily rare.",
       "key_evidence_for": [
-        "Some Iranian state-aligned outlets could claim alternative attribution."
+        "Wikipedia, Amnesty International, Al Jazeera, Time, PBS, HRW, NBC all attribute the strike to a US Tomahawk missile.",
+        "Iranian state broadcaster IRIB released Tomahawk fragment photos.",
+        "US JCS Chairman Dan Caine confirmed US Navy fired Tomahawks on 28 Feb 2026 in southern Iran.",
+        "Pentagon investigation in progress concluded outdated intel led to the strike.",
+        "Independent satellite/debris analysis corroborates Tomahawk attribution."
       ],
       "key_evidence_against": [
-        "Guardian (2026-06-21): 'Four months after the horrific Iran school bombing' — describes as US-led strike.",
-        "BBC (2026-06-19): 'Thousands killed in US-Israeli war on Iran' — frames as US-Israeli operation.",
-        "NYT (2026-06-16): 'After U.S. Strike on Iranian School, Months Pass Without Answers.'",
-        "PBS (2026-05-26): 'At Iranian school devastated by airstrike' — US airstrike framing.",
-        "Amnesty International (2026-03-16): 'USA/Iran: Those responsible for deadly and unlawful US strike on school that killed over 100 children must be held accountable.'",
-        "France 24 (2026-05-31): Three months after the US strike, families mourn Minab's children."
+        "Iran could theoretically counter-attribute to itself but has been blaming the US, not itself, since day one."
       ],
-      "crowd_signal": "Market at 4.8% YES — already prices very low.",
-      "bias_check": "Per failure log: don't fade markets that already concur with the model unless edge clears threshold.",
-      "final_reasoning": "Universal media attribution as US strike makes Iranian-missile attribution virtually impossible; market at 4.8% leaves 3.8pp NO edge — just below 4% threshold."
+      "crowd_signal": "4.8% YES on a 23-bettor market reflects the established US-attribution consensus.",
+      "bias_check": "Question requires attribution to Iranian missile specifically; all extant evidence points to US Tomahawk — answer is structurally NO.",
+      "final_reasoning": "All credible reporting attributes the strike to a US Tomahawk; no path to Iranian-missile attribution by June 30; edge below 3pp."
     },
-    "sources_used": 6,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "EDGE_FAIL: 3.8pp NO edge below 4% threshold; insufficient sources (6 < 8)."
+    "skip_reason": "Edge below 4pp floor and direction is structural (US-attribution consensus is locked); not worth the slot."
   },
   {
     "market_id": "5lhzQtyA0z",
     "question": "OpenAI images have a useful and hard to remove watermark, by mid 2026",
-    "p_model": 0.65,
-    "p_market": 0.801,
-    "edge": 0.151,
+    "p_model": 0.78,
+    "p_market": 0.795,
+    "edge": 0.015,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "OpenAI has shipped SynthID-based watermarking via Google partnership (May 2026). Whether it qualifies as 'useful and hard to remove' is subjective and depends on creator's resolution criterion.",
+      "base_rate": "Subjective 'useful and hard to remove' criterion with creator-arbitrated 'persists 3 months' bar makes outcomes creator-judgment-driven.",
       "key_evidence_for": [
-        "OpenAI (2026-05-19): 'Advancing content provenance for a safer, more transparent AI ecosystem' — official blog announcing watermark deployment.",
-        "Quantum Zeitgeist (2026-05-20): 'OpenAI Adds SynthID Watermarking Via Google Partnership For Images' — confirms shipping.",
-        "StartupHub (2026-05-19): 'OpenAI bolsters AI content tracking.'",
-        "Startup Fortune (2026-04-25): 'GPT Image 2's grime artifacts expose OpenAI's quiet watermark strategy' — suggests perceptible watermarks already in place.",
-        "SynthID is invisible and survives some manipulation."
+        "May 2026: OpenAI joined C2PA steering committee and committed to embedding Google DeepMind's SynthID alongside C2PA metadata.",
+        "SynthID designed to survive screenshots, resizing, format conversion — directly addressing the 'hard to remove' criterion.",
+        "OpenAI + Google partnership publicly announced (TechCrunch, TheNextWeb, OpenAI blog).",
+        "Creator's June 12 clarification: implementation before close counts even if 3-month verification extends past close — favorable to YES."
       ],
       "key_evidence_against": [
-        "the-decoder.com (2026-01-25): 'ChatGPT fails to spot 92% of fake videos made by OpenAI's own Sora tool' — detection rates poor.",
-        "CNET (2026-01-14): Deepfake-spotting guide notes watermarks are easily defeated by screenshots/regen.",
-        "Brookings: Academic guides note that all current image watermarks can be removed by motivated adversaries with cropping/compression/regeneration."
+        "Open-source tools (wiltodelta/remove-ai-watermarks GitHub) claim to strip SynthID — 'hard to remove' is contested.",
+        "C2PA layer can be trivially stripped by screenshot/re-encode.",
+        "Whether SynthID counts as 'useful' is subjective and creator-dependent."
       ],
-      "crowd_signal": "Market at 80% YES — strong YES consensus, likely reflecting creator's lenient resolution criterion ('useful' interpreted broadly).",
-      "bias_check": "Per failure log (super-app lesson): strict-resolution-criterion questions with 25pp+ model-market gaps typically mean the crowd has read the resolution criterion correctly and the model has not. Here the gap is 15pp and the question hinges on the subjective phrase 'useful and hard to remove' — the crowd likely interprets shipped SynthID as satisfying the bar; the model should not fade based on technical-defeat arguments.",
-      "final_reasoning": "OpenAI shipped SynthID watermarks but technical robustness is mixed; subjective resolution + 15pp gap suggests creator-judgment fade risk — skip per failure log."
+      "crowd_signal": "79.5% YES with 21 bettors aligns with the SynthID rollout having occurred but uncertainty over creator interpretation.",
+      "bias_check": "Failure log rule on subjective resolution criteria — when creator judgment dominates, model has no exploitable signal vs crowd.",
+      "final_reasoning": "OpenAI deployed SynthID + C2PA in May; subjective 'useful & hard to remove' bar makes resolution creator-dependent; market well-calibrated."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Subjective resolution criterion with sub-25pp gap on a strict-criterion question — per failure-log super-app lesson, skip rather than fade."
+    "skip_reason": "Subjective 'useful and hard to remove' resolution criterion is creator-judgment dominated; edge below 2pp."
   }
 ]
