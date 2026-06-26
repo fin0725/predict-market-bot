@@ -159,5 +159,26 @@
     "until": "2026-06-30T21:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-25T06:11:38.273949+00:00"
+  },
+  "gRcARZsOl5": {
+    "reason": "Edge of 0.2pp far below 4pp noise floor; market correctly priced at consensus on an arithmetically unambiguous question.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-26T00:13:18.751506+00:00"
+  },
+  "SZQILc6Ou2": {
+    "reason": "Subjective/unresolvable resolution criterion ('substantive critical engagement') with no discoverable ground truth \u2014 per forks/spoons lesson, skip regardless of edge.",
+    "skip_type": "structural",
+    "until": "2026-07-01T22:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-26T00:13:35.692302+00:00"
+  },
+  "sg2l6A8dUs": {
+    "reason": "Resolution criterion 'try to become a leader' is subjective and creator-judgment dependent; failure log rule (forks/spoons) requires skip on unresolvable questions regardless of apparent edge.",
+    "skip_type": "structural",
+    "until": "2026-07-01T03:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-26T00:13:38.955733+00:00"
   }
 }
