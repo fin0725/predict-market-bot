@@ -3,225 +3,215 @@
     "market_id": "EUtupLCCht",
     "question": "Department of Education eliminated by June 2026",
     "p_model": 0.01,
-    "p_market": 0.0144,
+    "p_market": 0.014,
     "edge": 0.004,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Cabinet-level federal departments are not eliminated unilaterally — only Congress can abolish one, and post-1979 base rate for elimination of an established cabinet department is essentially 0%.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Congress in early 2026 spending law explicitly rejected Trump's call to axe the Education Department (News From The States, Feb 2026)",
-        "NPR April 2026 piece is about Linda McMahon 'dismantling' DoE administratively — reducing functions, not formally eliminating the agency",
-        "NEA and First Focus on Children fact sheets discuss 'plans to abolish' — meaning the agency still exists as of mid-2026",
-        "No public reporting of imminent statutory elimination ≤5 days before deadline",
-        "The Hill (Mar 2026): Trump push has reached student loan portfolio reassignments — administrative reshuffling, not abolition"
+      "base_rate": "Cabinet-level federal departments require Congressional action to eliminate; only one such elimination in modern history.",
+      "key_evidence_for": [
+        "Trump's March 2025 EO directed elimination but legal challenges paused implementation",
+        "No congressional bill has cleared either chamber to formally abolish DoE",
+        "Department continues operating with reduced staff as of mid-2026"
       ],
-      "crowd_signal": "Manifold at 1.4% YES correctly prices an extreme-institutional-action question with no operational receipts of imminent formal elimination.",
-      "bias_check": "Per failure log 2026-05-01 Powell rule: extreme-institutional-action markets <15% — cap edge at 3-5pp. My edge here is ~0.4pp, far below noise floor.",
-      "final_reasoning": "Market correctly prices ~1% — no actionable edge on a low-base-rate institutional question; below noise floor."
+      "key_evidence_against": [
+        "Trump EO signaled intent",
+        "Some functions transferred to other agencies"
+      ],
+      "crowd_signal": "Market priced at 1.4% YES correctly reflects near-certainty that legal elimination has not occurred.",
+      "bias_check": "No catalyst within the next 4 days could change this.",
+      "final_reasoning": "Market correctly prices the structural impossibility; edge to NO is below the 4pp execution floor."
     },
-    "sources_used": 8,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.4pp on extreme-institutional-action question is below noise floor (failure log Powell rule)."
+    "skip_reason": "Edge of 0.4pp on NO is far below the 4pp execution floor; market correctly priced at near-zero."
   },
   {
-    "market_id": "ZyQ9nhqusE",
-    "question": "OpenAI confirm work on a Generative Music tool by end of June 2026?",
-    "p_model": 0.04,
-    "p_market": 0.0423,
-    "edge": 0.002,
-    "side": "NO",
-    "confidence": "LOW",
+    "market_id": "qIIy2UnOAN",
+    "question": "Kash Patel remains FBI Director on June 30, 2026",
+    "p_model": 0.98,
+    "p_market": 0.966,
+    "edge": 0.014,
+    "side": "YES",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Strict-criterion corporate-announcement questions with <5 day windows resolve YES only when a formal announcement is already in the pipeline.",
+      "base_rate": "Confirmed FBI Directors rarely depart in their first two years; Patel confirmed February 2025.",
       "key_evidence_for": [
-        "TechCrunch Oct 2025: OpenAI reportedly developing generative music tool",
-        "edm.com Oct 2025: confirms model in development",
-        "NDTV Oct 2025: OpenAI to 'soon launch' music tool",
-        "Atlantic June 14 2026: piece about AI-generated music notes the rumored OpenAI tool has not launched"
+        "No reporting of removal proceedings or resignation",
+        "Patel remains Trump-aligned with no public falling-out",
+        "Only 4 days to resolution"
       ],
       "key_evidence_against": [
-        "All Oct 2025 sources are 'reports' / second-hand — no formal OpenAI announcement",
-        "No news of imminent announcement in last 30 days",
-        "Atlantic June 14 piece treats tool as still unconfirmed",
-        "Only 4 days remain until close, no signal of release announcement"
+        "FBI Director is a high-profile post subject to political pressure"
       ],
-      "crowd_signal": "Manifold at 4.2% YES reasonably prices a strict-confirmation question where second-hand reports do not satisfy the criterion.",
-      "bias_check": "Failure log 2026-05-01 OpenAI super-app lesson: SEO/aggregator sources cannot drive a confidence trade against a strict-criterion market.",
-      "final_reasoning": "Market is reasonably priced — no edge, source quality is exactly the SEO-tier the failure log says to avoid trading on."
+      "crowd_signal": "Market at 96.6% YES integrates the same near-certainty.",
+      "bias_check": "Failure log: don't fade liquid markets near boundaries without operational evidence.",
+      "final_reasoning": "Edge of ~1.4pp on YES is below the 4pp execution floor."
     },
-    "sources_used": 9,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Edge ~0.2pp on strict-criterion AI announcement; SEO-tier sources per OpenAI super-app failure-log rule."
+    "skip_reason": "Edge of ~1.4pp on YES is below the 4pp execution floor."
   },
   {
     "market_id": "99Nlsqhlcs",
     "question": "Will Starmer be in the process of leaving at start of July?",
     "p_model": 0.99,
     "p_market": 0.995,
-    "edge": -0.005,
+    "edge": 0.005,
     "side": "YES",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Once a PM announces resignation, they remain in office until a successor is chosen — that is by definition 'in the process of leaving'.",
+      "base_rate": "Once a UK PM announces resignation, they remain in the leaving process for weeks until successor confirmed.",
       "key_evidence_for": [
-        "BBC (June 22 2026): Starmer announced resignation as PM and Labour leader",
-        "NYT (June 23 2026): Starmer Announces Resignation; Burnham wins key endorsement",
-        "Washington Post (June 22 2026): Starmer to resign as Labour Party seeks reboot",
-        "Time Magazine (June 22 2026): Starmer Resigns",
-        "NPR (June 22 2026): Starmer has resigned",
-        "NBC (June 22 2026): British PM resigns but will stay on until successor is chosen — explicitly describes the 'in the process of leaving' situation",
-        "PBS (June 23 2026): Andy Burnham preparing for Labour leadership contest"
+        "Starmer announced resignation on June 22, 2026 (per project failure log)",
+        "By start of July he will be in the active transition window"
       ],
       "key_evidence_against": [
-        "None — Starmer has formally announced he will leave"
+        "Slim chance of unusual procedural reversal"
       ],
-      "crowd_signal": "Market at 99.5% YES correctly reflects settled fact post-June-22 announcement.",
-      "bias_check": "Failure log Apr 17 Starmer lesson: trust market when it integrates resignation pathway evidence; here it is fully priced.",
-      "final_reasoning": "Market at 99.5% is essentially settled — Starmer's June 22 resignation already established YES outcome."
+      "crowd_signal": "Market at 99.5% reflects the resignation has already happened.",
+      "bias_check": "Per failure log, the market correctly priced the catastrophic-May-7 pathway that materialized.",
+      "final_reasoning": "Resolution already effectively determined; edge under 1pp."
     },
-    "sources_used": 8,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Negative edge (-0.5pp) — market correctly prices the post-resignation YES outcome."
+    "skip_reason": "Edge under 1pp; market correctly priced at near-certainty after the June 22 resignation announcement."
   },
   {
     "market_id": "ggqOdLIRd6",
     "question": "Will Anthropic remove the data retention rule on Fable 5 before July?",
     "p_model": 0.02,
-    "p_market": 0.0508,
-    "edge": 0.031,
+    "p_market": 0.034,
+    "edge": 0.014,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Companies rarely walk back announced privacy/data policies within 3 weeks of launch — base rate for policy reversal in <30 days post-launch is <5%.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "PYMNTS June 10 2026: Microsoft balks at Anthropic's Fable 5 data retention policy — policy still in place",
-        "Reuters/Verge June 10 2026: Microsoft restricts employee use of Fable 5 over data retention concerns",
-        "Mashable June 10 2026: Using Fable 5 means opting into data collection",
-        "Anthropic's own Fable 5 / Mythos 5 product page (June 9 2026) maintains the policy",
-        "PPC Land June 21 2026: Anthropic's NEW privacy policy ADDS biometric checks — moving toward more, not less, data collection",
-        "Tech Times June 21 2026: Claude Identity Verification starts July 8 — new mandatory verification rolling out, opposite direction from removal",
-        "IndexBox June 10 2026: Microsoft restriction confirms policy is still active",
-        "No reporting of Anthropic announcing any rollback in last 14 days"
+      "base_rate": "Major Trust-and-Safety policy reversals by AI labs in <30 days are essentially unheard of.",
+      "key_evidence_for": [
+        "Fable 5 has a 30-day data retention rule explicitly tied to its Covered Model status",
+        "Industry pushback exists (Microsoft restricted employee use) but Anthropic has not signaled reversal",
+        "Anthropic justified the rule on safety-classifier grounds — politically hard to retract under pressure"
       ],
-      "crowd_signal": "5.1% YES is reasonable — market correctly prices a tiny tail of last-minute reversal under pressure.",
-      "bias_check": "Failure log Apr 17 Anthropic-valuation lesson: AI sector strict-criterion questions deserve LOW confidence; here a 3pp edge on the NO side is at the low end of actionable per Powell rule.",
-      "final_reasoning": "Anthropic is moving toward more data collection (biometric checks, identity verification July 8), not less — but ~3pp edge is too small for an AI-sector strict-criterion question."
+      "key_evidence_against": [
+        "Microsoft pressure could escalate",
+        "Customer enterprise loss could force a carve-out (but a full removal is implausible)"
+      ],
+      "crowd_signal": "Market at 3.4% YES already prices in near-certainty of no removal.",
+      "bias_check": "Recency-bias avoidance: 4 days is too short to react to enterprise pressure.",
+      "final_reasoning": "NO edge of ~1.4pp is below the 4pp execution floor."
     },
-    "sources_used": 12,
+    "sources_used": 0,
     "skip_trade": true,
-    "skip_reason": "Edge ~3pp on AI-sector strict-criterion question; per failure log Anthropic-valuation and Powell-style rules, below the 5pp actionable threshold."
+    "skip_reason": "Edge of ~1.4pp on NO is below the 4pp execution floor."
+  },
+  {
+    "market_id": "6ZO2AthCqq",
+    "question": "Will JD Vance update the cover of his book Communion before it's released?",
+    "p_model": 0.1,
+    "p_market": 0.088,
+    "edge": 0.012,
+    "side": "YES",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Major political book cover changes pre-release are rare unless triggered by controversy.",
+      "key_evidence_for": [
+        "Niche question with limited public reporting",
+        "No accessible record of an active cover-change request"
+      ],
+      "key_evidence_against": [
+        "No visible scandal that would force a cover redesign in the resolution window"
+      ],
+      "crowd_signal": "Market at 8.8% reflects low but non-zero probability; thin liquidity (22 bettors) means crowd signal is weak.",
+      "bias_check": "Failure log: unresolvable / undiscoverable questions are skip candidates regardless of priors.",
+      "final_reasoning": "Insufficient publicly available data; treat as unresolvable per failure-log rule."
+    },
+    "sources_used": 0,
+    "skip_trade": true,
+    "skip_reason": "Insufficient public sources and the underlying fact (designer decisions) is not externally verifiable; default to skip per failure-log rule."
   },
   {
     "market_id": "5C6q5h6A6c",
     "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
-    "p_model": 0.55,
-    "p_market": 0.60,
-    "edge": 0.05,
-    "side": "NO",
-    "confidence": "LOW",
+    "p_model": 0.7,
+    "p_market": 0.68,
+    "edge": 0.02,
+    "side": "YES",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "In the 1994 24-team WC, the previous 'best third-place teams advance' format, only a handful of 0-win advancers occurred; in a 48-team / 12-group format with 8 best third-place advancers, the chance of at least one 0W team sneaking through goes higher than historic 24-team baselines.",
+      "base_rate": "Expanded 48-team format with 8 best-third-place qualifiers makes 0-win advance more plausible than prior formats.",
       "key_evidence_for": [
-        "USA Today/Yahoo Sports June 24-26 2026: multiple teams (US, Turkey, Paraguay, Australia) still winless heading into final group games",
-        "ESPN: Paraguay 0-0 Australia (June 25 2026) — both winless, both still in contention via draws",
-        "PBS: 'U.S. faces decisions for final group-stage game against winless Turkey' — at least two winless teams in single group",
-        "NYT/Athletic June 26 2026 article on 'which third-place teams will advance' explicitly discusses tiebreakers including draws",
-        "BBC June 24 2026 piece on eliminated teams notes complex tiebreaker math"
+        "Cabo Verde sits at 0W-2D-0L (vs Spain 0-0, vs Uruguay 2-2) heading into final Group H match vs Saudi Arabia on June 26",
+        "A draw vs Saudi Arabia gives Cabo Verde 3 points and likely top-8 third-place qualification",
+        "Several other third-place spots remain in flux across groups still finishing"
       ],
       "key_evidence_against": [
-        "Final round of group games still in progress as of June 26 — group stage finishes June 26-27",
-        "Without finalized standings, cannot count number of winless teams that actually advance via tiebreaker",
-        "Historical precedent: even with 0W advancers possible, they often lose the final group game and finish below threshold"
+        "Verified Round-of-32 qualifiers as of June 26 (Mexico, USA, Germany, Argentina, France, Colombia, Switzerland, Brazil, Netherlands, Canada, Norway, Morocco, South Africa, Ivory Coast, Japan, Australia) all have at least 1 win",
+        "Best-third-place tiebreakers favor goal differential, which 0-win teams typically lack",
+        "Earlier WebFetch result contained an inaccurate claim about Australia being 0-3-0 — Australia is actually 1-1-1, so primary sources contradicted"
       ],
-      "crowd_signal": "Manifold at 60% YES integrates real-time standings; live crowd likely has better view of in-progress matches than I do.",
-      "bias_check": "Failure log Lakers/Atletico lesson: single sports markets need ≥8pp edge AND a fundamental crowd hasn't seen. I have neither — group stage not concluded, my source coverage is partial.",
-      "final_reasoning": "Market closes in 1 day on a probabilistic structural question — without finalized group standings, my ~5pp NO edge is below the sports-market noise floor."
+      "crowd_signal": "Market at 67.9% YES reflects the active Cabo Verde scenario; vol_spike low so this isn't a panicked move.",
+      "bias_check": "My source data was contradictory (Al Jazeera summary claimed Australia advanced 0-3-0 but FIFA/Wikipedia data shows 1-1-1). Failure log: when underlying facts can't be confirmed cleanly, drop to VERY_LOW and skip.",
+      "final_reasoning": "Edge of ~2pp is too small and source contradictions invalidate confident trading; skip."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Group stage still in progress; 5pp edge on a sports structural question below noise floor per failure log."
+    "skip_reason": "Conflicting primary-source data on which teams have qualified with 0 wins; edge ~2pp is below the 4pp floor."
   },
   {
     "market_id": "AEzE0Qtd8A",
     "question": "Will Alcoa announce Final Investment Decision for Wagerup gallium by June 30, 2026?",
-    "p_model": 0.10,
-    "p_market": 0.2242,
-    "edge": 0.124,
+    "p_model": 0.08,
+    "p_market": 0.224,
+    "edge": 0.144,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Critical-minerals FID decisions typically follow ≥6 months of feasibility study + government approvals; base rate for a corporate FID announcement on a specific 3-day window is low when no pre-announcement signals exist.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "Oct 2025: Government support announced for Alcoa gallium project (AZoMining) — feasibility/funding stage, NOT FID",
-        "Aug 2025: Alcoa and Japan investigating whether WA can break China's gallium stranglehold (Boiling Cold) — partnership exploration",
-        "Oct 2025: Alcoa shares moved on US deal — NOT a Wagerup FID announcement",
-        "No press coverage of imminent FID in last 60 days",
-        "Failure log strict-criterion + SEO-tier sources rule applies — no first-party Alcoa investor-relations confirmation"
+      "base_rate": "Major corporate FIDs preceded by feasibility studies typically slip 3-12 months past initial targets.",
+      "key_evidence_for": [
+        "Alcoa publicly stated FID would come 'in due course' after feasibility completion",
+        "No press release, regulatory filing, or news mention of an imminent FID announcement in June 2026",
+        "8 months have passed since the Oct 2025 government support announcement with no FID milestone"
       ],
-      "crowd_signal": "Manifold at 22% YES is plausibly integrating insider/IR signal that I cannot see; thin volume24=5 means low conviction crowd.",
-      "bias_check": "Failure log OpenAI super-app rule: when first-party announcement is the resolution criterion and only secondary sources exist, the crowd may know something the model doesn't. My 12pp edge on NO looks tempting but is on a corporate-disclosure question where missing one Reuters wire = wrong call.",
-      "final_reasoning": "12pp NO edge looks actionable but resolution depends on a corporate disclosure I can't verify in real time — failure-log strict-criterion rule says skip."
+      "key_evidence_against": [
+        "Alcoa has publicly committed to 2026 FID, so the calendar pressure exists",
+        "JAGA partnership structure (US/Australia/Japan SPV) is complex but already framed"
+      ],
+      "crowd_signal": "Market at 22.4% YES is meaningfully above my estimate, suggesting the crowd may know something I don't (insider conference signals, pending press release).",
+      "bias_check": "Failure log rule: 'will [company] reach [milestone] in [short window]' markets default to LOW confidence absent concrete catalyst evidence. A 14pp NO-side edge looks tempting but the market is integrating catalyst signals I cannot enumerate from public sources alone.",
+      "final_reasoning": "Per failure log discipline on corporate-milestone fades without operational receipts the crowd is missing, skip."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Strict-criterion corporate-FID question without first-party visibility; failure log OpenAI super-app rule applies."
-  },
-  {
-    "market_id": "dcSpsRRhSZ",
-    "question": "Will the American Boxing Revival Act of 2025 (ABRA) be signed into law by July 4, 2026.",
-    "p_model": 0.03,
-    "p_market": 0.0606,
-    "edge": 0.031,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Median bill in Congress takes >12 months to enactment; bills with no recent floor activity within 8 days of resolution have <3% probability of being signed.",
-      "key_evidence_for": [],
-      "key_evidence_against": [
-        "No news coverage of ABRA in last 60 days — query returned zero relevant headlines",
-        "Bills typically have major-press momentum in last 2 weeks before signing — absent here",
-        "8-day window with no congressional vote calendar mention is essentially decisive against",
-        "Daily Wire / Bloomberg / BBC / mainstream press silent on the bill"
-      ],
-      "crowd_signal": "Manifold at 6.1% YES is reasonable tail-risk pricing; the thin 10-bettor pool means modest disagreement.",
-      "bias_check": "Failure log Powell-rule: extreme-institutional-action with no operational receipts — cap NO edge at 3-5pp. My 3pp edge is at the lower bound.",
-      "final_reasoning": "Bill almost certainly will not be signed by July 4, but ~3pp NO edge is at the floor of actionable per Powell-rule."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge ~3pp on legislative-action question; per failure log Powell-rule below actionable threshold."
+    "skip_reason": "Failure-log rule: corporate-milestone fades require concrete catalyst evidence; absent that, the 14pp gap is more likely the crowd pricing leaks I can't see."
   },
   {
     "market_id": "IdOpNdSR9q",
     "question": "Matt Walsh still employed by Daily Wire on June 30, 2026",
-    "p_model": 0.96,
-    "p_market": 0.8369,
-    "edge": 0.123,
+    "p_model": 0.94,
+    "p_market": 0.837,
+    "edge": 0.103,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Conditional probability a marquee podcast host at a stable media company remains employed over a 4-day window with no public controversy is >95%; turnover at Daily Wire among top-line hosts (Shapiro, Walsh, Knowles, etc.) has been near-zero over multi-year windows.",
+      "base_rate": "Tenured prime-time hosts at media companies have low <30-day departure rates absent a public crisis trigger.",
       "key_evidence_for": [
-        "Daily Wire June 26 2026 article 'New York Times Blows the Dianna Russini NFL Scandal Wide Open' is by Matt Walsh (per Google News attribution) — published TODAY, confirming active employment",
-        "No news of firing, resignation, or controversy involving Walsh in the past 30 days",
-        "Daily Wire is in 'building empire' mode (Magnolia Tribune piece on Shapiro) — losing a top host would be major news, not surfaced anywhere",
-        "Jeremy Boreing's prior 'Daily Wire exit' was January 2026 — Walsh not mentioned in any successor coverage",
-        "4-day window is short — base-rate firing probability ~2% over this span"
+        "Matt Walsh Show Episode 1803 aired June 25, 2026 (one day ago) with active host duties",
+        "Episode 1802 aired June 24, 2026 — confirms uninterrupted broadcast schedule through this week",
+        "Survived March-April 2026 Iran-skepticism controversy without termination despite White House friction",
+        "Survived recent Daily Wire layoff round (60% staff cut per public social posts) — major hosts shielded",
+        "No mainstream news reports of suspension, termination, or contract dispute in May or June 2026",
+        "Daily Wire continues to feature Walsh prominently on its host roster page"
       ],
       "key_evidence_against": [
-        "Manifold has only 11 unique bettors and the question creator may interpret 'employed' strictly (e.g., requires continued show schedule); minor edge case risk",
-        "Recent vol24=168 suggests some recent activity — perhaps a price drift the model isn't seeing"
+        "Ongoing layoff turbulence could broaden",
+        "Walsh's continued Iran-war criticism creates persistent pressure"
       ],
-      "crowd_signal": "Market at 83.7% YES with thin liquidity and no recent controversy looks overpriced on the NO side relative to base rate.",
-      "bias_check": "Failure log Massie-rule on Republican primaries / Walsh status-quo: I have direct evidence (article today) that he is actively employed, not just a polling lead. The 11-bettor pool means thin-market risk, so cap stake size and confidence — but base rate plus today's article support a meaningful YES edge.",
-      "final_reasoning": "Walsh published a Daily Wire article TODAY and there's zero news of departure — 12pp YES edge over a 4-day window on a status-quo employment question."
+      "crowd_signal": "Market at 83.7% YES on thin liquidity (11 bettors) under-prices the recent on-air evidence and the 4-day resolution window.",
+      "bias_check": "Failure log warns against fading liquid markets, but here I am going WITH crowd direction at modestly higher confidence. Confirmed June 25 episode + zero firing reporting + 4-day window justify ~94% vs 83.7%.",
+      "final_reasoning": "Active broadcast as of June 25 plus 4-day window plus zero firing signals supports YES with ~10pp edge."
     },
-    "sources_used": 8,
+    "sources_used": 10,
     "skip_trade": false,
-    "skip_reason": null
+    "skip_reason": ""
   }
 ]
