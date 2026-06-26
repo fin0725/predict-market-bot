@@ -180,5 +180,12 @@
     "until": "2026-07-01T03:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-26T00:13:38.955733+00:00"
+  },
+  "5z2NRAN8h9": {
+    "reason": "Unresolvable subjective creator-judged question (forks/spoons failure-log precedent); VERY_LOW confidence.",
+    "skip_type": "structural",
+    "until": "2026-07-01T22:21:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-26T06:14:41.331249+00:00"
   }
 }
