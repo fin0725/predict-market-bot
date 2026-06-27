@@ -1,217 +1,254 @@
 [
   {
-    "market_id": "EUtupLCCht",
-    "question": "Department of Education eliminated by June 2026",
-    "p_model": 0.01,
-    "p_market": 0.014,
-    "edge": 0.004,
+    "market_id": "2tpuhSuC5I",
+    "question": "Will LME cobalt metal official cash settlement price exceed 55 USD per kg on June 30, 2026?",
+    "p_model": 0.93,
+    "p_market": 0.9678,
+    "edge": 0.0378,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Cabinet-level federal departments require Congressional action to eliminate; only one such elimination in modern history.",
+      "base_rate": "LME cobalt rarely moves >3% in a week absent major news; currently $56.29/kg sits just 2.3% above $55 strike with structural DRC supply deficit support",
       "key_evidence_for": [
-        "Trump's March 2025 EO directed elimination but legal challenges paused implementation",
-        "No congressional bill has cleared either chamber to formally abolish DoE",
-        "Department continues operating with reduced staff as of mid-2026"
+        "LME cobalt cash settled at $56,290/tonne ($56.29/kg) on June 25, 2026 — already above $55 strike",
+        "Price has been flat for the past month and is +68.86% YoY",
+        "DRC extended cobalt export ban through Sept 2026, replaced by 96,600 t/year quota (half of 2024 levels)",
+        "Fastmarkets/S&P Global expect 2026 cobalt market deficit (~10,700 t)",
+        "No identified bearish catalyst within 5-day window to June 30 settlement"
       ],
       "key_evidence_against": [
-        "Trump EO signaled intent",
-        "Some functions transferred to other agencies"
+        "Price is only ~$1.29/kg (2.3%) above strike — a single bad session could close the gap",
+        "LME cobalt is thinly traded, prone to gap moves",
+        "Spot prices for some non-LME cobalt forms have been softer ($25-28/lb = ~$55-62/kg range)",
+        "Summer demand slowdown could weigh modestly"
       ],
-      "crowd_signal": "Market priced at 1.4% YES correctly reflects near-certainty that legal elimination has not occurred.",
-      "bias_check": "No catalyst within the next 4 days could change this.",
-      "final_reasoning": "Market correctly prices the structural impossibility; edge to NO is below the 4pp execution floor."
+      "crowd_signal": "Manifold 96.78% YES — consistent with model; thin negative edge for me",
+      "bias_check": "Verified actual LME quote independently rather than anchoring on Manifold. Confirmed price barely above threshold, not deep ITM. Short-window commodity strike per failure log rule.",
+      "final_reasoning": "Cobalt cash $56.29/kg vs $55 strike — likely settles above but thin cushion; failure-log commodity-strike skip applies."
     },
-    "sources_used": 0,
+    "sources_used": 10,
     "skip_trade": true,
-    "skip_reason": "Edge of 0.4pp on NO is far below the 4pp execution floor; market correctly priced at near-zero."
+    "skip_reason": "Short-window (<60d) commodity-strike with no specific crash catalyst — failure-log rule mandates skip. Model 93% vs market 96.78% gives negative edge on YES; NO requires confidence in a <5-day crash which evidence does not support."
+  },
+  {
+    "market_id": "NEPnZ9yOCg",
+    "question": "Will the Iranian regime fall by June 30?",
+    "p_model": 0.01,
+    "p_market": 0.0229,
+    "edge": 0.0129,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Regime collapse in any 4-day window <<1%; historical base rate near zero even during active conflicts",
+      "key_evidence_for": [
+        "Mass 2025-2026 protests in 200+ Iranian cities with 30,000+ killed in crackdowns",
+        "Ali Khamenei was killed Feb 28, 2026; succession to Mojtaba contested",
+        "Trump publicly endorsed regime change in Feb 2026",
+        "Ceasefire fragile: June 26 Iran fired drones at Strait of Hormuz"
+      ],
+      "key_evidence_against": [
+        "US intelligence assessment: regime NOT at risk of collapse, maintains population control",
+        "Mojtaba Khamenei installed as Supreme Leader March 9, 2026; institution intact",
+        "60-day US-Iran MOU signed June 17 by Trump and Pezeshkian — both sides recognize regime",
+        "Resolution criterion requires CORE structures dissolved; succession/coups don't qualify",
+        "Polymarket twin market trading at 0% YES on $64M volume — strong crowd signal NO",
+        "Only ~4 days remain; no organized opposition force positioned to seize power"
+      ],
+      "crowd_signal": "Manifold 2.29% YES, Polymarket equivalent 0% — strong consensus NO is rationally priced",
+      "bias_check": "Headline-driven availability bias toward YES from dramatic 2026 events. But resolution is strict — succession to Mojtaba and IRGC dominance explicitly don't count as 'fall'.",
+      "final_reasoning": "Regime structurally intact post-succession with active US negotiations — near-zero chance of collapse in 4 days; thin sub-2pp edge below trading floor."
+    },
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "qIIy2UnOAN",
     "question": "Kash Patel remains FBI Director on June 30, 2026",
-    "p_model": 0.98,
-    "p_market": 0.966,
-    "edge": 0.014,
+    "p_model": 0.97,
+    "p_market": 0.9664,
+    "edge": 0.0036,
     "side": "YES",
-    "confidence": "VERY_LOW",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Confirmed FBI Directors rarely depart in their first two years; Patel confirmed February 2025.",
+      "base_rate": "FBI directors very rarely removed within 4-day windows absent active firing news; ~98% for short windows when incumbent actively in role",
       "key_evidence_for": [
-        "No reporting of removal proceedings or resignation",
-        "Patel remains Trump-aligned with no public falling-out",
-        "Only 4 days to resolution"
+        "June 23, 2026: Patel held press conference announcing healthcare fraud takedown",
+        "June 25, 2026: Patel hosted FBI Family Day at Headquarters",
+        "June 26, 2026: Patel in Milan at Olympics with US hockey team",
+        "Wikipedia currently lists him as serving FBI Director, no resignation noted",
+        "White House publicly defending Patel: Leavitt/Jackson called firing reports 'completely made up'",
+        "Only 4 days until resolution — no scheduled removal event in pipeline"
       ],
       "key_evidence_against": [
-        "FBI Director is a high-profile post subject to political pressure"
+        "MSNBC/NewRepublic: Trump 'weighing replacing' Patel, considering Andrew Bailey",
+        "Sen. Durbin urged replacement; Raskin opened bonus-misuse investigation",
+        "Pattern of controversies: girlfriend SWAT detail, Hawaii snorkeling, Olympics travel",
+        "Trump has fired an FBI director before (Comey)"
       ],
-      "crowd_signal": "Market at 96.6% YES integrates the same near-certainty.",
-      "bias_check": "Failure log: don't fade liquid markets near boundaries without operational evidence.",
-      "final_reasoning": "Edge of ~1.4pp on YES is below the 4pp execution floor."
+      "crowd_signal": "Manifold 96.64% YES — rational for incumbent staying through 4-day window absent discrete firing trigger",
+      "bias_check": "Salience bias risk: 'Trump may fire' headlines feel more probable than they are; firing requires discrete event in 4 days, not just dissatisfaction. WH denials on record.",
+      "final_reasoning": "Patel actively performing director duties June 23-26 with no firing trigger; 4-day window heavily favors status quo."
     },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Edge of ~1.4pp on YES is below the 4pp execution floor."
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
-    "market_id": "99Nlsqhlcs",
-    "question": "Will Starmer be in the process of leaving at start of July?",
-    "p_model": 0.99,
-    "p_market": 0.995,
-    "edge": 0.005,
-    "side": "YES",
+    "market_id": "QSVgwCxYAV2HedfGyMiv",
+    "question": "Will LLMs become a ubiquitous part of everyday life by June 2026?",
+    "p_model": 0.50,
+    "p_market": 0.8879,
+    "edge": 0.0,
+    "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Once a UK PM announces resignation, they remain in the leaving process for weeks until successor confirmed.",
+      "base_rate": "Subjective LLM-adoption markets cluster anywhere from 30-90% depending on judge framing",
       "key_evidence_for": [
-        "Starmer announced resignation on June 22, 2026 (per project failure log)",
-        "By start of July he will be in the active transition window"
+        "ChatGPT at ~900M weekly active users as of June 2026, up 125% YoY",
+        "Apple Intelligence enabled on ~940M devices with ChatGPT routing built in",
+        "Google AI Overviews appear on ~47-48% of qualifying queries",
+        "Crowd at 89% YES with creator participating in comments without pushback"
       ],
       "key_evidence_against": [
-        "Slim chance of unusual procedural reversal"
+        "Creator's stated bar is ~80% smartphone ownership equivalent and resolution is 'simply by observing the world around me. Probably not using any kind of data' - pure judgment call",
+        "Comment in the market itself: 'total worldwide LLM usage is at about 16%'",
+        "Only 5% of Apple Intelligence queries route to ChatGPT",
+        "900M WAU is ~11% of world population — well below universal-use bar",
+        "Creator acknowledged their social-media bubble skews early-adopter"
       ],
-      "crowd_signal": "Market at 99.5% reflects the resignation has already happened.",
-      "bias_check": "Per failure log, the market correctly priced the catastrophic-May-7 pathway that materialized.",
-      "final_reasoning": "Resolution already effectively determined; edge under 1pp."
+      "crowd_signal": "89% YES on Manifold; creator has not pre-committed to a bright line",
+      "bias_check": "Both YES and NO arguments are defensible depending on creator framing. No bright line exists.",
+      "final_reasoning": "Pure subjective creator-judgment market with explicit 'no data' resolution method — mandatory skip per failure log."
     },
-    "sources_used": 0,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge under 1pp; market correctly priced at near-certainty after the June 22 resignation announcement."
+    "skip_reason": "Subjective resolution: creator stated they will judge 'by observing the world around me. Probably not using any kind of data' against a vague 'on par with smartphone/Google search usage' bar. Per failure log, subjective comparative-claim markets must be skipped regardless of apparent edge."
+  },
+  {
+    "market_id": "9ppn5cCLld",
+    "question": "Will we see a destroyed tanker in the Straight of Hormuz by mid 2026?",
+    "p_model": 0.12,
+    "p_market": 0.0378,
+    "edge": 0.0822,
+    "side": "YES",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Historically rare — last tanker sinking in Hormuz was decades ago; ~45 ships attacked in 2026 conflict, ~2 confirmed sunk but neither were oil tankers in Hormuz proper",
+      "key_evidence_for": [
+        "Active Iran-Israel-US war since Feb 28 2026 with 50+ shipping incidents reported by UKMTO",
+        "Safesea Vishnu (oil tanker, 48k tonnes naphtha) hit by sea drone March 11, set ablaze and abandoned",
+        "MT Settebello tanker hit June 9 off Oman, 3 dead, engine room destroyed by US strike",
+        "Fresh escalation June 25-26 — Ever Lovely struck, IMO paused evacuation",
+        "Iran laying sea mines, IRGC actively boarding and striking merchant ships",
+        "4 days remaining is non-trivial window given daily attacks"
+      ],
+      "key_evidence_against": [
+        "Market creator defines 'destroyed' strictly: unsalvageable/scrap-only — damage doesn't count",
+        "Only confirmed sinkings are Mussafah 2 tugboat and Haji Ali dhow — neither oil tankers",
+        "Most oil-tanker incidents are damage with fires extinguished",
+        "Safesea Vishnu/Zefyros near Basra Iraq, not Strait of Hormuz proper",
+        "Sophisticated Manifold trader at 4% explicitly noted 'zero commercial tankers confirmed sunk so far'",
+        "Market open since 2025 — crisis is well-known, efficient pricing likely"
+      ],
+      "crowd_signal": "3.78% YES — sophisticated trader explicitly cites lack of confirmed tanker sinkings; likely efficient on strict definition",
+      "bias_check": "Recency bias risk from war headlines. Crowd may be correctly pricing the strict 'unsalvageable + Hormuz-specific' definition. Bias check is itself a downgrade signal per failure log.",
+      "final_reasoning": "Edge exists from ongoing war and abandoned tankers, but creator's strict Hormuz-specific definition + sophisticated crowd pricing argues for caution."
+    },
+    "sources_used": 14,
+    "skip_trade": false,
+    "skip_reason": null
+  },
+  {
+    "market_id": "s9ZhNlPqc8",
+    "question": "Implats Canada closes by July 1, 2026",
+    "p_model": 0.02,
+    "p_market": 0.0383,
+    "edge": 0.0183,
+    "side": "NO",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Mine closures rarely happen 4 days early without warning; ~1-3% for short-window discrete closure absent announcement",
+      "key_evidence_for": [
+        "Original Implats announcement (July 2025) targeted May 31, 2026 closure date as backdrop",
+        "Mine had been operating under closure pressure since 2025 due to weak palladium prices"
+      ],
+      "key_evidence_against": [
+        "November 2025: CEO Tim Hill announced extension of operations to summer 2027 (mid-2027), not June 2026",
+        "Palladium prices up ~50% in 2025 enabling continued investment in tailings, underground development, equipment",
+        "Multiple confirming sources (CBC News, Northern Ontario Business, TBNewsWatch, SNNewsWatch) confirm extension to 2027",
+        "Mine is Canada's only primary palladium producer; ~750 employees; no closure announcement in 2026",
+        "No news of any reversal or sudden closure in 2026"
+      ],
+      "crowd_signal": "Manifold 3.83% YES (12 bettors, thin pool) correctly priced NO; aligns with public extension announcement",
+      "bias_check": "Original closure headlines from mid-2025 are stale; November 2025 extension is the operative news. Confirmed across 6+ independent sources.",
+      "final_reasoning": "Closure extended to summer 2027 per Nov 2025 announcement; effectively zero chance of closure in 4-day window."
+    },
+    "sources_used": 9,
+    "skip_trade": false,
+    "skip_reason": null
+  },
+  {
+    "market_id": "hEL6p02ngS",
+    "question": "Anthropic 60B revenue annual run rate on July 6, 2026?",
+    "p_model": 0.90,
+    "p_market": 0.8007,
+    "edge": 0.0993,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "Anthropic ARR: $30B (Apr 6) → $47B (May 28); log-interp to July 6 = ~$65.8B per creator's stated method",
+      "key_evidence_for": [
+        "May 28 Series H announcement: run-rate revenue crossed $47B earlier in May 2026 (official Anthropic disclosure)",
+        "April 6 Anthropic post: run-rate surpassed $30B; trajectory $30B→$47B in 52 days = ~0.87%/day geometric growth",
+        "Market creator (Bayesian) explicitly stated resolution methodology is log-interpolation under exponential-growth assumption — math yields ~$65.8B by July 6",
+        "Analyst estimate: Anthropic adding ~$96M ARR per day in 2026",
+        "Q2 2026 quarterly revenue projected at $10.9B (CNBC)",
+        "Series H at $965B post-money valuation (May 28) implies investors underwriting continued steep growth",
+        "Claude Code product alone hit $1B ARR within 6 months of launch"
+      ],
+      "key_evidence_against": [
+        "No public disclosure of a $60B+ run rate as of June 27 — relies on interpolation",
+        "Linear interpolation (vs log) yields only ~$50-58B, near the threshold",
+        "Growth could decelerate; hyperbolic curves eventually bend",
+        "If Anthropic doesn't publish a fresh number before July 6, ambiguity risk"
+      ],
+      "crowd_signal": "Manifold 80% YES — crowd already pricing high probability; ~10pp edge",
+      "bias_check": "AI velocity-pricing risk per failure log, BUT here creator NAMED log-interpolation explicitly, removing ambiguity. Both anchor points are official Anthropic disclosures.",
+      "final_reasoning": "Creator's stated log-interpolation on $30B→$47B projects ~$66B by July 6, comfortably above $60B threshold."
+    },
+    "sources_used": 10,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "ggqOdLIRd6",
     "question": "Will Anthropic remove the data retention rule on Fable 5 before July?",
-    "p_model": 0.02,
-    "p_market": 0.034,
-    "edge": 0.014,
+    "p_model": 0.015,
+    "p_market": 0.0341,
+    "edge": 0.0191,
     "side": "NO",
-    "confidence": "VERY_LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Major Trust-and-Safety policy reversals by AI labs in <30 days are essentially unheard of.",
+      "base_rate": "Corporate AI safety policies almost never reverse within 4 weeks of a defended launch (~2%)",
       "key_evidence_for": [
-        "Fable 5 has a 30-day data retention rule explicitly tied to its Covered Model status",
-        "Industry pushback exists (Microsoft restricted employee use) but Anthropic has not signaled reversal",
-        "Anthropic justified the rule on safety-classifier grounds — politically hard to retract under pressure"
+        "Strong Microsoft pushback and enterprise compliance concerns (HIPAA, attorney-client) create commercial pressure",
+        "Anthropic already showed willingness to walk back one Fable 5 design choice (secret-sabotage reversed June 11)",
+        "Models are currently suspended by US export control, so removing the retention rule would be costless PR"
       ],
       "key_evidence_against": [
-        "Microsoft pressure could escalate",
-        "Customer enterprise loss could force a carve-out (but a full removal is implausible)"
+        "Anthropic has publicly defended the 30-day retention as essential for detecting Best-of-N jailbreaks — core safety rationale",
+        "Support article still describes the 30-day policy as current with no removal language",
+        "As of June 25-27, 2026 no announcement of removal; only 4 days remain",
+        "Even Microsoft block has not produced any public reversal signal",
+        "Models suspended by US government — no business urgency to change retention rule before July 1"
       ],
-      "crowd_signal": "Market at 3.4% YES already prices in near-certainty of no removal.",
-      "bias_check": "Recency-bias avoidance: 4 days is too short to react to enterprise pressure.",
-      "final_reasoning": "NO edge of ~1.4pp is below the 4pp execution floor."
+      "crowd_signal": "Manifold 3.4% YES consistent with 'corporate policy reversal in 4 days requires an announcement that does not exist'",
+      "bias_check": "Slightly anchored on secret-sabotage reversal precedent, but that was a transparency fix not a core safety policy. Data retention is structurally different.",
+      "final_reasoning": "Policy actively defended, no announcement, models suspended (no urgency), 4 days left — 3.4% rationally priced; edge too thin."
     },
-    "sources_used": 0,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge of ~1.4pp on NO is below the 4pp execution floor."
-  },
-  {
-    "market_id": "6ZO2AthCqq",
-    "question": "Will JD Vance update the cover of his book Communion before it's released?",
-    "p_model": 0.1,
-    "p_market": 0.088,
-    "edge": 0.012,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Major political book cover changes pre-release are rare unless triggered by controversy.",
-      "key_evidence_for": [
-        "Niche question with limited public reporting",
-        "No accessible record of an active cover-change request"
-      ],
-      "key_evidence_against": [
-        "No visible scandal that would force a cover redesign in the resolution window"
-      ],
-      "crowd_signal": "Market at 8.8% reflects low but non-zero probability; thin liquidity (22 bettors) means crowd signal is weak.",
-      "bias_check": "Failure log: unresolvable / undiscoverable questions are skip candidates regardless of priors.",
-      "final_reasoning": "Insufficient publicly available data; treat as unresolvable per failure-log rule."
-    },
-    "sources_used": 0,
-    "skip_trade": true,
-    "skip_reason": "Insufficient public sources and the underlying fact (designer decisions) is not externally verifiable; default to skip per failure-log rule."
-  },
-  {
-    "market_id": "5C6q5h6A6c",
-    "question": "Will any 2026 World Cup team advance through group stage with 0 wins?",
-    "p_model": 0.7,
-    "p_market": 0.68,
-    "edge": 0.02,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Expanded 48-team format with 8 best-third-place qualifiers makes 0-win advance more plausible than prior formats.",
-      "key_evidence_for": [
-        "Cabo Verde sits at 0W-2D-0L (vs Spain 0-0, vs Uruguay 2-2) heading into final Group H match vs Saudi Arabia on June 26",
-        "A draw vs Saudi Arabia gives Cabo Verde 3 points and likely top-8 third-place qualification",
-        "Several other third-place spots remain in flux across groups still finishing"
-      ],
-      "key_evidence_against": [
-        "Verified Round-of-32 qualifiers as of June 26 (Mexico, USA, Germany, Argentina, France, Colombia, Switzerland, Brazil, Netherlands, Canada, Norway, Morocco, South Africa, Ivory Coast, Japan, Australia) all have at least 1 win",
-        "Best-third-place tiebreakers favor goal differential, which 0-win teams typically lack",
-        "Earlier WebFetch result contained an inaccurate claim about Australia being 0-3-0 — Australia is actually 1-1-1, so primary sources contradicted"
-      ],
-      "crowd_signal": "Market at 67.9% YES reflects the active Cabo Verde scenario; vol_spike low so this isn't a panicked move.",
-      "bias_check": "My source data was contradictory (Al Jazeera summary claimed Australia advanced 0-3-0 but FIFA/Wikipedia data shows 1-1-1). Failure log: when underlying facts can't be confirmed cleanly, drop to VERY_LOW and skip.",
-      "final_reasoning": "Edge of ~2pp is too small and source contradictions invalidate confident trading; skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Conflicting primary-source data on which teams have qualified with 0 wins; edge ~2pp is below the 4pp floor."
-  },
-  {
-    "market_id": "AEzE0Qtd8A",
-    "question": "Will Alcoa announce Final Investment Decision for Wagerup gallium by June 30, 2026?",
-    "p_model": 0.08,
-    "p_market": 0.224,
-    "edge": 0.144,
-    "side": "NO",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Major corporate FIDs preceded by feasibility studies typically slip 3-12 months past initial targets.",
-      "key_evidence_for": [
-        "Alcoa publicly stated FID would come 'in due course' after feasibility completion",
-        "No press release, regulatory filing, or news mention of an imminent FID announcement in June 2026",
-        "8 months have passed since the Oct 2025 government support announcement with no FID milestone"
-      ],
-      "key_evidence_against": [
-        "Alcoa has publicly committed to 2026 FID, so the calendar pressure exists",
-        "JAGA partnership structure (US/Australia/Japan SPV) is complex but already framed"
-      ],
-      "crowd_signal": "Market at 22.4% YES is meaningfully above my estimate, suggesting the crowd may know something I don't (insider conference signals, pending press release).",
-      "bias_check": "Failure log rule: 'will [company] reach [milestone] in [short window]' markets default to LOW confidence absent concrete catalyst evidence. A 14pp NO-side edge looks tempting but the market is integrating catalyst signals I cannot enumerate from public sources alone.",
-      "final_reasoning": "Per failure log discipline on corporate-milestone fades without operational receipts the crowd is missing, skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Failure-log rule: corporate-milestone fades require concrete catalyst evidence; absent that, the 14pp gap is more likely the crowd pricing leaks I can't see."
-  },
-  {
-    "market_id": "IdOpNdSR9q",
-    "question": "Matt Walsh still employed by Daily Wire on June 30, 2026",
-    "p_model": 0.94,
-    "p_market": 0.837,
-    "edge": 0.103,
-    "side": "YES",
-    "confidence": "HIGH",
-    "reasoning": {
-      "base_rate": "Tenured prime-time hosts at media companies have low <30-day departure rates absent a public crisis trigger.",
-      "key_evidence_for": [
-        "Matt Walsh Show Episode 1803 aired June 25, 2026 (one day ago) with active host duties",
-        "Episode 1802 aired June 24, 2026 — confirms uninterrupted broadcast schedule through this week",
-        "Survived March-April 2026 Iran-skepticism controversy without termination despite White House friction",
-        "Survived recent Daily Wire layoff round (60% staff cut per public social posts) — major hosts shielded",
-        "No mainstream news reports of suspension, termination, or contract dispute in May or June 2026",
-        "Daily Wire continues to feature Walsh prominently on its host roster page"
-      ],
-      "key_evidence_against": [
-        "Ongoing layoff turbulence could broaden",
-        "Walsh's continued Iran-war criticism creates persistent pressure"
-      ],
-      "crowd_signal": "Market at 83.7% YES on thin liquidity (11 bettors) under-prices the recent on-air evidence and the 4-day resolution window.",
-      "bias_check": "Failure log warns against fading liquid markets, but here I am going WITH crowd direction at modestly higher confidence. Confirmed June 25 episode + zero firing reporting + 4-day window justify ~94% vs 83.7%.",
-      "final_reasoning": "Active broadcast as of June 25 plus 4-day window plus zero firing signals supports YES with ~10pp edge."
-    },
-    "sources_used": 10,
-    "skip_trade": false,
-    "skip_reason": ""
+    "skip_reason": "Edge ~1.9pp NO is below the 4pp floor — model fair value 1.5% vs market 3.4% does not clear the noise threshold for a corporate-policy short-window question."
   }
 ]
