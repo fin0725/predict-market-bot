@@ -1,222 +1,222 @@
 [
   {
-    "market_id": "s2NLyA0UsZ",
-    "question": "Will the Virginia Redistricting Referendum be certified by June 30th?",
-    "p_model": 0.02,
-    "p_market": 0.0415,
-    "edge": 0.0215,
-    "side": "NO",
-    "confidence": "LOW",
+    "market_id": "2tpuhSuC5I",
+    "question": "Will LME cobalt metal official cash settlement price exceed 55 USD per kg on June 30, 2026?",
+    "p_model": 0.96,
+    "p_market": 0.968,
+    "edge": -0.008,
+    "side": "YES",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Statewide ballot measures are typically certified within ~4-6 weeks of election day. Base rate for certification within window absent litigation is >90%. With active state Supreme Court action voiding results, base rate flips: ~2-5% conditional on void ruling standing.",
+      "base_rate": "Cobalt has traded above $55/kg continuously since Jan 2026 under DRC export-quota regime.",
       "key_evidence_for": [
-        "Four Richmond voters filed lawsuit May 2026 trying to force certification (Virginia Scope)",
-        "AG asked for stay on judge's certification block (Virginian-Pilot, April 22)"
+        "LME cobalt cash settled at $56,290/T ($56.29/kg) on June 25, 2026 — $1.29 buffer above strike",
+        "DRC 2026-2027 quotas (96,600t, half of 2024 volume) lock in structural supply floor through 2027",
+        "Past month: cobalt has traded flat near $56/kg with no demand or supply shock catalyst"
       ],
       "key_evidence_against": [
-        "Virginia Supreme Court voided election results for the referendum (Ballotpedia News, May 8 2026)",
-        "Multiple courts (judge, VA Supreme Court) blocked certification April-May 2026 (WJLA, WVIR, Courthouse News)",
-        "US Supreme Court declined to intervene (VPM, May 8 2026)",
-        "BBC: Court pauses redistricting day after voters approved maps"
+        "Quarter-end profit-taking on June 30 could pressure settlement price",
+        "Sub-$55 dip in 5 days requires ~2.3% drop (within normal weekly range)"
       ],
-      "crowd_signal": "Market is at 4.1% YES, with deep pool depth (NO=94, YES=10982) reflecting that early YES bettors got priced out as litigation unfolded. The market has fully absorbed the void ruling.",
-      "bias_check": "Failure log 2026-04-22 warned against fading Virginia redistricting markets at extreme prices. Here the question is *certification* not passage, and the market sits at the extreme tail (4.1%) where the model's edge (2pp) is below the noise floor. Tail markets dominated by procedural/legal mechanics the model cannot fully model.",
-      "final_reasoning": "VA Supreme Court voided the results May 8; certification by June 30 is essentially blocked but 2pp edge below the trade floor — skip."
+      "crowd_signal": "Market 96.8% YES — matches spot/structural conditions",
+      "bias_check": "Could overweight recent stability; commodity settlements have tail risk on any given day.",
+      "final_reasoning": "Spot $56.29 with DRC quota floor through 2027 — market 96.8% correctly prices near-certain YES."
     },
-    "sources_used": 8,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Edge of ~2pp on NO side is below the noise floor on a procedural/litigation-driven tail market; failure-log discipline says don't fade ≤5% markets without operational reversal evidence."
+    "skip_reason": "Edge ~1pp below 4pp min-edge floor; market correctly prices spot price near strike"
   },
   {
-    "market_id": "pbpdgrpteu",
-    "question": "Will there be another Starliner flight test before the Starliner-1 flight?",
-    "p_model": 0.05,
-    "p_market": 0.0384,
-    "edge": 0.0116,
-    "side": "YES",
-    "confidence": "VERY_LOW",
+    "market_id": "Jc4rRAQpvCXE9tCEfa4n",
+    "question": "Russian attacks or invades Latvia by mid 2026",
+    "p_model": 0.005,
+    "p_market": 0.020,
+    "edge": -0.015,
+    "side": "NO",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Following botched CFT (Type A mishap declaration), NASA could in principle require another uncrewed or short test before Starliner-1, but typical NASA practice has been to fold corrective evidence into the first operational mission. Base rate for a *fresh* added test in a short 3-day resolution window is very low.",
+      "base_rate": "Russia has never attacked a NATO state in modern history; would trigger Article 5.",
       "key_evidence_for": [
-        "NASA Type A mishap designation (CNN, Feb 2026)",
-        "Report blames NASA + Boeing for botched test (Universe Today, Feb 2026)",
-        "NASA says it failed astronauts, blasts Boeing (EarthSky, Feb 2026)"
+        "Latvian AF commander cites Russia's 'window of opportunity' as 2027-2029 (not now)",
+        "Latvia preparing infrastructure-destruction plans — defensive posture, no active conflict"
       ],
       "key_evidence_against": [
-        "No news of a scheduled near-term Starliner test flight in the closing window",
-        "Operational timeline for Starliner-1 still under review; an additional test would need months of lead time",
-        "All flagged sources are retrospective post-mortem coverage, not flight-schedule announcements"
+        "No active Russian military buildup on Latvia border in June 2026",
+        "Latvia's 280-km border fence completed Dec 2025 increases attack friction",
+        "Russia tied down in Ukraine; lacks capacity to open second NATO front",
+        "Only 4 days to resolution — invasion logistically impossible without prior visible buildup"
       ],
-      "crowd_signal": "Market at 3.8% YES with 21 unique bettors — thin pool but consistent with the 'no, no extra flight is scheduled' read.",
-      "bias_check": "Resolution-criterion ambiguity: 'flight test before Starliner-1' could be interpreted as an uncrewed test or another CFT; without a specific NASA schedule announcement in the next 3 days, the YES side requires an event that I have no operational evidence for. Failure log: extreme low markets on engineering programs are usually right.",
-      "final_reasoning": "No operational evidence of a near-term Starliner test in the 3-day window; edge below noise on a thin pool — skip."
+      "crowd_signal": "Market 2% YES — already prices near-certain NO",
+      "bias_check": "Could underweight tail risk, but 4-day window makes NATO invasion practically impossible.",
+      "final_reasoning": "Near-zero probability NATO invasion within 4 days; market 2% correctly prices residual tail."
     },
-    "sources_used": 8,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Below noise edge on a thin liquidity (M$1k) market with no near-term operational catalyst surfaced in research."
+    "skip_reason": "Edge ~1.5pp on NO well below 4pp floor; near-certain event already correctly priced"
   },
   {
     "market_id": "I9cQQUUOR0",
     "question": "Will any round of 32 match at the 2026 fifa World Cup go to penalty shootout?",
-    "p_model": 0.91,
+    "p_model": 0.90,
     "p_market": 0.962,
-    "edge": 0.052,
+    "edge": -0.062,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Historical WC knockout PK shootout rate per match is ~12-18%. For 16 R32 matches in expanded 48-team format: P(at least one PK) = 1 - (0.85)^16 ≈ 92.6% at 15% per-match base, or ~96% at 20%. Expanded format adds 3rd-place finishers which can produce more lopsided matches, which slightly REDUCES per-match PK rate vs traditional R16.",
+      "base_rate": "Historic WC R16 shootout rate ~17% per match (6 of 24 R16 matches across last 3 WCs). R32 has 16 matches.",
       "key_evidence_for": [
-        "16 matches in R32 vs 8 historically; more attempts at the base-rate event",
-        "Schedule confirms R32 begins this weekend (ESPN, Al Jazeera)",
-        "FIFA pushed last-minute PK rule change for 2026 (MSN) — does not affect base probability"
+        "16 R32 matches × ~12-17% per-match shootout rate → P(at least one) = 82-95%",
+        "R32 includes more mismatches (group winners vs 3rd-place qualifiers) so per-match shootout odds likely lower than R16"
       ],
       "key_evidence_against": [
-        "Historical WCs have had matches where R16 was decided in regulation/ET with no PKs (e.g., 2010)",
-        "Expanded format with 3rd-place qualifiers means more 1st-vs-3rd-place mismatches → fewer close games",
-        "Market at 96.2% may be slightly over-anchored on '16 chances'"
+        "16-match sample size makes at-least-one shootout near-certain by law of large numbers",
+        "Historic R16 always has 1-2 shootouts; R32 has 2x the matches"
       ],
-      "crowd_signal": "Market at 96.2% with deep liquidity (M$10k) — implies the crowd is averaging across base-rate analyses. Thin bettor count (2) is a flag, but pool depth is large.",
-      "bias_check": "Fading a 96% market on NO side at the close-time horizon (R32 finishes ~July 3-7) is exactly the pattern the failure log warns against — extreme markets without specific mechanical evidence shouldn't be faded. 5pp edge is at the threshold of the 4-5pp noise floor.",
-      "final_reasoning": "Base rate ~91% vs market 96.2% — 5pp NO edge sits at the noise floor, and the failure log says don't fade ≥95% markets without mechanism — skip."
+      "crowd_signal": "Market 96.2% YES with only 2 unique bettors — thin liquidity, price may reflect creator priors not consensus",
+      "bias_check": "Failure log warns sports markets within 5-8pp edge are below noise floor; sports outcomes have high variance.",
+      "final_reasoning": "Mild overpricing but sports variance and thin liquidity make 6pp edge below the 8pp sports-market floor."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "5pp NO-side edge at the noise floor on an extreme market (96.2%); failure-log discipline forbids fading ≥95% markets without concrete mechanism."
-  },
-  {
-    "market_id": "hcPCUE9EZt",
-    "question": "KALSHI - Panama over 0.5 goals against England?",
-    "p_model": 0.42,
-    "p_market": 0.419,
-    "edge": 0.001,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Underdogs at the World Cup score 1+ goals against top-tier opponents in approximately 35-50% of matches. Panama vs England 2018 World Cup: Panama scored 1 goal in a 6-1 loss. So the historical h2h sample gives one data point at 1+ goals.",
-      "key_evidence_for": [
-        "2018 WC h2h: Panama scored 1 vs England",
-        "England's defense has been variable in 2026 group stage",
-        "Sports Illustrated published a prop bet preview for this exact line"
-      ],
-      "key_evidence_against": [
-        "Match is today (8h to close) — line is reasonably set by KALSHI mirror",
-        "No lineup news showing Panama attacking advantages",
-        "Failure log: sports markets within 5pp of Vegas-implied are not actionable"
-      ],
-      "crowd_signal": "Market at 41.9% with 14 bettors and low pool — mirrors Kalshi pricing, which integrates Vegas team totals.",
-      "bias_check": "Failure log explicitly says: for individual sports games, require >=8pp edge vs Vegas-implied OR a specific fundamental Vegas hasn't priced. My model converges to the market price — no exploitable edge.",
-      "final_reasoning": "Model and market both ~42% — no edge on a same-day soccer prop; failure log noise-floor rule applies — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "No edge (model and market both ~42%); same-day soccer prop with Kalshi mirror pricing — failure log says skip when within 5pp of Vegas-implied."
-  },
-  {
-    "market_id": "ggqOdLIRd6",
-    "question": "Will Anthropic remove the data retention rule on Fable 5 before July?",
-    "p_model": 0.025,
-    "p_market": 0.0244,
-    "edge": 0.0006,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Corporate policy changes on data retention rules typically require multi-week deliberation. With 3 days to the July threshold, the base rate for an unannounced policy reversal is well below 5%.",
-      "key_evidence_for": [
-        "Anthropic occasionally relaxes data retention for enterprise contracts"
-      ],
-      "key_evidence_against": [
-        "No public announcement of imminent policy change in the 3-day window",
-        "Anthropic is the model provider for this very routine — I have no inside info I can use, and outside info shows no signal",
-        "Data retention rules tied to legal/compliance review, not typically reversed last-minute"
-      ],
-      "crowd_signal": "Market at 2.4% with 29 bettors — crowd has settled on 'no change before July.'",
-      "bias_check": "Failure log: AI sector velocity markets (any 'will [AI company] do X by Y' question on 3-6 month horizons) default to LOW confidence absent named catalyst. Here horizon is 3 days and there's no catalyst — even lower confidence.",
-      "final_reasoning": "No edge on an AI policy market 3 days from close with no public catalyst; failure-log AI-sector rule applies — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Negligible edge (<1pp) on an AI corporate-policy market; failure-log rule for AI/velocity sector markets says default to skip absent named catalyst."
-  },
-  {
-    "market_id": "99Nlsqhlcs",
-    "question": "Will Starmer be in the process of leaving at start of July?",
-    "p_model": 0.995,
-    "p_market": 0.9971,
-    "edge": -0.0021,
-    "side": "YES",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Once a UK PM has formally resigned, the 'process of leaving' typically extends until a successor is selected by the party. Labour leadership contests have historically taken 6-10 weeks. Starmer resigned June 22; July 1 is 9 days later — base rate near 100% he is still in the leaving process.",
-      "key_evidence_for": [
-        "Starmer has resigned, paving way for a 7th UK PM in 10 years (NPR, June 22)",
-        "Updates: UK PM Keir Starmer announces resignation (Al Jazeera, June 22)",
-        "Prime Minister Keir Starmer Resigns as Britain Prepares For Its Seventh Leader in 10 Years (Time Magazine, June 22)",
-        "Why has Keir Starmer resigned (Al Jazeera, June 22)"
-      ],
-      "key_evidence_against": [
-        "Resolution-criterion ambiguity: 'in the process of leaving' could be interpreted strictly (formal handover date past) or loosely (announced but no successor yet)",
-        "Manifold's history of unusual creator-judgment resolutions on subjective wording"
-      ],
-      "crowd_signal": "Market at 99.7% — has fully absorbed the June 22 resignation news.",
-      "bias_check": "Failure log April 17 specifically about Starmer-out-before-July: model took NO at 18% against a 33.7% market and lost. Now the market has correctly priced in the resignation. Going the other direction (taking YES at 99.7%) yields negative edge once slippage included.",
-      "final_reasoning": "Resignation already priced at 99.7% — model and market essentially equal, no edge after slippage — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Edge is effectively zero (or negative) after slippage — market has fully absorbed the June 22 resignation; no actionable opportunity."
-  },
-  {
-    "market_id": "uIhNPlp5nz",
-    "question": "Will the Minab school strike be attributed to an Iranian missile by June 2026?",
-    "p_model": 0.05,
-    "p_market": 0.0476,
-    "edge": 0.0024,
-    "side": "YES",
-    "confidence": "VERY_LOW",
-    "reasoning": {
-      "base_rate": "Specific attribution of a civilian incident to a state actor's missile typically takes years and a formal investigation. Base rate for *new* attribution in a 3-day window is far below 5%.",
-      "key_evidence_for": [
-        "Iran tension elevated through 2025-2026 conflict cycle",
-        "Last bettor activity 2026-04-26 shows market settled at low level"
-      ],
-      "key_evidence_against": [
-        "No fresh news coverage of attribution in the closing window",
-        "Last comment in market is from March 2026 — stale interest",
-        "Incident-attribution markets resolve via specific authoritative source the model cannot identify"
-      ],
-      "crowd_signal": "Market at 4.8% with 23 bettors — well-anchored low. No recent activity (last bet 2026-04-23).",
-      "bias_check": "Niche geopolitical incident-attribution question with resolution criterion that depends on specific source the model cannot enumerate. Failure log rule for unresolvable questions: skip.",
-      "final_reasoning": "Niche geopolitical attribution question with stale market and no fresh evidence in the closing window — skip."
-    },
-    "sources_used": 8,
-    "skip_trade": true,
-    "skip_reason": "Niche attribution question; insufficient sources to establish a model that diverges meaningfully from a 5% tail market."
+    "skip_reason": "Sports market with ~6pp edge below 8pp failure-log sports floor; thin liquidity (2 bettors) makes price unreliable"
   },
   {
     "market_id": "AEzE0Qtd8A",
     "question": "Will Alcoa announce Final Investment Decision for Wagerup gallium by June 30, 2026?",
-    "p_model": 0.08,
-    "p_market": 0.102,
-    "edge": 0.022,
+    "p_model": 0.03,
+    "p_market": 0.077,
+    "edge": -0.047,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Mining FIDs typically announced with scheduled press events; surprise drops in 3-day windows are rare.",
+      "key_evidence_for": [
+        "Project still in 'final feasibility studies, regulatory approvals, definitive agreements' phase per latest reporting",
+        "No FID announcement signal in news cycle as of June 27, 2026",
+        "Latest sources target '2026' broadly — not specifically end-June"
+      ],
+      "key_evidence_against": [
+        "US$200M government support secured Oct 2025 — momentum exists for 2026 decision",
+        "Aug 2025 JDA with JAGA suggests parties aligned"
+      ],
+      "crowd_signal": "Market 7.7% YES with 15 bettors — already prices low probability",
+      "bias_check": "Could underweight surprise announcements, but 3-day window with no signal makes it near-impossible.",
+      "final_reasoning": "No FID announcement signal; 3-day window with feasibility/regulatory still pending — market 7.7% slightly overprices YES."
+    },
+    "sources_used": 10,
+    "skip_trade": true,
+    "skip_reason": "Edge ~4.7pp barely above 4pp floor; thin liquidity (15 bettors) + corporate-event surprise risk argues for caution"
+  },
+  {
+    "market_id": "z8Syt2Ippz",
+    "question": "Will US Average Gas Prices rise or fall 10 cents in one day in June 2026?",
+    "p_model": 0.03,
+    "p_market": 0.032,
+    "edge": -0.002,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Corporate Final Investment Decisions on multi-hundred-million-dollar projects typically have multi-month signal leading up to announcement (board approvals, government grants, offtake deals). Base rate for an unannounced FID inside a 3-day window is well below 10%.",
+      "base_rate": "10-cent single-day moves in AAA national average are extremely rare; even Hormuz-shock period showed ~1-2c daily moves.",
       "key_evidence_for": [
-        "Vol_spike of 3.3x flagged by scanner — some new activity (M$1102 24h volume)",
-        "Alcoa has been talking publicly about Wagerup gallium project"
+        "June 18 at $3.99, June 4 at $4.24 — ~25c over 2 weeks, only ~1-2c per day max",
+        "Hormuz ceasefire calmed gas-shock catalysts; oil below $100/bbl"
       ],
       "key_evidence_against": [
-        "No recent press release or news coverage of FID announcement",
-        "FID announcements typically pre-leaked via investor day / conference call schedules",
-        "Market 24h volume increase doesn't necessarily reflect new information — could be rebalancing"
+        "3 days remaining in June — small but non-zero window for shock",
+        "Iran tensions still smolder; surprise event possible"
       ],
-      "crowd_signal": "Market at 10.2% with 15 bettors and recent volume spike — possible NO-pricing as deadline approaches.",
-      "bias_check": "Corporate FID decision in a 3-day window — failure log warns against fading 10-15% strict-criterion markets where the model has no operational receipts. Edge of 2pp on NO is below noise.",
-      "final_reasoning": "No operational evidence of imminent Alcoa FID; 2pp NO edge below noise floor — skip."
+      "crowd_signal": "Market 3.2% YES — prices very low probability correctly",
+      "bias_check": "Failure log explicitly warns against commodity-strike markets without named calendar catalyst within window.",
+      "final_reasoning": "Failure log rule: commodity-strike markets default skip unless concrete catalyst within window — no catalyst exists."
     },
-    "sources_used": 8,
+    "sources_used": 6,
     "skip_trade": true,
-    "skip_reason": "Below-noise edge on a corporate FID question with no operational evidence; failure-log discipline says skip strict-criterion 3-day-window markets absent named catalyst."
+    "skip_reason": "Failure log rule: short-window commodity-strike markets default VERY_LOW + skip; no named calendar catalyst in 3-day window"
+  },
+  {
+    "market_id": "99Nlsqhlcs",
+    "question": "Will Starmer be in the process of leaving at start of July?",
+    "p_model": 0.99,
+    "p_market": 0.997,
+    "edge": -0.007,
+    "side": "YES",
+    "confidence": "HIGH",
+    "reasoning": {
+      "base_rate": "PM resignations announced typically take weeks to complete via party leadership election.",
+      "key_evidence_for": [
+        "Starmer announced resignation as PM and Labour leader on June 22, 2026",
+        "Labour NEC set nominations to open July 9 — process ongoing at start of July",
+        "Andy Burnham won Makerfield by-election June 18 — positioned as successor",
+        "Process to conclude 'before summer recess' — definitely ongoing July 1"
+      ],
+      "key_evidence_against": [
+        "Small chance question creator interprets 'leaving' differently than standard reading"
+      ],
+      "crowd_signal": "Market 99.7% YES — consensus near-certain",
+      "bias_check": "Question phrasing 'in the process of leaving' fits actual state on July 1 unambiguously.",
+      "final_reasoning": "Starmer announced resignation June 22; leadership election runs through summer; on July 1 he is definitionally in the process of leaving."
+    },
+    "sources_used": 5,
+    "skip_trade": true,
+    "skip_reason": "Edge <1pp; near-certain event already correctly priced at 99.7%"
+  },
+  {
+    "market_id": "hEL6p02ngS",
+    "question": "Anthropic 60B revenue annual run rate on July 6, 2026?",
+    "p_model": 0.70,
+    "p_market": 0.745,
+    "edge": -0.045,
+    "side": "NO",
+    "confidence": "LOW",
+    "reasoning": {
+      "base_rate": "Anthropic ARR trajectory: $9B (end 2025) → $14B (Feb) → $30B (Apr) → $47B (May 7) — adding ~$15-17B/month at peak, but press cites only 'near $50B by late June'.",
+      "key_evidence_for": [
+        "May 7 official run rate $47B; press extrapolates 'near or above $50B by late June'",
+        "IPO filed June 1 at $965B valuation — anchors continued growth narrative",
+        "Claude Code at $1B ARR within 6 months drives enterprise penetration"
+      ],
+      "key_evidence_against": [
+        "Press now cites only $50B by late June — growth has slowed from peak $17B/month",
+        "From $50B late-June to $60B July 6 needs +$10B in ~8 days — implausible at current pace",
+        "Resolution-source ambiguity for exact $60B threshold on a specific date",
+        "Linear projection from $47B at $96M/day = $52.76B by July 6"
+      ],
+      "crowd_signal": "Market 74.5% YES — prices acceleration as more likely than not",
+      "bias_check": "Failure log warns AI valuation markets are velocity-pricing — fading is risky but so is overconfident YES; thin sources on EXACT $60B threshold.",
+      "final_reasoning": "Trajectory supports continued growth but $60B exact threshold by July 6 is uncertain; edge ~4.5pp on NO but failure-log warns against fading AI markets."
+    },
+    "sources_used": 9,
+    "skip_trade": true,
+    "skip_reason": "Failure log explicitly warns against fading AI valuation markets without named operational obstacle; edge close to floor with resolution ambiguity"
+  },
+  {
+    "market_id": "IdOpNdSR9q",
+    "question": "Matt Walsh still employed by Daily Wire on June 30, 2026",
+    "p_model": 0.96,
+    "p_market": 0.87,
+    "edge": 0.09,
+    "side": "YES",
+    "confidence": "MEDIUM",
+    "reasoning": {
+      "base_rate": "Status-quo employment for a flagship podcast host across a 3-day window: >95%.",
+      "key_evidence_for": [
+        "Matt Walsh Show airing Mon-Thu 1PM CT — confirmed active through June 24, 2026",
+        "Launched second Daily Wire show 'Real History with Matt Walsh' in 2026 — investment signal",
+        "Survived March 2026 Iran-skepticism controversy without firing; DW co-CEO publicly defended him in 'cancel blitz' statement",
+        "Active columnist for Daily Wire; Wikipedia lists as current host",
+        "No firing rumors or labor-action news in 3-day window from today (June 27)"
+      ],
+      "key_evidence_against": [
+        "Thin Manifold liquidity (17 bettors) — market price could be unreliable but may signal something",
+        "March Iran controversy showed real political pressure existed",
+        "Possible resolution-criterion ambiguity on full-time vs contractor employment"
+      ],
+      "crowd_signal": "Market 87% YES with thin liquidity — likely reflects stale Iran-controversy hangover and DW-workplace-volatility prior",
+      "bias_check": "Failure log meta: large gaps on status-quo questions sometimes signal crowd knows resolution-criterion nuance the model misses. Here resolution criterion is straightforward (employed = hosting show), and DW publicly doubled down on Walsh post-Iran-controversy.",
+      "final_reasoning": "Walsh actively hosting daily show through June 24 with new 2026 series and post-controversy CEO defense — 3-day status-quo employment near-certain; market 87% appears to overweight stale Iran drama."
+    },
+    "sources_used": 12,
+    "skip_trade": false,
+    "skip_reason": ""
   }
 ]
