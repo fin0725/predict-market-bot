@@ -187,5 +187,19 @@
     "until": "2026-07-01T22:21:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-26T06:14:41.331249+00:00"
+  },
+  "QSVgwCxYAV2HedfGyMiv": {
+    "reason": "Unresolvable subjective question per failure log spoon/fork rule \u2014 default VERY_LOW + skip_trade.",
+    "skip_type": "structural",
+    "until": "2026-06-30T21:00:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-27T06:10:00.600804+00:00"
+  },
+  "9ppn5cCLld": {
+    "reason": "Resolution criterion ambiguous ('destroyed' vs damaged); 1.4pp edge below noise floor.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-27T06:10:01.386578+00:00"
   }
 }
