@@ -1,7 +1,7 @@
 {
   "state": "COMPLETED",
-  "run_start": "2026-06-27T18:11:35.836082+00:00",
-  "run_finish": "2026-06-27T18:11:42.077563+00:00",
+  "run_start": "2026-06-28T00:11:55.730621+00:00",
+  "run_finish": "2026-06-28T00:12:06.608968+00:00",
   "schema_valid": true,
   "predictions_processed": 8,
   "postmortems": {
@@ -21,11 +21,7 @@
   "exposure_pct": 46.581895257670794,
   "notifications": {
     "summary": "sent",
-    "daily": "already_sent_today_or_failed"
+    "daily": "sent"
   },
-  "commit_allowlist_enforced": true,
-  "scrub": {
-    "restored_files": [],
-    "untracked_files_ignored": []
-  }
+  "commit_allowlist_enforced": true
 }

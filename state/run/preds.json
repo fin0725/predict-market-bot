@@ -2,221 +2,225 @@
   {
     "market_id": "2tpuhSuC5I",
     "question": "Will LME cobalt metal official cash settlement price exceed 55 USD per kg on June 30, 2026?",
-    "p_model": 0.96,
+    "p_model": 0.95,
     "p_market": 0.968,
-    "edge": -0.008,
-    "side": "YES",
-    "confidence": "HIGH",
+    "edge": -0.018,
+    "side": "NO",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Cobalt has traded above $55/kg continuously since Jan 2026 under DRC export-quota regime.",
+      "base_rate": "Cobalt at LME has been trading in the $55-57/kg range in recent weeks; question resolves in 2 days on whether price stays above $55.",
       "key_evidence_for": [
-        "LME cobalt cash settled at $56,290/T ($56.29/kg) on June 25, 2026 — $1.29 buffer above strike",
-        "DRC 2026-2027 quotas (96,600t, half of 2024 volume) lock in structural supply floor through 2027",
-        "Past month: cobalt has traded flat near $56/kg with no demand or supply shock catalyst"
+        "Trading Economics shows LME cobalt at $56.29/kg on June 25, 2026 (only $1.29 above $55 strike with 5 days to close).",
+        "Cobalt has stabilized after the multi-year supply-glut bottom; current price sits in a tight $54-58 range.",
+        "Daily LME cobalt moves typically <1%, so 2.3% drop to breach $55 in 2 days is unlikely barring shock."
       ],
       "key_evidence_against": [
-        "Quarter-end profit-taking on June 30 could pressure settlement price",
-        "Sub-$55 dip in 5 days requires ~2.3% drop (within normal weekly range)"
+        "Commodity markets can gap on news (DRC export policy, EV demand surprise, refiner outage).",
+        "Thin daily volumes on LME cobalt make settlement prints noisier than majors."
       ],
-      "crowd_signal": "Market 96.8% YES — matches spot/structural conditions",
-      "bias_check": "Could overweight recent stability; commodity settlements have tail risk on any given day.",
-      "final_reasoning": "Spot $56.29 with DRC quota floor through 2027 — market 96.8% correctly prices near-certain YES."
+      "crowd_signal": "Market at 96.8% YES aligns with current spot vs strike — no exploitable gap.",
+      "bias_check": "Failure log explicitly rules out short-window commodity-strike fades; even though I'd be going WITH the crowd, edge is essentially zero.",
+      "final_reasoning": "Cobalt sits at $56.29 (above $55 strike) with 5 days to close; market correctly prices ~97% — no edge to trade."
     },
-    "sources_used": 6,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~1pp below 4pp min-edge floor; market correctly prices spot price near strike"
+    "skip_reason": "Short-window commodity strike with edge < 2pp and failure-log default to skip commodity strike markets."
   },
   {
     "market_id": "Jc4rRAQpvCXE9tCEfa4n",
     "question": "Russian attacks or invades Latvia by mid 2026",
     "p_model": 0.005,
-    "p_market": 0.020,
-    "edge": -0.015,
+    "p_market": 0.024,
+    "edge": 0.019,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Russia has never attacked a NATO state in modern history; would trigger Article 5.",
+      "base_rate": "Russia has not directly attacked any NATO member since NATO's founding; Article 5 escalation risk is a near-absolute deterrent.",
       "key_evidence_for": [
-        "Latvian AF commander cites Russia's 'window of opportunity' as 2027-2029 (not now)",
-        "Latvia preparing infrastructure-destruction plans — defensive posture, no active conflict"
+        "Russia is bogged down in Ukraine and lacks military resources for a second front.",
+        "Latvia is a full NATO member; an attack triggers Article 5 immediately.",
+        "Question resolves in 3 days; no operational signals of imminent attack."
       ],
       "key_evidence_against": [
-        "No active Russian military buildup on Latvia border in June 2026",
-        "Latvia's 280-km border fence completed Dec 2025 increases attack friction",
-        "Russia tied down in Ukraine; lacks capacity to open second NATO front",
-        "Only 4 days to resolution — invasion logistically impossible without prior visible buildup"
+        "Gray-zone provocations (cyber, sabotage, airspace incursions) could be interpreted by the creator as 'attacks'.",
+        "Volume spike 9.8x suggests some market interest but probability still pinned near zero."
       ],
-      "crowd_signal": "Market 2% YES — already prices near-certain NO",
-      "bias_check": "Could underweight tail risk, but 4-day window makes NATO invasion practically impossible.",
-      "final_reasoning": "Near-zero probability NATO invasion within 4 days; market 2% correctly prices residual tail."
-    },
-    "sources_used": 6,
-    "skip_trade": true,
-    "skip_reason": "Edge ~1.5pp on NO well below 4pp floor; near-certain event already correctly priced"
-  },
-  {
-    "market_id": "I9cQQUUOR0",
-    "question": "Will any round of 32 match at the 2026 fifa World Cup go to penalty shootout?",
-    "p_model": 0.90,
-    "p_market": 0.962,
-    "edge": -0.062,
-    "side": "NO",
-    "confidence": "LOW",
-    "reasoning": {
-      "base_rate": "Historic WC R16 shootout rate ~17% per match (6 of 24 R16 matches across last 3 WCs). R32 has 16 matches.",
-      "key_evidence_for": [
-        "16 R32 matches × ~12-17% per-match shootout rate → P(at least one) = 82-95%",
-        "R32 includes more mismatches (group winners vs 3rd-place qualifiers) so per-match shootout odds likely lower than R16"
-      ],
-      "key_evidence_against": [
-        "16-match sample size makes at-least-one shootout near-certain by law of large numbers",
-        "Historic R16 always has 1-2 shootouts; R32 has 2x the matches"
-      ],
-      "crowd_signal": "Market 96.2% YES with only 2 unique bettors — thin liquidity, price may reflect creator priors not consensus",
-      "bias_check": "Failure log warns sports markets within 5-8pp edge are below noise floor; sports outcomes have high variance.",
-      "final_reasoning": "Mild overpricing but sports variance and thin liquidity make 6pp edge below the 8pp sports-market floor."
+      "crowd_signal": "Market at 2.4% already prices base rate near zero — no exploitable gap.",
+      "bias_check": "Edge of 1.9pp on NO is below the typical 4pp execute.py floor and below the noise floor for thin markets.",
+      "final_reasoning": "Market correctly prices near-zero base rate of NATO Article 5 trigger; no actionable edge."
     },
     "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Sports market with ~6pp edge below 8pp failure-log sports floor; thin liquidity (2 bettors) makes price unreliable"
+    "skip_reason": "Edge below 4pp execute.py floor; base rate near zero already priced in."
+  },
+  {
+    "market_id": "0LCp6hhNII",
+    "question": "Will a Son of Xi Jingping claim power or be publicly acknowledged as a successor by mid 2026",
+    "p_model": 0.005,
+    "p_market": 0.024,
+    "edge": 0.019,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Xi Jinping's only publicly known child is his daughter Xi Mingze; no publicly acknowledged son exists.",
+      "key_evidence_for": [
+        "Xi's known family structure (one daughter) makes 'son claiming power' near-impossible by definition.",
+        "No CCP succession announcement has been made; Xi remains General Secretary for at least the 21st Party Congress.",
+        "Question resolves in 3 days — no time for a publicly acknowledged succession event."
+      ],
+      "key_evidence_against": [
+        "Unresolvable / speculative question with possible creator interpretation ambiguity.",
+        "Volume spike 7.8x suggests some bettor attention but probability still near floor."
+      ],
+      "crowd_signal": "Market at 2.4% essentially prices the question as 'no'.",
+      "bias_check": "Edge of ~2pp on NO is below execute.py floor and below noise on a thin market.",
+      "final_reasoning": "Market correctly pegs at ~2% YES on an unresolvable-by-Xi's-known-family-tree question; no edge."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Edge below 4pp floor; question is unresolvable/near-tautologically NO and market knows it."
   },
   {
     "market_id": "AEzE0Qtd8A",
     "question": "Will Alcoa announce Final Investment Decision for Wagerup gallium by June 30, 2026?",
-    "p_model": 0.03,
+    "p_model": 0.04,
     "p_market": 0.077,
-    "edge": -0.047,
+    "edge": 0.037,
     "side": "NO",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Mining FIDs typically announced with scheduled press events; surprise drops in 3-day windows are rare.",
+      "base_rate": "Final Investment Decisions on large industrial projects typically follow extended feasibility studies; the Wagerup project was last described as 'targeting 2026' in October 2025.",
       "key_evidence_for": [
-        "Project still in 'final feasibility studies, regulatory approvals, definitive agreements' phase per latest reporting",
-        "No FID announcement signal in news cycle as of June 27, 2026",
-        "Latest sources target '2026' broadly — not specifically end-June"
+        "No press release from Alcoa or JAGA in late June 2026 announcing FID; Alcoa's news room has not flagged imminent decision.",
+        "Project is still in feasibility-assessment phase per Oct 2025 government-support announcement.",
+        "Question closes in 2 days; FIDs typically come with advance investor messaging that hasn't surfaced."
       ],
       "key_evidence_against": [
-        "US$200M government support secured Oct 2025 — momentum exists for 2026 decision",
-        "Aug 2025 JDA with JAGA suggests parties aligned"
+        "US$200M government backing creates political pressure for visible progress before mid-2026.",
+        "Manifold market at 7.7% may reflect insider information about a planned end-of-fiscal-year announcement.",
+        "Alcoa earnings/investor day timing could surface a surprise."
       ],
-      "crowd_signal": "Market 7.7% YES with 15 bettors — already prices low probability",
-      "bias_check": "Could underweight surprise announcements, but 3-day window with no signal makes it near-impossible.",
-      "final_reasoning": "No FID announcement signal; 3-day window with feasibility/regulatory still pending — market 7.7% slightly overprices YES."
+      "crowd_signal": "Market at 7.7% suggests bettors see some non-trivial chance of imminent announcement.",
+      "bias_check": "Failure log warns against fading low-probability niche-industrial timing markets; edge of 3.7pp is at the execute.py floor.",
+      "final_reasoning": "FID is plausible 'within 2026' but no signs of imminent announcement; edge below execute.py threshold."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Edge ~4.7pp barely above 4pp floor; thin liquidity (15 bettors) + corporate-event surprise risk argues for caution"
+    "skip_reason": "Edge ~3.7pp NO is at/below 4pp execute.py floor; niche industrial timing market with creator-dependent resolution."
   },
   {
     "market_id": "z8Syt2Ippz",
     "question": "Will US Average Gas Prices rise or fall 10 cents in one day in June 2026?",
     "p_model": 0.03,
     "p_market": 0.032,
-    "edge": -0.002,
+    "edge": 0.002,
     "side": "NO",
     "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "10-cent single-day moves in AAA national average are extremely rare; even Hormuz-shock period showed ~1-2c daily moves.",
+      "base_rate": "Single-day 10-cent US average gas price moves are extremely rare — AAA national average typically moves <3 cents/day even during shocks.",
       "key_evidence_for": [
-        "June 18 at $3.99, June 4 at $4.24 — ~25c over 2 weeks, only ~1-2c per day max",
-        "Hormuz ceasefire calmed gas-shock catalysts; oil below $100/bbl"
+        "Hormuz tensions cooled mid-June 2026; no fresh supply shock reported.",
+        "Question resolves in 3 days; only ~3 trading days left for the rare event to materialize.",
+        "Historical record shows single-day 10-cent moves in AAA national average occur <1% of the time."
       ],
       "key_evidence_against": [
-        "3 days remaining in June — small but non-zero window for shock",
-        "Iran tensions still smolder; surprise event possible"
+        "Hurricane season Atlantic shocks could spike Gulf refining costs.",
+        "Sudden geopolitical news (Iran, OPEC+ surprise) could trigger AAA reaction lag in one day."
       ],
-      "crowd_signal": "Market 3.2% YES — prices very low probability correctly",
-      "bias_check": "Failure log explicitly warns against commodity-strike markets without named calendar catalyst within window.",
-      "final_reasoning": "Failure log rule: commodity-strike markets default skip unless concrete catalyst within window — no catalyst exists."
+      "crowd_signal": "Market at 3.2% already prices the rare-event base rate.",
+      "bias_check": "Failure log explicitly says short-window commodity-strike markets default to skip; edge of ~0.2pp confirms there is no exploitable gap."
+    , "final_reasoning": "Single-day 10-cent AAA gas move is extremely rare; market correctly prices base rate — no edge and failure-log skip rule applies."
     },
-    "sources_used": 6,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "Failure log rule: short-window commodity-strike markets default VERY_LOW + skip; no named calendar catalyst in 3-day window"
+    "skip_reason": "Failure log: short-window commodity-strike markets default to VERY_LOW + skip; edge effectively zero."
   },
   {
-    "market_id": "99Nlsqhlcs",
-    "question": "Will Starmer be in the process of leaving at start of July?",
-    "p_model": 0.99,
-    "p_market": 0.997,
-    "edge": -0.007,
-    "side": "YES",
-    "confidence": "HIGH",
+    "market_id": "5OsZzsZhpA",
+    "question": "Will Dan J. Sullivan be on the ballot as a Republican for the US Senate Primary election in Alaska?",
+    "p_model": 0.78,
+    "p_market": 0.859,
+    "edge": 0.079,
+    "side": "NO",
+    "confidence": "LOW",
     "reasoning": {
-      "base_rate": "PM resignations announced typically take weeks to complete via party leadership election.",
+      "base_rate": "Court rulings on candidate ballot eligibility face appeal risk; ~25-35% of state Supreme Court emergency reversals on lower court ballot orders.",
       "key_evidence_for": [
-        "Starmer announced resignation as PM and Labour leader on June 22, 2026",
-        "Labour NEC set nominations to open July 9 — process ongoing at start of July",
-        "Andy Burnham won Makerfield by-election June 18 — positioned as successor",
-        "Process to conclude 'before summer recess' — definitely ongoing July 1"
+        "Superior Court Judge Matthews ordered Division of Elections to place Dan J. Sullivan on the ballot on June 26-27.",
+        "Lower court ruling rests on solid statutory ground — no 'good-faith' candidacy requirement exists in Alaska law.",
+        "Ballot printing deadline is noon Monday June 30; status quo favors Sullivan staying on ballot.",
+        "Judge said voter confusion can be addressed via ballot formatting rather than candidate removal."
       ],
       "key_evidence_against": [
-        "Small chance question creator interprets 'leaving' differently than standard reading"
+        "Alaska Division of Elections immediately appealed to the Alaska Supreme Court; emergency hearing scheduled for 10am Monday June 30 — just 2 hours before market close at 20:00 UTC (noon Alaska).",
+        "State has policy arguments (voter confusion is real and material) even if statutory basis is weak.",
+        "Supreme Court could stay the lower court order before ballot printing.",
+        "Failure log explicitly warns against fading 80%+ political markets without strong mechanical evidence."
       ],
-      "crowd_signal": "Market 99.7% YES — consensus near-certain",
-      "bias_check": "Question phrasing 'in the process of leaving' fits actual state on July 1 unambiguously.",
-      "final_reasoning": "Starmer announced resignation June 22; leadership election runs through summer; on July 1 he is definitionally in the process of leaving."
+      "crowd_signal": "Market at 85.9% has likely partially absorbed Supreme Court appeal news but may underweight reversal risk.",
+      "bias_check": "Going NO at 8pp gross edge against an 86% market is exactly the political-primary fade pattern the failure log warns about (Massie, Virginia referendum, Starmer). Sub-day Supreme Court hearing creates real binary uncertainty that's hard to model.",
+      "final_reasoning": "Judge ordered Sullivan on ballot but Alaska Supreme Court emergency hearing Monday morning creates genuine binary reversal risk; failure-log rule on political-market fades >80% says skip absent strong mechanical evidence."
     },
-    "sources_used": 5,
+    "sources_used": 9,
     "skip_trade": true,
-    "skip_reason": "Edge <1pp; near-certain event already correctly priced at 99.7%"
+    "skip_reason": "Failure log rule: do not fade political markets at >80% without strong mechanical evidence. Alaska Supreme Court emergency appeal Monday creates real binary uncertainty hours before market close."
   },
   {
     "market_id": "hEL6p02ngS",
     "question": "Anthropic 60B revenue annual run rate on July 6, 2026?",
-    "p_model": 0.70,
-    "p_market": 0.745,
-    "edge": -0.045,
-    "side": "NO",
+    "p_model": 0.85,
+    "p_market": 0.747,
+    "edge": 0.103,
+    "side": "YES",
     "confidence": "LOW",
     "reasoning": {
-      "base_rate": "Anthropic ARR trajectory: $9B (end 2025) → $14B (Feb) → $30B (Apr) → $47B (May 7) — adding ~$15-17B/month at peak, but press cites only 'near $50B by late June'.",
+      "base_rate": "Anthropic has been doubling annualized run-rate revenue approximately every 6 weeks in 2026 ($9B end-2025 → $14B Feb → $19B Mar → $30B Apr → $47B late May).",
       "key_evidence_for": [
-        "May 7 official run rate $47B; press extrapolates 'near or above $50B by late June'",
-        "IPO filed June 1 at $965B valuation — anchors continued growth narrative",
-        "Claude Code at $1B ARR within 6 months drives enterprise penetration"
+        "Anthropic disclosed $47B run-rate revenue in the May 28 Series H announcement.",
+        "From $47B on May 28 to $60B on July 6 requires only ~28% growth in 39 days — well below the recent doubling-every-6-weeks pace.",
+        "Q2 2026 revenue projected at $10.9B per CNBC source — strong run-rate trajectory.",
+        "Anthropic filed confidential S-1 with SEC on June 1 at $965B valuation — pre-IPO disclosures incentivize publishing strong revenue figures.",
+        "Resolution uses log interpolation between announcements; trajectory strongly clears $60B by July 6."
       ],
       "key_evidence_against": [
-        "Press now cites only $50B by late June — growth has slowed from peak $17B/month",
-        "From $50B late-June to $60B July 6 needs +$10B in ~8 days — implausible at current pace",
-        "Resolution-source ambiguity for exact $60B threshold on a specific date",
-        "Linear projection from $47B at $96M/day = $52.76B by July 6"
+        "Failure log warns AI/sector-event markets should default to LOW confidence absent named catalyst.",
+        "Growth could decelerate as base widens; doubling every 6 weeks is not sustainable indefinitely.",
+        "Log interpolation depends on a post-July-6 announcement being made and being above $60B.",
+        "If next announcement comes in at exactly ~$58-60B, interpolated July 6 number could land just below the threshold."
       ],
-      "crowd_signal": "Market 74.5% YES — prices acceleration as more likely than not",
-      "bias_check": "Failure log warns AI valuation markets are velocity-pricing — fading is risky but so is overconfident YES; thin sources on EXACT $60B threshold.",
-      "final_reasoning": "Trajectory supports continued growth but $60B exact threshold by July 6 is uncertain; edge ~4.5pp on NO but failure-log warns against fading AI markets."
+      "crowd_signal": "Market at 74.7% reflects strong bullish trajectory; my model is more bullish based on the math of interpolation from $47B baseline.",
+      "bias_check": "Failure log #11 (Anthropic-valuation) was about fading AI velocity; here I'm going WITH velocity, not against it. Still applying LOW confidence default per failure log rule for AI sector-event markets.",
+      "final_reasoning": "Anthropic's trajectory ($47B late May, doubling every 6 weeks) makes $60B on July 6 highly likely; market at 74.7% underweights the velocity math."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "Failure log explicitly warns against fading AI valuation markets without named operational obstacle; edge close to floor with resolution ambiguity"
-  },
-  {
-    "market_id": "IdOpNdSR9q",
-    "question": "Matt Walsh still employed by Daily Wire on June 30, 2026",
-    "p_model": 0.96,
-    "p_market": 0.87,
-    "edge": 0.09,
-    "side": "YES",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Status-quo employment for a flagship podcast host across a 3-day window: >95%.",
-      "key_evidence_for": [
-        "Matt Walsh Show airing Mon-Thu 1PM CT — confirmed active through June 24, 2026",
-        "Launched second Daily Wire show 'Real History with Matt Walsh' in 2026 — investment signal",
-        "Survived March 2026 Iran-skepticism controversy without firing; DW co-CEO publicly defended him in 'cancel blitz' statement",
-        "Active columnist for Daily Wire; Wikipedia lists as current host",
-        "No firing rumors or labor-action news in 3-day window from today (June 27)"
-      ],
-      "key_evidence_against": [
-        "Thin Manifold liquidity (17 bettors) — market price could be unreliable but may signal something",
-        "March Iran controversy showed real political pressure existed",
-        "Possible resolution-criterion ambiguity on full-time vs contractor employment"
-      ],
-      "crowd_signal": "Market 87% YES with thin liquidity — likely reflects stale Iran-controversy hangover and DW-workplace-volatility prior",
-      "bias_check": "Failure log meta: large gaps on status-quo questions sometimes signal crowd knows resolution-criterion nuance the model misses. Here resolution criterion is straightforward (employed = hosting show), and DW publicly doubled down on Walsh post-Iran-controversy.",
-      "final_reasoning": "Walsh actively hosting daily show through June 24 with new 2026 series and post-controversy CEO defense — 3-day status-quo employment near-certain; market 87% appears to overweight stale Iran drama."
-    },
-    "sources_used": 12,
+    "sources_used": 10,
     "skip_trade": false,
     "skip_reason": ""
+  },
+  {
+    "market_id": "MQwuhOFyfmwbT2HZG5FC",
+    "question": "On Android, does Kindle have the guts to ship automatic voice accompaniment?",
+    "p_model": 0.05,
+    "p_market": 0.052,
+    "edge": 0.002,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Niche Android feature requests rarely ship on creator-defined timelines; Kindle Android has historically lagged iOS for accessibility features.",
+      "key_evidence_for": [
+        "No Amazon Kindle Android changelog mentions automatic voice accompaniment for 2026.",
+        "Question is creator-defined ('guts to ship') and subjective.",
+        "Resolves in 3 days; no announcement has surfaced."
+      ],
+      "key_evidence_against": [
+        "Kindle iOS has VoiceView/TTS — possible Amazon backports could surprise.",
+        "Creator's interpretation could be lenient."
+      ],
+      "crowd_signal": "Market at 5.2% prices near-zero base rate.",
+      "bias_check": "Failure log: questions whose truth cannot be looked up in a reputable source must be classified as unresolvable/ambiguous and skipped.",
+      "final_reasoning": "Subjective creator-defined Android feature question with no public confirmation; market correctly priced near floor — skip per failure log unresolvability rule."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Failure log: creator-defined subjective question is structurally unresolvable from public sources; default to VERY_LOW + skip."
   }
 ]

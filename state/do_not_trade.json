@@ -201,5 +201,19 @@
     "until": "2026-06-30T23:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-27T06:10:01.386578+00:00"
+  },
+  "0LCp6hhNII": {
+    "reason": "Edge below 4pp floor; question is unresolvable/near-tautologically NO and market knows it.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-28T00:11:58.077982+00:00"
+  },
+  "MQwuhOFyfmwbT2HZG5FC": {
+    "reason": "Failure log: creator-defined subjective question is structurally unresolvable from public sources; default to VERY_LOW + skip.",
+    "skip_type": "structural",
+    "until": "2026-07-01T06:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-28T00:12:01.607356+00:00"
   }
 }
