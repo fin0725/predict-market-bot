@@ -215,5 +215,12 @@
     "until": "2026-07-01T06:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-28T00:12:01.607356+00:00"
+  },
+  "pbpdgrpteu": {
+    "reason": "Edge 2.3pp below 4% min \u2014 and resolution may slip to MKT/ambiguous if Starliner-1 still hasn't flown.",
+    "skip_type": "structural",
+    "until": "2026-06-30T05:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-28T06:15:18.191046+00:00"
   }
 }
