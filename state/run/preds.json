@@ -2,232 +2,225 @@
   {
     "market_id": "2tpuhSuC5I",
     "question": "Will LME cobalt metal official cash settlement price exceed 55 USD per kg on June 30, 2026?",
-    "p_model": 0.985,
+    "p_model": 0.85,
     "p_market": 0.968,
-    "edge": 0.017,
+    "edge": 0.0,
     "side": "YES",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "LME cobalt cash settlement has traded in $55-57K/T band continuously since early 2026; 28h away from a normal Tuesday LME settlement, 2.3% buffer above the $55/kg threshold.",
+      "base_rate": "Cobalt cash settlement near $55-56/kg for most of May-June 2026; remaining above $55 on any given settlement day given current spot trajectory is high (>90%) absent shock.",
       "key_evidence_for": [
-        "LME cobalt cash ~$56,290/T ($56.29/kg) as of June 25, 2026 per Trading Economics / Fastmarkets",
-        "DRC export quota system caps 2026 exports at ~96,600t (~44% of 2024) — Fastmarkets forecasts 5-6kt supply deficit",
-        "Price up +68.9% YoY, +167% since early 2025 — structural tightness",
-        "30-day realized vol near zero; would need ~2.3% single-session crash in 28h to break threshold",
-        "June 30 is a normal LME trading day (no UK/US holiday, no scheduled DRC policy announcement)"
+        "Trading Economics & Metal Radar quote LME cobalt cash $55,370-$56,290/MT in late June 2026 — already above $55,000 threshold",
+        "DRC quota tightness (96.6kt 2026 ceiling) and 5-25kt 2026 deficit projection support price floor",
+        "Multiple aggregators (S&P Global, Fastmarkets, INN) project Q2-end at $56,310/MT"
       ],
       "key_evidence_against": [
-        "Some quota-backlog relief reaching China in Q2 2026 created a modest price headwind",
-        "June 5 low of $55,906/T was the closest brush with $55K floor in months"
+        "Spot only ~$370-1300/MT above threshold — daily LME vol can close that gap on settlement day",
+        "End-of-month profit-taking and DRC June-30 quota deadline could compress price",
+        "LME direct price feed was unavailable to research (third-party only) — primary-source uncertainty"
       ],
-      "crowd_signal": "Market at 96.8% YES with pool heavily NO-side (M$55K NO vs M$1.8K YES) — crowd has correctly priced YES as essentially locked.",
-      "bias_check": "Failure log warns short-window commodity strikes default to skip. Exception applies: 28h horizon needing just the next LME settlement print — this is the 'yes-already-locked' commodity strike, not a path-dependent strike race.",
-      "final_reasoning": "Cobalt comfortably above $55/kg with no catalyst to break in 28h; YES locked but market has already priced it — 1.7pp edge below 4% floor, skip."
+      "crowd_signal": "Manifold at 96.8% YES with 41 bettors and 6.7x volume spike — strong YES consensus, but tail-risk likely under-priced given price proximity to threshold.",
+      "bias_check": "Failure-log lessons on 2026-05-01 (gas-strike $4.30 NO miss) and 2026-05-21 (gas next-threshold NO miss) explicitly classify short-window (<60d) commodity-price strikes as default-skip — path-dependent shocks dominate. Even with a named catalyst (DRC deadline) and a concrete mechanic (export quota), the rule is conservative for good reason: I cannot enumerate the LME tape for tomorrow.",
+      "final_reasoning": "Commodity-strike rule from failure_log: short-window LME cobalt = default skip regardless of clean fundamentals."
     },
-    "sources_used": 10,
+    "sources_used": 11,
     "skip_trade": true,
-    "skip_reason": "EDGE_FLOOR: 1.7pp edge below 4% threshold; YES essentially locked but market already prices it correctly"
+    "skip_reason": "Short-window LME commodity-price strike — failure_log rule (gas precedents 2026-05-01, 2026-05-21) defaults these to VERY_LOW + skip. Spot only $370-1300/MT above $55,000 threshold; path-dependent settlement risk cannot be enumerated even with named DRC quota catalyst."
   },
   {
     "market_id": "qIIy2UnOAN",
     "question": "Kash Patel remains FBI Director on June 30, 2026",
-    "p_model": 0.992,
-    "p_market": 0.972,
-    "edge": 0.02,
+    "p_model": 0.985,
+    "p_market": 0.973,
+    "edge": 0.012,
     "side": "YES",
-    "confidence": "HIGH",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Base rate for an incumbent FBI Director surviving any given 48h window is ~99%+ absent active firing rumor.",
+      "base_rate": "Sitting FBI Director removal in any given 42h window is extraordinarily rare (~0.5-1%) absent crisis; conditional base rate elevated by current controversies but still <5%.",
       "key_evidence_for": [
-        "FBI.gov leadership page still lists Patel as Director as of late June 2026",
-        "Patel actively leading operations: June 26 World Cup drone seizures, June 23 fraud arrests, June 16 UFC-plot announcement, June 10 official release",
-        "Patel suing The Atlantic for $250M — fighting posture, not resigning",
-        "Senate in pro-forma recess for July 4 — no floor votes, no Judiciary hearings scheduled June 29-30",
-        "No Trump Truth Social attack — his usual pre-firing tell is absent"
+        "Patel confirmed in position via June 23, 2026 healthcare-fraud press conference and FIFA World Cup terrorism prevention statements",
+        "Trump publicly stated 'no plans to replace Patel' (per The Hill, mid-2026)",
+        "No successor named despite April Atlantic exposé and Schumer/Durbin removal calls",
+        "Has survived ~2.5 months of explicit replacement discussions since Bondi firing"
       ],
       "key_evidence_against": [
-        "Slow-burn pressure: Schumer/Durbin resignation calls, Andrew Bailey installed as co-deputy and floated as replacement",
-        "Trump publicly dismissive in mid-June ('I haven't heard about it')",
-        "WH leaks suggesting Patel 'next to go' — elevates 3-6 month removal risk"
+        "April 2026 Atlantic article alleged drinking/absenteeism; FBI security detail unable to wake Patel",
+        "Patel's mentor AG Pam Bondi fired April 2026 — possible escalating pattern",
+        "Senate Democratic leadership publicly demanded resignation"
       ],
-      "crowd_signal": "Market at 97.2% YES correctly integrates incumbent-survival base rate; no acute 48h catalyst priced.",
-      "bias_check": "Asymmetric payoff on NO side (lose ~97 to win ~3) means I need very strong signal to take NO. None present.",
-      "final_reasoning": "Patel firmly in office with no 48h firing catalyst; YES locked but only 2pp edge below 4% floor, skip."
+      "crowd_signal": "Manifold 97.3% YES with 53 bettors and 10.5x volume spike — strong consensus he stays through June 30.",
+      "bias_check": "Failure-log lesson: 'extreme institutional action' markets pricing <15% are usually correctly pricing both base rate AND institutional friction; the inverse — markets pricing >95% on non-removal — are similarly likely fair-priced. Edge claim must rest on concrete operational fact (the recent public appearance), not on dismissing controversies as priced-in.",
+      "final_reasoning": "Still confirmed in role via June 23 appearance, no successor named, Trump publicly denied replacement — marginal YES edge over 97.3% market."
     },
     "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "EDGE_FLOOR: 2.0pp edge below 4% threshold; YES essentially locked but market already prices it"
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "yIE285S5un",
     "question": "Will The Amazing Digital Circus: The Last Act make over $100 million at the worldwide box office?",
-    "p_model": 0.005,
+    "p_model": 0.01,
     "p_market": 0.012,
-    "edge": 0.007,
+    "edge": 0.0,
     "side": "NO",
-    "confidence": "HIGH",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Theatrical run already ended June 18, 2026 with $36-38M worldwide; film cannot add box office before July 1 close.",
+      "base_rate": "Limited-theatrical animated indie films almost never reach $100M worldwide; Fathom Events releases typically peak <$20M.",
       "key_evidence_for": [
-        "Box Office Mojo: $36.41M worldwide ($23.42M dom + $12.98M intl)",
-        "The Numbers confirms: $36.26M worldwide; Fandom wiki cites $38.2M final",
-        "Theatrical run via Fathom Entertainment ran June 4-18, 2026 — already closed",
-        "Streaming release on YouTube/Netflix June 19, 2026 — does NOT count as box office",
-        "Film is mathematically locked at ~$36-38M, only 36% of the $100M threshold"
+        "Film released June 4, 2026 by Glitch Productions / Fathom Entertainment as limited theatrical event",
+        "Current worldwide gross ~$36.26-$36.41M (The Numbers, Box Office Mojo, Box Office Pro) — far below $100M",
+        "Daily run-rate ~$1.4M in natural post-opening decline",
+        "To clear $100M by July 1 would require ~$63.6M in 48h — ~45x current daily pace, mathematically implausible"
       ],
       "key_evidence_against": [
-        "Slight tail risk of an unannounced theatrical re-release in next 60 hours — essentially zero"
+        "Strong opening for indie animated event suggests passionate fanbase; weekend boost possible",
+        "International expansion or premium re-issue could theoretically bump grosses"
       ],
-      "crowd_signal": "Market at 1.2% YES correctly identifies NO is mathematically locked.",
-      "bias_check": "Resolution criterion is clear (Box Office Mojo / The Numbers tracked), film is real and released, no N/A risk.",
-      "final_reasoning": "Theatrical run ended at $36-38M, can't reach $100M; NO mathematically locked but 1.2% market only gives 0.7pp edge — skip."
+      "crowd_signal": "Manifold 1.2% YES with 19 bettors and 10.8x volume spike — crowd correctly priced near floor.",
+      "bias_check": "No bias to flag — both model and market agree NO at ~1%; this is a confirmation, not a fade.",
+      "final_reasoning": "Released June 4 at $36.4M; mathematically can't reach $100M in 48h, but NO at 1.2% offers no exploitable edge — skip."
     },
-    "sources_used": 10,
+    "sources_used": 8,
     "skip_trade": true,
-    "skip_reason": "EDGE_FLOOR: 0.7pp edge below 4% threshold; NO mathematically locked but market already prices it"
+    "skip_reason": "Market at 1.2% YES already prices NO at floor; effective edge ~0.2pp on NO side is below noise floor. Cost-vs-payout (risk ~99 to win ~1) is unfavorable regardless of how certain the NO outcome is."
   },
   {
-    "market_id": "ggqOdLIRd6",
-    "question": "Will Anthropic remove the data retention rule on Fable 5 before July?",
+    "market_id": "AEzE0Qtd8A",
+    "question": "Will Alcoa announce Final Investment Decision for Wagerup gallium by June 30, 2026?",
     "p_model": 0.02,
-    "p_market": 0.017,
-    "edge": 0.003,
+    "p_market": 0.077,
+    "edge": 0.057,
     "side": "NO",
-    "confidence": "MEDIUM",
-    "reasoning": {
-      "base_rate": "Anthropic launched Fable 5 on June 9, 2026 with mandatory 30-day prompt/output retention overriding ZDR agreements; has explicitly defended the policy over 3 weeks of public outrage.",
-      "key_evidence_for": [
-        "Anthropic help-center article and news post still describe 30-day retention as current policy",
-        "Anthropic only reversed secrecy of safety-routing fallbacks, kept retention requirement explicitly",
-        "June 12 US government export-control directive forced suspension of Fable 5/Mythos 5",
-        "June 26 Trump admin partially allowed Mythos 5 release to ~100 vetted entities — government wants MORE telemetry, not less, making removal less likely",
-        "No Anthropic blog post, tweet, or doc revision signaling imminent ZDR restoration"
-      ],
-      "key_evidence_against": [
-        "Enterprise outrage (Microsoft pulled Fable 5 from internal Copilot picker) creates some pressure"
-      ],
-      "crowd_signal": "Market at 1.7% YES aligned with my read — both reflect 'rule will not change in 48h' consensus.",
-      "bias_check": "Failure-log warning on policy-event markets applies — no operational receipts of imminent change, market rationally priced.",
-      "final_reasoning": "Rule firmly in place with government suspension pressure pushing toward MORE retention, not less; 0.3pp edge below floor, skip."
-    },
-    "sources_used": 12,
-    "skip_trade": true,
-    "skip_reason": "EDGE_FLOOR: 0.3pp edge below 4% threshold; market is rationally priced at fair value"
-  },
-  {
-    "market_id": "RdhCc6L2dl",
-    "question": "Will Magnus Carlsen have the highest ELO in the world in mid 2026?",
-    "p_model": 0.99,
-    "p_market": 0.973,
-    "edge": 0.017,
-    "side": "YES",
     "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "Carlsen has been world #1 in classical chess since July 2011 with brief overlaps; published June 2026 FIDE list has him #1 at 2841, 49 points ahead of Caruana.",
+      "base_rate": "Multi-party (Alcoa + Sojitz + US/Australian government) critical-minerals FIDs typically take 12-18 months from JDA to FID; vague-language announcements ('targeting 2026') almost never produce FID within 18h.",
       "key_evidence_for": [
-        "FIDE June 2026 official list (published ~June 19): Carlsen 2841, Caruana 2792, Nakamura 2792 — 49-point gap",
-        "Live chess.com / 2700chess late-June 2026 ratings still show Carlsen #1 by ~20-30 points",
-        "Carlsen not playing rated event in the 49h resolution window — rating cannot change",
-        "July 2026 FIDE list publishes after market close — June list is the authoritative 'mid 2026' list",
-        "Even after a bad Norway Chess 2026 (-18 rating), Carlsen retains commanding lead"
+        "August 2025 JDA targeted 'FID in 2026' — no quarter specified",
+        "October 2025 government-support announcement maintained vague 'targeting 2026'",
+        "March 2026 JPMorgan conference pushed state permit approvals to 'end of 2026' — implies FID slips to H2",
+        "No June 2026 press releases, SEC filings, or news coverage suggesting imminent FID",
+        "Alcoa Q1 2026 earnings did not flag near-term Wagerup FID"
       ],
       "key_evidence_against": [
-        "Norway Chess loss showed cracks — but absolute rating still highest"
+        "Critical-minerals geopolitical pressure (gallium supply, China dependence) could theoretically accelerate timing",
+        "Surprise announcements possible (low probability) within 18h window"
       ],
-      "crowd_signal": "Market at 97.3% YES reflects 'is the sun still rising' consensus.",
-      "bias_check": "Resolution criterion is clear (FIDE list / live rating); no ambiguity, no path-dependence in 49h window.",
-      "final_reasoning": "Carlsen locked as world #1 on any list published in resolution window; YES locked but only 1.7pp edge below 4% floor, skip."
+      "crowd_signal": "Manifold 7.7% YES with only 15 bettors and 3.8x volume spike — thin pool but consistent NO consensus.",
+      "bias_check": "Risk: am I extrapolating from absence-of-news to absence-of-event? No — multi-party critical-minerals FIDs require preceding investor-relations rollout (filings, joint press, government cabinet sign-off); none of those leading indicators have surfaced in the past 30 days.",
+      "final_reasoning": "All public statements push FID to late 2026; no precursor announcements; 18h is too tight for the multi-party FID rollout — solid NO edge over 7.7% market."
     },
-    "sources_used": 10,
-    "skip_trade": true,
-    "skip_reason": "EDGE_FLOOR: 1.7pp edge below 4% threshold; YES essentially locked but market already prices it"
+    "sources_used": 11,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "8TGMkSPjMMgWKl24ymom",
     "question": "Russian attacks or invades Finland by mid 2026",
-    "p_model": 0.005,
+    "p_model": 0.02,
     "p_market": 0.032,
-    "edge": 0.027,
+    "edge": 0.012,
     "side": "NO",
-    "confidence": "LOW",
+    "confidence": "MEDIUM",
     "reasoning": {
-      "base_rate": "Base rate for Russia kinetic attack on a NATO member in any given 55h window is ~0.05-0.15%; market sits at 3.2% suggesting resolver-ambiguity premium.",
+      "base_rate": "Historical base rate of one nuclear-armed power directly invading a NATO member in any given 49h window is near zero; conditional base rate elevated by Russia-Ukraine context but still <2%.",
       "key_evidence_for": [
-        "NATO Baltic commander explicitly states direct-conflict risk stays low while Russia is pinned in Ukraine",
-        "ISW frames GPS jamming and hybrid pressure as ongoing campaign, not casus belli",
-        "No mobilization spike, evacuation orders, closed airspace, or diplomatic rupture in past 30 days beyond standing pattern",
-        "Russian combat power remains absorbed in Ukraine; can't open second front",
-        "Border closed since 2023 — institutionalized standoff, not pre-attack posture"
+        "No kinetic attack as of June 29, 2026 confirmed by multiple Finnish-government and NATO sources",
+        "Russia's military focus remains Ukraine — 80kt buildup on Finnish border is defensive posture per NATO assessments",
+        "Finland's eastern border closed since 2024; instrumentalised migration ceased June 4 2026",
+        "NATO FLF Finland established June 2026 — deterrent signal, not crisis trigger"
       ],
       "key_evidence_against": [
-        "Russia expanding forces near Finland: Petrozavodsk ~15k, new Kandalaksha artillery brigade, projected 80k troop ceiling",
-        "Kremlin/Medvedev rhetoric sharp; Finland recently authorized nuclear hosting and Tampere MLRS hub",
-        "Resolution criterion ambiguity — daily GPS jamming would already resolve YES if hybrid counted"
+        "June 27 Russian Duma threat ('blow up half of Finland') over Lockheed MLRS center is recent rhetorical escalation",
+        "Ambiguous resolution: undersea cable cuts and GPS jamming already underway — could count as 'attacks' under strict reading"
       ],
-      "crowd_signal": "Market at 3.2% likely prices resolver ambiguity that I can't fully discount.",
-      "bias_check": "Failure-log warning on institutional low-prob markets applies precisely — crowd may know resolution criterion better than me. Tail-risk asymmetry on NO is brutal (lose ~97 to win ~3).",
-      "final_reasoning": "Kinetic attack vanishingly unlikely in 55h, but 2.7pp edge below 4% floor AND resolver ambiguity AND asymmetric downside — skip."
+      "crowd_signal": "Manifold 3.2% YES with 33 bettors — crowd correctly pricing near floor.",
+      "bias_check": "Hybrid-warfare resolution ambiguity is the actual risk here, not kinetic invasion. If creator interprets cable cuts as 'attacks', market resolves YES. Cap edge tightly.",
+      "final_reasoning": "No kinetic attack as of today, but resolution ambiguity (hybrid warfare counts?) keeps edge modest at 1.2pp vs market — likely below execute floor."
     },
-    "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "EDGE_FLOOR: 2.7pp edge below 4% threshold; institutional low-prob market with resolver ambiguity per failure log"
+    "sources_used": 8,
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
-    "market_id": "z8Syt2Ippz",
-    "question": "Will US Average Gas Prices rise or fall 10 cents in one day in June 2026?",
-    "p_model": 0.015,
-    "p_market": 0.026,
-    "edge": 0.011,
-    "side": "NO",
-    "confidence": "VERY_LOW",
+    "market_id": "IdOpNdSR9q",
+    "question": "Matt Walsh still employed by Daily Wire on June 30, 2026",
+    "p_model": 0.97,
+    "p_market": 0.888,
+    "edge": 0.082,
+    "side": "YES",
+    "confidence": "HIGH",
     "reasoning": {
-      "base_rate": "AAA daily national average is a 60,000-station rolling survey, structurally smoothed; only one confirmed ±10c single-day move in 2026 (March 3, Iran-war onset spike), called 'largest single-day jump since March 2022' — 4-year gap.",
+      "base_rate": "Established commentator-host departures from a primary platform within any given 42h window without prior public-notice signal are <5% absent firing or contract expiration.",
       "key_evidence_for": [
-        "AAA current $3.867/gal (June 28); recent daily moves only 1-2c (yesterday -1.1c, week -7.1c)",
-        "June 2026 has been steady decline off Iran-war peak ($4.55 May 21), no single-day shock",
-        "Iran ceasefire holding — Hormuz reopening removes the main spike catalyst",
-        "No active Gulf hurricane threat for June 28-30; 2026 season forecast below normal",
-        "No OPEC+ meeting in window"
+        "Most recent 'Matt Walsh Show' episode 1802 aired June 24, 2026 — 5 days before market close",
+        "Daily Wire official show page lists Walsh as active host",
+        "Wikipedia, Apple Podcasts, iHeart, IMDB all list Daily Wire as current employer",
+        "No official departure announcement from Walsh, Daily Wire, or Ben Shapiro"
       ],
       "key_evidence_against": [
-        "Geopolitical tail risk always non-zero (Iran deal could collapse, surprise OPEC cut, refinery accident)"
+        "Christopher Hale X post May 2, 2026 speculated Walsh would leave 'before end of 2026' — unverified",
+        "Some Instagram speculation posts circulated mid-June, no concrete sourcing"
       ],
-      "crowd_signal": "Market at 2.6% YES is approximately fair given absence of catalyst.",
-      "bias_check": "Failure log explicitly says SHORT-WINDOW COMMODITY-STRIKE MARKETS DEFAULT TO VERY_LOW + skip_trade unless I can name a specific calendar catalyst AND concrete supply/demand mechanic. I cannot name either.",
-      "final_reasoning": "Short-window commodity strike with no named catalyst — failure-log skip rule triggers regardless of edge math."
+      "crowd_signal": "Manifold 88.8% YES with 20 bettors and 5.2x volume spike — market reflects speculation discount, not departure confirmation.",
+      "bias_check": "Am I dismissing departure rumors too easily? No — Hale's X post is single-source speculation with no follow-up; Walsh's June 24 episode airing on Daily Wire is direct disconfirming evidence within 5 days of close.",
+      "final_reasoning": "Episode 1802 aired on Daily Wire June 24; no credible departure signal — YES at 97% gives 8pp edge over market's speculation discount."
     },
     "sources_used": 9,
-    "skip_trade": true,
-    "skip_reason": "FAILURE_LOG: short-window commodity-strike market with no named catalyst — default VERY_LOW + skip per failure log policy"
+    "skip_trade": false,
+    "skip_reason": null
   },
   {
     "market_id": "zlqtp5uCEI",
     "question": "Will this market get between 20-60 unique traders by the end of June?",
-    "p_model": 0.93,
-    "p_market": 0.59,
-    "edge": 0.34,
+    "p_model": 0.55,
+    "p_market": 0.6,
+    "edge": 0.0,
     "side": "YES",
-    "confidence": "MEDIUM",
+    "confidence": "VERY_LOW",
     "reasoning": {
-      "base_rate": "Self-referential Manifold market currently at 32 unique bettors, needs <29 net-new in 47.86h to exceed 60; observed net-new rate ~0.5-1/day; expected final count 33-42.",
+      "base_rate": "Self-referential markets resolve based on bettor participation, which is endogenous to the market itself — base-rate framing does not apply.",
       "key_evidence_for": [
-        "Current 32 unique bettors verified via Manifold API uniqueBettorCount",
-        "Last 7 days added only ~2 net-new unique traders despite 28 bets in that window",
-        "50 most-recent bets across ~2.5 days had only 24 unique userIds — most repeats",
-        "Last bet ~2 days ago; activity is cooling as market ages",
-        "Even a 5x activity burst in final 2 days only adds ~5-10 uniques → 37-42, well within 20-60 band",
-        "Reaching 61 would require ~29 new uniques in 2 days on a market that added ~2 in last week — implausible"
+        "Currently 34 unique bettors — solidly within the 20-60 target range",
+        "Final 42h activity could keep count under 60 absent viral attention"
       ],
       "key_evidence_against": [
-        "Self-referential markets sometimes attract closing-flurry interest from Manifold meta-watchers",
-        "Thin liquidity (M$2033 combined pool) — slippage gate at execute may BLOCK"
+        "Self-referential markets near a creator-set boundary attract late tactical bets that can push count above 60",
+        "Comments on page note 'last days swing hard' — reflexive late participation likely",
+        "PolyBot's own trade would alter the resolution metric"
       ],
-      "crowd_signal": "Market at 59% YES is underweighting the ~5-day-low trader-growth trajectory; structural read favors YES by ~30pp.",
-      "bias_check": "Counterfactual check: if 32→61+ required, would need rate to 10x in final 2 days. No mechanism for that surge — no comment-driven attention, no embedded link from active threads. My bet adds 1 to count, negligible.",
-      "final_reasoning": "32 traders today, ~2 added in last 7 days, need <29 more in 48h to stay in band — count likely settles 33-42, well within 20-60 range."
+      "crowd_signal": "Manifold 60% YES — crowd is genuinely uncertain.",
+      "bias_check": "failure_log convention: any market whose truth is endogenous to the bettors (or to creator judgment with no external ground truth) defaults to VERY_LOW + skip.",
+      "final_reasoning": "Self-referential market — outcome depends on trader count which PolyBot itself would increment; standard skip per failure_log convention."
     },
-    "sources_used": 5,
-    "skip_trade": false,
-    "skip_reason": null
+    "sources_used": 2,
+    "skip_trade": true,
+    "skip_reason": "Self-referential / reflexive market — resolution metric (unique trader count) is affected by PolyBot's own participation. failure_log convention to skip endogenous/ambiguous-resolution markets applies."
+  },
+  {
+    "market_id": "2NLt5nzLtd",
+    "question": "Elon mentions one of 6 games by mid 2026",
+    "p_model": 0.07,
+    "p_market": 0.088,
+    "edge": 0.0,
+    "side": "NO",
+    "confidence": "VERY_LOW",
+    "reasoning": {
+      "base_rate": "Conditional probability that a specific celebrity mentions any of 6 niche games in a given ~40h window is low (<10%) absent topical catalyst.",
+      "key_evidence_for": [
+        "No mentions identified via WebSearch over recent timeframes of: Slay the Spire, Factorio, Balatro, Brotato, Minesweeper, Freecell",
+        "Elon's recent gaming posts focused on AI-generated games, Path of Exile 2, League of Legends — none on the 6-game list"
+      ],
+      "key_evidence_against": [
+        "Single-tweet resolution risk: Elon posts hundreds of times per week; one mention flips this",
+        "6-game scope was inferred from search context, not directly verified from creator's market page",
+        "Resolution criterion 'mentions' is fuzzy (tweet? livestream? interview?)"
+      ],
+      "crowd_signal": "Manifold 8.8% YES with only 15 bettors — thin pool, weak signal.",
+      "bias_check": "failure_log lesson on thin-pool ambiguous-criterion markets (Uar Bernard NFL draft, Atletico-Arsenal): require ≥8pp edge AND concrete fundamental crowd missed. Neither is present — 6 games unverified, criterion fuzzy, edge marginal.",
+      "final_reasoning": "Thin pool (15 bettors), unverified 6-game scope, fuzzy mention criterion — skip per failure_log thin-pool rule."
+    },
+    "sources_used": 8,
+    "skip_trade": true,
+    "skip_reason": "Thin liquidity (15 bettors), 6-games scope only inferred from search context not directly verified from market page, and 'mentions' resolution criterion is fuzzy (tweet vs. livestream vs. interview). No edge worth taking on opaque-criterion thin pool per failure_log convention."
   }
 ]

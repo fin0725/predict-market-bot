@@ -1,11 +1,4 @@
 {
-  "21Q0ITAxPH6eNyDYE9Ma": {
-    "reason": "Unresolvable subjective speculation about a Fortnite trailer silhouette; no authoritative ground truth, resolution depends on creator judgment (forks-vs-spoons lesson).",
-    "skip_type": "structural",
-    "until": "2026-06-29T03:59:00+00:00",
-    "added_by": "execute_py_backstop",
-    "added_at": "2026-06-19T06:12:10.503244+00:00"
-  },
   "6AuR0pt2A5": {
     "reason": "Edge ~2pp below 4% floor. Specific industrial production milestone with no public Sm\u2082O\u2083-specific tonnage data; market may be priced by industry insiders. Resolution criterion ambiguous (cumulative vs snapshot).",
     "skip_type": "structural",
@@ -222,5 +215,12 @@
     "until": "2026-06-30T05:59:00+00:00",
     "added_by": "execute_py_backstop",
     "added_at": "2026-06-28T06:15:18.191046+00:00"
+  },
+  "zlqtp5uCEI": {
+    "reason": "Self-referential / reflexive market \u2014 resolution metric (unique trader count) is affected by PolyBot's own participation. failure_log convention to skip endogenous/ambiguous-resolution markets applies.",
+    "skip_type": "structural",
+    "until": "2026-06-30T23:59:00+00:00",
+    "added_by": "execute_py_backstop",
+    "added_at": "2026-06-29T06:14:30.530918+00:00"
   }
 }
